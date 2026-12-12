@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "before-headers",
+      "passed": true,
+      "ownedProcessId": 29164,
+      "injectedExitCode": 1,
+      "partialFilesAtStop": [],
+      "versionPinnedBeforeStop": false,
+      "recoveredUncommitted": true,
+      "changedVersionRejected": false,
+      "finalBytes": 131072,
+      "finalSha256": "59f410ae5e17962412e2aed4f815918f634932f2abf084f00bb638c4db017850",
+      "clientAccountedBytes": 131072,
+      "serverFinalBodyBytesWritten": 131072,
+      "successfulResumeMediaRequests": 1
+    },
+    {
+      "case": "after-admission",
+      "passed": true,
+      "ownedProcessId": 18724,
+      "injectedExitCode": 1,
+      "partialFilesAtStop": [
+        {
+          "name": "057816dfa9a4588e7f0d17e8fae25bea9fec477d9e9aeccf2cee38fdba174b1f.part.tmp",
+          "bytes": 0
+        }
+      ],
+      "versionPinnedBeforeStop": true,
+      "recoveredUncommitted": true,
+      "changedVersionRejected": true,
+      "finalBytes": 131072,
+      "finalSha256": "59f410ae5e17962412e2aed4f815918f634932f2abf084f00bb638c4db017850",
+      "clientAccountedBytes": 131072,
+      "serverFinalBodyBytesWritten": 131072,
+      "successfulResumeMediaRequests": 1
+    },
+    {
+      "case": "mid-body",
+      "passed": true,
+      "ownedProcessId": 28860,
+      "injectedExitCode": 1,
+      "partialFilesAtStop": [
+        {
+          "name": "3adc5075e97c1cc1b19223a1cd3e389b4c4bb9fcc91f6a9206be75d6cf20f153.part.tmp",
+          "bytes": 65536
+        }
+      ],
+      "versionPinnedBeforeStop": true,
+      "recoveredUncommitted": true,
+      "changedVersionRejected": true,
+      "finalBytes": 131072,
+      "finalSha256": "59f410ae5e17962412e2aed4f815918f634932f2abf084f00bb638c4db017850",
+      "clientAccountedBytes": 131072,
+      "serverFinalBodyBytesWritten": 131072,
+      "successfulResumeMediaRequests": 1
+    }
+  ],
+  "actorSha256": "052971c097a169b6f04213dc6b4ec12ff9c45279d88e2128bdb21840f6562aa1",
+  "recipeSha256": "0f62935284277c94464d8fd1cef807357d3a2958fb78378025e097f683082844",
+  "processCrashTest": true,
+  "powerLossTest": false,
+  "receiptCommitTransitionsCovered": false,
+  "installed": false
+}

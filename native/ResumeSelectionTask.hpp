@@ -2,6 +2,7 @@
 #include "RequestedAuthenticationTask.hpp"
 #include "FileInfoDecision.hpp"
 #include "DuplicateDecisionTask.hpp"
+#include "OriginalResponseResumeContext.hpp"
 namespace udm {
 enum class ResumeRequestKind {Skip,Resume,Duplicate,Refresh,Login,Content};
 struct ResumeRequestView {JobPtr job;Json key;ResumeRequestKind kind=ResumeRequestKind::Skip;bool contentPrefix=false,webPage=false;i64 prefixBytes=0;DuplicatePromptViewPtr duplicate;};
@@ -39,7 +40,7 @@ inline ResumeSelectionResult applyResumeSelection(Manager& manager,const std::ve
    ResumeRequestKind kind;{Lock lock(manager.mutex);kind=resumeRequestKind(manager,job);if(kind!=ResumeRequestKind::Skip&&kind!=ResumeRequestKind::Resume)result.requests.push_back(resumeRequestView(manager,job,kind));}
    if(kind!=ResumeRequestKind::Resume)continue;
    if(observe)observe("before-resume");std::optional<ResumeRequestView> changed;
-   const bool queued=manager.resumeIf(job,[&]{const auto current=resumeRequestKind(manager,job);if(current==ResumeRequestKind::Resume)return true;if(current!=ResumeRequestKind::Skip)changed=resumeRequestView(manager,job,current);return false;});
+   OriginalResponseResumeContext preparation;const bool queued=manager.resumeIf(job,[&]{const auto current=resumeRequestKind(manager,job);if(current==ResumeRequestKind::Resume)return true;if(current!=ResumeRequestKind::Skip)changed=resumeRequestView(manager,job,current);return false;});
    if(queued)++result.queued;else if(changed)result.requests.push_back(std::move(*changed));
   }catch(const std::exception& e){resumeWarning(result,"Could not resume a selected download. "+std::string(e.what()));}
  }
@@ -61,7 +62,7 @@ inline ResumeSelectionResult applyResumeContentDecision(Manager& manager,const R
    result.choicesSaved=true;
   }
   if(observe)observe("choices-saved");
-  const bool queued=manager.resumeIf(view.job,[&]{return resumeRequestKind(manager,view.job)==ResumeRequestKind::Content&&resumeContextMatches(view.job->data,savedKey);});
+  OriginalResponseResumeContext preparation;const bool queued=manager.resumeIf(view.job,[&]{return resumeRequestKind(manager,view.job)==ResumeRequestKind::Content&&resumeContextMatches(view.job->data,savedKey);});
   if(queued)result.queued=1;else resumeWarning(result,"The choices were saved, but the download changed before retrying it.");
  }catch(const std::exception& e){resumeWarning(result,(result.choicesSaved?"The choices were saved, but retry could not start. ":"The content choices could not be saved. ")+std::string(e.what()));}
  dispatchSelectedResumes(manager,result);return result;

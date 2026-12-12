@@ -1,0 +1,160 @@
+{
+  "sources": [
+    {
+      "path": "native/CurlHttp.hpp",
+      "snapshot": "source-snapshot/native__CurlHttp.hpp.txt",
+      "sha256": "33FD857F7CC5A071B64E5CF1CFA805E91A2A6040B19BDDF789E55C8FD0BA6DF7"
+    },
+    {
+      "path": "native/CurlRequestReuse.hpp",
+      "snapshot": "source-snapshot/native__CurlRequestReuse.hpp.txt",
+      "sha256": "93EE9C6F77761CE0ED906FEDBF093CD006AB370CB7E159FAC247CBAFD91A08F3"
+    },
+    {
+      "path": "native/Transfer.cpp",
+      "snapshot": "source-snapshot/native__Transfer.cpp.txt",
+      "sha256": "756B3E0C3C7C11006290F3176B6EDC8C46D2BC44E5DD45CA7A04EB2A404D1B58"
+    },
+    {
+      "path": "native/Version.hpp",
+      "snapshot": "source-snapshot/native__Version.hpp.txt",
+      "sha256": "0DD54726C61C7B47D41CF01AF9C2FD2BC065F5D6E092FE6DBC98E5AE268096F7"
+    },
+    {
+      "path": "browser/chromium/manifest.json",
+      "snapshot": "source-snapshot/browser__chromium__manifest.json.txt",
+      "sha256": "BA982E0CCEBA8100D2C9853A80B6E88C488ADBB3FEFE181B1631AE6542DD04BD"
+    },
+    {
+      "path": "browser/firefox/manifest.json",
+      "snapshot": "source-snapshot/browser__firefox__manifest.json.txt",
+      "sha256": "E02AF78D44AD3CA71664B9DF983E630D41423F74E41FE915FBF681AD2CFDCDEB"
+    },
+    {
+      "path": "benchmarks/speed/curl_request_reuse_checks.cpp",
+      "snapshot": "source-snapshot/benchmarks__speed__curl_request_reuse_checks.cpp.txt",
+      "sha256": "E1AE04FED0D30794F881EB6A31440482D279D498F7A44B993F940AE71910F5D9"
+    },
+    {
+      "path": "tests/dash-resource-proxy.native-live.py",
+      "snapshot": "source-snapshot/tests__dash-resource-proxy.native-live.py.txt",
+      "sha256": "7722C5B3B27FA3411905E321E0070D310FEE28F3EB385EFCE9E81E33A8865ACC"
+    },
+    {
+      "path": "tests/dash-resource-anonymous.native-live.py",
+      "snapshot": "source-snapshot/tests__dash-resource-anonymous.native-live.py.txt",
+      "sha256": "C674BF45B51219A1890424119926EF0A172D7D1ABFC3E55E21FF2637363A85CD"
+    },
+    {
+      "path": "tests/dash-resource-untrusted-tls.native-live.py",
+      "snapshot": "source-snapshot/tests__dash-resource-untrusted-tls.native-live.py.txt",
+      "sha256": "D0A71E254C87C0EEFA9AC7D6A54DB889B7893105780886E5AD1A3C06CC69C0E0"
+    },
+    {
+      "path": "native/CurlHttp.hpp",
+      "stage": "frozen-10.10-CurlHttp.hpp",
+      "snapshot": "source-snapshot/frozen-10.10-CurlHttp.hpp.txt",
+      "sha256": "102A1F24E3557EB47C9C0EC92F4290A9A79E1FE774758DC26D30AB15402BEF40"
+    },
+    {
+      "path": "native/CurlHttp.hpp",
+      "stage": "initial-10.11-CurlHttp.hpp",
+      "snapshot": "source-snapshot/initial-10.11-CurlHttp.hpp.txt",
+      "sha256": "A2CFD71A470C1277181DCFB02FF2E9074DC2130E4C5755FE504185CD296D129C"
+    },
+    {
+      "recipe": "build.py",
+      "snapshot": "source-snapshot/build.py.txt",
+      "sha256": "CAE0396F22529D6700847A71F4489AF48EE3548FA25EA32AF2FC5FA7D56CC452"
+    },
+    {
+      "recipe": "build-final.py",
+      "snapshot": "source-snapshot/build-final.py.txt",
+      "sha256": "111B78A1C191836338CA20F90E2F23368AD9917A3A48BF85DE071C88B944D6E0"
+    },
+    {
+      "recipe": "build-extra.py",
+      "snapshot": "source-snapshot/build-extra.py.txt",
+      "sha256": "9854AF30850A5DDF86EFCAA16DC0B5EEC5BAC0F8197829657F1A71AFC424C186"
+    },
+    {
+      "recipe": "build-alias.py",
+      "snapshot": "source-snapshot/build-alias.py.txt",
+      "sha256": "87511A4045BB933A4F667F0D4215662820F5ED1338D33DB6F486BCD1685BEBDF"
+    },
+    {
+      "recipe": "build-http-units.py",
+      "snapshot": "source-snapshot/build-http-units.py.txt",
+      "sha256": "EA5B8236CB91A2BC59F50A8BAFD2A5F2471B2DBB0369FB97D6C9DEB6E7B308D5"
+    },
+    {
+      "recipe": "build-cancellation.py",
+      "snapshot": "source-snapshot/build-cancellation.py.txt",
+      "sha256": "56E26F03CE3D62F335F2CCD6BA5ABDE8267413DFC6BA2A3DBF89952C530AA3A7"
+    },
+    {
+      "recipe": "build-browser-identity.py",
+      "snapshot": "source-snapshot/build-browser-identity.py.txt",
+      "sha256": "DE2B6A5685C0BF54EC394ED79366A12E1F75CEB4711BA6DFFEA1B74032211B47"
+    },
+    {
+      "recipe": "build-curl-reuse.py",
+      "snapshot": "source-snapshot/build-curl-reuse.py.txt",
+      "sha256": "D9FD2FB2670657620A8C4B6E9BDE8C20BB5AEAEBECB8B3BAE4551395BCAA8570"
+    },
+    {
+      "recipe": "verify.py",
+      "snapshot": "source-snapshot/verify.py.txt",
+      "sha256": "0D55EDFC97FC54EC891EA815CF22093DCDED194F9036BB4A305ACB28683AE05B"
+    },
+    {
+      "recipe": "export.py",
+      "snapshot": "source-snapshot/export.py.txt",
+      "sha256": "4A80E70EB0CC00B226603F4D118BD70AA3B21993DA325F78BFB63B5C6E7C1305"
+    },
+    {
+      "recipe": "final-validation/raw-validation.py",
+      "snapshot": "source-snapshot/final-raw-validation.py.txt",
+      "sha256": "32BF0F65AE540F4E6247FCFF951FD8C53BEC8D706950B20913B4FF26186A82EC"
+    },
+    {
+      "recipe": "final-validation/media-validation.py",
+      "snapshot": "source-snapshot/final-media-validation.py.txt",
+      "sha256": "0E7E9A3FB6F9D7152C5D566044BD0975E1DA38255411C8271D910D5A434A9B01"
+    },
+    {
+      "recipe": "final-validation/metadata-validation.py",
+      "snapshot": "source-snapshot/final-metadata-validation.py.txt",
+      "sha256": "5D6940612D6CF4BB72B5E2158346F900DB055D04EAF9BE708E07300DA7BC0A0C"
+    },
+    {
+      "recipe": "final-validation/metadata-validation-final.py",
+      "snapshot": "source-snapshot/final-metadata-validation-final.py.txt",
+      "sha256": "03F3FDE44E60918C4701D0133D6B965273EBA9521F4847AEE2F862E941B9F414"
+    },
+    {
+      "recipe": "final-validation/finish-validation.py",
+      "snapshot": "source-snapshot/final-finish-validation.py.txt",
+      "sha256": "E40D01EF48857050D092993442AF239B1DCA56BC5551A275DD0DE941A7CF542D"
+    },
+    {
+      "recipe": "final-validation/additional-validation.py",
+      "snapshot": "source-snapshot/final-additional-validation.py.txt",
+      "sha256": "A8A6D9772EE730A28FE94D77D03D0C1A97623E43CF2C8EFC40BB9A60ADEAE58A"
+    }
+  ],
+  "rebuiltCoreNames": [
+    "Adaptive",
+    "Bridge",
+    "Streaming",
+    "Transfer"
+  ],
+  "reusedCoreObjects": 38,
+  "initialCandidatePreserved": true,
+  "initialExpectedVersionInvocationErrorRetained": true,
+  "initialDigestFixtureErrorRetained": true,
+  "initialSingleTrackConcurrencyCheckSuperseded": true,
+  "technicalChecksPassed": true,
+  "releaseQualified": false,
+  "installed": false
+}

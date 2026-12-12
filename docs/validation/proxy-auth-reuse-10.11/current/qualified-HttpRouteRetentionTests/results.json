@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "name": "A known resolved route reuses its original owner",
+      "passed": true
+    },
+    {
+      "name": "Bounded owners retain at most sixteen resolved routes",
+      "passed": true
+    },
+    {
+      "name": "New routes at capacity remain request-owned",
+      "passed": true
+    },
+    {
+      "name": "The uncached resolved route is released with its request",
+      "passed": true
+    },
+    {
+      "name": "Capacity fallback preserves cached owners without eviction",
+      "passed": true
+    },
+    {
+      "name": "Oversized route identities are usable without retention",
+      "passed": true
+    },
+    {
+      "name": "An exactly bounded route key is retained",
+      "passed": true
+    },
+    {
+      "name": "A construction failure cannot consume a cache slot or publish a null route",
+      "passed": true
+    },
+    {
+      "name": "A failed route can be constructed on a subsequent request",
+      "passed": true
+    },
+    {
+      "name": "Ordinary session retention remains unchanged outside resource owners",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true
+}

@@ -1,0 +1,243 @@
+{
+  "actualIdmComparison": false,
+  "cases": [
+    {
+      "acceptedIntents": 3,
+      "actualHandoffs": 2,
+      "admissionMs": 0,
+      "dark": false,
+      "mainTimerDisabled": true,
+      "mode": "scanner",
+      "passed": true
+    },
+    {
+      "acceptedIntents": 3,
+      "actualHandoffs": 2,
+      "admissionMs": 16,
+      "dark": false,
+      "mainTimerDisabled": true,
+      "mode": "removed",
+      "passed": true
+    },
+    {
+      "acceptedIntents": 3,
+      "actualHandoffs": 2,
+      "admissionMs": 0,
+      "dark": false,
+      "mainTimerDisabled": true,
+      "mode": "paused",
+      "passed": true
+    },
+    {
+      "acceptedIntents": 3,
+      "actualHandoffs": 3,
+      "admissionMs": 0,
+      "dark": false,
+      "mainTimerDisabled": true,
+      "mode": "relocated",
+      "passed": true
+    },
+    {
+      "acceptedIntents": 3,
+      "actualHandoffs": 2,
+      "admissionMs": 0,
+      "dark": true,
+      "mainTimerDisabled": true,
+      "mode": "scanner",
+      "passed": true
+    },
+    {
+      "acceptedIntents": 3,
+      "actualHandoffs": 2,
+      "admissionMs": 0,
+      "dark": true,
+      "mainTimerDisabled": true,
+      "mode": "removed",
+      "passed": true
+    },
+    {
+      "acceptedIntents": 3,
+      "actualHandoffs": 2,
+      "admissionMs": 0,
+      "dark": true,
+      "mainTimerDisabled": true,
+      "mode": "paused",
+      "passed": true
+    },
+    {
+      "acceptedIntents": 3,
+      "actualHandoffs": 3,
+      "admissionMs": 0,
+      "dark": true,
+      "mainTimerDisabled": true,
+      "mode": "relocated",
+      "passed": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "Three distinct actions are admitted before the catalog releases",
+      "passed": true
+    },
+    {
+      "name": "A changed queued action retires and the queue drains without a main timer",
+      "passed": true
+    },
+    {
+      "name": "Only current eligible actions reach Windows",
+      "passed": true
+    },
+    {
+      "name": "The valid action after the changed entry retains its FIFO position and action kind",
+      "passed": true
+    },
+    {
+      "name": "An ineligible or removed middle action never reaches the launcher",
+      "passed": true
+    },
+    {
+      "name": "Three distinct actions are admitted before the catalog releases",
+      "passed": true
+    },
+    {
+      "name": "A changed queued action retires and the queue drains without a main timer",
+      "passed": true
+    },
+    {
+      "name": "Only current eligible actions reach Windows",
+      "passed": true
+    },
+    {
+      "name": "The valid action after the changed entry retains its FIFO position and action kind",
+      "passed": true
+    },
+    {
+      "name": "An ineligible or removed middle action never reaches the launcher",
+      "passed": true
+    },
+    {
+      "name": "Three distinct actions are admitted before the catalog releases",
+      "passed": true
+    },
+    {
+      "name": "A changed queued action retires and the queue drains without a main timer",
+      "passed": true
+    },
+    {
+      "name": "Only current eligible actions reach Windows",
+      "passed": true
+    },
+    {
+      "name": "The valid action after the changed entry retains its FIFO position and action kind",
+      "passed": true
+    },
+    {
+      "name": "An ineligible or removed middle action never reaches the launcher",
+      "passed": true
+    },
+    {
+      "name": "Three distinct actions are admitted before the catalog releases",
+      "passed": true
+    },
+    {
+      "name": "A changed queued action retires and the queue drains without a main timer",
+      "passed": true
+    },
+    {
+      "name": "Only current eligible actions reach Windows",
+      "passed": true
+    },
+    {
+      "name": "The valid action after the changed entry retains its FIFO position and action kind",
+      "passed": true
+    },
+    {
+      "name": "A queued relocation uses the live Unicode destination",
+      "passed": true
+    },
+    {
+      "name": "Three distinct actions are admitted before the catalog releases",
+      "passed": true
+    },
+    {
+      "name": "A changed queued action retires and the queue drains without a main timer",
+      "passed": true
+    },
+    {
+      "name": "Only current eligible actions reach Windows",
+      "passed": true
+    },
+    {
+      "name": "The valid action after the changed entry retains its FIFO position and action kind",
+      "passed": true
+    },
+    {
+      "name": "An ineligible or removed middle action never reaches the launcher",
+      "passed": true
+    },
+    {
+      "name": "Three distinct actions are admitted before the catalog releases",
+      "passed": true
+    },
+    {
+      "name": "A changed queued action retires and the queue drains without a main timer",
+      "passed": true
+    },
+    {
+      "name": "Only current eligible actions reach Windows",
+      "passed": true
+    },
+    {
+      "name": "The valid action after the changed entry retains its FIFO position and action kind",
+      "passed": true
+    },
+    {
+      "name": "An ineligible or removed middle action never reaches the launcher",
+      "passed": true
+    },
+    {
+      "name": "Three distinct actions are admitted before the catalog releases",
+      "passed": true
+    },
+    {
+      "name": "A changed queued action retires and the queue drains without a main timer",
+      "passed": true
+    },
+    {
+      "name": "Only current eligible actions reach Windows",
+      "passed": true
+    },
+    {
+      "name": "The valid action after the changed entry retains its FIFO position and action kind",
+      "passed": true
+    },
+    {
+      "name": "An ineligible or removed middle action never reaches the launcher",
+      "passed": true
+    },
+    {
+      "name": "Three distinct actions are admitted before the catalog releases",
+      "passed": true
+    },
+    {
+      "name": "A changed queued action retires and the queue drains without a main timer",
+      "passed": true
+    },
+    {
+      "name": "Only current eligible actions reach Windows",
+      "passed": true
+    },
+    {
+      "name": "The valid action after the changed entry retains its FIFO position and action kind",
+      "passed": true
+    },
+    {
+      "name": "A queued relocation uses the live Unicode destination",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "installed": false,
+  "passed": true,
+  "realShellInvoked": false
+}

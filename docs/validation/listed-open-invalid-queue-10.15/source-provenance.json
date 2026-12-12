@@ -1,0 +1,37 @@
+{
+  "sources": [
+    {
+      "path": "native/App.cpp",
+      "snapshot": "source-snapshot/native__App.cpp.txt",
+      "sha256": "74B1AA5811E19BA1D84C5CAFC785434E96B055FCD533C541118509C0D49C1F9C"
+    },
+    {
+      "path": "native/Ui.hpp",
+      "snapshot": "source-snapshot/native__Ui.hpp.txt",
+      "sha256": "8569B26B6E8815D77EEB74BBD6C738F43C5AAC02E7A19CC87BB9598BE84BB684"
+    },
+    {
+      "path": "native/DownloadMenuTask.hpp",
+      "snapshot": "source-snapshot/native__DownloadMenuTask.hpp.txt",
+      "sha256": "EB2F886848B958D388733E508BF7B03B3D9DC94C6A181EAEF1A517606CC74EA0"
+    },
+    {
+      "path": "benchmarks/speed/listed_open_invalid_queue_workflow.cpp",
+      "snapshot": "source-snapshot/benchmarks__speed__listed_open_invalid_queue_workflow.cpp.txt",
+      "sha256": "83AA247B52462DA44347ABBF7CC43C2564E3580CA6698961EC1A648A453C00C8"
+    },
+    {
+      "recipe": "build.py",
+      "snapshot": "source-snapshot/build.py.txt",
+      "sha256": "3FBC2F57A677E965249FDB186FCD09A0E5A5C4BEE09883EF7D7DEFF0B803EBA0"
+    },
+    {
+      "recipe": "verify-export.py",
+      "snapshot": "source-snapshot/verify-export.py.txt",
+      "sha256": "8BEF09BBB6A1ED60226AAEACE051C10766039B0C631357CABB642D501EECA280"
+    }
+  ],
+  "mainProductionInputsUnchanged": true,
+  "mainTimerDisabledDuringQueueDrain": true,
+  "ownedWindowsBoundaryObservers": true
+}

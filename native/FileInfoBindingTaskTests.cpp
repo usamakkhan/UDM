@@ -8,7 +8,7 @@ int wmain(int argc,wchar_t** argv){
  try{
   Manager manager(root/L"catalog");PendingFileInfoInbox inbox;const std::string fingerprint(64,'c');
   struct Fixture {JobPtr job;std::shared_ptr<const PendingFileInfoInbox::Operation> operation;std::string token;};
-  const auto make=[&](const char* name){Fixture f;f.job=manager.add("http://127.0.0.1:1/media.mp4",utf8((root/L"files").wstring()),name,"Main queue",true);f.job->data["Status"]="Awaiting confirmation";f.job->data["SourceUrl"]="http://127.0.0.1:1/watch";f.token=std::to_string(epoch())+"-"+guid();manager.state["BrowserCaptures"][f.token]={{"protocol",3},{"status","accepted"},{"id",f.job->id()},{"created",epoch()},{"fingerprint",protect(fingerprint)},{"presentation",{{"id",f.job->id()},{"kind","download"}}}};auto view=captureFileInfoInitialView(manager,*f.job,fingerprint);auto ticket=inbox.publish(view,[](auto){return true;},f.token);ticket.accepted(f.job->id());f.operation=inbox.takeForJob(f.job->id());return f;};
+  const auto make=[&](const char* name,PendingFileInfoInbox* destination=nullptr,PendingFileInfoInbox::Ticket* pendingTicket=nullptr){auto& target=destination?*destination:inbox;Fixture f;f.job=manager.add("http://127.0.0.1:1/media.mp4",utf8((root/L"files").wstring()),name,"Main queue",true);f.job->data["Status"]="Awaiting confirmation";f.job->data["SourceUrl"]="http://127.0.0.1:1/watch";f.token=std::to_string(epoch())+"-"+guid();manager.state["BrowserCaptures"][f.token]={{"protocol",3},{"status","accepted"},{"id",f.job->id()},{"created",epoch()},{"fingerprint",protect(fingerprint)},{"presentation",{{"id",f.job->id()},{"kind","download"}}}};auto view=captureFileInfoInitialView(manager,*f.job,fingerprint);auto ticket=target.publish(view,[](auto){return true;},f.token);if(pendingTicket)*pendingTicket=std::move(ticket);else ticket.accepted(f.job->id());f.operation=target.takeForJob(f.job->id());return f;};
   {
    auto f=make("accepted.mp4");FileInfoBindingTask task;const auto before=manager.snapshot();check(task.start(manager,f.operation)&&until([&]{return task.ready();}),"An already accepted prepared view resolves on an owned reader");check(!task.start(manager,f.operation),"An unconsumed binding request cannot be replayed");auto result=task.take();
    check(result.job==f.job&&result.operation==f.operation&&!result.deferred&&!result.presentation.empty(),"Binding returns the exact job and captured grouped presentation");check(manager.snapshot()==before&&!task.valid(),"Reading and acknowledgement do not mutate admission, presentation or the catalog");
@@ -26,8 +26,35 @@ int wmain(int argc,wchar_t** argv){
   {
    auto f=make("cancelled.mp4");f.operation->requestCancel();FileInfoBindingTask task;task.start(manager,f.operation);check(until([&]{return task.ready();})&&task.take().cancelled,"An already cancelled session never binds an accepted job");
   }
+  for(int attempt=0;attempt<30;++attempt){
+   PendingFileInfoInbox raceInbox;auto f=make("external-cancel.mp4",&raceInbox);std::promise<void> entered,release;auto ready=entered.get_future();auto gate=release.get_future().share();std::atomic_bool waiting=false;
+   std::thread writer([&]{Lock lock(manager.mutex);entered.set_value();gate.wait();});struct Join{std::promise<void>& release;std::thread& writer;~Join(){try{release.set_value();}catch(...){}if(writer.joinable())writer.join();}} join{release,writer};FileInfoBindingTask task;
+   check(ready.wait_for(std::chrono::seconds(3))==std::future_status::ready,"A real writer precedes session cancellation of the binding reader");task.start(manager,f.operation,{},[&](const char* stage){if(std::string(stage)=="waiting-model")waiting=true;});
+   const bool reached=until([&]{return waiting.load();});check(reached&&f.operation->requestCancel()&&until([&]{return task.ready();}),"Cancelling the pending offer wakes its model-waiting binding reader before the writer is released");auto result=task.take();
+   check(result.cancelled&&!result.job&&!result.deferred&&result.presentation.empty()&&result.operation==f.operation,"An externally cancelled read retains its offer identity and returns no job or acknowledgement");release.set_value();writer.join();
+  }
+  for(int attempt=0;attempt<30;++attempt){
+   PendingFileInfoInbox raceInbox;auto f=make("retired-watch.mp4",&raceInbox);std::atomic_bool stop=false,entered=false;std::thread canceller;
+   {ModelMutex temporary;{auto watch=f.operation->watchCancellation(temporary);canceller=std::thread([&]{entered=true;while(!stop)f.operation->requestCancel();});until([&]{return entered.load();});}}
+   stop=true;if(canceller.joinable())canceller.join();check(f.operation->requestCancel(),"Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed");
+  }
   {
-   auto f=make("deferred.mp4");manager.fileInfoDecisionPending=true;FileInfoBindingTask task;task.start(manager,f.operation);check(until([&]{return task.ready();})&&task.take().deferred,"Another accepted command defers binding without changing its session");manager.fileInfoDecisionPending=false;task.start(manager,f.operation);check(until([&]{return task.ready();})&&task.take().job==f.job,"A later cadence read binds once the command guard clears");
+   auto f=make("deferred.mp4");manager.fileInfoDecisionPending=true;FileInfoBindingTask task;std::atomic_bool waiting=false;task.start(manager,f.operation,{},[&](const char* stage){if(std::string(stage)=="waiting-decision")waiting=true;});check(until([&]{return waiting.load();})&&!task.ready(),"Another accepted command holds the same binding reader without cadence retries");manager.fileInfoDecisionPending=false;check(until([&]{return task.ready();})&&task.take().job==f.job,"Decision acknowledgement releases the existing binding reader without another start");
+  }
+  for(const std::string outcome:{"accepted","rejected","uncertain","cancelled","stopped"}){
+   PendingFileInfoInbox pendingInbox;PendingFileInfoInbox::Ticket ticket;auto f=make("pending-admission.mp4",&pendingInbox,&ticket);FileInfoBindingTask task;std::atomic_bool waiting=false;
+   task.start(manager,f.operation,{},[&](const char* stage){if(std::string(stage)=="waiting-admission")waiting=true;});check(until([&]{return waiting.load();})&&!task.ready(),"An uncommitted offer retains one binding worker until its producer reports an outcome");
+   if(outcome=="accepted")ticket.accepted(f.job->id());if(outcome=="rejected"){ticket.rejected(f.job->id());ticket=PendingFileInfoInbox::Ticket{};}if(outcome=="uncertain")ticket=PendingFileInfoInbox::Ticket{};if(outcome=="cancelled")f.operation->requestCancel();
+   if(outcome=="stopped"){task.finish();check(!task.valid()&&f.operation->outcome()==PendingFileInfoInbox::Outcome::Pending&&!f.operation->cancelRequested(),"Closing an admission waiter joins it without deciding or cancelling the offer");}
+   else{check(until([&]{return task.ready();}),"Admission completion or Cancel wakes the binding worker without cadence polling");auto result=task.take();check((result.job==f.job)==(outcome=="accepted")&&result.cancelled==(outcome=="cancelled")&&!result.deferred,"Only an explicitly accepted current offer returns a bindable job");}
+  }
+  for(const bool cancel:{false,true}){
+   PendingFileInfoInbox pendingInbox;PendingFileInfoInbox::Ticket ticket;auto f=make("producer-release.mp4",&pendingInbox,&ticket);FileInfoBindingTask task;std::atomic_bool waiting=false;
+   ticket.rejected(f.job->id());task.start(manager,f.operation,{},[&](const char* stage){if(std::string(stage)=="waiting-producer")waiting=true;});
+   check(until([&]{return waiting.load();})&&!task.ready()&&!f.operation->finished(),"A rejected offer waits for the original producer lease to finish before publishing its terminal binding result");
+   if(cancel)f.operation->requestCancel();else ticket=PendingFileInfoInbox::Ticket{};
+   check(until([&]{return task.ready();}),"Producer retirement or Cancel releases the terminal-result reader without a timer");auto result=task.take();
+   check(!result.job&&!result.deferred&&result.cancelled==cancel&&f.operation->outcome()==PendingFileInfoInbox::Outcome::Rejected&&f.operation->finished()==!cancel,"Producer retirement reports rejection while cancellation does not impersonate producer completion");
   }
   {
    auto f=make("metadata.mp4");

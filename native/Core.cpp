@@ -7,6 +7,7 @@
 #include "Scanner.hpp"
 #include "Core.hpp"
 #include "ManagedModelWork.hpp"
+#include "OriginalResponseResumeSeed.hpp"
 #include "PinnedCatalogRead.hpp"
 #include "PropertiesRequestDraft.hpp"
 #ifdef UDM_FINISH_TIMING_TEST
@@ -19,7 +20,12 @@
 #include "PublicationOwnership.hpp"
 #include "CatalogCommitCoordinator.hpp"
 #include "PublicationCatalogProof.hpp"
+#include "ControlCatalogSave.hpp"
+#include "RemovalPublicationContext.hpp"
+#include "HistoryRemovalPersistence.hpp"
 #include "CatalogAdmissionRegistry.hpp"
+#include "DuplicateChoicePersistence.hpp"
+#include "ExistingOfferIntent.hpp"
 #include "CatalogDiskCredit.hpp"
 #ifdef UDM_PRODUCTION_UI_TIMING_TEST
 #include "ProductionUiTiming.hpp"
@@ -128,12 +134,23 @@ fs::create_directories(p.parent_path());auto temp=p;temp+=L".tmp";if(checkpoint)
  if(checkpoint)nativeUiTraceRecord("save-dirs-ready");
  nativeUiTraceSaveRecord("save-dirs-ready");
 #endif
-{UDM_FINISH_POINT("atomic-open-begin");Handle f(CreateFileW(temp.c_str(),GENERIC_WRITE,0,nullptr,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr));
+{UDM_FINISH_POINT("atomic-open-begin");Handle f;
+ {
+  struct FinishOpen{~FinishOpen(){UDM_FINISH_POINT("atomic-open-end");}} finishOpen;
+  for(unsigned attempt=0;;++attempt){
+   f.h=CreateFileW(temp.c_str(),GENERIC_WRITE,0,nullptr,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);if(f)break;
+   const DWORD code=GetLastError();
+   // Keep exclusive access and the durable primary unchanged. Only sharing/
+   // lock failures get bounded retry; permissions and invalid paths fail now.
+   if(attempt>=6||(code!=ERROR_SHARING_VIOLATION&&code!=ERROR_LOCK_VIOLATION))throw std::runtime_error("Cannot open the state temporary file (Windows error "+std::to_string(code)+"). Retry after closing programs that hold it.");
+   if(checkpoint)checkpoint("temporary-open-retry");Sleep(25*(attempt+1));
+  }
+ }
 #ifdef UDM_PRODUCTION_UI_TIMING_TEST
  if(checkpoint)nativeUiTraceRecord("save-file-opened");
  nativeUiTraceSaveRecord("save-file-opened");
 #endif
-UDM_FINISH_POINT("atomic-open-end");if(!f)throw std::runtime_error("Cannot write state temporary file.");if(checkpoint)checkpoint("temporary-opened");DWORD n=0;
+if(checkpoint)checkpoint("temporary-opened");DWORD n=0;
 #ifdef UDM_PRODUCTION_UI_TIMING_TEST
 if(!WriteFile(f.h,s.data(),(DWORD)s.size(),&n,nullptr)||n!=s.size())throw std::runtime_error("Could not flush the state file.");
 if(checkpoint)checkpoint("bytes-written");
@@ -274,7 +291,7 @@ std::string fileHash(HANDLE file,const std::function<void()>& checkpoint){
  }catch(...){if(hash)BCryptDestroyHash(hash);if(algorithm)BCryptCloseAlgorithmProvider(algorithm,0);throw;}
 }
 void markZone(const fs::path& p){Handle f(CreateFileW((p.wstring()+L":Zone.Identifier").c_str(),GENERIC_WRITE,FILE_SHARE_READ,nullptr,CREATE_ALWAYS,0,nullptr));if(f){const char s[]="[ZoneTransfer]\r\nZoneId=3\r\n";DWORD n;WriteFile(f.h,s,sizeof(s)-1,&n,nullptr);}}
-Json defaultSettings(){PWSTR p=nullptr;std::string folder;if(SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Downloads,0,nullptr,&p))){folder=utf8((fs::path(p)/L"UDM").wstring());CoTaskMemFree(p);}return {{"FindQuery",normalizedFindQuery()},{"UseTls13",true},{"UseHttp3",true},{"IgnoreLastModified",false},{"ProxyAutoConfigUrl",""},{"BrowserDownloadLater",false},{"QueuePromptLater",true},{"QueuePromptBatch",true},{"CategoryRememberLast",Json::object()},{"ClipboardMode","Show a suggestion"},{"ClipboardOnlyFileTypes",true},{"GlobalLimitMode","Total across downloads"},{"UserAgent",""},{"FtpPassive",true},{"DialEnabled",false},{"DialEntry",""},{"DialPhonebook",""},{"DialAttempts",3},{"DialRetrySeconds",10},{"DialTimeoutSeconds",120},{"DownloadFolder",folder},{"Parallel",3},{"Connections",8},{"Retries",3},{"ServerResponseTimeoutSeconds",defaultServerResponseSeconds},{"LimitKbps",0},{"QuotaMb",0},{"QuotaHours",1},{"ServerConnections",Json::array()},{"TemporaryFolder",""},{"UseServerDate",false},{"StopOnWebPage",true},{"FtpProxyType","CONNECT"},{"WindowsLoginIntranet",true},{"CorrectFileExtensions",true},{"DuplicatePolicy","Ask"},{"PrefetchFileInfo",true},{"CompletedDoubleClick","Properties"},{"DarkMode",false},{"HideCategories",false},{"TrayIcon","Color"},{"FontName","Tahoma"},{"FontHeight",11},{"FontWeight",400},{"QueueProgressMinimized",true},{"CategoryFolders",true},{"ClipboardMonitor",false},{"CloseToTray",false},{"Sound",true},{"SkipBrowserFileInfo",false},{"SuppressProgressDialog",false},{"SuppressCompletionDialog",false},{"CategoryPaths",Json::array()},{"CustomCategories",Json::array()},{"CategoryRules",Json::array()},{"SiteLogins",Json::array()},{"CaptureExtensions",
+Json defaultSettings(){PWSTR p=nullptr;std::string folder;if(SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Downloads,0,nullptr,&p))){folder=utf8((fs::path(p)/L"UDM").wstring());CoTaskMemFree(p);}return {{"UiLanguage","en"},{"FindQuery",normalizedFindQuery()},{"UseTls13",true},{"UseHttp3",true},{"IgnoreLastModified",false},{"ProxyAutoConfigUrl",""},{"BrowserDownloadLater",false},{"QueuePromptLater",true},{"QueuePromptBatch",true},{"CategoryRememberLast",Json::object()},{"ClipboardMode","Show a suggestion"},{"ClipboardOnlyFileTypes",true},{"GlobalLimitMode","Total across downloads"},{"UserAgent",""},{"FtpPassive",true},{"DialEnabled",false},{"DialEntry",""},{"DialPhonebook",""},{"DialAttempts",3},{"DialRetrySeconds",10},{"DialTimeoutSeconds",120},{"DownloadFolder",folder},{"Parallel",3},{"Connections",8},{"Retries",3},{"ServerResponseTimeoutSeconds",defaultServerResponseSeconds},{"LimitKbps",0},{"QuotaMb",0},{"QuotaHours",1},{"ServerConnections",Json::array()},{"TemporaryFolder",""},{"UseServerDate",false},{"StopOnWebPage",true},{"FtpProxyType","CONNECT"},{"WindowsLoginIntranet",true},{"CorrectFileExtensions",true},{"DuplicatePolicy","Ask"},{"PrefetchFileInfo",true},{"CompletedDoubleClick","Properties"},{"DarkMode",false},{"HideCategories",false},{"TrayIcon","Color"},{"FontName","Tahoma"},{"FontHeight",11},{"FontWeight",400},{"QueueProgressMinimized",true},{"CategoryFolders",true},{"ClipboardMonitor",false},{"CloseToTray",false},{"Sound",true},{"SkipBrowserFileInfo",false},{"SuppressProgressDialog",false},{"SuppressCompletionDialog",false},{"CategoryPaths",Json::array()},{"CustomCategories",Json::array()},{"CategoryRules",Json::array()},{"SiteLogins",Json::array()},{"CaptureExtensions",
  "zip 7z rar tar gz bz2 xz zst iso img exe msi msix appx apk dmg deb rpm "
  "pdf doc docx xls xlsx ppt pptx odt ods odp epub "
  "mp4 mkv webm mov avi mp3 m4a flac opus wav "
@@ -319,7 +336,7 @@ void Job::samplePrefetchRate(std::chrono::steady_clock::time_point now,bool fini
  if(finished)prefetchSampleTime.reset();
 }
 fs::path Job::target()const{return fs::path(wide(str(data,"Folder")))/wide(str(data,"FileName"));}
-Manager::Manager(fs::path p,StartupRecovery recovery):admissionRegistry(std::make_unique<CatalogAdmissionRegistry>()),root(fs::absolute(p)),periodicCheckpoint([this]{checkpointPeriodic();}){fs::create_directories(root);auto file=root/L"state.json";if(fs::exists(file)){state=Json::parse(readText(file));if(num(state,"Schema")!=1||!state["Settings"].is_object()||!state["Downloads"].is_array()||!state["Queues"].is_array())throw std::runtime_error("Unsupported or invalid UDM state. Original preserved.");auto backup=root/L"state.before-native.json";if(!fs::exists(backup))fs::copy_file(file,backup);}else{state={{"Schema",1},{"Settings",defaultSettings()},{"Downloads",Json::array()},{"Queues",Json::array({defaultQueue()})},{"Projects",Json::array()},{"QuotaStart",date()},{"QuotaBytes",0}};state["Settings"]["IdmCategoryDefaults"]=true;state["Settings"]["Parallel"]=4;}state["Settings"]["FindQuery"]=normalizedFindQuery(state["Settings"].value("FindQuery",Json::object()));auto defaults=defaultSettings();for(auto it=defaults.begin();it!=defaults.end();++it)if(!state["Settings"].contains(it.key())||state["Settings"][it.key()].is_null())state["Settings"][it.key()]=it.value();if(!state.contains("Projects")||state["Projects"].is_null())state["Projects"]=Json::array();if(state["Queues"].empty())state["Queues"].push_back(defaultQueue());initializeDefaultQueues(state);std::vector<JobPtr> interruptedSyncTransfers;for(auto& j:state["Downloads"]){auto job=std::make_shared<Job>(std::move(j));recoverScanner(job->data);auto status=str(job->data,"Status");
+Manager::Manager(fs::path p,StartupRecovery recovery):admissionRegistry(std::make_unique<CatalogAdmissionRegistry>()),root(fs::absolute(p)),periodicCheckpoint([this]{checkpointPeriodic();}){admissionRegistry->attach(*this);fs::create_directories(root);admissionRegistry->claimRoot(root);auto file=root/L"state.json";if(fs::exists(file)){Handle input(CreateFileW(file.c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));if(!input)throw std::runtime_error("Cannot pin the startup catalog. Original preserved.");state=parseCatalogDocument(readPinnedCatalogText(input.h,32*1024*1024));const auto format=validateCatalogFormat(state);auto compatibility=admissionRegistry->checkCompatibility(root,static_cast<int>(format));admissionRegistry->establishRootOrigin(root,state,input.h);admissionRegistry->requireCatalogFormat(format);auto backup=root/L"state.before-native.json";if(!fs::exists(backup))fs::copy_file(file,backup);}else{state={{"Schema",1},{"Settings",defaultSettings()},{"Downloads",Json::array()},{"Queues",Json::array({defaultQueue()})},{"Projects",Json::array()},{"QuotaStart",date()},{"QuotaBytes",0}};state["Settings"]["IdmCategoryDefaults"]=true;state["Settings"]["Parallel"]=4;auto compatibility=admissionRegistry->checkCompatibility(root,1);admissionRegistry->establishRootOrigin(root,state);}state["Settings"]["FindQuery"]=normalizedFindQuery(state["Settings"].value("FindQuery",Json::object()));auto defaults=defaultSettings();for(auto it=defaults.begin();it!=defaults.end();++it)if(!state["Settings"].contains(it.key())||state["Settings"][it.key()].is_null())state["Settings"][it.key()]=it.value();if(!state.contains("Projects")||state["Projects"].is_null())state["Projects"]=Json::array();if(state["Queues"].empty())state["Queues"].push_back(defaultQueue());initializeDefaultQueues(state);std::vector<JobPtr> interruptedSyncTransfers;for(auto& j:state["Downloads"]){auto job=std::make_shared<Job>(std::move(j));recoverScanner(job->data);auto status=str(job->data,"Status");
   if(status=="Pausing"){
    const auto response=job->data.find("OriginalResponse");
    if(response!=job->data.end()&&(str(*response,"State")=="Ready"||str(*response,"State")=="Publishing"))job->data["ResponseSaveDeferred"]=true;
@@ -357,8 +374,8 @@ Manager::~Manager(){
  try{
   Lock lock(mutex);
   if(stopping&&threads.empty()&&active.empty()&&!catalogTransaction&&storageError.empty()&&checkpointSequence&&checkpointSequence==catalogSequence){
-   auto current=snapshot();auto admission=admissionRegistry->overlay(current);auto publication=PublicationCatalogProof::capture(*this,current);
-   if(!admission&&!publication&&!CatalogDiskCredit::active(*this)&&!checkpointText.empty()&&current==checkpointState){
+   auto current=snapshot();auto admission=admissionRegistry->overlay(current,PublicationCatalogProof::controlledCaptureTokens(*this));auto duplicateChoice=DuplicateChoicePersistence::overlay(*this,current);auto publication=PublicationCatalogProof::capture(*this,current,&admission);admissionRegistry->requireCatalogFormat(requiredCatalogFormat(current));current["Schema"]=static_cast<int>(admissionRegistry->catalogFormat());
+   if(!admission&&!duplicateChoice&&!publication&&!CatalogDiskCredit::active(*this)&&!checkpointText.empty()&&current==checkpointState){
     const auto path=root/L"state.json";Handle disk(CreateFileW(path.c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));
     if(disk)alreadySaved=readPinnedCatalogText(disk.h,32*1024*1024)==checkpointText;
    }
@@ -366,6 +383,8 @@ Manager::~Manager(){
  }catch(...){/* A failed recheck keeps the original forced-save path. */}
  if(!alreadySaved)try{stop();}catch(...) {}
  CatalogDiskCredit::forget(*this);
+ DuplicateChoicePersistence::forget(*this);
+ PublicationCatalogProof::forgetHistoryAcknowledgements(*this);
 }
 std::function<void(const Json&)> Manager::browserSessionPersistence(JobPtr job,Json expected,std::shared_ptr<const Cancel> cancel){
  if(expected.empty())return {};
@@ -386,9 +405,10 @@ std::function<void(const Json&)> Manager::browserSessionPersistence(JobPtr job,J
   try{manager->save();}catch(...){job->data["ProtectedBrowserSession"]=previous;throw;}expected=session;
  };
 }
-Json Manager::snapshot()const{Lock l(mutex);auto s=state;s["Downloads"]=Json::array();for(auto j:jobs)s["Downloads"].push_back(j->snapshot());return s;}
+Json Manager::snapshot()const{Lock l(mutex);auto s=state;s["Downloads"]=Json::array();for(auto j:jobs)s["Downloads"].push_back(j->snapshot());admissionRegistry->requireCatalogFormat(requiredCatalogFormat(s));DuplicateChoicePersistence::prune(s);s["Schema"]=static_cast<int>(admissionRegistry->catalogFormat());admissionRegistry->validateRootCatalog(s);return s;}
 void Manager::save(){saveCatalog(false);}
 void Manager::saveCatalog(bool changedOnly,const std::function<void(const char*)>* observation){
+ struct NotifyPrefetchReaders{Manager& manager;~NotifyPrefetchReaders(){manager.prefetchReadSignal().wakeWaiters();}} notifyPrefetchReaders{*this};
 #ifdef UDM_PRODUCTION_UI_TIMING_TEST
  NativeUiTraceSaveScope traceSave(changedOnly);
 #endif
@@ -396,13 +416,13 @@ void Manager::saveCatalog(bool changedOnly,const std::function<void(const char*)
  // outside this function's lock. Periodic callers use an owned worker. Explicit
  // callers remain synchronous and may hold an outer lock. Older writes are skipped.
  std::string serialized;Json current;unsigned long long sequence=0;std::function<void(const char*)> checkpoint;
- CatalogAdmissionRegistry::Publication publication;PublicationCatalogProof::Publication publicationProof;CatalogDiskCredit::Publication diskCredit;
+ CatalogAdmissionRegistry::Publication publication;PublicationCatalogProof::Publication publicationProof;CatalogDiskCredit::Publication diskCredit;DuplicateChoicePersistence::Publication duplicateChoice;
  {Lock l(mutex);if(changedOnly&&stopping)return;if(catalogTransaction){if(catalogCheckpoint)catalogCheckpoint("deferred-save");return;}
   // Recheck automatic checkpoint necessity in the same lock as its snapshot.
   // An explicit commit can supersede a worker's earlier dirty observation.
   // Forced saves and retries after a storage failure still perform durable IO.
-  try{if(changedOnly&&storageError.empty()&&!CatalogDiskCredit::active(*this)&&!checkpointChanged())return;current=snapshot();diskCredit=CatalogDiskCredit::capture(*this,current,[&](const std::string& id,const Cancel* c){auto it=active.find(id);return it!=active.end()&&it->second.get()==c;});publication=admissionRegistry->overlay(current);publicationProof=PublicationCatalogProof::capture(*this,current);if(changedOnly&&storageError.empty()&&diskCredit&&!publication&&!publicationProof&&current==checkpointState)return;}catch(const std::exception& e){storageError=e.what();throw;}
-  if(changedOnly&&storageError.empty()&&!publication&&!publicationProof&&PreparedTransferCommit::defersAutomatic(*this,active)){UDM_FINISH_POINT("auto-deferred-finalization");return;}
+  try{if(changedOnly&&storageError.empty()&&!CatalogDiskCredit::active(*this)&&!checkpointChanged())return;current=snapshot();diskCredit=CatalogDiskCredit::capture(*this,current,[&](const std::string& id,const Cancel* c){auto it=active.find(id);return it!=active.end()&&it->second.get()==c;});publication=admissionRegistry->overlay(current,PublicationCatalogProof::controlledCaptureTokens(*this));duplicateChoice=DuplicateChoicePersistence::overlay(*this,current);admissionRegistry->requireCatalogFormat(requiredCatalogFormat(current));current["Schema"]=static_cast<int>(admissionRegistry->catalogFormat());publicationProof=PublicationCatalogProof::capture(*this,current,&publication);admissionRegistry->requireCatalogFormat(requiredCatalogFormat(current));current["Schema"]=static_cast<int>(admissionRegistry->catalogFormat());if(changedOnly&&storageError.empty()&&diskCredit&&!publication&&!publicationProof&&!duplicateChoice&&current==checkpointState)return;}catch(const std::exception& e){storageError=e.what();throw;}
+  if(changedOnly&&storageError.empty()&&!publication&&!publicationProof&&!duplicateChoice&&PreparedTransferCommit::defersAutomatic(*this,active)){UDM_FINISH_POINT("auto-deferred-finalization");return;}
   sequence=++catalogSequence;checkpoint=observation?*observation:catalogCheckpoint;}
 
 #ifdef UDM_PRODUCTION_UI_TIMING_TEST
@@ -428,7 +448,11 @@ void Manager::saveCatalog(bool changedOnly,const std::function<void(const char*)
  nativeUiTraceSaveRecord("save-write-wait");
 #endif
  CatalogCommitCoordinator coordinator(catalogWriteMutex,catalogWritten);
- const auto result=coordinator.commit(sequence,[&]{atomicText(root/L"state.json",serialized,true,checkpoint);},[&](CatalogCommitStage stage)noexcept{
+ const auto result=coordinator.commit(sequence,[&]{
+  admissionRegistry->validateRootCatalog(current);auto compatibility=admissionRegistry->checkCompatibility(root,static_cast<int>(num(current,"Schema")));
+  const auto guardedCheckpoint=[&](const char* phase){if(checkpoint)checkpoint(phase);if(std::string_view(phase)=="temporary-flushed"){auto final=admissionRegistry->checkCompatibility(root,static_cast<int>(num(current,"Schema")));if(compatibility&&(!final||!compatibility->sameRecord(*final)))admissionRegistry->refuseCompatibility();compatibility=std::move(final);}};
+  atomicText(root/L"state.json",serialized,true,guardedCheckpoint);
+ },[&](CatalogCommitStage stage)noexcept{
 #ifdef UDM_PRODUCTION_UI_TIMING_TEST
   const auto label=stage==CatalogCommitStage::Acquired?"save-write-acquired":stage==CatalogCommitStage::Published?"save-file-published":"save-write-released";
   if(checkpoint&&stage!=CatalogCommitStage::Released)nativeUiTraceRecord(label);
@@ -438,9 +462,13 @@ void Manager::saveCatalog(bool changedOnly,const std::function<void(const char*)
 #endif
  });
  if(!result.published())return;
+ adoptStagedPostBodies(root,current);
  publication.published(sequence);
- if(publicationProof&&checkpoint)checkpoint("publication-catalog-written");
+ duplicateChoice.published(sequence);
+ if(publicationProof.controlsPublished(sequence)&&checkpoint)checkpoint("control-catalog-written");
+ if(publicationProof.nonControl()&&checkpoint)checkpoint("publication-catalog-written");
  publicationProof.published(sequence);
+ if(duplicateChoice&&checkpoint)checkpoint("duplicate-choice-catalog-written");
 Lock l(mutex);if(sequence==catalogSequence){checkpointState=std::move(current);checkpointText=std::move(serialized);checkpointSequence=sequence;storageError.clear();}}
  catch(const std::exception& e){Lock l(mutex);if(sequence==catalogSequence)storageError=e.what();throw;}
 }
@@ -536,20 +564,64 @@ static std::string availableDownloadName(const Manager& manager,const fs::path& 
   if(!reservedOnDisk(candidate)&&!reserved.count(downloadPathKey(candidate)))return utf8(numbered);
  }
 }
-JobPtr Manager::add(std::string address,std::string folder,std::string name,std::string queue,bool paused,Headers h,std::string expected,const Json& request,const Json& browserProxy,const Json& browserSession){auto session=browserDownloadSession(browserSession,address,h);auto proxy=validateBrowserProxy(browserProxy,address);auto post=validatePostRequest(request,address);Url u(address);validateHeaders(h);if(!expected.empty()&&!std::regex_match(expected,std::regex("[a-fA-F0-9]{64}")))throw std::runtime_error("SHA-256 must contain 64 hexadecimal characters.");Lock l(mutex);if(stopping)throw std::runtime_error("UDM is closing.");auto& p=state["Settings"];auto filename=safeName(name.empty()?unescape(u.path):name);auto cat=downloadCategory(filename,u.host,p);if(folder.empty())folder=categoryFolder(p,cat);const auto destinationFolder=fs::absolute(fs::path(wide(folder)));folder=utf8(destinationFolder.wstring());if(relocationReserves(destinationFolder))throw std::runtime_error("That folder is reserved by a file move.");bool found=false;for(auto q:state["Queues"])found|=str(q,"Name")==queue;if(!found)queue=str(state["Queues"][0],"Name");filename=availableDownloadName(*this,destinationFolder,filename);auto j=std::make_shared<Job>(Json{{"Id",guid()},{"Url",address},{"FileName",filename},{"Folder",folder},{"Category",cat},{"Queue",queue},{"Status",paused?"Paused":"Queued"},{"Error",""},{"Size",-1},{"Received",0},{"Connections",std::clamp<i64>(num(p,"Connections",8),1,32)},{"QueueMember",true},{"LimitKbps",0},{"ExpectedSha256",expected},{"Sha256",""},{"ProtectedHeaders",h.empty()?"":protect(legacyDictionary(Json(h)).dump())},{"ProtectedRequest",post.empty()?"":protect(post.dump())},{"ProtectedBrowserProxy",proxy.empty()?"":protect(proxy.dump())},{"Added",date()},{"Segments",Json::array()},{"Description",""}});j->data["Connections"]=connectionsForUrl(p,u);if(!session.empty())j->data["ProtectedBrowserSession"]=protect(session.dump());jobs.push_back(j);try{save();}catch(...){jobs.pop_back();throw;}return j;}
+JobPtr Manager::add(std::string address,std::string folder,std::string name,std::string queue,bool paused,Headers h,std::string expected,const Json& request,const Json& browserProxy,const Json& browserSession){auto session=browserDownloadSession(browserSession,address,h);auto proxy=validateBrowserProxy(browserProxy,address);auto post=validatePostRequest(request,address);Url u(address);validateHeaders(h);if(!expected.empty()&&!std::regex_match(expected,std::regex("[a-fA-F0-9]{64}")))throw std::runtime_error("SHA-256 must contain 64 hexadecimal characters.");Lock l(mutex);if(stopping)throw std::runtime_error("UDM is closing.");if(post.contains("bodyFile"))(void)readStagedPostBody(*this,post);auto& p=state["Settings"];auto filename=safeName(name.empty()?unescape(u.path):name);auto cat=downloadCategory(filename,u.host,p);if(folder.empty())folder=categoryFolder(p,cat);const auto destinationFolder=fs::absolute(fs::path(wide(folder)));folder=utf8(destinationFolder.wstring());if(relocationReserves(destinationFolder))throw std::runtime_error("That folder is reserved by a file move.");bool found=false;for(auto q:state["Queues"])found|=str(q,"Name")==queue;if(!found)queue=str(state["Queues"][0],"Name");filename=availableDownloadName(*this,destinationFolder,filename);auto j=std::make_shared<Job>(Json{{"Id",guid()},{"Url",address},{"FileName",filename},{"Folder",folder},{"Category",cat},{"Queue",queue},{"Status",paused?"Paused":"Queued"},{"Error",""},{"Size",-1},{"Received",0},{"Connections",std::clamp<i64>(num(p,"Connections",8),1,32)},{"QueueMember",true},{"LimitKbps",0},{"ExpectedSha256",expected},{"Sha256",""},{"ProtectedHeaders",h.empty()?"":protect(legacyDictionary(Json(h)).dump())},{"ProtectedRequest",post.empty()?"":protect(post.dump())},{"ProtectedBrowserProxy",proxy.empty()?"":protect(proxy.dump())},{"Added",date()},{"Segments",Json::array()},{"Description",""}});if(post.contains("bodyFile"))j->data["StagedPostBody"]=stagedPostBodyHint(root,post,str(j->data,"ProtectedRequest"));j->data["Connections"]=connectionsForUrl(p,u);if(!session.empty())j->data["ProtectedBrowserSession"]=protect(session.dump());jobs.push_back(j);try{save();}catch(...){jobs.pop_back();throw;}return j;}
 bool Manager::isActive(JobPtr j)const{Lock l(mutex);return active.count(j->id())!=0||PublicationOwnership::treeOwned(*this,j)||(j->data.contains("OriginalResponse")&&(str(j->data["OriginalResponse"],"State")=="Receiving"||str(j->data["OriginalResponse"],"State")=="Reserved"));}
 void Manager::resume(JobPtr j){resumeIf(j,{});}
 bool Manager::resumeIf(JobPtr j,const std::function<bool()>& allowed){
+ ConsumeOriginalResponseResumeContext preparationContext;
  {Lock lock(mutex);if(!j)throw std::runtime_error("This download is no longer in the list.");
   if(allowed&&!allowed())return false;
-  if(isActive(j)){if(j->prefetchDeferring&&str(j->data,"Status")=="Paused")queueIndividualResume(j);return true;}
+  if(isActive(j)){if(j->prefetchDeferring&&str(j->data,"Status")=="Paused")queueIndividualResume(j);ExistingOfferIntent::invalidate(*this,j);return true;}
   if(std::find(jobs.begin(),jobs.end(),j)==jobs.end())throw std::runtime_error("This download is no longer in the list.");}
  recoverReplacements(j,true);
- Lock lock(mutex);if(stopping)throw std::runtime_error("UDM is closing.");
+ std::unique_lock lock(mutex);if(stopping)throw std::runtime_error("UDM is closing.");
  if(allowed&&!allowed())return false;
  if(std::find(jobs.begin(),jobs.end(),j)==jobs.end())throw std::runtime_error("This download is no longer in the list.");
- if(isActive(j)){if(j->prefetchDeferring&&str(j->data,"Status")=="Paused")queueIndividualResume(j);return true;}
- resumeAfterRecovery(j);return true;
+ if(isActive(j)){if(j->prefetchDeferring&&str(j->data,"Status")=="Paused")queueIndividualResume(j);ExistingOfferIntent::invalidate(*this,j);return true;}
+ // Only audited, outer-lease-free UI workers can release this lock. The
+ // consumed context leaves callbacks and nested legacy calls synchronous.
+ if(preparationContext.permit().allowed&&j->data.contains("OriginalResponse")){
+  const auto phase=str(j->data["OriginalResponse"],"State");
+  if(phase!="Ready"&&phase!="Publishing"&&phase!="Published")recoverOriginalResponses();
+  if(str(j->data["OriginalResponse"],"State")=="Interrupted"){
+   const auto id=j->id(),status=str(j->data,"Status");const auto dataRoot=root;
+   const auto expected=originalResponseResume::key(j->data);auto prepared=j->data;const auto previousLimit=j->sessionLimit;
+   auto cancel=std::make_shared<Cancel>();
+   const auto part=dataRoot/L"responses"/wide(id)/L"continuation"/L"0000.part";
+   PublicationOwnership ownership(*this,{j},{j->target(),part});
+   if(!active.emplace(id,cancel).second)throw std::runtime_error("This captured response is already being resumed.");
+   std::exception_ptr failure;lock.unlock();
+   try{originalResponseResume::stage(dataRoot,id,prepared,cancel.get(),preparationContext.permit().observer);}catch(...){failure=std::current_exception();}
+   lock.lock();const auto found=active.find(id);const bool ours=found!=active.end()&&found->second==cancel;
+   if(ours)active.erase(found);ownership.release();
+   // Release runtime ownership before any allocating JSON/string comparison:
+   // even a failed validation must not leave an orphaned active entry.
+   const bool member=std::find(jobs.begin(),jobs.end(),j)!=jobs.end();
+   const bool cancelled=cancel->cancelled()||stopping;
+   // The ordinary Pause API first persists Pausing and then signals our token.
+   // Acknowledge that exact stop without restoring older control/settings data.
+   if(member&&ours&&cancelled&&str(j->data,"Status")=="Pausing"){j->data["Status"]="Paused";if(!stopping)save();}
+   if(cancelled)return false;
+   if(failure)std::rethrow_exception(failure);
+   const bool unchanged=member&&ours&&root==dataRoot&&str(j->data,"Status")==status&&originalResponseResume::key(j->data)==expected;
+   if(!unchanged)throw std::runtime_error("The captured download changed during resume preparation. Review it and retry Resume.");
+   if(allowed&&!allowed())return false;
+   if(stopping||std::find(jobs.begin(),jobs.end(),j)==jobs.end()||isActive(j)||root!=dataRoot||str(j->data,"Status")!=status||originalResponseResume::key(j->data)!=expected)
+    throw std::runtime_error("The captured download changed before resume was accepted.");
+   // Receipt recovery can reveal bytes not yet charged before a previous exit.
+   // Preserve canonical exactly-once accounting, then overlay only seed fields.
+   accountOriginalResponseBytes(j,num(prepared,"Received"));
+   auto before=j->data;const auto liveLimit=j->sessionLimit;
+   try{
+    j->data["OriginalResponseHistory"]=j->data["OriginalResponse"];j->data.erase("OriginalResponse");
+    for(const auto* field:{"PartsFolder","Segments","Received","PreserveResumeIdentity","RefreshPendingValidation"})j->data[field]=prepared.at(field);
+    queueIndividualResume(j);
+   }catch(...){j->data.swap(before);throw;}
+   if(liveLimit!=previousLimit)j->sessionLimit=liveLimit;
+   ExistingOfferIntent::invalidate(*this,j);return true;
+  }
+ }
+ resumeAfterRecovery(j);ExistingOfferIntent::invalidate(*this,j);return true;
 }
 // Caller owns the model lease and has already reconciled this publication tree.
 void Manager::resumeAfterRecovery(JobPtr j){
@@ -570,7 +642,7 @@ void Manager::resumeAfterRecovery(JobPtr j){
   validateQueueMembership(*this,j,true,str(j->data,"Queue"));
   auto before=j->data;
   j->data["IndividualStart"]=true;j->data["QueueOrigin"]=false;j->data["SyncPending"]=true;j->data["NotBefore"]=nullptr;j->data["AuthenticationPromptPending"]=false;
-  try{save();}catch(...){j->data=before;throw;}return;
+  try{if(catalogTransaction)save();else saveControlCatalog(*this,{{before,j->data,true}});}catch(...){j->data=before;throw;}return;
  }
  queueIndividualResume(j);
 }
@@ -592,10 +664,10 @@ void Manager::queueIndividualResume(JobPtr j){
   j->data.erase("PrefetchedFinalSize");j->data["HttpDecodedSize"]=-1;j->data["HttpDecodedReceived"]=0;
  }
  j->data["PostAttempted"]=savedPost;j->data["IndividualStart"]=true;j->sessionLimit.reset();j->data["QueueMember"]=true;j->data["QueueOrigin"]=false;j->data["QueueAttempts"]=0;j->data["Status"]="Queued";j->data["Error"]="";schedulePaused.erase(j->id());eraseCapturePresentations(state,j->id());
- try{save();}catch(...){j->data=before;j->sessionLimit=oldLimit;schedulePaused=oldPaused;restoreCaptureRows(state,captures);throw;}
+ try{if(catalogTransaction)save();else saveControlCatalog(*this,{{before,j->data,true}});}catch(...){j->data=before;j->sessionLimit=oldLimit;schedulePaused=oldPaused;restoreCaptureRows(state,captures);throw;}
 }
 void Manager::pause(JobPtr j){
- Lock l(mutex);
+ Lock l(mutex);AcceptedExistingOfferControl accepted{*this,j};
  if(PublicationOwnership::treeCommitting(*this,j)||(PublicationOwnership::treeOwned(*this,j)&&!active.count(j->id())))throw std::runtime_error("Wait for the file publication to finish before pausing this download.");
  const auto response=j->data.find("OriginalResponse");
  const auto responseState=response==j->data.end()?std::string{}:str(*response,"State");
@@ -610,7 +682,7 @@ void Manager::pause(JobPtr j){
   if(checking||yes(j->data,"SyncPending")||j->data.contains("IndividualStart")){
    auto before=j->data;j->data["SyncPending"]=false;j->data.erase("IndividualStart");
    if(checking){j->data.erase("SyncCheckInProgress");j->data["SyncStatus"]="Check canceled";}
-   try{save();}catch(...){j->data=before;throw;}
+   try{if(catalogTransaction)save();else saveControlCatalog(*this,{{before,j->data,true}});}catch(...){j->data=before;throw;}
   }
   schedulePaused.erase(j->id());
   if(pendingStop)pendingStop->stop=true;return;
@@ -619,7 +691,7 @@ void Manager::pause(JobPtr j){
  try{
   j->data["GrabberImmediate"]=false;j->data.erase("IndividualStart");cycleFailed[str(j->data,"Queue")]=true;j->data["SyncPending"]=false;schedulePaused.erase(j->id());
   if(responseState=="Ready"||responseState=="Publishing")j->data["ResponseSaveDeferred"]=true;
-  j->data["Status"]=pendingStop?"Pausing":"Paused";eraseCapturePresentations(state,j->id());save();
+  j->data["Status"]=pendingStop?"Pausing":"Paused";eraseCapturePresentations(state,j->id());if(catalogTransaction)save();else saveControlCatalog(*this,{{before,j->data,true}});
  }catch(...){j->data=before;schedulePaused=previousPaused;cycleFailed=previousFailures;restoreCaptureRows(state,captures);throw;}
  // Cancellation cannot be rolled back. Publish the saved pause decision first.
  if(pendingStop)pendingStop->stop=true;existingOffers.erase(j->id());
@@ -641,11 +713,28 @@ void Manager::removeAfterRecovery(JobPtr j,std::optional<bool> expectedComplete,
  if(isActive(j))throw std::runtime_error("Pause the download and wait until it stops before removing it.");
  if(expectedComplete&&(std::find(jobs.begin(),jobs.end(),j)==jobs.end()||(str(j->data,"Status")=="Complete")!=*expectedComplete))throw std::runtime_error("The selected download changed during recovery. Review the selection before removing it.");
  for(auto other:jobs)if(str(other->data,"ReplacementOf")==j->id())throw std::runtime_error("A pending replacement depends on this record. Remove that replacement first.");
- auto old=jobs;auto captures=state.value("BrowserCaptures",Json());jobs.erase(std::remove(jobs.begin(),jobs.end(),j),jobs.end());eraseCapturePresentations(state,j->id());
- try{save();existingOffers.erase(j->id());}catch(...){jobs=old;restoreCaptureRows(state,captures);throw;}
- discardRetainedMediaOutput(j->data);
- if(cleanupPrefetch)discardCancelledPrefetch(j);
- pruneStagedPostBodies(*this);
+ const auto selectedId=j->id();const Json selectedSnapshot=j->snapshot();auto old=jobs;auto captures=state.value("BrowserCaptures",Json());const auto permit=removalPublicationPermit;const bool generic=!catalogTransaction&&!(permit&&permit->manager==this&&permit->selected==j.get())&&HistoryRemovalPersistence::eligible(selectedSnapshot);const auto prepared=preparedHistoryRemovalPermit;const bool detached=generic&&prepared&&prepared->manager==this&&prepared->selected==j.get();if(detached&&(!prepared->snapshot||!prepared->receipt||*prepared->snapshot!=selectedSnapshot||prepared->cleanup!=cleanupPrefetch))throw std::runtime_error("The prepared history removal changed before publication.");Json historyReceipt;const bool hadHistory=state.contains("HistoryRemovals");bool historyTouched=false;
+ try{
+  if(generic){historyReceipt=detached?*prepared->receipt:HistoryRemovalPersistence::prepare(*this,selectedSnapshot,cleanupPrefetch);if(!historyReceipt.is_null()){auto history=state.find("HistoryRemovals");if(history!=state.end()&&(!history->is_object()||history->contains(selectedId)))throw std::runtime_error("Another history cleanup already owns the selected identifier.");historyTouched=true;state["HistoryRemovals"][selectedId]=historyReceipt;if(catalogCheckpoint)catalogCheckpoint("history-removal-inventory-prepared");}}
+  jobs.erase(std::remove(jobs.begin(),jobs.end(),j),jobs.end());eraseCapturePresentations(state,selectedId);
+  if(catalogTransaction)save(); // The containing admission owns publication.
+  else if(permit&&permit->manager==this&&permit->selected==j.get())permit->save(*this,captures);
+  else{
+   // A lost reply must not resurrect history whose absence and presentation
+   // retirement actually reached disk. Final saved files are never deleted here.
+   const auto& removed=selectedSnapshot;const Json empty=Json::object();
+   const auto& before=captures.is_null()?empty:captures;const auto found=state.find("BrowserCaptures");const auto& after=found==state.end()||found->is_null()?empty:*found;
+   if(!before.is_object()||!after.is_object())throw std::runtime_error("Invalid browser capture inventory. History was not removed.");
+   std::vector<PublicationCatalogProof::ReceiptRow> receipts;receipts.reserve(before.size()+after.size());
+   for(auto row=after.begin();row!=after.end();++row){const auto previous=before.find(row.key());if(previous==before.end()||*previous!=row.value())receipts.push_back({row.key(),&row.value()});}
+   for(auto row=before.begin();row!=before.end();++row)if(!after.contains(row.key()))receipts.push_back({row.key(),nullptr});
+   std::vector<PublicationCatalogProof::ReceiptRow> historyRows;if(historyTouched)historyRows.push_back({selectedId,&state["HistoryRemovals"].at(selectedId)});saveControlCatalog(*this,{{removed,removed,false}},{},nullptr,receipts,nullptr,historyRows);
+  }
+  existingOffers.erase(selectedId);
+ }catch(...){jobs.swap(old);restoreCaptureRows(state,captures);if(historyTouched){auto history=state.find("HistoryRemovals");if(history!=state.end()&&history->is_object()){history->erase(selectedId);if(!hadHistory&&history->empty())state.erase(history);}}throw;}
+ if(generic){if(historyTouched&&!detached)try{HistoryRemovalPersistence::retire(*this,selectedId,catalogCheckpoint);}catch(...){/* Accepted absence keeps its durable cleanup owner for managed retry. */}}
+ else if(!catalogTransaction){discardRetainedMediaOutput(*this,j->data);if(cleanupPrefetch)discardCancelledPrefetch(j);}
+ if(!detached)pruneStagedPostBodies(*this);
 }
 bool Manager::cancelUnconfirmedOffer(JobPtr job,OfferCancellation policy,const std::function<bool()>& allowed){
  bool removed=false;
@@ -841,11 +930,11 @@ std::string quotaWaitText(const Json& value){
 void Manager::progress(JobPtr j,size_t n,size_t segment,Worker* worker,bool accountNetwork){Lock l(mutex);auto& s=j->data["Segments"][segment];s["Done"]=num(s,"Done")+n;j->data["Received"]=num(j->data,"Received")+n;if(accountNetwork)j->data["TransferredBytes"]=num(j->data,"TransferredBytes")+n;if(worker){worker->received+=n;worker->position=num(s,"Start")+num(s,"Done");worker->state="Receiving data";}}
 void Manager::ensureConnection(JobPtr j,const Cancel& c){Json prefs;{Lock l(mutex);prefs=state["Settings"];}ensureDialConnection(prefs,c,[this,j](const std::string& message){Lock l(mutex);if(message.empty())j->data.erase("ConnectionStatus");else j->data["ConnectionStatus"]=message;});}
 void requestLiveHlsFinish(Manager& manager,JobPtr job,const std::function<bool()>& allowed){
- std::unique_lock<std::recursive_mutex> lock(manager.mutex);if(allowed&&!allowed())return;if(!job||std::find(manager.jobs.begin(),manager.jobs.end(),job)==manager.jobs.end()||!yes(job->data,"LiveRecording")||str(job->data,"Status")=="Complete"||str(job->data,"Status")=="Awaiting confirmation")throw std::runtime_error("There is no active or retained live recording to save.");
+ std::unique_lock<ModelMutex> lock(manager.mutex);if(allowed&&!allowed())return;if(!job||std::find(manager.jobs.begin(),manager.jobs.end(),job)==manager.jobs.end()||!yes(job->data,"LiveRecording")||str(job->data,"Status")=="Complete"||str(job->data,"Status")=="Awaiting confirmation")throw std::runtime_error("There is no active or retained live recording to save.");
  auto before=job->data;job->data["LiveStopRequested"]=true;try{manager.save();}catch(...){job->data=before;throw;}
  if(job->liveCapture)job->liveCapture->stop=true;else if(!manager.isActive(job)){lock.unlock();manager.resumeIf(job,[&]{return std::find(manager.jobs.begin(),manager.jobs.end(),job)!=manager.jobs.end()&&yes(job->data,"LiveRecording")&&yes(job->data,"LiveStopRequested")&&str(job->data,"Status")!="Complete"&&str(job->data,"Status")!="Awaiting confirmation";});}
 }
-void Manager::start(JobPtr j){if(yes(j->data,"SabrSessionRefreshRequired"))return;if(j->data.contains("OriginalResponse")&&str(j->data["OriginalResponse"],"State")!="Published")return;if(stopping||isActive(j)||str(j->data,"Status")=="Complete"||!str(j->data,"DuplicateOf").empty())return;periodicCheckpoint.start();state["CompletionWorkEpoch"]=guid();auto c=std::make_shared<Cancel>();active[j->id()]=c;j->prefetchConfirmedAt.reset();j->prefetchPeakDisplayUntil.reset();j->data["Status"]="Downloading";j->httpFailureNoticePending=false;j->data["LastAttempt"]=date();j->data["Error"]="";j->data.erase("WebPageReceived");j->data.erase("ContentPrefixPending");j->data["LastHttpStatus"]=0;j->data["LastFtpStatus"]=0;clearServerRetry(j->data);j->data["AuthenticationPromptPending"]=false;j->data.erase("AuthenticationOrigin");j->data.erase("AuthenticationScheme");j->speedMeter.reset(num(j->data,"TransferredBytes"));const bool prefetch=yes(j->data,"ConfirmationPending");threads.emplace_back([this,j,c,prefetch]{CatalogDiskCredit::WorkerScope diskGeneration(*this,j,c);std::optional<PreparedTransferCommit> finalCommitOwner(std::in_place,*this,j,c,!prefetch);auto& finalCommit=*finalCommitOwner;bool complete=false,showFailedPreparedSave=false;try{if(yes(j->data,"RequiresMediaCapture"))throw std::runtime_error("Fresh browser-captured media is required.");if(event&&!prefetch)event(j,false);if(j->data.contains("OfflineProject")){ensureConnection(j,*c);offlineTransfer(*this,j,c);}else if(!str(j->data,"ProtectedAdaptive").empty())adaptiveTransfer(*this,j,c);else if(str(j->data,"SourceUrl").empty())transfer(*this,j,c);else mediaTransfer(*this,j,c);if(finalCommit.prepared()){{Lock lock(mutex);finalCommit.protectIndependentFinish();j->data.erase("IndividualStart");j->data.erase("ConnectionStatus");j->speed=0;schedulePaused.erase(j->id());}UDM_FINISH_POINT("worker-commit-begin");finalCommit.commit();UDM_FINISH_POINT("worker-commit-end");}complete=true;{Lock l(mutex);j->data["QueueMember"]=retainCompletedMembership(*this,j->data);}}catch(const std::exception& e){finalCommitOwner.reset();complete=false;Lock l(mutex);if(c->cancelled()){if(!j->prefetchDeferring)j->data["Status"]=takeScheduledPause(j)?"Queued":"Paused";}else{j->data["Status"]="Failed";showFailedPreparedSave=prefetch&&!yes(j->data,"ConfirmationPending")&&yes(j->data,"ReusedPrefetchedOutput")&&j->data.contains("RetainedMediaOutput");}j->data["Error"]=c->cancelled()?"":e.what();if(auto http=dynamic_cast<const HttpRejected*>(&e)){j->data["LastHttpStatus"]=http->status;recordServerRetry(j->data,*http);j->httpFailureNoticePending=(http->status==403||dynamic_cast<const BrowserVerificationRequired*>(http))&&!c->cancelled()&&!yes(j->data,"ConfirmationPending")&&!yes(j->data,"QueueOrigin")&&!j->data.contains("OfflineProject")&&str(j->data,"SourceUrl").empty()&&str(j->data,"ProtectedAdaptive").empty();}if(dynamic_cast<const WebPageReceived*>(&e))j->data["WebPageReceived"]=true;if(dynamic_cast<const ContentPrefixDetected*>(&e))j->data["ContentPrefixPending"]=true;if(auto auth=dynamic_cast<const AuthenticationRequired*>(&e)){j->data["AuthenticationOrigin"]=auth->origin;j->data["AuthenticationScheme"]=auth->scheme;j->data["AuthenticationPromptPending"]=canRequestLogin(j->data);}if(auto auth=dynamic_cast<const FtpAuthenticationRequired*>(&e)){j->data["LastFtpStatus"]=530;j->data["AuthenticationOrigin"]=auth->origin;j->data["AuthenticationScheme"]="FTP";j->data["AuthenticationPromptPending"]=canRequestLogin(j->data);}}if(complete)scanCompleted(j,*c);
+void Manager::start(JobPtr j){if(yes(j->data,"SabrSessionRefreshRequired"))return;if(j->data.contains("OriginalResponse")&&str(j->data["OriginalResponse"],"State")!="Published")return;if(stopping||isActive(j)||str(j->data,"Status")=="Complete"||!str(j->data,"DuplicateOf").empty())return;periodicCheckpoint.start();state["CompletionWorkEpoch"]=guid();if(yes(j->data,"CompletionActionArmed")||j->data.contains("CompletionPlanGeneration"))j->data["CompletionPlanGeneration"]=guid();auto c=std::make_shared<Cancel>();active[j->id()]=c;j->prefetchConfirmedAt.reset();j->prefetchPeakDisplayUntil.reset();j->data["Status"]="Downloading";j->httpFailureNoticePending=false;j->data["LastAttempt"]=date();j->data["Error"]="";j->data.erase("WebPageReceived");j->data.erase("ContentPrefixPending");j->data["LastHttpStatus"]=0;j->data["LastFtpStatus"]=0;clearServerRetry(j->data);j->data["AuthenticationPromptPending"]=false;j->data.erase("AuthenticationOrigin");j->data.erase("AuthenticationScheme");j->speedMeter.reset(num(j->data,"TransferredBytes"));const bool prefetch=yes(j->data,"ConfirmationPending");threads.emplace_back([this,j,c,prefetch]{CatalogDiskCredit::WorkerScope diskGeneration(*this,j,c);std::optional<PreparedTransferCommit> finalCommitOwner(std::in_place,*this,j,c,!prefetch);auto& finalCommit=*finalCommitOwner;bool complete=false,showFailedPreparedSave=false;try{if(yes(j->data,"RequiresMediaCapture"))throw std::runtime_error("Fresh browser-captured media is required.");if(event&&!prefetch)event(j,false);if(j->data.contains("OfflineProject")){ensureConnection(j,*c);offlineTransfer(*this,j,c);}else if(!str(j->data,"ProtectedAdaptive").empty())adaptiveTransfer(*this,j,c);else if(str(j->data,"SourceUrl").empty())transfer(*this,j,c);else mediaTransfer(*this,j,c);if(finalCommit.prepared()){{Lock lock(mutex);finalCommit.protectIndependentFinish();j->data.erase("IndividualStart");j->data.erase("ConnectionStatus");j->speed=0;schedulePaused.erase(j->id());}UDM_FINISH_POINT("worker-commit-begin");finalCommit.commit();UDM_FINISH_POINT("worker-commit-end");}complete=true;{Lock l(mutex);j->data["QueueMember"]=retainCompletedMembership(*this,j->data);}}catch(const std::exception& e){finalCommitOwner.reset();complete=false;Lock l(mutex);if(c->cancelled()){if(!j->prefetchDeferring)j->data["Status"]=takeScheduledPause(j)?"Queued":"Paused";}else{j->data["Status"]="Failed";showFailedPreparedSave=prefetch&&!yes(j->data,"ConfirmationPending")&&yes(j->data,"ReusedPrefetchedOutput")&&j->data.contains("RetainedMediaOutput");}j->data["Error"]=c->cancelled()?"":e.what();if(auto http=dynamic_cast<const HttpRejected*>(&e)){j->data["LastHttpStatus"]=http->status;recordServerRetry(j->data,*http);j->httpFailureNoticePending=(http->status==403||dynamic_cast<const BrowserVerificationRequired*>(http))&&!c->cancelled()&&!yes(j->data,"ConfirmationPending")&&!yes(j->data,"QueueOrigin")&&!j->data.contains("OfflineProject")&&str(j->data,"SourceUrl").empty()&&str(j->data,"ProtectedAdaptive").empty();}if(dynamic_cast<const WebPageReceived*>(&e))j->data["WebPageReceived"]=true;if(dynamic_cast<const ContentPrefixDetected*>(&e))j->data["ContentPrefixPending"]=true;if(auto auth=dynamic_cast<const AuthenticationRequired*>(&e)){j->data["AuthenticationOrigin"]=auth->origin;j->data["AuthenticationScheme"]=auth->scheme;j->data["AuthenticationPromptPending"]=canRequestLogin(j->data);}if(auto auth=dynamic_cast<const FtpAuthenticationRequired*>(&e)){j->data["LastFtpStatus"]=530;j->data["AuthenticationOrigin"]=auth->origin;j->data["AuthenticationScheme"]="FTP";j->data["AuthenticationPromptPending"]=canRequestLogin(j->data);}}if(complete)scanCompleted(j,*c);
   std::function<void(const char*)> completedCheckpoint;
   {
    Lock lock(mutex);
@@ -872,8 +961,8 @@ void Manager::start(JobPtr j){if(yes(j->data,"SabrSessionRefreshRequired"))retur
     if(finalCommit.committed())try{
      Lock lock(mutex);
      if(active.count(j->id())&&active.at(j->id())==c&&!catalogTransaction&&storageError.empty()&&checkpointSequence&&checkpointSequence==catalogSequence){
-      auto current=snapshot();auto admission=admissionRegistry->overlay(current);auto publication=PublicationCatalogProof::capture(*this,current);
-      if(!admission&&!publication&&!CatalogDiskCredit::active(*this)&&!checkpointText.empty()&&current==checkpointState){const auto path=root/L"state.json";Handle disk(CreateFileW(path.c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));
+      auto current=snapshot();auto admission=admissionRegistry->overlay(current,PublicationCatalogProof::controlledCaptureTokens(*this));auto duplicateChoice=DuplicateChoicePersistence::overlay(*this,current);auto publication=PublicationCatalogProof::capture(*this,current,&admission);admissionRegistry->requireCatalogFormat(requiredCatalogFormat(current));current["Schema"]=static_cast<int>(admissionRegistry->catalogFormat());
+      if(!admission&&!duplicateChoice&&!publication&&!CatalogDiskCredit::active(*this)&&!checkpointText.empty()&&current==checkpointState){const auto path=root/L"state.json";Handle disk(CreateFileW(path.c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));
        if(disk)alreadySaved=readPinnedCatalogText(disk.h,32*1024*1024)==checkpointText;
       }
      }
@@ -885,7 +974,7 @@ void Manager::start(JobPtr j){if(yes(j->data,"SabrSessionRefreshRequired"))retur
    }catch(...){} // Publication is already committed; retain storageError.
    {Lock lock(mutex);auto owner=active.find(j->id());if(owner!=active.end()&&owner->second==c)active.erase(owner);}
   }
-  if(prefetch)prefetchConfirmed.notify_all();
+  if(prefetch){prefetchConfirmed.notify_all();prefetchReadSignal().wakeWaiters();}
   UDM_FINISH_POINT("worker-notify-begin");if((complete||showFailedPreparedSave)&&event)event(j,complete);UDM_FINISH_POINT("worker-notify-end");
  });
 }
@@ -907,7 +996,7 @@ void Manager::tick(){Lock l(mutex);if(stopping)return;recoverDesktopOriginalResp
  j->data["LastTransferRate"]=downloadListIntegerRate(j->speed);
  j->samplePrefetchRate(now);
 }if(j->speedMeter.instant>real(j->data,"PeakSpeed"))j->data["PeakSpeed"]=j->speedMeter.instant;}queueTick(epoch());projectLinksTick();updateWakeTimer(epoch());++ticks;try{periodicCheckpoint.start();}catch(const std::exception& e){storageError=e.what();throw;}}
-void Manager::stop(){if(ManagedModelWork::executingFor(this))throw std::logic_error("A model worker cannot stop its own manager.");try{drainModelWork();UDM_FINISH_POINT("stop-entry");{Lock l(mutex);stopping=true;if(wakeTimer)wakeTimer->stop();for(auto& [id,c]:active)c->stop=true;}UDM_FINISH_POINT("stop-periodic-begin");periodicCheckpoint.stop();UDM_FINISH_POINT("stop-periodic-end");{std::unique_lock<std::recursive_mutex> waitLock(mutex);relocationFinished.wait(waitLock,[&]{return relocationId.empty();});}for(auto& t:threads)if(t.joinable())t.join();threads.clear();UDM_FINISH_POINT("stop-joins-done");PublicationOwnership::waitUntilIdle(*this);UDM_FINISH_POINT("stop-publications-done");
+void Manager::stop(){if(ManagedModelWork::executingFor(this))throw std::logic_error("A model worker cannot stop its own manager.");try{drainModelWork();UDM_FINISH_POINT("stop-entry");{Lock l(mutex);stopping=true;if(wakeTimer)wakeTimer->stop();for(auto& [id,c]:active)c->stop=true;}UDM_FINISH_POINT("stop-periodic-begin");periodicCheckpoint.stop();UDM_FINISH_POINT("stop-periodic-end");{std::unique_lock<ModelMutex> waitLock(mutex);relocationFinished.wait(waitLock,[&]{return relocationId.empty();});}for(auto& t:threads)if(t.joinable())t.join();threads.clear();UDM_FINISH_POINT("stop-joins-done");PublicationOwnership::waitUntilIdle(*this);UDM_FINISH_POINT("stop-publications-done");
  // All workers and publication owners have settled. Reuse only an exact,
  // acknowledged checkpoint whose real catalog is pinned against replacement
  // and writes during validation. Explicit save() remains a forced barrier.
@@ -915,8 +1004,8 @@ void Manager::stop(){if(ManagedModelWork::executingFor(this))throw std::logic_er
  try{
   Lock lock(mutex);
   if(active.empty()&&!catalogTransaction&&storageError.empty()&&checkpointSequence&&checkpointSequence==catalogSequence){
-   auto current=snapshot();auto admission=admissionRegistry->overlay(current);auto publication=PublicationCatalogProof::capture(*this,current);
-   if(!admission&&!publication&&!CatalogDiskCredit::active(*this)&&!checkpointText.empty()&&current==checkpointState){
+   auto current=snapshot();auto admission=admissionRegistry->overlay(current,PublicationCatalogProof::controlledCaptureTokens(*this));auto duplicateChoice=DuplicateChoicePersistence::overlay(*this,current);auto publication=PublicationCatalogProof::capture(*this,current,&admission);admissionRegistry->requireCatalogFormat(requiredCatalogFormat(current));current["Schema"]=static_cast<int>(admissionRegistry->catalogFormat());
+   if(!admission&&!duplicateChoice&&!publication&&!CatalogDiskCredit::active(*this)&&!checkpointText.empty()&&current==checkpointState){
     const auto path=root/L"state.json";Handle disk(CreateFileW(path.c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));
     if(disk)alreadySaved=readPinnedCatalogText(disk.h,32*1024*1024)==checkpointText;
    }
@@ -963,16 +1052,16 @@ void Manager::beginAddressRefresh(JobPtr job,bool preserveCaptured){
  Lock lock(mutex);if(!canRefreshAddress(job))throw std::runtime_error("Pause an unfinished download before refreshing its address. For video captures, use the browser's video panel.");
  if(!refreshId.empty()&&refreshId!=job->id()&&refreshUntil>epoch())throw std::runtime_error("Another download is already waiting for a replacement address.");
  const bool ftp=Url(str(job->data,"Url")).scheme=="ftp";
- auto marker=!ftp&&!str(job->data,"ProtectedSabr").empty()?guid():std::string{};
- auto previous=job->data;
+ auto marker=!ftp?guid():std::string{};
+ auto previous=job->data;const auto previousCaptures=state.value("BrowserCaptures",Json());retirePendingLegacyRefresh(state,job->id());
  if(!yes(job->data,"ConfirmationPending"))job->data["Status"]="Paused";
- if(ftp||((!str(job->data,"SourceUrl").empty()||!str(job->data,"ProtectedAdaptive").empty())&&(!preserveCaptured||addressRefreshCandidate(job).is_null())))job->data.erase("ProtectedRefreshOffer");try{save();}catch(...){job->data=previous;throw;}
+ if(ftp||((!str(job->data,"SourceUrl").empty()||!str(job->data,"ProtectedAdaptive").empty())&&(!preserveCaptured||addressRefreshCandidate(job).is_null())))job->data.erase("ProtectedRefreshOffer");try{save();}catch(...){job->data=previous;restoreCaptureRows(state,previousCaptures);throw;}
  if(ftp)cancelAddressRefresh(job);
  else{refreshId=job->id();refreshUntil=epoch()+10*60*1000;streamRefreshToken=std::move(marker);}
 }
 void Manager::cancelAddressRefresh(JobPtr job){
  Lock lock(mutex);
- if(job&&refreshId==job->id()){refreshId.clear();streamRefreshToken.clear();refreshUntil=0;}
+ if(job&&refreshId==job->id()){retirePendingLegacyRefresh(state,job->id());refreshId.clear();streamRefreshToken.clear();refreshUntil=0;}
 }
 std::string Manager::streamingRefreshMarker(const JobPtr& job)const{
  Lock lock(mutex);
@@ -1188,7 +1277,7 @@ void Manager::setSettings(const Json& p){
  if(!str(p,"TemporaryFolder").empty()&&!fs::path(wide(str(p,"TemporaryFolder"))).is_absolute())throw std::runtime_error("Choose an absolute temporary-files folder.");
  if(p.contains("ServerConnections")){if(!p["ServerConnections"].is_array()||p["ServerConnections"].size()>100)throw std::runtime_error("Too many server connection rules.");for(const auto& rule:p["ServerConnections"])validateConnectionRule(rule);}
  if(num(p,"FontHeight",11)<8||num(p,"FontHeight",11)>24||str(p,"FontName","Tahoma").size()>31)throw std::runtime_error("Choose a font size from 8 to 24 pixels.");
- if(num(p,"Parallel")<1||num(p,"Parallel")>16||num(p,"Connections")<1||num(p,"Connections")>32||num(p,"Retries")<0||num(p,"Retries")>10||num(p,"LimitKbps")<0||num(p,"LimitKbps")>1000000||num(p,"QuotaMb")<0||num(p,"QuotaMb")>100000000)throw std::runtime_error("Invalid connection, retry or bandwidth setting.");if(!fs::path(wide(str(p,"DownloadFolder"))).is_absolute())throw std::runtime_error("Choose an absolute download folder.");for(auto ext:words(str(p,"CaptureExtensions")))if(!std::regex_match(ext,std::regex("[a-z0-9_-]{1,30}")))throw std::runtime_error("Use extensions separated by spaces.");Lock l(mutex);auto old=state["Settings"];state["Settings"]=p;if(num(p,"LimitKbps")>0)state["Settings"]["GlobalLimitRememberedKbps"]=num(p,"LimitKbps");try{save();}catch(...){state["Settings"]=old;throw;}if(!yes(p,"OfferCaptureExclusions",true)){lastCancelledCaptureHost.clear();captureCancellationCount=0;}}
+ if(num(p,"Parallel")<1||num(p,"Parallel")>16||num(p,"Connections")<1||num(p,"Connections")>32||num(p,"Retries")<0||num(p,"Retries")>10||num(p,"LimitKbps")<0||num(p,"LimitKbps")>1000000||num(p,"QuotaMb")<0||num(p,"QuotaMb")>100000000)throw std::runtime_error("Invalid connection, retry or bandwidth setting.");if(!fs::path(wide(str(p,"DownloadFolder"))).is_absolute())throw std::runtime_error("Choose an absolute download folder.");for(auto ext:words(str(p,"CaptureExtensions")))if(!std::regex_match(ext,std::regex("[a-z0-9_-]{1,30}")))throw std::runtime_error("Use extensions separated by spaces.");Lock l(mutex);DuplicateChoicePersistence::checkPolicyChange(*this,str(state["Settings"],"DuplicatePolicy","Ask"),duplicate);auto old=state["Settings"];state["Settings"]=p;if(num(p,"LimitKbps")>0)state["Settings"]["GlobalLimitRememberedKbps"]=num(p,"LimitKbps");try{save();}catch(...){state["Settings"]=old;throw;}if(!yes(p,"OfferCaptureExclusions",true)){lastCancelledCaptureHost.clear();captureCancellationCount=0;}}
 
 std::string Manager::queueDeletionError(const std::string& name)const{
  Lock lock(mutex);
@@ -1241,7 +1330,7 @@ void Manager::saveProject(const Json& incoming){
  try{save();}catch(...){state["Projects"].swap(old);throw;}
 }
 int Manager::addProject(const Json& project,const std::string& queue,bool paused,bool immediate,bool resumeExisting){
- std::unique_lock<std::recursive_mutex> l(mutex);if(catalogTransaction)throw std::runtime_error("A project is already being added.");
+ std::unique_lock<ModelMutex> l(mutex);if(catalogTransaction)throw std::runtime_error("A project is already being added.");
  auto p=project;validateGrabberProject(p,state["Settings"]);validateGrabberActions(p);GrabberFilters filters(p);
  std::map<std::string,JobPtr> existingLinks;for(auto j:jobs)if(str(j->data,"ProjectId")==str(p,"Id"))existingLinks[str(j->data,"Url")]=j;
  // Recovery must commit before the batch defers saves. Otherwise resume could
@@ -1262,7 +1351,8 @@ int Manager::addProject(const Json& project,const std::string& queue,bool paused
  }
  auto oldJobs=jobs;auto oldProjects=state["Projects"],oldScheduled=Json(schedulePaused);int count=0;
  std::vector<Json> oldData;std::vector<std::optional<i64>> oldLimits;for(auto j:jobs){oldData.push_back(j->data);oldLimits.push_back(j->sessionLimit);}
- auto startMatched=[&](JobPtr job){if(!immediate||isActive(job)||str(job->data,"Status")=="Complete")return;resumeAfterRecovery(job);job->data["GrabberImmediate"]=true;job->data["GrabberParallel"]=num(p,"DownloadParallel",2);job->data["SuppressProgressDialog"]=true;job->data["SuppressCompletionDialog"]=true;};
+ std::vector<JobPtr> resumed;
+ auto startMatched=[&](JobPtr job){if(!immediate||isActive(job)||str(job->data,"Status")=="Complete")return;resumed.push_back(job);resumeAfterRecovery(job);job->data["GrabberImmediate"]=true;job->data["GrabberParallel"]=num(p,"DownloadParallel",2);job->data["SuppressProgressDialog"]=true;job->data["SuppressCompletionDialog"]=true;};
  // No worker can observe the staged jobs while this lock is held. The only
  // persistent write contains both the complete selection and its saved project.
  catalogTransaction=true;
@@ -1286,7 +1376,18 @@ int Manager::addProject(const Json& project,const std::string& queue,bool paused
    if(!dest.root.empty())j->data["ProjectDestinationRoot"]=dest.root;
    validateGrabberFolder(j->data);startMatched(j);existingLinks[str(link,"Url")]=j;link["DownloadId"]=j->id();++count;
   }
-  validateGrabberPlan(jobs,oldJobs.size());saveProject(p);catalogTransaction=false;save();return count;
+  validateGrabberPlan(jobs,oldJobs.size());saveProject(p);
+  // The outer save owns additions, selected existing rows and the saved project.
+  // A failed reply after exact publication must not restore the old selection.
+  const Json* savedProject=nullptr;for(const auto& current:state["Projects"])if(str(current,"Id")==str(p,"Id")){if(savedProject)throw std::runtime_error("Duplicate project identity.");savedProject=&current;}
+  if(!savedProject)throw std::runtime_error("The selected project was not saved.");
+  std::map<const Job*,size_t> previous;for(size_t i=0;i<oldJobs.size();++i)previous.emplace(oldJobs[i].get(),i);
+  std::vector<Json> identities;identities.reserve(jobs.size());std::vector<PublicationCatalogProof::ControlRow> controls;controls.reserve(jobs.size());
+  for(const auto& job:jobs){auto found=previous.find(job.get());if(found==previous.end()){identities.push_back(Json{{"Id",job->id()}});controls.push_back({identities.back(),job->data,true});}
+   else if(job->data!=oldData[found->second]||str(job->data,"ProjectId")==str(p,"Id"))controls.push_back({oldData[found->second],job->data,true});}
+  catalogTransaction=false;saveControlCatalog(*this,controls,{},savedProject);
+  for(const auto& job:resumed)ExistingOfferIntent::invalidate(*this,job);
+  return count;
  }catch(...){catalogTransaction=false;jobs.swap(oldJobs);state["Projects"].swap(oldProjects);schedulePaused=oldScheduled.get<std::set<std::string>>();for(size_t i=0;i<jobs.size();++i){jobs[i]->data=oldData[i];jobs[i]->sessionLimit=oldLimits[i];}throw;}
 }
 }

@@ -30,8 +30,8 @@ int wmain(int argc,wchar_t** argv){
   for(const auto key:{"RequiresRequestCapture","RequiresMediaCapture","RequiresBrowserSessionCapture"}){job->data[key]=true;check(!canPreviewZip(captureFileInfoDisplay(manager,job,false)->zipInputs,"",true),"Each browser/request capture requirement excludes ZIP preview");job->data.erase(key);}
   job->data["RefreshPendingValidation"]=true;check(captureFileInfoDisplay(manager,job,false)->replacementPending&&!captureFileInfoDisplay(manager,job,false)->canCheck,"A replacement awaiting its response cannot reuse preview eligibility");job->data.erase("RefreshPendingValidation");
   {
-   std::atomic_uint captures=0,wakes=0;std::atomic_bool inject=false;const auto owner=std::this_thread::get_id();std::atomic_bool ownerRead=false;
-   FileInfoDisplayTask task([&]{++wakes;},[&](const char* stage){if(std::string(stage)=="before-read"){if(std::this_thread::get_id()==owner)ownerRead=true;if(inject)throw std::runtime_error("owned display failure");}if(std::string(stage)=="captured")++captures;});
+   std::atomic_uint captures=0,wakes=0;std::atomic_bool inject=false,waitingDecision=false;const auto owner=std::this_thread::get_id();std::atomic_bool ownerRead=false;
+   FileInfoDisplayTask task([&]{++wakes;},[&](const char* stage){if(std::string(stage)=="before-read"){if(std::this_thread::get_id()==owner)ownerRead=true;if(inject)throw std::runtime_error("owned display failure");}if(std::string(stage)=="captured")++captures;if(std::string(stage)=="waiting-decision")waitingDecision=true;});
    check(task.request(manager,job,false)&&until([&]{return wakes>=1;}),"The owner can request a display read on a lazy worker");auto initial=task.take().snapshot;
    check(initial&&num(initial->data,"Size")==1024&&!ownerRead,"The result arrives without reading the model on the requesting thread");
    std::promise<void> entered,release;auto ready=entered.get_future();auto released=release.get_future().share();std::atomic_bool held=false;
@@ -44,8 +44,8 @@ int wmain(int argc,wchar_t** argv){
    const auto refreshed=task.take().snapshot;check(str(refreshed->data,"ResponseFileName")=="second.zip"&&num(initial->data,"Size")==1024,"Fresh metadata is coherent and does not mutate the older display");
    const auto settled=wakes.load();Sleep(20);check(wakes==settled&&captures<=3,"Completed work cannot schedule itself or replay a request storm");
    inject=true;task.request(manager,job,false);check(until([&]{return wakes>settled;}),"An injected read failure settles on the worker");const auto failed=task.take();check(failed.error=="owned display failure"&&failed.snapshot==refreshed,"A failed read reports its error while retaining the last good display");inject=false;
-   manager.fileInfoDecisionPending=true;const auto before=wakes.load();task.request(manager,job,true);check(until([&]{return wakes>before;}),"An accepted decision defers advisory collection without blocking observation");check(task.take().snapshot==refreshed,"Decision deferral retains the previous draft's identified view");manager.fileInfoDecisionPending=false;
-   task.request(manager,job,true);check(until([&]{auto result=task.take();return result.snapshot&&result.snapshot->draftLogin&&!result.active&&!result.pending;}),"A later request captures the changed draft context");
+   manager.fileInfoDecisionPending=true;task.request(manager,job,true);check(until([&]{return waitingDecision.load();}),"An accepted decision defers advisory collection without blocking observation");check(task.take().snapshot==refreshed,"Decision deferral retains the previous draft's identified view");manager.fileInfoDecisionPending=false;
+   check(until([&]{auto result=task.take();return result.snapshot&&result.snapshot->draftLogin&&!result.active&&!result.pending;}),"Decision completion captures the changed draft context without another request");
    {Lock lock(manager.mutex);manager.jobs.erase(std::remove(manager.jobs.begin(),manager.jobs.end(),job),manager.jobs.end());}
    task.request(manager,job,true);check(until([&]{auto result=task.take();return result.snapshot&&!result.snapshot->member&&!result.active&&!result.pending;}),"A removed job produces an explicit unavailable view without resurrecting it");
    task.stop();check(!task.request(manager,job,false),"A joined display owner refuses subsequent requests");

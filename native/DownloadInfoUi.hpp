@@ -4,6 +4,19 @@ inline std::function<void(Form&,const FileInfoRefreshResult&)> fileInfoRefreshTe
 inline std::function<void(Form&,const FileInfoCategoryResult&)> fileInfoCategoryTestApplied;
 inline std::function<void(Form&,const FileInfoNameResult&)> fileInfoNameTestApplied;
 #endif
+// Preserve native enablement across queued intent, retry and error recovery.
+// The caller reapplies newly available admission-dependent controls after restore.
+class FileInfoDraftControls {
+ std::vector<std::pair<HWND,BOOL>> saved;
+public:
+ void freeze(HWND dialog,HWND cancel){
+  struct Input{FileInfoDraftControls& owner;HWND cancel;} input{*this,cancel};
+  EnumChildWindows(dialog,[](HWND window,LPARAM context)->BOOL{auto& input=*reinterpret_cast<Input*>(context);if(window==input.cancel)return TRUE;wchar_t kind[40]{};GetClassNameW(window,kind,40);if(_wcsicmp(kind,L"BUTTON")&&_wcsicmp(kind,L"EDIT")&&_wcsicmp(kind,L"COMBOBOX"))return TRUE;
+   auto& saved=input.owner.saved;if(std::none_of(saved.begin(),saved.end(),[&](const auto& item){return item.first==window;}))saved.push_back({window,IsWindowEnabled(window)});EnableWindow(window,FALSE);return TRUE;
+  },reinterpret_cast<LPARAM>(&input));
+ }
+ void restore(){for(const auto& item:saved)if(IsWindow(item.first))EnableWindow(item.first,item.second);saved.clear();}
+};
 inline void populateDownloadCategories(CComboBox& control,const std::vector<std::string>& keys,size_t selected){
  const bool visible=(control.GetStyle()&WS_VISIBLE)!=0;
  if(visible)control.SetRedraw(FALSE);
@@ -39,7 +52,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
 #endif
  if(properties){fileProperties(parent,m,job);return true;}
  FileInfoDialogOwner displayOwner;
- if(!job&&(!pending||!preparedView||!preparedView->media||preparedView->formRequest))throw std::runtime_error("This prepared download cannot be displayed yet.");
+ if(!job&&(!pending||!preparedView||!canPresentPendingFileInfo(*preparedView)))throw std::runtime_error("This prepared download cannot be displayed yet.");
  std::shared_ptr<const FileInfoInitialView> initialView;
  Json data=Json::object(),prefs=Json::object(),addressInputs=Json::object();fs::path initialTarget;
  i64 initialSavedSize=-1;bool media=false,directResponse=false,formRequest=false,trimResponse=false,initialReady=false;
@@ -50,7 +63,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
   projectHttpOutput(data);nameRow=media?0:20;footerOffset=nameRow+12;extension=lower(utf8(fs::path(wide(str(data,"FileName"))).extension().wstring()));
   initialAddress=address?std::move(*address):downloadAddress(addressInputs);initialReady=true;
  };
- if(!job)setInitialView(preparedView);
+ if(!job){setInitialView(preparedView,std::string{});initialReady=false;}
  const auto hasDirectResponseHeaders=[&directResponse](const Json& record){
   return directResponse&&hasNonemptyString(record,"ResponseFileNameUrl")&&str(record,"ResponseFileNameUrl")==str(record,"Url");
  };
@@ -81,15 +94,15 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
   const auto next=addressRejected(record)?"Refresh the address if the link expired":"Start Download to retry";
   return "HTTP "+std::to_string(status)+" - "+next;
  };
- Form dialog("Download File Info",380,128+footerOffset,parent);dialog.dialogUnits=true;HICON fileIcon=nullptr;std::shared_ptr<DownloadPreview> preview;std::string previewVideo,previewAudio,previewAddress;
+ Form dialog("Download File Info",380,std::max(160,128+footerOffset),parent);dialog.dialogUnits=true;HICON fileIcon=nullptr;std::shared_ptr<DownloadPreview> preview;std::string previewVideo,previewAudio,previewAddress;
  std::string extensionType;
  bool zipDialogShowing=false,refreshDialogShowing=false;
  bool waitingForPrefetchSlot=false,draftLoginChanged=false,refreshFailedMedia=false,refreshFailedAddress=false;
  enum class PendingIntent {None,Start,Later};PendingIntent pendingIntent=PendingIntent::None;
- std::function<void(bool)> freezeDraft;std::function<void()> runPendingIntent,laterAction;
+ FileInfoDraftControls draftControls;std::function<void(bool)> freezeDraft;std::function<void()> runPendingIntent,laterAction;
  bool pendingIconRequested=false,pendingFailed=false;
  CWnd* pendingRetryControl=nullptr;
- FileInfoInitialTask initialTask;bool initialLoginPrepared=false;std::exception_ptr initialConstructionFailure;
+ FileInfoInitialTask initialTask;bool initialLoginPrepared=false;std::exception_ptr initialConstructionFailure;std::string initialPreparationError;
  FileInfoPrefetchTask prefetchTask;
  FileInfoRefreshTask refreshTask;std::vector<std::pair<HWND,BOOL>> refreshControls;std::string refreshError;
  FileInfoCategoryTask categoryTask;std::optional<FileInfoCategoryRequest> queuedCategory;uint64_t categoryRevision=0;FileInfoCategoryDraft categoryDraft;std::string categoryError;bool applyingCategory=false,categorySettled=false;
@@ -146,7 +159,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
  struct AdvancedFields{
   std::vector<CWnd*> controls;
   QueueCombo* queue=nullptr;
-  CWnd *useLogin=nullptr,*user=nullptr,*password=nullptr,*remember=nullptr,*detail=nullptr,*refreshDetails=nullptr,*page=nullptr,*schedule=nullptr;
+  CWnd *useLogin=nullptr,*user=nullptr,*password=nullptr,*remember=nullptr,*detail=nullptr,*refreshDetails=nullptr,*page=nullptr,*schedule=nullptr,*links=nullptr;
  } advanced;
  // Share one bounded Shell worker across confirmations, including when a handler stalls.
  static AsyncFileIcons fileDetails(FileIconMode::LargeWithType);
@@ -193,7 +206,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
 #ifdef UDM_CAPTURE_PRESENTATION_COMPONENT_TEST
   traceCapturePresentation("file-info-category-create");
 #endif
-  auto category=dialog.combo({},"",64,22,116);
+  auto category=dialog.combo({},"",64,22,116,false,64);
 #ifdef UDM_CAPTURE_PRESENTATION_COMPONENT_TEST
   traceCapturePresentation("file-info-category-created");
 #endif
@@ -269,7 +282,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
 #ifdef UDM_CAPTURE_PRESENTATION_COMPONENT_TEST
   traceCapturePresentation("file-info-destination-start");
 #endif
-  auto destination=dialog.combo(destinations,destinations.front(),64,39,223,true);
+  auto destination=dialog.combo(destinations,destinations.front(),64,39,223,true,86);
 #ifdef UDM_CAPTURE_PRESENTATION_COMPONENT_TEST
   traceCapturePresentation("file-info-destination-ready");
 #endif
@@ -307,6 +320,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
     );}catch(const std::exception& failure){categoryError=failure.what();pendingIntent=PendingIntent::None;if(freezeDraft)freezeDraft(false);compactSize->SetWindowText(cs(categoryError));}
    }
    if(refreshCategoryActions)refreshCategoryActions();
+   if(pendingIntent!=PendingIntent::None&&freezeDraft)freezeDraft(true);
   };
   auto updateCategory=[&,selectedCategory,destination,categoryFolder,pathRule,updatePathCaption,compactSize]{
    if(categoryRevision==std::numeric_limits<uint64_t>::max())throw std::runtime_error("Category choices exhausted. Close File Info and try again.");
@@ -393,6 +407,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
     if(fileInfoNameTestApplied)fileInfoNameTestApplied(dialog,result);
 #endif
     if(!nameError.empty())compactSize->SetWindowText(cs(nameError));if(refreshNameActions)refreshNameActions();if(refreshCategoryActions)refreshCategoryActions();
+    if(pendingIntent!=PendingIntent::None&&freezeDraft)freezeDraft(true);
    };
    refreshNameActions();
   }
@@ -526,15 +541,15 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
     const auto next=pending->latest();if(next!=pending){pending=next;pendingFailed=false;pendingIntent=PendingIntent::None;}
     dialog.SetTimer(Form::pulseTimer,40,nullptr);
     applyFileDetails(icon,true);if(!pendingIconRequested){pendingIconRequested=true;fileDetails.request(extension);}
-    if(!pending->retrying()&&pending->outcome()!=PendingFileInfoInbox::Outcome::Pending&&!pendingFailed){
+    if(!pendingFailed){
      if(bindingTask.valid()&&bindingTask.ready()){
       FileInfoBindingResult result;try{result=bindingTask.take();}catch(...){pendingFailed=true;}
       if(!pendingFailed&&result.operation==pending&&!result.deferred){
        if(result.job&&!result.cancelled&&pending->attach()){
       job=std::move(result.job);if(pendingBound)*pendingBound=true;if(pendingPresentation)*pendingPresentation=std::move(result.presentation);
-      for(auto control:acceptanceControls)control->EnableWindow(TRUE);
-      if(pendingRetryControl){pendingRetryControl->SetWindowText(L"More >>");pendingRetryControl->EnableWindow(TRUE);}
-      if(freezeDraft)freezeDraft(false);
+      if(freezeDraft)freezeDraft(pendingIntent!=PendingIntent::None);
+      for(auto control:acceptanceControls)control->EnableWindow(pendingIntent==PendingIntent::None);
+      if(pendingRetryControl){pendingRetryControl->SetWindowText(advanced.queue&&(advanced.queue->GetStyle()&WS_VISIBLE)?L"<< Less":L"More >>");pendingRetryControl->EnableWindow(pendingIntent==PendingIntent::None);}
       dialog.SetTimer(Form::pulseTimer,Form::pulseInterval,nullptr);
 #ifdef UDM_PRODUCTION_UI_TIMING_TEST
       nativeUiTraceRecord("pending-file-info-bound");
@@ -542,7 +557,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
        }else pendingFailed=true;
       }
      }
-     if(!job&&!pendingFailed&&!bindingTask.valid()&&!dialog.taskPulseActive())bindingTask.start(m,pending,dialog.taskNotifier()
+     if(!job&&!pendingFailed&&!bindingTask.valid())bindingTask.start(m,pending,dialog.taskNotifier()
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
       ,fileInfoBindingTestObserver
 #endif
@@ -552,7 +567,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
      const auto message=pending->retrying()?"Retrying download admission...":pendingFailed?(pending->outcome()==PendingFileInfoInbox::Outcome::Accepted?"This download was already accepted. Check download history to continue.":pending->outcome()==PendingFileInfoInbox::Outcome::Rejected?(pending->supportsRetry()?"UDM could not accept this download. Your edits are retained; choose Retry.":"UDM could not accept this download. Your draft is retained; close this dialog to capture again."):"UDM could not confirm acceptance. Your draft is retained; check download history before capturing again."):pendingIntent==PendingIntent::Start?"Starting after the download is accepted...":pendingIntent==PendingIntent::Later?"Adding to the queue after acceptance...":"Preparing the download. You can edit the destination or start now.";
      if(text(compactSize)!=message)compactSize->SetWindowText(cs(message));
      if(pendingFailed&&freezeDraft)freezeDraft(true);
-     if(pendingRetryControl){const bool retry=pendingFailed&&pending->outcome()==PendingFileInfoInbox::Outcome::Rejected&&pending->supportsRetry();pendingRetryControl->SetWindowText(retry?L"&Retry":L"More >>");pendingRetryControl->EnableWindow(retry&&pending->canRetry());}
+     if(pendingRetryControl){const bool retry=pendingFailed&&pending->outcome()==PendingFileInfoInbox::Outcome::Rejected&&pending->supportsRetry();pendingRetryControl->SetWindowText(retry?L"&Retry":advanced.queue&&(advanced.queue->GetStyle()&WS_VISIBLE)?L"<< Less":L"More >>");pendingRetryControl->EnableWindow(retry&&pending->canRetry());}
      return;
     }
    }
@@ -560,6 +575,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
     FileInfoPrefetchResult result;bool failed=false;
     try{result=prefetchTask.take();prefetchError.clear();}catch(const std::exception& e){failed=true;prefetchError=e.what();}catch(...){failed=true;prefetchError="Background preparation failed.";}
     for(const auto& control:admissionControls)if(IsWindow(control.first))::EnableWindow(control.first,control.second);admissionControls.clear();
+    if(pendingIntent!=PendingIntent::None&&freezeDraft)freezeDraft(true);
     waitingForPrefetchSlot=result.deferred||result.admission==PrefetchAdmission::AtCapacity;
     if(result.admission==PrefetchAdmission::Started){
      advancePreviewGeneration();queuedPreview.reset();previewTask.cancel();
@@ -767,7 +783,8 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
   auto buildAdvanced=[&,initialQueue,initialDetail,refreshLookup,loginChanged](const std::function<bool(CWnd*)>& schedule){
    if(advanced.queue)return;
    auto track=[&advanced](CWnd* w){advanced.controls.push_back(w);return w;};
-   track(dialog.button("Links...",319,91,50,[&]{downloadLinkDetails(&dialog,m,job);}));
+   advanced.links=track(dialog.button("Links...",319,91,50,[&]{if(job&&pendingIntent==PendingIntent::None&&!decisionTask.valid()&&!finishingDecision)downloadLinkDetails(&dialog,m,job);}));
+   acceptanceControls.push_back(advanced.links);advanced.links->EnableWindow(job!=nullptr);
    track(dialog.control(L"STATIC","",SS_ETCHEDHORZ,7,145+footerOffset,366,1));
    track(dialog.label("Web page",7,157+footerOffset,51));
    auto page=advanced.page=track(dialog.edit(recoveryPage(data),64,154+footerOffset,244,14,true));
@@ -777,6 +794,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
    auto names=initialView->queues;if(names.empty())names.push_back(initialQueue);
    auto queue=dialog.queueCombo(names,initialView->queueLabels,initialQueue,64,175+footerOffset,244);track(queue);
    advanced.schedule=track(dialog.button("Schedule...",319,175+footerOffset,54,[&dialog,schedule]{if(schedule(&dialog))dialog.close();}));
+   acceptanceControls.push_back(advanced.schedule);advanced.schedule->EnableWindow(job!=nullptr);
    auto useLogin=advanced.useLogin=track(dialog.check("Use login and password",initiallyBasic,7,198+footerOffset,266));
    useLogin->EnableWindow(!media);
    track(dialog.label("Login",7,219+footerOffset,51));
@@ -798,7 +816,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
    dialog.bindChange(user,loginEdited);dialog.bindChange(password,loginEdited);
    dialog.bind(show,[&dialog,show,password]{password->SendMessage(EM_SETPASSWORDCHAR,dialog.checked(show)?0:0x25cf);password->Invalidate();});
    advanced.detail=track(dialog.label(initialDetail,7,259+footerOffset,260,28));
-   if(!media)advanced.refreshDetails=track(dialog.button("Refresh details",279,259+footerOffset,94,refreshLookup));
+   if(!media){advanced.refreshDetails=track(dialog.button("Refresh details",279,259+footerOffset,94,refreshLookup));acceptanceControls.push_back(advanced.refreshDetails);advanced.refreshDetails->EnableWindow(job!=nullptr);}
    advanced.queue=queue;
   };
   auto captureDecision=[&,selectedCategory,pathRule,categoryFolder,destination,description,selectedQueue,loginChanged](bool startNow,const DownloadQueueChoice* choice=nullptr,const ScheduledDownloadDraft* scheduled=nullptr,bool startQueue=false){
@@ -844,13 +862,13 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
    compactSize->SetWindowText(starting?L"Preparing download...":L"Preparing queue selection...");dialog.SetTimer(Form::pulseTimer,40,nullptr);dialog.UpdateWindow();
   };
   auto apply=[&,captureDecision](bool startNow,const DownloadQueueChoice* choice=nullptr,bool startQueue=false){return dispatchDecision(captureDecision(startNow,choice,nullptr,startQueue));};
-  auto schedule=[&m,&dialog,&job,&prefetchTask,&categoryWaiting,&categoryError,&nameTask,&decisionTask,&finishingDecision,&actionTask,destination,description,selectedCategory,pathRule,captureDecision](CWnd* owner){
-   if(!job||decisionTask.valid()||finishingDecision||actionTask.valid()||nameTask.valid()||prefetchTask.valid()||categoryWaiting()||!categoryError.empty())return false;
+  auto schedule=[&m,&dialog,&job,&prefetchTask,&categoryWaiting,&categoryError,&nameTask,&decisionTask,&finishingDecision,&actionTask,&pendingIntent,destination,description,selectedCategory,pathRule,captureDecision](CWnd* owner){
+   if(!job||decisionTask.valid()||finishingDecision||actionTask.valid()||nameTask.valid()||prefetchTask.valid()||categoryWaiting()||!categoryError.empty()||pendingIntent!=PendingIntent::None)return false;
    ScheduledDownloadDraft initial{fs::path(wide(text(destination))),text(description),selectedCategory(),dialog.checked(pathRule),{}};
    return scheduleDownloadWizard(owner,m,std::move(initial),[&m,&job,captureDecision](const ScheduledDownloadDraft& draft){auto command=captureDecision(false,&draft.queue,&draft);return [source=&m,target=job,command=std::move(command)]{return applyFileInfoDecision(*source,target,command);};},Json(),false,job);
   };
   dialog.accept=[&,apply,refreshMedia,compactSize]{
-   if(decisionTask.valid()||finishingDecision||actionTask.valid()||actionCompleting)return;
+   if(decisionTask.valid()||finishingDecision||actionTask.valid()||actionCompleting||pendingIntent!=PendingIntent::None)return;
    if(!job){if(!pendingFailed){pendingIntent=PendingIntent::Start;if(freezeDraft)freezeDraft(true);}return;}
    if(nameTask.valid()||prefetchTask.valid()||refreshTask.valid()||categoryWaiting()){pendingIntent=PendingIntent::Start;if(freezeDraft)freezeDraft(true);return;}
    if(!categoryError.empty()){compactSize->SetWindowText(cs(categoryError));return;}
@@ -878,7 +896,9 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
    dialog.resizeClient(380,(expanded?295:128)+footerOffset);
   };
   dialog.bind(more,[&,more,buildAdvanced,toggle,schedule,expanded=initiallyExpanded]() mutable{
-   if(!job){if(pendingFailed&&pending->requestRetry()){pendingFailed=false;pendingIntent=PendingIntent::None;if(freezeDraft)freezeDraft(true);more->EnableWindow(FALSE);}return;}
+   if(decisionTask.valid()||finishingDecision||actionTask.valid()||actionCompleting)return;
+   if(!job){if(pendingFailed&&pending->requestRetry()){pendingFailed=false;pendingIntent=PendingIntent::None;if(freezeDraft)freezeDraft(true);more->EnableWindow(FALSE);dialog.taskNotifier()();}return;}
+   if(pendingIntent!=PendingIntent::None)return;
    const bool needsControls=!advanced.queue;
    if(needsControls){buildAdvanced(schedule);dialog.refreshTheme();}
    expanded=!expanded;toggle(expanded);
@@ -888,9 +908,9 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
   else previewStatus->ShowWindow(SW_HIDE);
   auto scheduleButton=dialog.button("Sche&dule...",7,110+footerOffset,51,[&dialog,schedule]{if(schedule(&dialog))dialog.close();});
   acceptanceControls.push_back(scheduleButton);scheduleButton->EnableWindow(job!=nullptr);
-  refreshCategoryActions=[&,editCategory,scheduleButton]{const bool enabled=job&&!m.fileInfoDecisionPending&&!nameTask.valid()&&!categoryWaiting()&&!prefetchTask.valid()&&!refreshTask.valid()&&!decisionTask.valid()&&!finishingDecision&&pendingIntent==PendingIntent::None;editCategory->EnableWindow(enabled);scheduleButton->EnableWindow(enabled&&categoryError.empty());if(advanced.schedule)advanced.schedule->EnableWindow(enabled&&categoryError.empty());};
+  refreshCategoryActions=[&,editCategory,scheduleButton]{const bool enabled=job&&!m.fileInfoDecisionPending&&!nameTask.valid()&&!categoryWaiting()&&!prefetchTask.valid()&&!refreshTask.valid()&&!decisionTask.valid()&&!finishingDecision&&pendingIntent==PendingIntent::None;editCategory->EnableWindow(enabled);scheduleButton->EnableWindow(enabled&&categoryError.empty());if(advanced.schedule)advanced.schedule->EnableWindow(enabled&&categoryError.empty());if(advanced.links)advanced.links->EnableWindow(enabled);};
   laterAction=[&,apply,selectedQueue,schedule,compactSize]{
-   if(decisionTask.valid()||finishingDecision||actionTask.valid()||actionCompleting)return;
+   if(decisionTask.valid()||finishingDecision||actionTask.valid()||actionCompleting||pendingIntent!=PendingIntent::None)return;
    if(!job){if(!pendingFailed){pendingIntent=PendingIntent::Later;if(freezeDraft)freezeDraft(true);}return;}
    if(nameTask.valid()||prefetchTask.valid()||refreshTask.valid()||categoryWaiting()){pendingIntent=PendingIntent::Later;if(freezeDraft)freezeDraft(true);return;}
    if(!categoryError.empty()){compactSize->SetWindowText(cs(categoryError));return;}
@@ -902,10 +922,12 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
    });
   };
   auto later=dialog.button("Download &Later",64,110+footerOffset,74,laterAction);
-  auto start=dialog.button("&Start Download",149,110+footerOffset,74,dialog.accept);dialog.defaultButton(start);dialog.button("&Cancel",234,110+footerOffset,74,dialog.cancel);
-  freezeDraft=[&,category,destination,description,pathRule,categoryFolder,browseDestination,start,later](bool frozen){
-   CWnd* fields[]={category,destination,description,pathRule,browseDestination,start,later};for(auto control:fields)control->EnableWindow(!frozen);
-   categoryFolder->EnableWindow(!frozen&&dialog.checked(pathRule));
+  auto start=dialog.button("&Start Download",149,110+footerOffset,74,dialog.accept);dialog.defaultButton(start);auto cancel=dialog.button("&Cancel",234,110+footerOffset,74,dialog.cancel);
+  freezeDraft=[&,cancel](bool frozen){
+   if(frozen){draftControls.freeze(dialog.GetSafeHwnd(),cancel->GetSafeHwnd());return;}
+   draftControls.restore();
+   if(job&&pendingRetryControl)pendingRetryControl->EnableWindow(TRUE);
+   if(refreshNameActions)refreshNameActions();if(refreshCategoryActions)refreshCategoryActions();
   };
   dispatchDecision=[&,compactSize](FileInfoDecisionDraft draft){
    if(decisionTask.valid())return false;
@@ -944,32 +966,47 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
   nativeUiTraceRecord("file-info-controls-ready");
 #endif
  };
+ const auto startInitialPreparation=[&](std::function<void()> notify){
+  if(job)initialTask.start(m,job,preparedView,std::move(notify)
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+   ,fileInfoInitialTestObserver
+#endif
+  );else initialTask.startPrepared(preparedView,std::move(notify)
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+   ,fileInfoInitialTestObserver
+#endif
+  );
+ };
+ const auto acceptInitialPreparation=[&](FileInfoInitialResult result){
+  setInitialView(std::move(result.view),std::move(result.address));initial=std::move(result.login);initiallyBasic=result.basic;initialLoginPrepared=true;destinationListName=initialTarget.filename();
+ };
  dialog.init=[&]{
+  if(!initialReady&&initialTask.ready()){
+   try{auto result=initialTask.take();if(!result.cancelled&&result.view){acceptInitialPreparation(std::move(result));dialog.resizeClient(380,128+footerOffset);}else initialPreparationError="Download details were not prepared. Retry or cancel.";}
+   catch(const std::exception& failure){initialPreparationError=failure.what();}
+  }
   if(initialReady){buildInitialControls();return;}
-  const auto loading=fileInfoLoadingView(preparedView,job->id());
+  const auto loading=fileInfoLoadingView(preparedView,job?job->id():preparedView->jobId);
   dialog.control(L"STATIC","URL",SS_RIGHT,5,5,54,10);auto url=dialog.edit(loading.address,64,3,244,14,true);url->EnableWindow(FALSE);
   const auto loadingCategory=loading.available?categoryDisplayName(loading.category):std::string{};
-  dialog.control(L"STATIC","Category",SS_RIGHT,5,22,54,10);dialog.combo(loading.available?std::vector<std::string>{loadingCategory}:std::vector<std::string>{},loadingCategory,64,22,116)->EnableWindow(FALSE);
-  dialog.control(L"STATIC","Save As",SS_RIGHT,5,40,54,10);dialog.combo({},loading.destination,64,38,244,true)->EnableWindow(FALSE);
+  dialog.control(L"STATIC","Category",SS_RIGHT,5,22,54,10);dialog.combo(loading.available?std::vector<std::string>{loadingCategory}:std::vector<std::string>{},loadingCategory,64,22,116,false,64)->EnableWindow(FALSE);
+  dialog.control(L"STATIC","Save As",SS_RIGHT,5,40,54,10);dialog.combo({},loading.destination,64,38,244,true,86)->EnableWindow(FALSE);
   dialog.control(L"STATIC",loading.amount,SS_CENTER,311,57,64,10);dialog.control(L"STATIC",loading.kind,SS_CENTER|SS_ENDELLIPSIS,311,69,64,8);
   dialog.control(L"STATIC",loading.detail,SS_ENDELLIPSIS,7,74,300,10);
   dialog.control(L"STATIC","Description",SS_RIGHT,5,92,54,10);dialog.edit(loading.description,64,91,244,14,true)->EnableWindow(FALSE);
   if(!loading.serverName.empty()){dialog.control(L"STATIC","Server name: "+loading.serverName,SS_ENDELLIPSIS,7,112,266,10);dialog.button("Use server name",279,109,94,[]{})->EnableWindow(FALSE);}
-  auto status=dialog.label("Checking current download details...",7,128,366,10);
+  auto status=dialog.label(initialPreparationError.empty()?"Checking current download details...":initialPreparationError,7,128,366,10);
   dialog.button("Sche&dule...",7,142,51,[]{})->EnableWindow(FALSE);dialog.button("Download &Later",64,142,74,[]{})->EnableWindow(FALSE);
   dialog.button("&Start Download",149,142,74,[]{})->EnableWindow(FALSE);
-  auto cancel=dialog.button("&Cancel",234,142,74,[]{});auto retry=dialog.button("&Retry",319,142,50,[]{});retry->ShowWindow(SW_HIDE);
+  auto cancel=dialog.button("&Cancel",234,142,74,[]{});auto retry=dialog.button("&Retry",319,142,50,[]{});retry->ShowWindow(initialPreparationError.empty()?SW_HIDE:SW_SHOW);
   const auto startInitial=[&,status,retry]{
    if(initialTask.valid()||decisionTask.valid())return;retry->ShowWindow(SW_HIDE);status->SetWindowText(L"Checking current download details...");
-   try{initialTask.start(m,job,preparedView,dialog.taskNotifier()
-#ifdef UDM_TOOLBAR_COMPONENT_TEST
-    ,fileInfoInitialTestObserver
-#endif
-   );}catch(const std::exception& failure){status->SetWindowText(cs(failure.what()));retry->ShowWindow(SW_SHOW);}
+   try{startInitialPreparation(dialog.taskNotifier());}catch(const std::exception& failure){status->SetWindowText(cs(failure.what()));retry->ShowWindow(SW_SHOW);}
   };
   dialog.bind(retry,startInitial);dialog.accept=[]{};
   dialog.cancel=[&,status,cancel,retry]{
    if(decisionTask.valid())return;initialTask.cancel();
+   if(!job){pending->requestCancel();dialog.close(IDCANCEL);return;}
    try{decisionTask.startAction(m,[&,target=job,removeOffer=cancelNewOffer]{initialTask.finish();cancelFileInfoPrefetch(m,target,prefetchTask,removeOffer);return FileInfoDecisionResult{};},dialog.taskNotifier());}
    catch(const std::exception& failure){status->SetWindowText(cs(failure.what()));retry->ShowWindow(SW_SHOW);return;}
    cancel->EnableWindow(FALSE);retry->ShowWindow(SW_HIDE);status->SetWindowText(L"Stopping background download...");
@@ -989,14 +1026,14 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
    dialog.afterCurrentPulse([&,result=std::move(result)]()mutable{
     try{
      const auto focus=::GetFocus();const bool focused=focus==dialog.GetSafeHwnd()||::IsChild(dialog.GetSafeHwnd(),focus);
-     setInitialView(std::move(result.view),std::move(result.address));initial=std::move(result.login);initiallyBasic=result.basic;initialLoginPrepared=true;destinationListName=initialTarget.filename();
+     acceptInitialPreparation(std::move(result));
      dialog.clearOwnedControls();dialog.resizeClient(380,128+footerOffset);buildInitialControls();dialog.refreshTheme();dialog.SetTimer(Form::pulseTimer,Form::pulseInterval,nullptr);
      if(focused)if(auto first=::GetNextDlgTabItem(dialog.GetSafeHwnd(),nullptr,FALSE))::SetFocus(first);
      dialog.PostMessage(WM_TIMER,initialPrefetchTimer,0);
     }catch(...){initialConstructionFailure=std::current_exception();dialog.close(IDCANCEL);}
    });
   };
-  dialog.SetTimer(Form::pulseTimer,40,nullptr);startInitial();
+  dialog.SetTimer(Form::pulseTimer,40,nullptr);if(initialPreparationError.empty())startInitial();
  };
  dialog.afterInit=[&]{
   if(!job)dialog.SetTimer(Form::pulseTimer,40,nullptr);
@@ -1013,5 +1050,10 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
   if(!dialog.PostMessage(WM_TIMER,initialPrefetchTimer,0))
    dialog.SetTimer(initialPrefetchTimer,USER_TIMER_MINIMUM,nullptr);
  };
- INT_PTR result=IDCANCEL;try{result=dialog.DoModal();}catch(...){stopPreviewWork();decisionTask.release();actionTask.finish();nameTask.finish();categoryTask.finish();refreshTask.finish();initialTask.finish();previewTask.finish();bindingTask.finish();prefetchTask.finish();displayTask.reset();if(!job&&pending)pending->requestCancel();if(job&&initialReady)m.endPrefetch(job);if(fileIcon)DestroyIcon(fileIcon);throw;}stopPreviewWork();decisionTask.release();actionTask.finish();nameTask.finish();categoryTask.finish();refreshTask.finish();initialTask.finish();previewTask.finish();bindingTask.finish();prefetchTask.finish();displayTask.reset();if(job&&initialReady)m.endPrefetch(job);if(fileIcon)DestroyIcon(fileIcon);if(result==-1){if(!job&&pending)pending->requestCancel();throw std::runtime_error("Cannot open Download File Info.");}if(initialConstructionFailure)std::rethrow_exception(initialConstructionFailure);return result==IDOK;
+ INT_PTR result=IDCANCEL;try{
+  // Start the cancellable reader while Windows creates the frame. A ready
+  // result builds the real form once; contention retains the loading form.
+  if(!initialReady)try{startInitialPreparation(dialog.preparedTaskNotifier());}catch(const std::exception& failure){initialPreparationError=failure.what();}
+  result=dialog.DoModal();
+ }catch(...){stopPreviewWork();decisionTask.release();actionTask.finish();nameTask.finish();categoryTask.finish();refreshTask.finish();initialTask.finish();previewTask.finish();bindingTask.finish();prefetchTask.finish();displayTask.reset();if(!job&&pending)pending->requestCancel();if(job&&initialReady)m.endPrefetch(job);if(fileIcon)DestroyIcon(fileIcon);throw;}stopPreviewWork();decisionTask.release();actionTask.finish();nameTask.finish();categoryTask.finish();refreshTask.finish();initialTask.finish();previewTask.finish();bindingTask.finish();prefetchTask.finish();displayTask.reset();if(job&&initialReady)m.endPrefetch(job);if(fileIcon)DestroyIcon(fileIcon);if(result==-1){if(!job&&pending)pending->requestCancel();throw std::runtime_error("Cannot open Download File Info.");}if(initialConstructionFailure)std::rethrow_exception(initialConstructionFailure);return result==IDOK;
 }

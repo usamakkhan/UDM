@@ -12,11 +12,13 @@ await click('Download this video with UDM');
 assert(!(await ax()).some(n=>n.role?.value==='button'&&n.name?.value==='Reset position'));
 await page.screenshot({path:path.join(root,'classic-video-menu.png')});
 await click('Video panel options');
-for(const name of ['Refresh','Reset position','Hide here','Download all']){const b=await box(name);assert(b.x>=0&&b.y>=0&&b.right<=512&&b.bottom<=340,name+' clipped');}
+for(const name of ['Refresh','Reset position','Hide here']){const b=await box(name);assert(b.x>=0&&b.y>=0&&b.right<=512&&b.bottom<=340,name+' clipped');}
+await click('Close panel options');await click('Download this video with UDM');
+{const b=await box('Download all');assert(b.x>=0&&b.y>=0&&b.right<=512&&b.bottom<=340,'Download all clipped');}
 await page.screenshot({path:path.join(root,'compact-eight-formats.png')});await page.emulateMedia({colorScheme:'dark'});await page.screenshot({path:path.join(root,'compact-eight-formats-dark.png')});console.log('PASS eight-format menu keeps footer controls inside a small video viewport');
 await click('Download all');await page.waitForTimeout(400);assert.equal(await page.evaluate(()=>sent.length),8);assert.equal(new Set(await page.evaluate(()=>sent)).size,8);console.log('PASS Download all sends each of eight selected format offers once');
 await page.evaluate(()=>{sent=[];failAt='720-mp4';});await click('Download all');await page.waitForTimeout(300);assert.deepEqual(await page.evaluate(()=>sent),['1080-mp4','1080-ts','720-mp4']);assert((await ax()).some(n=>n.name?.value==='Added 2. Fixture handoff failed'));console.log('PASS partial bulk failure stops and reports how many formats were accepted');
-await click('Refresh');assert((await ax()).some(n=>n.role?.value==='button'&&n.name?.value==='Dailymotion · MP4 · 1080p HD · 6075 kbps'));assert(!(await ax()).some(n=>n.name?.value==='Added 2. Fixture handoff failed'));console.log('PASS controls recover after a failed bulk handoff');
+await click('Video panel options');await click('Refresh');assert((await ax()).some(n=>n.role?.value==='button'&&n.name?.value==='Dailymotion · MP4 · 1080p HD · 6075 kbps'));assert((await ax()).some(n=>n.name?.value==='Added 2. Fixture handoff failed'));console.log('PASS metadata controls recover while retaining the earlier partial-handoff warning');
 await page.screenshot({path:path.join(root,'compact-menu-after-refresh.png')});
 await page.evaluate(()=>{sent=[];failAt='';});
 await click('Dailymotion · MP4 · 1080p HD · 6075 kbps');
@@ -41,7 +43,7 @@ await page.evaluate(()=>{
   return new Promise(resolve=>globalThis.finishFormats=success=>resolve(success?{ok:true,choices:[stream,direct]}:{ok:false,error:'Playlist unavailable'}));
  };
 });
-await click('Download this video with UDM');
+await click('Video panel options');await click('Refresh');
 const early=await box('Direct MP4 fixture');
 assert(!(await ax()).some(n=>n.name?.value==='Download all'||n.name?.value==='Stream TS fixture'));
 await page.mouse.move((early.x+early.right)/2,(early.y+early.bottom)/2);
@@ -58,7 +60,7 @@ await page.evaluate(()=>finishFormats(true));await node('Stream TS fixture');
 assert((await node('Direct MP4 fixture')).properties?.some(property=>property.name==='focused'&&property.value?.value===true));
 await click('Close download menu');
 console.log('PASS a late stream catalog retains keyboard focus on the direct row');
-await click('Download this video with UDM');await node('Direct MP4 fixture');
+await click('Video panel options');await click('Refresh');await node('Direct MP4 fixture');
 await page.evaluate(()=>finishFormats(false));await page.waitForTimeout(100);
 assert((await ax()).some(n=>n.name?.value==='Additional formats could not be read. Playlist unavailable'));
 await click('Direct MP4 fixture');assert.deepEqual(await page.evaluate(()=>sent),['direct','direct']);

@@ -25,7 +25,9 @@ public:
   const auto oldLayout=manager.state["Settings"].value("ListLayout",Json());const auto disk=readText(manager.root/L"state.json");auto stops=std::make_shared<int>(0);frame->stopIntegration=[stops]{++*stops;};
 #ifdef UDM_MAIN_EXIT_LAYOUT_AVAILABLE
   auto failOnce=std::make_shared<std::atomic_bool>(true);
+  auto decisionWaiting=std::make_shared<std::atomic_bool>(false);
   if(mode=="failure-retry")frame->exitLayoutObserver=[failOnce](const char* point){if(std::string(point)=="before-merge"&&failOnce->exchange(false))throw std::runtime_error("Owned layout merge failure");};
+  if(mode=="decision-release")frame->exitLayoutObserver=[decisionWaiting](const char* point){if(std::string_view(point)=="waiting-decision")*decisionWaiting=true;};
   if(mode=="destroy-pending"){frame->modelMaintenance.stop();frame->presentationAcks.stop();frame->authenticationTask->finish();}
 #endif
   const auto window=frame->GetSafeHwnd();ExitWriter writer(manager);const auto begin=clockMs();frame->SendMessage(WM_COMMAND,CMD_EXIT);const auto returned=clockMs();
@@ -34,6 +36,7 @@ public:
   check(writer.held&&!writer.expired&&IsWindow(window),"Actual CMD_EXIT returns while its layout writer still owns Manager");
 #ifdef UDM_MAIN_EXIT_LAYOUT_AVAILABLE
   check(frame->exitLayoutTask.valid()&&!frame->IsWindowEnabled()&&*stops==0,"One owned layout stage disables new input before stopping integration");
+  if(mode=="decision-release")manager.fileInfoDecisionPending=true;
   frame->SendMessage(WM_COMMAND,CMD_EXIT);frame->SendMessage(WM_CLOSE);frame->SendMessage(SHOW_APP);frame->SendMessage(WM_NULL);frame->SendMessage(WM_TIMER,1,0);frame->Invalidate();frame->UpdateWindow();
   check(writer.held&&!writer.expired&&frame->exitLayoutTask.valid()&&!frame->IsWindowEnabled()&&*stops==0,"Duplicate Exit Close Show timer and paint preserve the pending owner without waiting");
   check(readText(manager.root/L"state.json")==disk,"Exit preparation does not add an early catalog save");
@@ -42,7 +45,13 @@ public:
    check(destroyed&&writer.held&&!writer.expired&&manager.pendingModelWork()==1,"Direct destruction returns while Manager retains the cancelled acquisition");writer.open();
    check(manager.state["Settings"].value("ListLayout",Json())==oldLayout&&*stops==0,"A cancelled unaccepted layout stage neither merges nor runs shutdown integration");return;
   }
-  writer.open();const auto deadline=GetTickCount64()+6000;
+  writer.open();
+  if(mode=="decision-release"){
+   const auto until=GetTickCount64()+3000;while(!decisionWaiting->load()&&GetTickCount64()<until)Sleep(1);
+   check(decisionWaiting->load()&&frame->exitLayoutTask.valid()&&*stops==0,"An intervening decision defers accepted layout preparation without starting shutdown");
+   manager.fileInfoDecisionPending=false;
+  }
+  const auto deadline=GetTickCount64()+6000;
   while(GetTickCount64()<deadline&&IsWindow(window)){pumpExit();if(!IsWindow(window)){frame=nullptr;AfxGetApp()->m_pMainWnd=nullptr;break;}if(mode=="failure-retry"&&!frame->exitLayoutTask.valid())break;Sleep(1);}
   if(mode=="failure-retry"){
    check(IsWindow(window)&&frame->IsWindowEnabled()&&!frame->quitting&&*stops==0,"A layout failure restores usable input before any shutdown work");
@@ -64,7 +73,7 @@ public:
 class MainExitLayoutApplication:public CWinApp {
  int result=1;public:BOOL InitInstance()override{CWinApp::InitInstance();INITCOMMONCONTROLSEX controls{sizeof(controls),ICC_WIN95_CLASSES|ICC_DATE_CLASSES|ICC_PROGRESS_CLASS};InitCommonControlsEx(&controls);AfxOleInit();int argc=0;auto args=CommandLineToArgvW(GetCommandLineW(),&argc);
  try{if(!args||argc!=2)throw std::runtime_error("Fresh output required");output=args[1];if(fs::exists(output)){output.clear();throw std::runtime_error("Fresh output required");}fs::create_directories(output);
-  for(const std::string mode:{"busy-exit","failure-retry","destroy-pending"}){Manager manager(output/wide(mode));auto settings=manager.state["Settings"];settings["CloseToTray"]=false;settings["ClipboardMonitor"]=false;settings["Sound"]=false;settings["ShowTipsOnStartup"]=false;settings["CategoryFolders"]=false;settings["DownloadFolder"]=utf8((output/wide(mode)/L"files").wstring());manager.setSettings(settings);MainWindow* frame=new MainWindow(manager);m_pMainWnd=frame;
+  for(const std::string mode:{"busy-exit","failure-retry","destroy-pending","decision-release"}){Manager manager(output/wide(mode));auto settings=manager.state["Settings"];settings["CloseToTray"]=false;settings["ClipboardMonitor"]=false;settings["Sound"]=false;settings["ShowTipsOnStartup"]=false;settings["CategoryFolders"]=false;settings["DownloadFolder"]=utf8((output/wide(mode)/L"files").wstring());manager.setSettings(settings);MainWindow* frame=new MainWindow(manager);m_pMainWnd=frame;
    try{ToolbarComponentTest::run(frame,manager,mode);}catch(...){m_pMainWnd=nullptr;ToolbarComponentTest::cleanup(frame);throw;}m_pMainWnd=nullptr;ToolbarComponentTest::cleanup(frame);manager.stop();}
   result=0;
  }catch(const std::exception& error){failure=error.what();}if(args)LocalFree(args);if(!output.empty())atomicText(output/L"results.json",Json{{"passed",result==0},{"checks",checks},{"error",failure},{"diagnostics",exitDiagnostics}}.dump(2),false);return FALSE;}

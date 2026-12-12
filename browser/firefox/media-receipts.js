@@ -18,7 +18,7 @@
   let queue=Promise.resolve();const active=new Set();
   function serial(fn){const result=queue.catch(()=>{}).then(fn);queue=result;return result;}
   async function read(){const stored=(await api.storage.local.get(KEY))[KEY],rows=stored===undefined?[]:stored;
-   if(!Array.isArray(rows)||rows.length>LIMIT||rows.some(r=>!r||!tokenPattern.test(r.token)||!bindingPattern.test(r.binding)||r.legacyBinding!==undefined&&!bindingPattern.test(r.legacyBinding)||r.retryBinding!==undefined&&!bindingPattern.test(r.retryBinding)||typeof r.label!=='string'||r.label.length>160||!Number.isFinite(r.created)||!Number.isFinite(r.updated)||r.status==='accepted'&&(typeof r.nativeId!=='string'||!r.nativeId||typeof r.present!=='boolean')||!['pending','accepted','released','uncertain'].includes(r.status))||new Set(rows.map(r=>r.token)).size!==rows.length)throw Error('The saved media recovery list needs repair. No new video was sent.');
+   if(!Array.isArray(rows)||rows.length>LIMIT||rows.some(r=>!r||!tokenPattern.test(r.token)||!bindingPattern.test(r.binding)||r.legacyBinding!==undefined&&!bindingPattern.test(r.legacyBinding)||r.retryBinding!==undefined&&!bindingPattern.test(r.retryBinding)||typeof r.label!=='string'||r.label.length>160||!Number.isFinite(r.created)||!Number.isFinite(r.updated)||r.status==='accepted'&&(typeof r.nativeId!=='string'||!r.nativeId||typeof r.present!=='boolean')||!['pending','accepted','released','uncertain','review'].includes(r.status))||new Set(rows.map(r=>r.token)).size!==rows.length)throw Error('The saved media recovery list needs repair. No new video was sent.');
    return rows;
   }
   const write=rows=>api.storage.local.set({[KEY]:rows});
@@ -34,7 +34,7 @@
    const preferences=await send({action:'preferences-if-running'});
    if(!preferences?.ok||preferences.mediaReceipts!==1)throw Error('Open the UDM version that accepted this video, then check again.');
    const reply=await send({action:'media-status',mediaToken:token});
-   if(!reply?.ok||!['accepted','released','uncertain'].includes(reply.status)||reply.status==='accepted'&&(typeof reply.id!=='string'||!reply.id||typeof reply.present!=='boolean'))throw Error(reply?.error||'UDM did not confirm this media receipt.');
+   if(!reply?.ok||!['accepted','released','uncertain','review'].includes(reply.status)||reply.status==='accepted'&&(typeof reply.id!=='string'||!reply.id||typeof reply.present!=='boolean'))throw Error(reply?.error||'UDM did not confirm this media receipt.');
    // Historical acceptance cannot be undone by a different profile or expired receipt.
    if(row.status==='accepted'&&(reply.status!=='accepted'||reply.id!==row.nativeId))throw Error('This UDM session could not verify the previously accepted download. The saved receipt was kept; review the original UDM profile before clearing it.');
    const value=await update(token,{status:reply.status,...(reply.status==='accepted'?{nativeId:reply.id,present:reply.present}:{} )});
@@ -42,6 +42,7 @@
    return {ok:true,...value};
   }
   function recovered(row){
+   if(row.status==='review')throw Error('The original download changed. UDM retained the captured session for review; open UDM to choose its destination.');
    if(row.status!=='accepted')throw Error('This video still needs review. Open Recover interrupted downloads in the UDM extension.');
    if(row.present===false)throw Error('UDM accepted this video earlier, but its history record was removed. Review its media recovery notice before downloading again.');
    return {ok:true,id:row.nativeId,mediaReceipt:row.token,recoveredMedia:true};

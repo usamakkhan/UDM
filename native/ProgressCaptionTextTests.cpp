@@ -1,0 +1,13 @@
+#include "ProgressCaptionText.hpp"
+#include <iostream>
+using namespace udm;
+int wmain(int argc,wchar_t** argv){if(argc!=2)return 2;auto root=fs::absolute(argv[1]);if(fs::exists(root))return 2;fs::create_directories(root);Json checks=Json::array();std::string error;auto check=[&](bool ok,const char* name){checks.push_back({{"name",name},{"passed",ok}});if(!ok)throw std::runtime_error(name);};
+ try{const std::pair<const char*,const char*> actions[]={{"Start","Iniciar"},{"Open","Abrir"},{"Stop wait","Dejar de esperar"},{"Pause","Pausar"},{"Saving...","Guardando..."},{"Recording...","Grabando..."},{"Stop and save","Parar y guardar"},{"Save recording","Guardar captura"},{"Refresh...","Actualizar..."},{"Retry save","Reintentar"},{"Resume","Reanudar"},{"Restart","Reiniciar"},{"Retry","Reintentar"},{"Pausing...","Pausando..."},{"Cancel","Cancelar"},{"Close","Cerrar"}};
+  for(const auto& action:actions){check(progressPrimaryCaption(action.first,UiLocale::English)==action.first,"English action captions retain their exact existing values");check(progressPrimaryCaption(action.first,UiLocale::Spanish)==action.second,"Each recognized progress action selects its explicit Spanish caption");}
+  for(const std::string text:{"Unknown Ω","Server says: Pause","Open {path}"})check(progressPrimaryCaption(text,UiLocale::Spanish)==text,"Unknown action-like text is not passed through a global translation rule");
+  const char* commands[]={"Shut down","Restart","Sleep","Hibernate"};const char* spanish[]={"Apagar","Reiniciar","Suspender","Hibernar"};
+  for(int i=0;i<4;++i){check(std::string(progressPowerCommand(i))==commands[i]&&progressPowerCaption(i,UiLocale::English)==commands[i],"Power choice index retains its canonical persisted English command");check(progressPowerCaption(i,UiLocale::Spanish)==spanish[i],"Power choice display language is separate from command identity");}
+  for(const int invalid:{-1,4,1000}){bool rejected=false;try{progressPowerCommand(invalid);}catch(const std::invalid_argument&){rejected=true;}check(rejected,"An invalid power selection cannot become a completion command");}
+  setActiveUiLocale(UiLocale::Spanish);check(progressPrimaryCaption("Resume")=="Reanudar"&&progressPowerCaption(2)=="Suspender"&&std::string(progressPowerCommand(2))=="Sleep","Active display language never changes the saved power action");setActiveUiLocale(UiLocale::English);
+ }catch(const std::exception& e){error=e.what();}setActiveUiLocale(UiLocale::English);atomicText(root/L"results.json",Json{{"passed",error.empty()},{"checks",checks},{"error",error}}.dump(2),false);std::cout<<checks.size()<<" checks; "<<(error.empty()?"passed":error)<<"\n";return error.empty()?0:1;
+}

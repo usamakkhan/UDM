@@ -1,0 +1,135 @@
+[
+  {
+    "case": "transient",
+    "request": 1,
+    "status": 200,
+    "conditional": null,
+    "responseMs": 0.1733999997668434
+  },
+  {
+    "case": "transient",
+    "request": 2,
+    "status": 200,
+    "conditional": "\"1\"",
+    "responseMs": 0.2119999999194988
+  },
+  {
+    "case": "transient",
+    "request": 3,
+    "status": 200,
+    "conditional": "\"2\"",
+    "responseMs": 0.1619000004211557
+  },
+  {
+    "case": "always",
+    "request": 1,
+    "status": 200,
+    "conditional": null,
+    "responseMs": 0.17250000018975697
+  },
+  {
+    "case": "always",
+    "request": 2,
+    "status": 200,
+    "conditional": "\"1\"",
+    "responseMs": 0.16959999993559904
+  },
+  {
+    "case": "always",
+    "request": 3,
+    "status": 200,
+    "conditional": "\"2\"",
+    "responseMs": 0.41280000004917383
+  },
+  {
+    "case": "always",
+    "request": 4,
+    "status": 200,
+    "conditional": "\"3\"",
+    "responseMs": 0.16379999988203053
+  },
+  {
+    "case": "identity",
+    "request": 1,
+    "status": 200,
+    "conditional": null,
+    "responseMs": 0.16920000007303315
+  },
+  {
+    "case": "identity",
+    "request": 2,
+    "status": 200,
+    "conditional": "\"1\"",
+    "responseMs": 0.14310000005934853
+  },
+  {
+    "case": "identity",
+    "request": 3,
+    "status": 200,
+    "conditional": "\"2\"",
+    "responseMs": 0.14109999983702437
+  },
+  {
+    "case": "http503",
+    "request": 1,
+    "status": 200,
+    "conditional": null,
+    "responseMs": 0.3054999997402774
+  },
+  {
+    "case": "http503",
+    "request": 2,
+    "status": 200,
+    "conditional": "\"1\"",
+    "responseMs": 0.1467000001866836
+  },
+  {
+    "case": "http503",
+    "request": 3,
+    "status": 503,
+    "conditional": "\"2\"",
+    "responseMs": 0.10939999992842786
+  },
+  {
+    "case": "cached304",
+    "request": 1,
+    "status": 200,
+    "conditional": null,
+    "responseMs": 0.21960000003673485
+  },
+  {
+    "case": "cached304",
+    "request": 2,
+    "status": 304,
+    "conditional": "\"cached\"",
+    "responseMs": 350.3067999999985
+  },
+  {
+    "case": "cached304",
+    "request": 3,
+    "status": 304,
+    "conditional": "\"cached\"",
+    "responseMs": 0.08579999985158793
+  },
+  {
+    "case": "cancel",
+    "request": 1,
+    "status": 200,
+    "conditional": null,
+    "responseMs": 0.1457999997001025
+  },
+  {
+    "case": "cancel",
+    "request": 2,
+    "status": 200,
+    "conditional": "\"1\"",
+    "responseMs": 0.13770000032309326
+  },
+  {
+    "case": "cancel",
+    "request": 3,
+    "status": 200,
+    "conditional": "\"2\"",
+    "responseMs": 0.14419999979509157
+  }
+]

@@ -1,0 +1,231 @@
+{
+  "method": "conservative quoted project-header closure plus version consumers",
+  "compilerDependencyScan": false,
+  "records": [
+    {
+      "object": "Core",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "PacProxy",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "Queue",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "FileWorkflows",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "Duplicates",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "Transfer",
+      "changedHeaders": [
+        "CurlHttp.hpp",
+        "CurlRequestReuse.hpp"
+      ],
+      "rebuild": true
+    },
+    {
+      "object": "Grabber",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "GrabberLinks",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "Streaming",
+      "changedHeaders": [
+        "CurlHttp.hpp",
+        "CurlRequestReuse.hpp"
+      ],
+      "rebuild": true
+    },
+    {
+      "object": "Adaptive",
+      "changedHeaders": [
+        "CurlHttp.hpp",
+        "CurlRequestReuse.hpp"
+      ],
+      "rebuild": true
+    },
+    {
+      "object": "DashManifest",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "YouTubePlayer",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "Bridge",
+      "changedHeaders": [],
+      "rebuild": true
+    },
+    {
+      "object": "Network",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "SocksProxy",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "OfflineSite",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "DialUp",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "Ftp",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "DownloadPreview",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "ZipPreview",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "QueueWake",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "Scanner",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "CaptureExclusions",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "CaptureAdmission",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "zlib-adler32",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "zlib-crc32",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "zlib-inffast",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "zlib-inflate",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "zlib-inftrees",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "zlib-zutil",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "brotli-common-constants",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "brotli-common-context",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "brotli-common-dictionary",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "brotli-common-platform",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "brotli-common-shared_dictionary",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "brotli-common-transform",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "brotli-dec-bit_reader",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "brotli-dec-decode",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "brotli-dec-huffman",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "brotli-dec-prefix",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "brotli-dec-state",
+      "changedHeaders": [],
+      "rebuild": false
+    },
+    {
+      "object": "brotli-dec-static_init",
+      "changedHeaders": [],
+      "rebuild": false
+    }
+  ],
+  "rebuildCoreNames": [
+    "Adaptive",
+    "Bridge",
+    "Streaming",
+    "Transfer"
+  ]
+}

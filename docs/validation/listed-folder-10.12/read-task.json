@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "name": "A fresh folder read has no worker",
+      "passed": true
+    },
+    {
+      "name": "Admission returns while the catalog is held",
+      "passed": true
+    },
+    {
+      "name": "A pending folder read rejects replacement",
+      "passed": true
+    },
+    {
+      "name": "Release makes the path read ready",
+      "passed": true
+    },
+    {
+      "name": "A live Unicode destination is detached under the model lock",
+      "passed": true
+    },
+    {
+      "name": "The completed read joins its notifier once",
+      "passed": true
+    },
+    {
+      "name": "Cancellation joins a blocked read without waiting for catalog ownership",
+      "passed": true
+    },
+    {
+      "name": "Removed downloads cannot produce a stale shell target",
+      "passed": true
+    },
+    {
+      "name": "Invalid selection still returns an error despite notifier failure",
+      "passed": true
+    },
+    {
+      "name": "A retired result cannot be read twice",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true
+}

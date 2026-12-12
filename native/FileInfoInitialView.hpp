@@ -38,23 +38,28 @@ struct FileInfoInitialView {
  const std::string jobId;
  const Json data,preferences,addressInputs;
  const fs::path target;
- const i64 savedSize;
+ const i64 savedSize,assembledSize;
+ const bool prefetchActive;
  const bool media,directResponse,formRequest,trimResponse;
  const std::vector<std::string> categories;
  // Private receipt ownership, not a control value or serialized UI payload.
  const std::string admissionFingerprint;
+ const int admissionProtocol;
  const Json selection;
  const std::vector<std::string> queues;
  const QueueLabels queueLabels;
  FileInfoInitialView(std::string id,Json record,Json prefs,Json address,fs::path path,i64 saved,
-                     bool isMedia,bool direct,bool form,bool trim,std::vector<std::string> keys,std::string fingerprint={},Json requestSelection=Json::object(),std::vector<std::string> queueKeys={},QueueLabels labels={}):
+                     bool isMedia,bool direct,bool form,bool trim,std::vector<std::string> keys,std::string fingerprint={},Json requestSelection=Json::object(),std::vector<std::string> queueKeys={},QueueLabels labels={},int protocol=3,i64 assembled=-1,bool prefetch=false):
   jobId(std::move(id)),data(std::move(record)),preferences(std::move(prefs)),addressInputs(std::move(address)),target(std::move(path)),
-  savedSize(saved),media(isMedia),directResponse(direct),formRequest(form),trimResponse(trim),categories(std::move(keys)),admissionFingerprint(std::move(fingerprint)),selection(std::move(requestSelection)),queues(std::move(queueKeys)),queueLabels(std::move(labels)){}
+  savedSize(saved),assembledSize(assembled),prefetchActive(prefetch),media(isMedia),directResponse(direct),formRequest(form),trimResponse(trim),categories(std::move(keys)),admissionFingerprint(std::move(fingerprint)),admissionProtocol(protocol),selection(std::move(requestSelection)),queues(std::move(queueKeys)),queueLabels(std::move(labels)){}
 };
-inline std::shared_ptr<const FileInfoInitialView> captureFileInfoInitialView(Manager& manager,const Job& job,std::string fingerprint={}){
+// Forms require a validated two-phase producer and its private receipt identity.
+// This permits local draft editing without making preview/prefetch replay a POST.
+inline bool canPresentPendingFileInfo(const FileInfoInitialView& view)noexcept{return view.formRequest?view.admissionProtocol==2&&!view.admissionFingerprint.empty()&&view.directResponse:(view.media||view.directResponse);}
+inline std::shared_ptr<const FileInfoInitialView> captureFileInfoInitialView(Manager& manager,const Job& job,std::string fingerprint={},int protocol=3){
  Lock lock(manager.mutex);const auto& source=job.data;Json data=Json::object(),prefs=Json::object();
  for(const auto* key:{"Url","SourceUrl","FileName","Category","Size","HttpContentEncoding","HttpDecodedSize","HttpDecodedReceived",
-     "Status","LastHttpStatus","RefreshPendingValidation","BrowserReportedDirectSize","EstimatedMediaSize","ReportedMediaSize","ContentType","ResponseFileNameUrl",
+     "Status","MediaPhase","PrefetchedFinalSize","LastHttpStatus","RefreshPendingValidation","BrowserReportedDirectSize","EstimatedMediaSize","ReportedMediaSize","ContentType","ResponseFileNameUrl",
      "Description","DownloadPage","Queue","ProtectedHeaders","FormatDescription","BrowserVerificationRequired","SabrSessionRefreshRequired","SabrRetainedBytes","StreamCompletedMs",
      "ConfirmationPending","ReplacementOf","ResponseFileName","BrowserReportedFileName"})
   if(auto found=source.find(key);found!=source.end())data[key]=*found;
@@ -66,12 +71,14 @@ inline std::shared_ptr<const FileInfoInitialView> captureFileInfoInitialView(Man
  if(!media)if(auto found=settings.find("SiteLogins");found!=settings.end())prefs["SiteLogins"]=*found;
  const bool direct=!media&&!source.contains("OfflineProject");
  std::vector<std::string> queues;for(const auto& queue:manager.state["Queues"])queues.push_back(str(queue,"Name"));
+ const auto member=std::find_if(manager.jobs.begin(),manager.jobs.end(),[&](const JobPtr& value){return value.get()==&job;});
+ const bool prefetchActive=yes(source,"ConfirmationPending")&&member!=manager.jobs.end()&&manager.isActive(*member);
  return std::make_shared<const FileInfoInitialView>(job.id(),std::move(data),std::move(prefs),downloadAddressInputs(job),job.target(),savedMediaOutputSize(source),
-  media,direct,hasNonemptyString(source,"ProtectedRequest"),direct&&mayStripResponsePrefix(source),manager.categories(),std::move(fingerprint),fileInfoSelection(job),std::move(queues),queueDisplayLabels(manager.state["Queues"]));
+  media,direct,hasNonemptyString(source,"ProtectedRequest"),direct&&mayStripResponsePrefix(source),manager.categories(),std::move(fingerprint),fileInfoSelection(job),std::move(queues),queueDisplayLabels(manager.state["Queues"]),protocol,job.assembledPrefetchSize,prefetchActive);
 }
 // Rendering-cache equality only. Receipt ownership is checked by the session.
 inline bool sameFileInfoInitialView(const FileInfoInitialView& a,const FileInfoInitialView& b){
  return a.jobId==b.jobId&&a.data==b.data&&a.preferences==b.preferences&&a.addressInputs==b.addressInputs&&a.target==b.target&&
-  a.savedSize==b.savedSize&&a.media==b.media&&a.directResponse==b.directResponse&&a.formRequest==b.formRequest&&a.trimResponse==b.trimResponse&&a.categories==b.categories&&a.queues==b.queues&&a.queueLabels==b.queueLabels;
+  a.savedSize==b.savedSize&&a.assembledSize==b.assembledSize&&a.prefetchActive==b.prefetchActive&&a.media==b.media&&a.directResponse==b.directResponse&&a.formRequest==b.formRequest&&a.trimResponse==b.trimResponse&&a.categories==b.categories&&a.queues==b.queues&&a.queueLabels==b.queueLabels;
 }
 }

@@ -1,0 +1,88 @@
+{
+  "records": [
+    {
+      "path": "actor-build.json",
+      "sha256": "6C51355A042B505676ECF27054FD19E54A2CB10E549349B55461F6DBC1E31BE1",
+      "bytes": 432
+    },
+    {
+      "path": "initial-compile-failure.log",
+      "sha256": "1613C7FAE56AF5CFB6DE25EA933331FB5679084DF4238F036B91BA69B56C8BAD",
+      "bytes": 335
+    },
+    {
+      "path": "native-results.json",
+      "sha256": "A2AF0FB2E4612597BF83FE93EA6CD0E03E42B950CB0F59A1712FEDE7C7529E1B",
+      "bytes": 92436
+    },
+    {
+      "path": "pilot/qualification.json",
+      "sha256": "B63592D814AB63A81F908F4601EB5D91BEC6BFCA3CBB3D1F070C2F5FD6B9A013",
+      "bytes": 4943
+    },
+    {
+      "path": "pilot/requests.json",
+      "sha256": "5C8D832909AE5FAACC4043565DE584EB83A81CBD07CF319472BF6088220040FE",
+      "bytes": 7975
+    },
+    {
+      "path": "qualification.json",
+      "sha256": "2E374EEE0F9CD5907F2D62DAF57B6917FC52C7F205658B17E923CFD6996C1419",
+      "bytes": 5576
+    },
+    {
+      "path": "requests.json",
+      "sha256": "DEF361166B354D46588E924E2A0A42B4441A5FFA723E1A65446214EBD0E5BC51",
+      "bytes": 8911
+    },
+    {
+      "path": "source-provenance.json",
+      "sha256": "C9FF2ED9A8CA8D1F69B100ADEB21C2E8732579E9FC367B9A3C3FB0C196C64073",
+      "bytes": 1504
+    },
+    {
+      "path": "source-snapshot/benchmarks__speed__curl_proxy_interruption_workflow.cpp.txt",
+      "sha256": "839A6C13EC56E03245532EBE96FE6783BB5399121CDF10D05725B94269029950",
+      "bytes": 2474
+    },
+    {
+      "path": "source-snapshot/build.py.txt",
+      "sha256": "30B287534A23B6D6AE3FAEAA1A0277D36A8D86A376DD4209F74C3A9BB15BF392",
+      "bytes": 1577
+    },
+    {
+      "path": "source-snapshot/native__CurlHttp.hpp.txt",
+      "sha256": "33FD857F7CC5A071B64E5CF1CFA805E91A2A6040B19BDDF789E55C8FD0BA6DF7",
+      "bytes": 23667
+    },
+    {
+      "path": "source-snapshot/native__CurlRequestReuse.hpp.txt",
+      "sha256": "93EE9C6F77761CE0ED906FEDBF093CD006AB370CB7E159FAC247CBAFD91A08F3",
+      "bytes": 1327
+    },
+    {
+      "path": "source-snapshot/tests__curl-proxy-interruption.native-live.py.txt",
+      "sha256": "D225EB88302407608ECE9997B178F2EABAFFC52325BD65369449A0112CB42DBA",
+      "bytes": 7572
+    },
+    {
+      "path": "source-snapshot/verify-export.py.txt",
+      "sha256": "89985FC44685DFAA28EFCEC9AEA126300D5BB70E56B44EA30F3E16B12CB0080B",
+      "bytes": 4664
+    },
+    {
+      "path": "Udm.CurlProxyInterruptionWorkflow.log",
+      "sha256": "FCE4606C3F324F12E29F70E58F9AD0E74B761D117F9866D40B0A6E08A450FEFD",
+      "bytes": 220
+    },
+    {
+      "path": "verification.json",
+      "sha256": "0F1CC5A6E716332F8EF12D24510DDFB486F38B14A4EEB8E31D521E01352A9A02",
+      "bytes": 704
+    }
+  ],
+  "technicalChecksPassed": true,
+  "releaseQualified": false,
+  "binariesIncluded": false,
+  "mediaIncluded": false
+}

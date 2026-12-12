@@ -1,0 +1,189 @@
+{
+  "records": [
+    {
+      "case": "once",
+      "counts": {
+        "manifest": 3,
+        "clock": 2
+      },
+      "exitCode": 0,
+      "result": {
+        "cancelled": false,
+        "completed": true,
+        "elapsedMs": 380.1605,
+        "error": "",
+        "events": [
+          {
+            "bytes": 655,
+            "callback": 1,
+            "endMs": 18.2118,
+            "requestedHoldMs": 0,
+            "startMs": 18.2099
+          },
+          {
+            "bytes": 24,
+            "callback": 2,
+            "endMs": 372.4645,
+            "requestedHoldMs": 0,
+            "startMs": 372.4624
+          },
+          {
+            "bytes": 655,
+            "callback": 3,
+            "endMs": 375.7229,
+            "requestedHoldMs": 0,
+            "startMs": 375.7212
+          },
+          {
+            "bytes": 24,
+            "callback": 4,
+            "endMs": 379.4029,
+            "requestedHoldMs": 0,
+            "startMs": 379.4008
+          }
+        ],
+        "freshAtReturn": true,
+        "initialFetchAndParseMs": 15.0755,
+        "inputSnapshotUnchanged": true,
+        "metadataCallbacks": 4,
+        "originalBodyAnchorPreserved": false,
+        "segments": 2,
+        "transition": false
+      }
+    },
+    {
+      "case": "always",
+      "counts": {
+        "manifest": 4,
+        "clock": 3
+      },
+      "exitCode": 1,
+      "result": {
+        "cancelled": false,
+        "elapsedMs": 1091.0804,
+        "error": "DASH manifest expired during all three bounded freshness attempts.",
+        "events": [
+          {
+            "bytes": 659,
+            "callback": 1,
+            "endMs": 17.6591,
+            "requestedHoldMs": 0,
+            "startMs": 17.6569
+          },
+          {
+            "bytes": 24,
+            "callback": 2,
+            "endMs": 371.9858,
+            "requestedHoldMs": 0,
+            "startMs": 371.9835
+          },
+          {
+            "bytes": 659,
+            "callback": 3,
+            "endMs": 378.069,
+            "requestedHoldMs": 0,
+            "startMs": 378.0666
+          },
+          {
+            "bytes": 24,
+            "callback": 4,
+            "endMs": 733.3975,
+            "requestedHoldMs": 0,
+            "startMs": 733.3947
+          },
+          {
+            "bytes": 659,
+            "callback": 5,
+            "endMs": 736.785,
+            "requestedHoldMs": 0,
+            "startMs": 736.7832
+          },
+          {
+            "bytes": 24,
+            "callback": 6,
+            "endMs": 1090.8348,
+            "requestedHoldMs": 0,
+            "startMs": 1090.8323
+          }
+        ],
+        "initialFetchAndParseMs": 14.6893,
+        "inputSnapshotUnchanged": true,
+        "metadataCallbacks": 6
+      }
+    }
+  ],
+  "requests": [
+    {
+      "case": "once",
+      "kind": "manifest",
+      "request": 1,
+      "responseMs": 0.23409999994328246
+    },
+    {
+      "case": "once",
+      "kind": "manifest",
+      "request": 2,
+      "responseMs": 0.18809999983204762
+    },
+    {
+      "case": "once",
+      "kind": "clock",
+      "request": 1,
+      "responseMs": 350.7486999997127
+    },
+    {
+      "case": "once",
+      "kind": "manifest",
+      "request": 3,
+      "responseMs": 0.16700000014679972
+    },
+    {
+      "case": "once",
+      "kind": "clock",
+      "request": 2,
+      "responseMs": 0.16709999999875436
+    },
+    {
+      "case": "always",
+      "kind": "manifest",
+      "request": 1,
+      "responseMs": 0.1415999995515449
+    },
+    {
+      "case": "always",
+      "kind": "manifest",
+      "request": 2,
+      "responseMs": 0.16589999995630933
+    },
+    {
+      "case": "always",
+      "kind": "clock",
+      "request": 1,
+      "responseMs": 351.07349999998405
+    },
+    {
+      "case": "always",
+      "kind": "manifest",
+      "request": 3,
+      "responseMs": 0.17589999970368808
+    },
+    {
+      "case": "always",
+      "kind": "clock",
+      "request": 2,
+      "responseMs": 350.8248999996795
+    },
+    {
+      "case": "always",
+      "kind": "manifest",
+      "request": 4,
+      "responseMs": 0.19220000012865057
+    },
+    {
+      "case": "always",
+      "kind": "clock",
+      "request": 3,
+      "responseMs": 350.46110000075714
+    }
+  ]
+}

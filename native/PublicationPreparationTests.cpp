@@ -32,7 +32,7 @@ int wmain(int argc,wchar_t** argv){
    auto publish=[&]{manager.publishFile(job,staging,mode=="unknown-hash"?"":hash,cancel.get());};
    if(hold){
     work=std::async(std::launch::async,publish);check(gate->ready.wait_for(std::chrono::seconds(10))==std::future_status::ready,"Actual publication reaches the owned preparation boundary off the caller thread");
-    std::unique_lock<std::recursive_mutex> lease(manager.mutex,std::try_to_lock);check(lease.owns_lock(),"Publication path checks and measured-file preparation do not retain the catalog mutex");manager.state["Settings"]["PublicationPreparationMarker"]="independent owner";manager.save();
+    std::unique_lock<ModelMutex> lease(manager.mutex,std::try_to_lock);check(lease.owns_lock(),"Publication path checks and measured-file preparation do not retain the catalog mutex");manager.state["Settings"]["PublicationPreparationMarker"]="independent owner";manager.save();
     check(job->data==before&&!fs::exists(journal)&&!fs::exists(job->target()),"Held preparation publishes neither a journal nor tentative completion metadata");
     if(mode=="ready"||mode=="project"){Handle contender(CreateFileW(staging.c_str(),GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_EXISTING,0,nullptr));check(!contender,"A measured staging file rejects writers while prepared input is held");}
     if(mode=="project"){auto moved=folder/L"moved";check(!MoveFileExW(files.c_str(),moved.c_str(),0)&&fs::exists(files),"Protected website subfolders cannot be renamed while their validated directory handles are held");}

@@ -1,0 +1,3039 @@
+{
+  "version": "10.88",
+  "extensionSourceVersion": "0.74.52",
+  "passed": true,
+  "totalAssertions": 702,
+  "assertionCounts": {
+    "proposalUnit": 43,
+    "refreshAdmission": 130,
+    "existingReuse": 62,
+    "reservation": 92,
+    "registry": 55,
+    "refreshTask": 118,
+    "routeTask": 40,
+    "preparedPost": 42,
+    "cleanup": 24,
+    "preparedGetUi": 96
+  },
+  "reports": {
+    "proposalUnit": {
+      "checks": [
+        {
+          "name": "A refresh proposal owns no appended job or exclusive output destination",
+          "passed": true
+        },
+        {
+          "name": "An exact refresh overlays only its proposal and accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "A proved proposal is idempotent in later snapshots",
+          "passed": true
+        },
+        {
+          "name": "Unrelated live progress survives proposal overlay",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "Retired accepted tokens cannot reapply their proposal",
+          "passed": true
+        },
+        {
+          "name": "A changed protected preparation cannot claim this reservation",
+          "passed": true
+        },
+        {
+          "name": "Receipt conflict validation changes no snapshot fields",
+          "passed": true
+        },
+        {
+          "name": "Duplicate target identities are rejected before proposal mutation",
+          "passed": true
+        },
+        {
+          "name": "Duplicate identity rejection preserves all snapshot bytes",
+          "passed": true
+        },
+        {
+          "name": "A full receipt store cannot mutate the target before capacity validation",
+          "passed": true
+        },
+        {
+          "name": "Capacity failure preserves both target and receipt store",
+          "passed": true
+        },
+        {
+          "name": "Generic receipt installation cannot omit refresh target validation",
+          "passed": true
+        },
+        {
+          "name": "Publishing a newer proposal retires only the exact older presentation and preserves its acceptance history",
+          "passed": true
+        },
+        {
+          "name": "Supersession cannot acknowledge a changed or unseen older token value",
+          "passed": true
+        },
+        {
+          "name": "A conflicted proposal never retires a previous dialog it did not supersede",
+          "passed": true
+        },
+        {
+          "name": "A supersession plan cannot retire a different job's acceptance",
+          "passed": true
+        },
+        {
+          "name": "An unbound refresh destination is rejected",
+          "passed": true
+        },
+        {
+          "name": "A refresh proposal cannot masquerade as an appended job",
+          "passed": true
+        },
+        {
+          "name": "An exact absent previous proposal may receive its first capture",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "refreshAdmission": {
+      "checks": [
+        {
+          "name": "A held refresh write exposes neither its proposal nor accepted UI and leaves the model responsive",
+          "passed": true
+        },
+        {
+          "name": "Refresh has a containing-write proof and never uses the new-File-Info admission channel",
+          "passed": true
+        },
+        {
+          "name": "A durable refresh either accepts the original identity or retains a superseded capture for review",
+          "passed": true
+        },
+        {
+          "name": "Acceptance installs only the captured proposal and preserves current request/progress fields",
+          "passed": true
+        },
+        {
+          "name": "The exact accepted refresh routes to the original job",
+          "passed": true
+        },
+        {
+          "name": "No refresh proposal replaces or rewrites the original partial file",
+          "passed": true
+        },
+        {
+          "name": "Containing publication and live installation agree on ownership and job existence",
+          "passed": true
+        },
+        {
+          "name": "The proposal and its accepted receipt are paired in the published bytes before shutdown",
+          "passed": true
+        },
+        {
+          "name": "A replay returns its durable accepted/review state without repeating the refresh",
+          "passed": true
+        },
+        {
+          "name": "A held refresh write exposes neither its proposal nor accepted UI and leaves the model responsive",
+          "passed": true
+        },
+        {
+          "name": "Refresh has a containing-write proof and never uses the new-File-Info admission channel",
+          "passed": true
+        },
+        {
+          "name": "A durable refresh either accepts the original identity or retains a superseded capture for review",
+          "passed": true
+        },
+        {
+          "name": "Acceptance installs only the captured proposal and preserves current request/progress fields",
+          "passed": true
+        },
+        {
+          "name": "The exact accepted refresh routes to the original job",
+          "passed": true
+        },
+        {
+          "name": "No refresh proposal replaces or rewrites the original partial file",
+          "passed": true
+        },
+        {
+          "name": "Containing publication and live installation agree on ownership and job existence",
+          "passed": true
+        },
+        {
+          "name": "The proposal and its accepted receipt are paired in the published bytes before shutdown",
+          "passed": true
+        },
+        {
+          "name": "A replay returns its durable accepted/review state without repeating the refresh",
+          "passed": true
+        },
+        {
+          "name": "A held refresh write exposes neither its proposal nor accepted UI and leaves the model responsive",
+          "passed": true
+        },
+        {
+          "name": "Refresh has a containing-write proof and never uses the new-File-Info admission channel",
+          "passed": true
+        },
+        {
+          "name": "A durable refresh either accepts the original identity or retains a superseded capture for review",
+          "passed": true
+        },
+        {
+          "name": "Acceptance installs only the captured proposal and preserves current request/progress fields",
+          "passed": true
+        },
+        {
+          "name": "The exact accepted refresh routes to the original job",
+          "passed": true
+        },
+        {
+          "name": "No refresh proposal replaces or rewrites the original partial file",
+          "passed": true
+        },
+        {
+          "name": "Containing publication and live installation agree on ownership and job existence",
+          "passed": true
+        },
+        {
+          "name": "The proposal and its accepted receipt are paired in the published bytes before shutdown",
+          "passed": true
+        },
+        {
+          "name": "A replay returns its durable accepted/review state without repeating the refresh",
+          "passed": true
+        },
+        {
+          "name": "Cancelling an accepted refresh retires its token without pausing, deleting or resetting the original job",
+          "passed": true
+        },
+        {
+          "name": "A held refresh write exposes neither its proposal nor accepted UI and leaves the model responsive",
+          "passed": true
+        },
+        {
+          "name": "Refresh has a containing-write proof and never uses the new-File-Info admission channel",
+          "passed": true
+        },
+        {
+          "name": "A durable refresh either accepts the original identity or retains a superseded capture for review",
+          "passed": true
+        },
+        {
+          "name": "Acceptance installs only the captured proposal and preserves current request/progress fields",
+          "passed": true
+        },
+        {
+          "name": "The exact accepted refresh routes to the original job",
+          "passed": true
+        },
+        {
+          "name": "No refresh proposal replaces or rewrites the original partial file",
+          "passed": true
+        },
+        {
+          "name": "Containing publication and live installation agree on ownership and job existence",
+          "passed": true
+        },
+        {
+          "name": "The proposal and its accepted receipt are paired in the published bytes before shutdown",
+          "passed": true
+        },
+        {
+          "name": "A replay returns its durable accepted/review state without repeating the refresh",
+          "passed": true
+        },
+        {
+          "name": "A newer accepted refresh retires only its exact prior dialog tokens atomically",
+          "passed": true
+        },
+        {
+          "name": "Sequential captures route the latest proposal without applying it before user acceptance",
+          "passed": true
+        },
+        {
+          "name": "Superseding a proposal preserves the older capture's acceptance history",
+          "passed": true
+        },
+        {
+          "name": "Cancelling an old refresh token preserves the newer proposal and its unseen presentation",
+          "passed": true
+        },
+        {
+          "name": "A held refresh write exposes neither its proposal nor accepted UI and leaves the model responsive",
+          "passed": true
+        },
+        {
+          "name": "Refresh has a containing-write proof and never uses the new-File-Info admission channel",
+          "passed": true
+        },
+        {
+          "name": "A durable refresh either accepts the original identity or retains a superseded capture for review",
+          "passed": true
+        },
+        {
+          "name": "Acceptance installs only the captured proposal and preserves current request/progress fields",
+          "passed": true
+        },
+        {
+          "name": "The exact accepted refresh routes to the original job",
+          "passed": true
+        },
+        {
+          "name": "No refresh proposal replaces or rewrites the original partial file",
+          "passed": true
+        },
+        {
+          "name": "Containing publication and live installation agree on ownership and job existence",
+          "passed": true
+        },
+        {
+          "name": "The proposal and its accepted receipt are paired in the published bytes before shutdown",
+          "passed": true
+        },
+        {
+          "name": "Containing acceptance preserves a concurrently added download and its identity",
+          "passed": true
+        },
+        {
+          "name": "A replay returns its durable accepted/review state without repeating the refresh",
+          "passed": true
+        },
+        {
+          "name": "A held refresh write exposes neither its proposal nor accepted UI and leaves the model responsive",
+          "passed": true
+        },
+        {
+          "name": "Refresh has a containing-write proof and never uses the new-File-Info admission channel",
+          "passed": true
+        },
+        {
+          "name": "A durable refresh either accepts the original identity or retains a superseded capture for review",
+          "passed": true
+        },
+        {
+          "name": "Acceptance installs only the captured proposal and preserves current request/progress fields",
+          "passed": true
+        },
+        {
+          "name": "The exact accepted refresh routes to the original job",
+          "passed": true
+        },
+        {
+          "name": "No refresh proposal replaces or rewrites the original partial file",
+          "passed": true
+        },
+        {
+          "name": "Containing publication and live installation agree on ownership and job existence",
+          "passed": true
+        },
+        {
+          "name": "The proposal and its accepted receipt are paired in the published bytes before shutdown",
+          "passed": true
+        },
+        {
+          "name": "A replay returns its durable accepted/review state without repeating the refresh",
+          "passed": true
+        },
+        {
+          "name": "A held refresh write exposes neither its proposal nor accepted UI and leaves the model responsive",
+          "passed": true
+        },
+        {
+          "name": "Refresh has a containing-write proof and never uses the new-File-Info admission channel",
+          "passed": true
+        },
+        {
+          "name": "A durable refresh either accepts the original identity or retains a superseded capture for review",
+          "passed": true
+        },
+        {
+          "name": "Newer canonical controls win and the exact protected request remains reviewable",
+          "passed": true
+        },
+        {
+          "name": "A superseded captured request is available through the existing review workflow",
+          "passed": true
+        },
+        {
+          "name": "No refresh proposal replaces or rewrites the original partial file",
+          "passed": true
+        },
+        {
+          "name": "Containing publication and live installation agree on ownership and job existence",
+          "passed": true
+        },
+        {
+          "name": "Published review bytes retain the exact protected envelope before shutdown",
+          "passed": true
+        },
+        {
+          "name": "A replay returns its durable accepted/review state without repeating the refresh",
+          "passed": true
+        },
+        {
+          "name": "Restart retains the superseded request for review without resurrecting removed history",
+          "passed": true
+        },
+        {
+          "name": "A held refresh write exposes neither its proposal nor accepted UI and leaves the model responsive",
+          "passed": true
+        },
+        {
+          "name": "Refresh has a containing-write proof and never uses the new-File-Info admission channel",
+          "passed": true
+        },
+        {
+          "name": "A durable refresh either accepts the original identity or retains a superseded capture for review",
+          "passed": true
+        },
+        {
+          "name": "Newer canonical controls win and the exact protected request remains reviewable",
+          "passed": true
+        },
+        {
+          "name": "A superseded captured request is available through the existing review workflow",
+          "passed": true
+        },
+        {
+          "name": "No refresh proposal replaces or rewrites the original partial file",
+          "passed": true
+        },
+        {
+          "name": "Containing publication and live installation agree on ownership and job existence",
+          "passed": true
+        },
+        {
+          "name": "Published review bytes retain the exact protected envelope before shutdown",
+          "passed": true
+        },
+        {
+          "name": "A replay returns its durable accepted/review state without repeating the refresh",
+          "passed": true
+        },
+        {
+          "name": "Restart retains the superseded request for review without resurrecting removed history",
+          "passed": true
+        },
+        {
+          "name": "A held refresh write exposes neither its proposal nor accepted UI and leaves the model responsive",
+          "passed": true
+        },
+        {
+          "name": "Refresh has a containing-write proof and never uses the new-File-Info admission channel",
+          "passed": true
+        },
+        {
+          "name": "A durable refresh either accepts the original identity or retains a superseded capture for review",
+          "passed": true
+        },
+        {
+          "name": "Newer canonical controls win and the exact protected request remains reviewable",
+          "passed": true
+        },
+        {
+          "name": "A superseded captured request is available through the existing review workflow",
+          "passed": true
+        },
+        {
+          "name": "No refresh proposal replaces or rewrites the original partial file",
+          "passed": true
+        },
+        {
+          "name": "Containing publication and live installation agree on ownership and job existence",
+          "passed": true
+        },
+        {
+          "name": "Published review bytes retain the exact protected envelope before shutdown",
+          "passed": true
+        },
+        {
+          "name": "A replay returns its durable accepted/review state without repeating the refresh",
+          "passed": true
+        },
+        {
+          "name": "Restart retains the superseded request for review without resurrecting removed history",
+          "passed": true
+        },
+        {
+          "name": "A held refresh write exposes neither its proposal nor accepted UI and leaves the model responsive",
+          "passed": true
+        },
+        {
+          "name": "Refresh has a containing-write proof and never uses the new-File-Info admission channel",
+          "passed": true
+        },
+        {
+          "name": "A durable refresh either accepts the original identity or retains a superseded capture for review",
+          "passed": true
+        },
+        {
+          "name": "Newer canonical controls win and the exact protected request remains reviewable",
+          "passed": true
+        },
+        {
+          "name": "A superseded captured request is available through the existing review workflow",
+          "passed": true
+        },
+        {
+          "name": "No refresh proposal replaces or rewrites the original partial file",
+          "passed": true
+        },
+        {
+          "name": "Containing publication and live installation agree on ownership and job existence",
+          "passed": true
+        },
+        {
+          "name": "Published review bytes retain the exact protected envelope before shutdown",
+          "passed": true
+        },
+        {
+          "name": "A replay returns its durable accepted/review state without repeating the refresh",
+          "passed": true
+        },
+        {
+          "name": "Restart retains the superseded request for review without resurrecting removed history",
+          "passed": true
+        },
+        {
+          "name": "A held refresh write exposes neither its proposal nor accepted UI and leaves the model responsive",
+          "passed": true
+        },
+        {
+          "name": "Refresh has a containing-write proof and never uses the new-File-Info admission channel",
+          "passed": true
+        },
+        {
+          "name": "A durable refresh either accepts the original identity or retains a superseded capture for review",
+          "passed": true
+        },
+        {
+          "name": "Newer canonical controls win and the exact protected request remains reviewable",
+          "passed": true
+        },
+        {
+          "name": "A superseded captured request is available through the existing review workflow",
+          "passed": true
+        },
+        {
+          "name": "No refresh proposal replaces or rewrites the original partial file",
+          "passed": true
+        },
+        {
+          "name": "Containing publication and live installation agree on ownership and job existence",
+          "passed": true
+        },
+        {
+          "name": "Published review bytes retain the exact protected envelope before shutdown",
+          "passed": true
+        },
+        {
+          "name": "A replay returns its durable accepted/review state without repeating the refresh",
+          "passed": true
+        },
+        {
+          "name": "Restart retains the superseded request for review without resurrecting removed history",
+          "passed": true
+        },
+        {
+          "name": "A held refresh write exposes neither its proposal nor accepted UI and leaves the model responsive",
+          "passed": true
+        },
+        {
+          "name": "Refresh has a containing-write proof and never uses the new-File-Info admission channel",
+          "passed": true
+        },
+        {
+          "name": "A durable refresh either accepts the original identity or retains a superseded capture for review",
+          "passed": true
+        },
+        {
+          "name": "Newer canonical controls win and the exact protected request remains reviewable",
+          "passed": true
+        },
+        {
+          "name": "A superseded captured request is available through the existing review workflow",
+          "passed": true
+        },
+        {
+          "name": "No refresh proposal replaces or rewrites the original partial file",
+          "passed": true
+        },
+        {
+          "name": "Containing publication and live installation agree on ownership and job existence",
+          "passed": true
+        },
+        {
+          "name": "Published review bytes retain the exact protected envelope before shutdown",
+          "passed": true
+        },
+        {
+          "name": "A replay returns its durable accepted/review state without repeating the refresh",
+          "passed": true
+        },
+        {
+          "name": "Restart retains the superseded request for review without resurrecting removed history",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence restores only its staged preparation; a lost reply preserves proved acceptance",
+          "passed": true
+        },
+        {
+          "name": "Retry reuses the original job after rejection or lost acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "Restart retains the original history and durably accepted refresh proposal",
+          "passed": true
+        },
+        {
+          "name": "Protected target/proposal binding survives restart",
+          "passed": true
+        },
+        {
+          "name": "Late stale automatic routing cannot overwrite a newer captured address",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence restores only its staged preparation; a lost reply preserves proved acceptance",
+          "passed": true
+        },
+        {
+          "name": "Retry reuses the original job after rejection or lost acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "Restart retains the original history and durably accepted refresh proposal",
+          "passed": true
+        },
+        {
+          "name": "Protected target/proposal binding survives restart",
+          "passed": true
+        },
+        {
+          "name": "Late stale automatic routing cannot overwrite a newer captured address",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "existingReuse": {
+      "checks": [
+        {
+          "name": "Existing-policy capture accepts the original job exactly once",
+          "passed": true
+        },
+        {
+          "name": "Existing reuse releases the model while its receipt write is held",
+          "passed": true
+        },
+        {
+          "name": "The transient route marker is not exposed as an accepted browser presentation",
+          "passed": true
+        },
+        {
+          "name": "Existing admission never replaces or resets the original live job",
+          "passed": true
+        },
+        {
+          "name": "Readers distinguish the saved preparation from typed accepted reuse ownership",
+          "passed": true
+        },
+        {
+          "name": "Existing receipt metadata stores no plaintext request address",
+          "passed": true
+        },
+        {
+          "name": "A containing writer accepts reuse despite its original writer failure",
+          "passed": true
+        },
+        {
+          "name": "Existing reuse never fabricates a provisional new-download File Info window",
+          "passed": true
+        },
+        {
+          "name": "Receipt installation preserves concurrent byte, segment and speed updates",
+          "passed": true
+        },
+        {
+          "name": "Unchanged reuse retains its accepted existing presentation",
+          "passed": true
+        },
+        {
+          "name": "Durable and live reuse history agree without adding an original job",
+          "passed": true
+        },
+        {
+          "name": "Reuse replay returns the accepted identity without performing another route",
+          "passed": true
+        },
+        {
+          "name": "A containing writer accepts reuse despite its original writer failure",
+          "passed": true
+        },
+        {
+          "name": "Existing reuse never fabricates a provisional new-download File Info window",
+          "passed": true
+        },
+        {
+          "name": "A newer canonical user decision or changed request suppresses the pending automatic route",
+          "passed": true
+        },
+        {
+          "name": "A newer Pause or Resume state survives receipt acceptance",
+          "passed": true
+        },
+        {
+          "name": "Durable and live reuse history agree without adding an original job",
+          "passed": true
+        },
+        {
+          "name": "Reuse replay returns the accepted identity without performing another route",
+          "passed": true
+        },
+        {
+          "name": "A containing writer accepts reuse despite its original writer failure",
+          "passed": true
+        },
+        {
+          "name": "Existing reuse never fabricates a provisional new-download File Info window",
+          "passed": true
+        },
+        {
+          "name": "A newer canonical user decision or changed request suppresses the pending automatic route",
+          "passed": true
+        },
+        {
+          "name": "A newer Pause or Resume state survives receipt acceptance",
+          "passed": true
+        },
+        {
+          "name": "Durable and live reuse history agree without adding an original job",
+          "passed": true
+        },
+        {
+          "name": "Reuse replay returns the accepted identity without performing another route",
+          "passed": true
+        },
+        {
+          "name": "A containing writer accepts reuse despite its original writer failure",
+          "passed": true
+        },
+        {
+          "name": "Existing reuse never fabricates a provisional new-download File Info window",
+          "passed": true
+        },
+        {
+          "name": "A newer canonical user decision or changed request suppresses the pending automatic route",
+          "passed": true
+        },
+        {
+          "name": "Accepted reuse never resurrects a removed original job",
+          "passed": true
+        },
+        {
+          "name": "Durable and live reuse history agree without adding an original job",
+          "passed": true
+        },
+        {
+          "name": "Reuse replay returns the accepted identity without performing another route",
+          "passed": true
+        },
+        {
+          "name": "A containing writer accepts reuse despite its original writer failure",
+          "passed": true
+        },
+        {
+          "name": "Existing reuse never fabricates a provisional new-download File Info window",
+          "passed": true
+        },
+        {
+          "name": "A newer canonical user decision or changed request suppresses the pending automatic route",
+          "passed": true
+        },
+        {
+          "name": "A newer address/property edit survives receipt acceptance",
+          "passed": true
+        },
+        {
+          "name": "Durable and live reuse history agree without adding an original job",
+          "passed": true
+        },
+        {
+          "name": "Reuse replay returns the accepted identity without performing another route",
+          "passed": true
+        },
+        {
+          "name": "A containing writer accepts reuse despite its original writer failure",
+          "passed": true
+        },
+        {
+          "name": "Existing reuse never fabricates a provisional new-download File Info window",
+          "passed": true
+        },
+        {
+          "name": "A newer canonical user decision or changed request suppresses the pending automatic route",
+          "passed": true
+        },
+        {
+          "name": "Canonical cookie/session persistence succeeds without losing its newer credentials",
+          "passed": true
+        },
+        {
+          "name": "Durable and live reuse history agree without adding an original job",
+          "passed": true
+        },
+        {
+          "name": "Reuse replay returns the accepted identity without performing another route",
+          "passed": true
+        },
+        {
+          "name": "A containing writer accepts reuse despite its original writer failure",
+          "passed": true
+        },
+        {
+          "name": "Existing reuse never fabricates a provisional new-download File Info window",
+          "passed": true
+        },
+        {
+          "name": "A newer canonical user decision or changed request suppresses the pending automatic route",
+          "passed": true
+        },
+        {
+          "name": "A newer address/property edit survives receipt acceptance",
+          "passed": true
+        },
+        {
+          "name": "Durable and live reuse history agree without adding an original job",
+          "passed": true
+        },
+        {
+          "name": "Reuse replay returns the accepted identity without performing another route",
+          "passed": true
+        },
+        {
+          "name": "Failed reuse removes only its transient route marker and preserves the original preparation and job",
+          "passed": true
+        },
+        {
+          "name": "Explicit reuse retry retains the original job identity",
+          "passed": true
+        },
+        {
+          "name": "Joined reuse cancellation never removes, pauses or resets the original job",
+          "passed": true
+        },
+        {
+          "name": "Reuse cancellation retires only its own token and preserves a newer presentation",
+          "passed": true
+        },
+        {
+          "name": "Reuse cancellation preserves proved acceptance or saves an exact release barrier",
+          "passed": true
+        },
+        {
+          "name": "Joined reuse cancellation never removes, pauses or resets the original job",
+          "passed": true
+        },
+        {
+          "name": "Reuse cancellation retires only its own token and preserves a newer presentation",
+          "passed": true
+        },
+        {
+          "name": "Reuse cancellation preserves proved acceptance or saves an exact release barrier",
+          "passed": true
+        },
+        {
+          "name": "A lost reuse reply never creates or restarts another job",
+          "passed": true
+        },
+        {
+          "name": "Target binding refuses stale automatic routing without overwriting a newer live request",
+          "passed": true
+        },
+        {
+          "name": "Restart replays the accepted reuse identity without recreating removed history",
+          "passed": true
+        },
+        {
+          "name": "The protected target binding survives native restart and restores the original existing route",
+          "passed": true
+        },
+        {
+          "name": "Restart replays the accepted reuse identity without recreating removed history",
+          "passed": true
+        },
+        {
+          "name": "Removed history retains no stale presentation after restart",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "reservation": {
+      "checks": [
+        {
+          "name": "Overlay adds the exact reserved job and receipt together",
+          "passed": true
+        },
+        {
+          "name": "Repeating the same reservation is idempotent",
+          "passed": true
+        },
+        {
+          "name": "Preparing a persistence overlay leaves the source catalog unchanged",
+          "passed": true
+        },
+        {
+          "name": "Changed job content cannot reuse a reserved identity",
+          "passed": true
+        },
+        {
+          "name": "Job conflict leaves the detached snapshot unchanged",
+          "passed": true
+        },
+        {
+          "name": "Changed receipt fingerprint cannot reuse a reserved token",
+          "passed": true
+        },
+        {
+          "name": "Receipt conflict leaves the detached snapshot unchanged",
+          "passed": true
+        },
+        {
+          "name": "Duplicate reserved IDs in a snapshot are rejected",
+          "passed": true
+        },
+        {
+          "name": "An unrelated job cannot take a missing reservation's destination",
+          "passed": true
+        },
+        {
+          "name": "Destination conflict publishes neither receipt nor reserved job",
+          "passed": true
+        },
+        {
+          "name": "Independent overlays preserve other reservations and unrelated settings",
+          "passed": true
+        },
+        {
+          "name": "Reservation owns immutable copies of its supplied job and receipt",
+          "passed": true
+        },
+        {
+          "name": "Malformed receipt stores are rejected",
+          "passed": true
+        },
+        {
+          "name": "A null media receipt cannot masquerade as an optional expected preparation",
+          "passed": true
+        },
+        {
+          "name": "Null receipt rejection leaves the original snapshot unchanged",
+          "passed": true
+        },
+        {
+          "name": "An invalid reservation identity is rejected before overlay",
+          "passed": true
+        },
+        {
+          "name": "An admission overlay removes the exact receipt values retired by its transaction",
+          "passed": true
+        },
+        {
+          "name": "Receipt cleanup is idempotent across containing writes",
+          "passed": true
+        },
+        {
+          "name": "An older cleanup reservation cannot remove a newer receipt value",
+          "passed": true
+        },
+        {
+          "name": "An overlay cannot publish more receipts than the reader accepts",
+          "passed": true
+        },
+        {
+          "name": "Capacity rejection leaves both job and receipt snapshot unchanged",
+          "passed": true
+        },
+        {
+          "name": "A full expired journal can be cleaned and admitted within the same snapshot",
+          "passed": true
+        },
+        {
+          "name": "Malformed cleanup metadata is rejected",
+          "passed": true
+        },
+        {
+          "name": "An admission cannot retire its own accepted token",
+          "passed": true
+        },
+        {
+          "name": "Prepared GET overlay atomically replaces its exact expected receipt and adds its job",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET transition is idempotent in later containing snapshots",
+          "passed": true
+        },
+        {
+          "name": "GET transition rejects missing, released or changed preparation",
+          "passed": true
+        },
+        {
+          "name": "An obsolete GET transition leaves its snapshot unchanged",
+          "passed": true
+        },
+        {
+          "name": "GET transition rejects missing, released or changed preparation",
+          "passed": true
+        },
+        {
+          "name": "An obsolete GET transition leaves its snapshot unchanged",
+          "passed": true
+        },
+        {
+          "name": "GET transition rejects missing, released or changed preparation",
+          "passed": true
+        },
+        {
+          "name": "An obsolete GET transition leaves its snapshot unchanged",
+          "passed": true
+        },
+        {
+          "name": "Protocol 2 cannot use a media reservation without its exact expected preparation",
+          "passed": true
+        },
+        {
+          "name": "Adaptive admission persists its job and accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "Repeated adaptive submission returns the same job",
+          "passed": true
+        },
+        {
+          "name": "Native reply correlation ID is not part of the media selection",
+          "passed": true
+        },
+        {
+          "name": "Receipt replay cannot duplicate a completed media job",
+          "passed": true
+        },
+        {
+          "name": "Receipt token cannot be reused for changed selection metadata",
+          "passed": true
+        },
+        {
+          "name": "Receipt token binds the exact media credential context",
+          "passed": true
+        },
+        {
+          "name": "Media receipts do not store plaintext credentials or URLs",
+          "passed": true
+        },
+        {
+          "name": "Restart retains accepted media identity",
+          "passed": true
+        },
+        {
+          "name": "Removed history remains an accepted receipt with no current record",
+          "passed": true
+        },
+        {
+          "name": "Deleting history cannot authorize replay",
+          "passed": true
+        },
+        {
+          "name": "Missing fresh media receipt creates a durable late-submission barrier",
+          "passed": true
+        },
+        {
+          "name": "Submission after receipt release cannot create a late job",
+          "passed": true
+        },
+        {
+          "name": "Expired missing receipt remains uncertain",
+          "passed": true
+        },
+        {
+          "name": "Expired media token cannot create a new job",
+          "passed": true
+        },
+        {
+          "name": "Malformed media identity is rejected",
+          "passed": true
+        },
+        {
+          "name": "Ordinary-download token cannot be interpreted as media receipt",
+          "passed": true
+        },
+        {
+          "name": "Invalid media is rejected before admission",
+          "passed": true
+        },
+        {
+          "name": "Rejected media cannot leave a job or receipt",
+          "passed": true
+        },
+        {
+          "name": "Media admission reports failure at deferred-save",
+          "passed": true
+        },
+        {
+          "name": "Media admission rolls back before commit at deferred-save",
+          "passed": true
+        },
+        {
+          "name": "A rolled-back media admission can be retried once",
+          "passed": true
+        },
+        {
+          "name": "Media admission reports failure at before-commit",
+          "passed": true
+        },
+        {
+          "name": "Media admission rolls back before commit at before-commit",
+          "passed": true
+        },
+        {
+          "name": "A rolled-back media admission can be retried once",
+          "passed": true
+        },
+        {
+          "name": "Media admission reports failure at temporary-flushed",
+          "passed": true
+        },
+        {
+          "name": "Media admission rolls back before commit at temporary-flushed",
+          "passed": true
+        },
+        {
+          "name": "A rolled-back media admission can be retried once",
+          "passed": true
+        },
+        {
+          "name": "Lost acknowledgement is observable after commit",
+          "passed": true
+        },
+        {
+          "name": "Lost reply preserves the committed receipt and job",
+          "passed": true
+        },
+        {
+          "name": "Retry after a lost reply reuses the committed job",
+          "passed": true
+        },
+        {
+          "name": "Media process terminates at deferred-save",
+          "passed": true
+        },
+        {
+          "name": "Restart has no orphan media job at deferred-save",
+          "passed": true
+        },
+        {
+          "name": "Restart reconciles media acceptance with durable state",
+          "passed": true
+        },
+        {
+          "name": "Uncommitted crash reconciliation rejects a delayed old submission",
+          "passed": true
+        },
+        {
+          "name": "Media process terminates at before-commit",
+          "passed": true
+        },
+        {
+          "name": "Restart has no orphan media job at before-commit",
+          "passed": true
+        },
+        {
+          "name": "Restart reconciles media acceptance with durable state",
+          "passed": true
+        },
+        {
+          "name": "Uncommitted crash reconciliation rejects a delayed old submission",
+          "passed": true
+        },
+        {
+          "name": "Media process terminates at temporary-flushed",
+          "passed": true
+        },
+        {
+          "name": "Restart has no orphan media job at temporary-flushed",
+          "passed": true
+        },
+        {
+          "name": "Restart reconciles media acceptance with durable state",
+          "passed": true
+        },
+        {
+          "name": "Uncommitted crash reconciliation rejects a delayed old submission",
+          "passed": true
+        },
+        {
+          "name": "Media process terminates at committed",
+          "passed": true
+        },
+        {
+          "name": "Restart has no orphan media job at committed",
+          "passed": true
+        },
+        {
+          "name": "Restart reconciles media acceptance with durable state",
+          "passed": true
+        },
+        {
+          "name": "Committed crash recovery cannot duplicate media",
+          "passed": true
+        },
+        {
+          "name": "Receipt admission preserves an explicitly armed adaptive refresh target",
+          "passed": true
+        },
+        {
+          "name": "Accepted adaptive refresh retains its review presentation",
+          "passed": true
+        },
+        {
+          "name": "Replaying a refresh receipt does not create another download",
+          "passed": true
+        },
+        {
+          "name": "Recovered media refresh preserves the captured replacement",
+          "passed": true
+        },
+        {
+          "name": "Explicit new media recovery clears the previous captured session",
+          "passed": true
+        },
+        {
+          "name": "Atomic media refresh fixture locks catalog replacement",
+          "passed": true
+        },
+        {
+          "name": "Failed session save reports catalog write failure",
+          "passed": true
+        },
+        {
+          "name": "Failed session save restores job and review receipt together",
+          "passed": true
+        },
+        {
+          "name": "Failed session save retains the review prompt for retry",
+          "passed": true
+        },
+        {
+          "name": "Process terminates immediately after applying a media session",
+          "passed": true
+        },
+        {
+          "name": "Applied media session survives termination",
+          "passed": true
+        },
+        {
+          "name": "Applied session cannot resurrect its consumed refresh prompt after termination",
+          "passed": true
+        },
+        {
+          "name": "Consuming the prompt preserves receipt identity and the original job",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "registry": {
+      "checks": [
+        {
+          "name": "Token ownership is visible before a job is prepared",
+          "passed": true
+        },
+        {
+          "name": "A second owner cannot reuse an in-flight token",
+          "passed": true
+        },
+        {
+          "name": "Changing the binding cannot take an in-flight token",
+          "passed": true
+        },
+        {
+          "name": "A prepared reservation must match its owner token",
+          "passed": true
+        },
+        {
+          "name": "A prepared reservation must match its owner binding",
+          "passed": true
+        },
+        {
+          "name": "Preparing the same immutable object is idempotent",
+          "passed": true
+        },
+        {
+          "name": "Ordinal Unicode case-insensitive destination collisions are rejected",
+          "passed": true
+        },
+        {
+          "name": "A second operation cannot mutate an already reserved job identity",
+          "passed": true
+        },
+        {
+          "name": "A persistence ticket captures every prepared reservation in its snapshot",
+          "passed": true
+        },
+        {
+          "name": "Building a snapshot does not acknowledge acceptance",
+          "passed": true
+        },
+        {
+          "name": "A zero sequence cannot prove publication",
+          "passed": true
+        },
+        {
+          "name": "Successful publication acknowledges only the included reservations",
+          "passed": true
+        },
+        {
+          "name": "A late older publication cannot downgrade a durable proof",
+          "passed": true
+        },
+        {
+          "name": "Committed reservations remain in snapshots until live-state installation",
+          "passed": true
+        },
+        {
+          "name": "Installed jobs stop being overlaid and must come from the live catalog",
+          "passed": true
+        },
+        {
+          "name": "Outstanding snapshot tickets keep token ownership after owner release",
+          "passed": true
+        },
+        {
+          "name": "Installed token ownership retires after its final snapshot completes",
+          "passed": true
+        },
+        {
+          "name": "Independent installed ownership retires without affecting other tokens",
+          "passed": true
+        },
+        {
+          "name": "An earlier snapshot that omits a token cannot prove its later admission",
+          "passed": true
+        },
+        {
+          "name": "A containing newer success survives failure of another captured write",
+          "passed": true
+        },
+        {
+          "name": "Completing the accepted handoff releases all transient ownership",
+          "passed": true
+        },
+        {
+          "name": "An abandoned owner cannot release a token while its snapshot is in flight",
+          "passed": true
+        },
+        {
+          "name": "A failed terminal snapshot releases abandoned uncommitted ownership",
+          "passed": true
+        },
+        {
+          "name": "Abandoned accepted data remains overlaid until an explicit live-state handoff",
+          "passed": true
+        },
+        {
+          "name": "Concurrent owner acquisition completes",
+          "passed": true
+        },
+        {
+          "name": "Concurrent acquisition admits exactly one owner for a token",
+          "passed": true
+        },
+        {
+          "name": "Moving a lease across threads preserves correct retirement",
+          "passed": true
+        },
+        {
+          "name": "An outstanding lease safely retains state after its registry facade is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Failure resolution blocks newer snapshots while a captured outcome is unknown",
+          "passed": true
+        },
+        {
+          "name": "Resolution waits while a captured publication is still in flight",
+          "passed": true
+        },
+        {
+          "name": "Resolution wakes on a containing success or terminal failure",
+          "passed": true
+        },
+        {
+          "name": "Resolved ownership retires after publication and handoff",
+          "passed": true
+        },
+        {
+          "name": "Failure resolution blocks newer snapshots while a captured outcome is unknown",
+          "passed": true
+        },
+        {
+          "name": "Resolution waits while a captured publication is still in flight",
+          "passed": true
+        },
+        {
+          "name": "Resolution wakes on a containing success or terminal failure",
+          "passed": true
+        },
+        {
+          "name": "Resolved ownership retires after publication and handoff",
+          "passed": true
+        },
+        {
+          "name": "Observing an absent token creates no ownership",
+          "passed": true
+        },
+        {
+          "name": "A different fingerprint cannot observe an owned token",
+          "passed": true
+        },
+        {
+          "name": "A missing fingerprint cannot join an owned token",
+          "passed": true
+        },
+        {
+          "name": "An observer waits without stealing or releasing admission ownership",
+          "passed": true
+        },
+        {
+          "name": "Observers require live installation after publication, or all captured failures after owner release",
+          "passed": true
+        },
+        {
+          "name": "An observer wakes on the exact installed success or terminal failed ownership",
+          "passed": true
+        },
+        {
+          "name": "An observer retains evidence without keeping the token reserved",
+          "passed": true
+        },
+        {
+          "name": "Observing an absent token creates no ownership",
+          "passed": true
+        },
+        {
+          "name": "A different fingerprint cannot observe an owned token",
+          "passed": true
+        },
+        {
+          "name": "A missing fingerprint cannot join an owned token",
+          "passed": true
+        },
+        {
+          "name": "An observer waits without stealing or releasing admission ownership",
+          "passed": true
+        },
+        {
+          "name": "Observers require live installation after publication, or all captured failures after owner release",
+          "passed": true
+        },
+        {
+          "name": "An observer wakes on the exact installed success or terminal failed ownership",
+          "passed": true
+        },
+        {
+          "name": "An observer retains evidence without keeping the token reserved",
+          "passed": true
+        },
+        {
+          "name": "A terminal durable-but-uninstalled owner remains a publication proof, never permission to resubmit",
+          "passed": true
+        },
+        {
+          "name": "Only explicit joined contexts enable ownership waiting",
+          "passed": true
+        },
+        {
+          "name": "Nested ordinary contexts keep the non-waiting contract",
+          "passed": true
+        },
+        {
+          "name": "Nested contexts restore the outer join policy",
+          "passed": true
+        },
+        {
+          "name": "Joined context lifetime restores the thread's original policy",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "refreshTask": {
+      "checks": [
+        {
+          "name": "Begin durably prepares the ordinary recovery view and its saved progress/page",
+          "passed": true
+        },
+        {
+          "name": "Begin keeps the established paused recovery state",
+          "passed": true
+        },
+        {
+          "name": "Unchanged polls reuse the immutable decoded offer instead of reparsing it",
+          "passed": true
+        },
+        {
+          "name": "Save applies the new address durably while retaining saved bytes for validation",
+          "passed": true
+        },
+        {
+          "name": "Successful recovery returns the exact private saved selection for its owned parent continuation",
+          "passed": true
+        },
+        {
+          "name": "An already accepted address save cannot replay within the session",
+          "passed": true
+        },
+        {
+          "name": "Close settles the owned recovery session",
+          "passed": true
+        },
+        {
+          "name": "Read returns a real staged browser replacement",
+          "passed": true
+        },
+        {
+          "name": "Save rejects a newer undisplayed capture and returns it for explicit review",
+          "passed": true
+        },
+        {
+          "name": "A second explicit Save accepts the actually reviewed replacement",
+          "passed": true
+        },
+        {
+          "name": "Recovery captures the cohort actually available for display",
+          "passed": true
+        },
+        {
+          "name": "A real close-save failure retains the displayed receipt for explicit Retry",
+          "passed": true
+        },
+        {
+          "name": "Explicit Retry finishes the same owned close",
+          "passed": true
+        },
+        {
+          "name": "Close acknowledges only displayed tokens and preserves the later receipt",
+          "passed": true
+        },
+        {
+          "name": "A real address-save failure rolls back the request and does not report success",
+          "passed": true
+        },
+        {
+          "name": "An explicit Save retry succeeds after storage recovery",
+          "passed": true
+        },
+        {
+          "name": "File Info mode cannot save-and-resume through an unauthorized command",
+          "passed": true
+        },
+        {
+          "name": "A changed request route invalidates the recovery session before Save",
+          "passed": true
+        },
+        {
+          "name": "FTP recovery uses its ordinary immutable view without browser waiting",
+          "passed": true
+        },
+        {
+          "name": "FTP Save updates only the address without opening a transfer",
+          "passed": true
+        },
+        {
+          "name": "A real writer owns Manager before recovery Begin",
+          "passed": true
+        },
+        {
+          "name": "Begin waits on the owned worker instead of the requesting thread",
+          "passed": true
+        },
+        {
+          "name": "Initial cancellation settles before Manager must become readable",
+          "passed": true
+        },
+        {
+          "name": "A session never begun closes without acquiring or mutating the held model",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "The explicit Save is accepted behind a foreign decision",
+          "passed": true
+        },
+        {
+          "name": "Save respects foreign-decision ownership",
+          "passed": true
+        },
+        {
+          "name": "Read cancellation cannot drop an accepted Save",
+          "passed": true
+        },
+        {
+          "name": "The accepted Save resumes after decision release and durably applies its reviewed address",
+          "passed": true
+        },
+        {
+          "name": "Repeated advisory reads settle on the same owned session",
+          "passed": true
+        },
+        {
+          "name": "Repeated advisory reads settle on the same owned session",
+          "passed": true
+        },
+        {
+          "name": "Repeated advisory reads settle on the same owned session",
+          "passed": true
+        },
+        {
+          "name": "Advisory polls reuse one persistent worker rather than spawning a thread each time",
+          "passed": true
+        },
+        {
+          "name": "A joined session refuses further work",
+          "passed": true
+        },
+        {
+          "name": "Streaming recovery prepares the saved media selection without browser access",
+          "passed": true
+        },
+        {
+          "name": "Media page preparation preserves the live session marker and saved quality",
+          "passed": true
+        },
+        {
+          "name": "A real matching adaptive capture stages onto the original session",
+          "passed": true
+        },
+        {
+          "name": "Streaming recovery reads the actual staged adaptive selection",
+          "passed": true
+        },
+        {
+          "name": "Save applies the reviewed adaptive session while preserving deferred validation",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "routeTask": {
+      "checks": [
+        {
+          "name": "Starting accepted route preparation never waits for the held catalog",
+          "passed": true
+        },
+        {
+          "name": "One decision lease protects the accepted route from a second Start",
+          "passed": true
+        },
+        {
+          "name": "Initial model contention is owned by the background worker",
+          "passed": true
+        },
+        {
+          "name": "A ready result keeps its decision lease until UI consumption",
+          "passed": true
+        },
+        {
+          "name": "Completion route and exact identity return without UI model reads",
+          "passed": true
+        },
+        {
+          "name": "Preparing completion does not acknowledge or rewrite its job",
+          "passed": true
+        },
+        {
+          "name": "A protected target revalidation finishes off the window thread",
+          "passed": true
+        },
+        {
+          "name": "A stale target releases its lease and preserves newer user intent and receipt ownership",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the initial read wakes without releasing the catalog",
+          "passed": true
+        },
+        {
+          "name": "Cancelled preparation consumes no route or decision lease",
+          "passed": true
+        },
+        {
+          "name": "Canonical resume does not inherit the preparation's model lease",
+          "passed": true
+        },
+        {
+          "name": "Canonical paused-job resume finishes on the worker",
+          "passed": true
+        },
+        {
+          "name": "Existing policy queues the original job exactly once",
+          "passed": true
+        },
+        {
+          "name": "Canonical Resume consumes presentation metadata without creating another job or body",
+          "passed": true
+        },
+        {
+          "name": "A consumed resume receipt cannot replay the command",
+          "passed": true
+        },
+        {
+          "name": "A canonical resume persistence failure returns to the owned result",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence releases its decision lease and preserves the original resumable receipt",
+          "passed": true
+        },
+        {
+          "name": "Retry after a failed canonical save resumes the same job",
+          "passed": true
+        },
+        {
+          "name": "A queued existing download routes directly to progress",
+          "passed": true
+        },
+        {
+          "name": "A fresh ordinary download prepares its native route",
+          "passed": true
+        },
+        {
+          "name": "Fresh File Info receives a prepared no-duplicate result and cancellation policy",
+          "passed": true
+        },
+        {
+          "name": "Address refresh preparation completes",
+          "passed": true
+        },
+        {
+          "name": "Refresh preserves its own recovery workflow and consumes no automatic context",
+          "passed": true
+        },
+        {
+          "name": "An automatic capture prepares its route",
+          "passed": true
+        },
+        {
+          "name": "Automatic context ownership moves with its exact route",
+          "passed": true
+        },
+        {
+          "name": "Cancellation accounting starts without a window-thread model wait",
+          "passed": true
+        },
+        {
+          "name": "Capture accounting cannot be submitted twice",
+          "passed": true
+        },
+        {
+          "name": "Cancellation accounting stays owned while another thread holds the model",
+          "passed": true
+        },
+        {
+          "name": "Owned capture accounting finishes",
+          "passed": true
+        },
+        {
+          "name": "The existing two-cancellation exclusion policy is preserved",
+          "passed": true
+        },
+        {
+          "name": "An automatic capture prepares its route",
+          "passed": true
+        },
+        {
+          "name": "Automatic context ownership moves with its exact route",
+          "passed": true
+        },
+        {
+          "name": "Cancellation accounting starts without a window-thread model wait",
+          "passed": true
+        },
+        {
+          "name": "Capture accounting cannot be submitted twice",
+          "passed": true
+        },
+        {
+          "name": "Cancellation accounting stays owned while another thread holds the model",
+          "passed": true
+        },
+        {
+          "name": "Owned capture accounting finishes",
+          "passed": true
+        },
+        {
+          "name": "The existing two-cancellation exclusion policy is preserved",
+          "passed": true
+        },
+        {
+          "name": "Duplicate routing metadata prepares off the window thread",
+          "passed": true
+        },
+        {
+          "name": "A duplicate remains a choice and does not resume or replace the original",
+          "passed": true
+        },
+        {
+          "name": "Every decision lease is released and no transfer body was created",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "preparedPost": {
+      "checks": [
+        {
+          "name": "Prepared POST commits one job and accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "Prepared POST delivers immutable File Info before its catalog write finishes",
+          "passed": true
+        },
+        {
+          "name": "Readers remain responsive and see only the durable prepared request during admission",
+          "passed": true
+        },
+        {
+          "name": "The prepared POST view retains ordinary controls and private receipt ownership",
+          "passed": true
+        },
+        {
+          "name": "Accepted prepared POST replay returns its exact original identity",
+          "passed": true
+        },
+        {
+          "name": "The pending view carries its protocol independently of media receipts",
+          "passed": true
+        },
+        {
+          "name": "An active prepared POST is uncertain to status/release and cannot lose its owned request",
+          "passed": true
+        },
+        {
+          "name": "A newer containing write accepts POST even if its original writer fails",
+          "passed": true
+        },
+        {
+          "name": "Detached installation preserves concurrent settings and one job",
+          "passed": true
+        },
+        {
+          "name": "Restart observes the same accepted transition as live POST history",
+          "passed": true
+        },
+        {
+          "name": "A failed POST write does not report accepted ownership",
+          "passed": true
+        },
+        {
+          "name": "Failure rejects its exact provisional identity and preserves protected preparation on disk and in memory",
+          "passed": true
+        },
+        {
+          "name": "Explicit retry uses the saved prepared request and one new accepted identity",
+          "passed": true
+        },
+        {
+          "name": "A lost POST acknowledgement remains observable as a failure",
+          "passed": true
+        },
+        {
+          "name": "Lost reply cannot authorize a second POST job",
+          "passed": true
+        },
+        {
+          "name": "POST cancellation joins its original admission before touching accepted history",
+          "passed": true
+        },
+        {
+          "name": "Cancel preserves accepted ownership or writes the exact prepared-release barrier",
+          "passed": true
+        },
+        {
+          "name": "Late POST commit cannot recreate a cancelled provisional download",
+          "passed": true
+        },
+        {
+          "name": "POST cancellation joins its original admission before touching accepted history",
+          "passed": true
+        },
+        {
+          "name": "Cancel preserves accepted ownership or writes the exact prepared-release barrier",
+          "passed": true
+        },
+        {
+          "name": "Late POST commit cannot recreate a cancelled provisional download",
+          "passed": true
+        },
+        {
+          "name": "Existing reuse and retained legacy/side-effect routes create no provisional new-download view",
+          "passed": true
+        },
+        {
+          "name": "Existing reuse and retained legacy/side-effect routes create no provisional new-download view",
+          "passed": true
+        },
+        {
+          "name": "Existing reuse and retained legacy/side-effect routes create no provisional new-download view",
+          "passed": true
+        },
+        {
+          "name": "Fallback preserves a non-receipt transaction side effect",
+          "passed": true
+        },
+        {
+          "name": "The isolated production pipe prepares POST without requesting any window",
+          "passed": true
+        },
+        {
+          "name": "The real pipe publishes the provisional POST outside the model lock and never activates the main window on failure",
+          "passed": true
+        },
+        {
+          "name": "A failed production pipe commit exposes explicit retry while retaining protected preparation",
+          "passed": true
+        },
+        {
+          "name": "Remove only the owned empty failure-injection directory",
+          "passed": true
+        },
+        {
+          "name": "The actual pipe retry handler accepts one user retry",
+          "passed": true
+        },
+        {
+          "name": "Production retry binds a new accepted POST generation in the same session",
+          "passed": true
+        },
+        {
+          "name": "Retry does not request main-window activation or a second generic presentation",
+          "passed": true
+        },
+        {
+          "name": "Production inbox cancellation removes the unconfirmed POST and preserves exact accepted ownership",
+          "passed": true
+        },
+        {
+          "name": "The real pipe prepares a second independent POST after cancellation",
+          "passed": true
+        },
+        {
+          "name": "A successful production handoff posts and accepts exactly one ordinary POST identity",
+          "passed": true
+        },
+        {
+          "name": "Successful POST handoff requests File Info presentation once without activating the main window",
+          "passed": true
+        },
+        {
+          "name": "The second real-pipe POST can be cancelled without leaving an unexpected job",
+          "passed": true
+        },
+        {
+          "name": "Opening and accepting form File Info ownership sends no request to the local origin",
+          "passed": true
+        },
+        {
+          "name": "Fresh POST preview and prefetch remain unavailable even when prefetch is enabled",
+          "passed": true
+        },
+        {
+          "name": "The form body stays out of render data and plaintext catalog bytes",
+          "passed": true
+        },
+        {
+          "name": "Explicit Start downloads the complete 8 KiB POST response byte-for-byte",
+          "passed": true
+        },
+        {
+          "name": "Exactly one POST carries the original binary body after explicit Start",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "cleanup": {
+      "checks": [
+        {
+          "name": "Receipt cleanup retains early immutable File Info delivery",
+          "passed": true
+        },
+        {
+          "name": "Accepted live history removes expired receipts, including a previously full journal",
+          "passed": true
+        },
+        {
+          "name": "Cleaned live history supports exact same-token replay",
+          "passed": true
+        },
+        {
+          "name": "Restart retains the same cleaned receipt history",
+          "passed": true
+        },
+        {
+          "name": "Receipt cleanup retains early immutable File Info delivery",
+          "passed": true
+        },
+        {
+          "name": "Accepted live history removes expired receipts, including a previously full journal",
+          "passed": true
+        },
+        {
+          "name": "Cleaned live history supports exact same-token replay",
+          "passed": true
+        },
+        {
+          "name": "Restart retains the same cleaned receipt history",
+          "passed": true
+        },
+        {
+          "name": "Containing snapshot is prepared before the original writer is explicitly released",
+          "passed": true
+        },
+        {
+          "name": "Cleanup admission remains detached during a held original write",
+          "passed": true
+        },
+        {
+          "name": "Failed cleanup admission restores original live receipts and jobs",
+          "passed": true
+        },
+        {
+          "name": "Failed cleanup leaves the previous durable catalog intact",
+          "passed": true
+        },
+        {
+          "name": "Containing snapshot is prepared before the original writer is explicitly released",
+          "passed": true
+        },
+        {
+          "name": "Cleanup admission remains detached during a held original write",
+          "passed": true
+        },
+        {
+          "name": "A containing write preserves acceptance despite original writer failure",
+          "passed": true
+        },
+        {
+          "name": "Cleanup preserves concurrent non-receipt settings",
+          "passed": true
+        },
+        {
+          "name": "Containing acceptance and live installation apply the same expired-receipt cleanup",
+          "passed": true
+        },
+        {
+          "name": "Restart and live receipt history agree after containing acceptance",
+          "passed": true
+        },
+        {
+          "name": "Containing snapshot is prepared before the original writer is explicitly released",
+          "passed": true
+        },
+        {
+          "name": "Cleanup admission remains detached during a held original write",
+          "passed": true
+        },
+        {
+          "name": "A containing write preserves acceptance despite original writer failure",
+          "passed": true
+        },
+        {
+          "name": "Cleanup preserves concurrent non-receipt settings",
+          "passed": true
+        },
+        {
+          "name": "Conditional cleanup preserves a concurrently updated old receipt",
+          "passed": true
+        },
+        {
+          "name": "Restart and live receipt history agree after containing acceptance",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "preparedGetUi": {
+      "checks": [
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Queued GET Start freezes the draft and retains Cancel",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the provisional GET dialog does not wait for persistence",
+          "passed": true
+        },
+        {
+          "name": "Closed provisional GET persists cancellation after acceptance resolves",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Rejected GET admission preserves the destination draft in the same window",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Explicit GET retry binds its new accepted generation without replacing the dialog",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "The pending basic-login panel retains its expanded Less caption",
+          "passed": true
+        },
+        {
+          "name": "Prepared basic-login details keep job-dependent Links disabled",
+          "passed": true
+        },
+        {
+          "name": "Captured ordinary login fields are prepared and locally editable without a live job",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Accepted basic-login GET enables job-dependent controls without collapsing the panel",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Queued GET Start freezes the draft and retains Cancel",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the provisional GET dialog does not wait for persistence",
+          "passed": true
+        },
+        {
+          "name": "Closed provisional GET persists cancellation after acceptance resolves",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Rejected GET admission preserves the destination draft in the same window",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Explicit GET retry binds its new accepted generation without replacing the dialog",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "The pending basic-login panel retains its expanded Less caption",
+          "passed": true
+        },
+        {
+          "name": "Prepared basic-login details keep job-dependent Links disabled",
+          "passed": true
+        },
+        {
+          "name": "Captured ordinary login fields are prepared and locally editable without a live job",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Accepted basic-login GET enables job-dependent controls without collapsing the panel",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    }
+  },
+  "productionInputCount": 382,
+  "coreObjectCount": 42,
+  "recompiledCoreNames": [
+    "Core",
+    "FileWorkflows",
+    "Transfer",
+    "DashManifest",
+    "Bridge",
+    "CaptureAdmission"
+  ],
+  "supersessionRecompiledCoreNames": [
+    "Core",
+    "FileWorkflows",
+    "CaptureAdmission"
+  ],
+  "outputs": [
+    {
+      "name": "UDM.exe",
+      "sha256": "5981B832DFC4C33E78F3550492174DB34F12EA41F0B87D8B8542C92D0F93DCF2",
+      "version": [
+        10,
+        88,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Udm.NativeHost.exe",
+      "sha256": "9009423445CD05F37043DF310E0A9135F0235EBA63E71DB56BC5C390B2AEE9DD",
+      "version": [
+        10,
+        88,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Udm.Monitor.exe",
+      "sha256": "207C45A85AA780EBE578B82D1458EC158368BF4E21EBF02E00AEC4465F022119",
+      "version": [
+        10,
+        88,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Udm.SetupHelper.exe",
+      "sha256": "64E95664BA9B7CB2A6DC8B2C72D214BFA50F7FF6D681C46A08A2EC74F861CA73",
+      "version": [
+        10,
+        88,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Udm.Automation.exe",
+      "sha256": "5AC724C0046142F1F1E59B2DB5C6475CBE4C669A4132DFA9C5428B10B4B2AF29",
+      "version": [
+        10,
+        88,
+        0,
+        0
+      ]
+    }
+  ],
+  "actors": [
+    {
+      "source": "native/RefreshProposalReservationTests.cpp",
+      "sha256": "C9C1D2E1C56EB04040D467DDBDBCDA525B21DB5818CE7A11367C527119F3C5DD",
+      "quotedClosureCount": 9,
+      "quotedClosureVerified": true,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/ExistingCaptureAdmissionTests.cpp",
+      "sha256": "E60A350D3D15B42B1991BD59C4AC871969131461314749E055DE0A9F6680A82D",
+      "quotedClosureCount": 22,
+      "quotedClosureVerified": true,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/CatalogAdmissionReservationTests.cpp",
+      "sha256": "5637E5262C33EB2510AAE80F6757FE699CEBD33BB742CCC0D4E7BD66D7D272EC",
+      "quotedClosureCount": 13,
+      "quotedClosureVerified": true,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/CatalogAdmissionRegistryTests.cpp",
+      "sha256": "BD1BB9D45B7E2A1A82DBF2F4A40C7414442F0F974CB50886318B5F7A2F540E80",
+      "quotedClosureCount": 11,
+      "quotedClosureVerified": true,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/DownloadRefreshTaskTests.cpp",
+      "sha256": "CC4E1DC706F6808594AD8D1282776785F90D5CECDB0D99387F617EC42AA0C076",
+      "quotedClosureCount": 13,
+      "quotedClosureVerified": true,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/BrowserRoutePreparationTests.cpp",
+      "sha256": "50FC2283E52B359678AA727A88C30FC84C7A794ED7F63E41FBB085960D15911F",
+      "quotedClosureCount": 13,
+      "quotedClosureVerified": true,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/PreparedPostAdmissionTests.cpp",
+      "sha256": "A25D7373E6296B224B636FEF83EBB86786177CA0534407DD061FA378CCC49E8C",
+      "quotedClosureCount": 26,
+      "quotedClosureVerified": true,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/MediaReceiptCleanupTests.cpp",
+      "sha256": "5126EDE249ACD3D72A685ECDF7F813DC08100466E4B3CA399F137CBFD4EE4A2B",
+      "quotedClosureCount": 15,
+      "quotedClosureVerified": true,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/PreparedCaptureAdmissionUiTests.cpp",
+      "sha256": "091C2A88EAF2207C165AF0FDBF31AF1B495B020A7A90703DC4E2E43B52A1F1F8",
+      "quotedClosureCount": 114,
+      "quotedClosureVerified": true,
+      "fixtureOptimization": "Od"
+    },
+    {
+      "source": "native/RefreshCaptureAdmissionTests.cpp",
+      "sha256": "C754EEEDE2C4E177B78461366853681541F5ECA265DFD3F6E5322E0C245E00BF",
+      "quotedClosureCount": 22,
+      "quotedClosureVerified": true,
+      "fixtureOptimization": "O2"
+    }
+  ],
+  "installedFilesUnchanged": 9,
+  "browserJavaScriptUnchanged": true,
+  "installed": false,
+  "installerCreated": false,
+  "pairedIdmAcceptance": false,
+  "remaining": [
+    "Early typed refresh presentation before receipt persistence",
+    "Media/special refresh targets and protocol 1",
+    "Generic mixed stale/newer receipt group classification",
+    "Abrupt process-death at publication",
+    "Installed browser and paired IDM timing, including background writeback"
+  ]
+}

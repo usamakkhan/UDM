@@ -1,0 +1,5722 @@
+{
+  "version": "10.91",
+  "extensionSourceVersion": "0.74.55",
+  "passed": true,
+  "totalAssertions": 1354,
+  "assertionCounts": {
+    "PendingMediaRefreshTaskTests": 316,
+    "PendingMediaRefreshUiTests": 384,
+    "PendingRefreshTaskTests": 89,
+    "PendingRefreshUiTests": 68,
+    "PendingRefreshWakeUiTests": 9,
+    "MediaRefreshProposalTests": 118,
+    "MediaRefreshKindsTests": 48,
+    "DownloadRefreshTaskTests": 118,
+    "BrowserRoutePreparationTests": 40,
+    "RefreshProposalReservationTests": 43,
+    "DetachedMediaAdmissionTests": 78,
+    "PendingMediaRefreshWakeUiTests": 9,
+    "PendingMediaRefreshRetryGuardsTests": 34
+  },
+  "reports": {
+    "PendingMediaRefreshTaskTests": {
+      "checks": [
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "A durable media receipt binds the original native recovery view",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save applies the actually accepted media session",
+          "passed": true
+        },
+        {
+          "name": "The accepted early media session closes cleanly",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "Cancel queues exact pending media cleanup",
+          "passed": true
+        },
+        {
+          "name": "Pending media Cancel waits for its publication owner",
+          "passed": true
+        },
+        {
+          "name": "Pending media Cancel settles to token-only retirement after acceptance",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "Failed media persistence retains the preview and enables explicit Retry save",
+          "passed": true
+        },
+        {
+          "name": "The browser never receives a durable-review or acceptance claim for an unsaved preparation",
+          "passed": true
+        },
+        {
+          "name": "An ordinary media submission cannot implicitly replay the failed saved intent",
+          "passed": true
+        },
+        {
+          "name": "Explicit Retry saves and binds the exact original media intent",
+          "passed": true
+        },
+        {
+          "name": "A durable media receipt binds the original native recovery view",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save applies the actually accepted media session",
+          "passed": true
+        },
+        {
+          "name": "The accepted early media session closes cleanly",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "Failed media persistence retains the preview and enables explicit Retry save",
+          "passed": true
+        },
+        {
+          "name": "The browser never receives a durable-review or acceptance claim for an unsaved preparation",
+          "passed": true
+        },
+        {
+          "name": "An ordinary media submission cannot implicitly replay the failed saved intent",
+          "passed": true
+        },
+        {
+          "name": "Retry converts a changed original to protected review rather than stealing its new session",
+          "passed": true
+        },
+        {
+          "name": "Closing a refused media retry retains its protected review",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "A durable media receipt binds the original native recovery view",
+          "passed": true
+        },
+        {
+          "name": "An early form adopts a superseding accepted media cohort before Apply",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save applies the actually accepted media session",
+          "passed": true
+        },
+        {
+          "name": "The accepted early media session closes cleanly",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "A different preview fingerprint cannot retry or rewrite the saved media request",
+          "passed": true
+        },
+        {
+          "name": "A foreign preview cannot cancel the actual pending media selection",
+          "passed": true
+        },
+        {
+          "name": "The actual rejected media preview can persist its cancellation barrier",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "A durable media receipt binds the original native recovery view",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save applies the actually accepted media session",
+          "passed": true
+        },
+        {
+          "name": "The accepted early media session closes cleanly",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "Cancel queues exact pending media cleanup",
+          "passed": true
+        },
+        {
+          "name": "Pending media Cancel waits for its publication owner",
+          "passed": true
+        },
+        {
+          "name": "Pending media Cancel settles to token-only retirement after acceptance",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "Failed media persistence retains the preview and enables explicit Retry save",
+          "passed": true
+        },
+        {
+          "name": "The browser never receives a durable-review or acceptance claim for an unsaved preparation",
+          "passed": true
+        },
+        {
+          "name": "An ordinary media submission cannot implicitly replay the failed saved intent",
+          "passed": true
+        },
+        {
+          "name": "Explicit Retry saves and binds the exact original media intent",
+          "passed": true
+        },
+        {
+          "name": "A durable media receipt binds the original native recovery view",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save applies the actually accepted media session",
+          "passed": true
+        },
+        {
+          "name": "The accepted early media session closes cleanly",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "Failed media persistence retains the preview and enables explicit Retry save",
+          "passed": true
+        },
+        {
+          "name": "The browser never receives a durable-review or acceptance claim for an unsaved preparation",
+          "passed": true
+        },
+        {
+          "name": "An ordinary media submission cannot implicitly replay the failed saved intent",
+          "passed": true
+        },
+        {
+          "name": "Retry converts a changed original to protected review rather than stealing its new session",
+          "passed": true
+        },
+        {
+          "name": "Closing a refused media retry retains its protected review",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "A durable media receipt binds the original native recovery view",
+          "passed": true
+        },
+        {
+          "name": "An early form adopts a superseding accepted media cohort before Apply",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save applies the actually accepted media session",
+          "passed": true
+        },
+        {
+          "name": "The accepted early media session closes cleanly",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "A different preview fingerprint cannot retry or rewrite the saved media request",
+          "passed": true
+        },
+        {
+          "name": "A foreign preview cannot cancel the actual pending media selection",
+          "passed": true
+        },
+        {
+          "name": "The actual rejected media preview can persist its cancellation barrier",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "A durable media receipt binds the original native recovery view",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save applies the actually accepted media session",
+          "passed": true
+        },
+        {
+          "name": "The accepted early media session closes cleanly",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "Cancel queues exact pending media cleanup",
+          "passed": true
+        },
+        {
+          "name": "Pending media Cancel waits for its publication owner",
+          "passed": true
+        },
+        {
+          "name": "Pending media Cancel settles to token-only retirement after acceptance",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "Failed media persistence retains the preview and enables explicit Retry save",
+          "passed": true
+        },
+        {
+          "name": "The browser never receives a durable-review or acceptance claim for an unsaved preparation",
+          "passed": true
+        },
+        {
+          "name": "An ordinary media submission cannot implicitly replay the failed saved intent",
+          "passed": true
+        },
+        {
+          "name": "Explicit Retry saves and binds the exact original media intent",
+          "passed": true
+        },
+        {
+          "name": "A durable media receipt binds the original native recovery view",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save applies the actually accepted media session",
+          "passed": true
+        },
+        {
+          "name": "The accepted early media session closes cleanly",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "Failed media persistence retains the preview and enables explicit Retry save",
+          "passed": true
+        },
+        {
+          "name": "The browser never receives a durable-review or acceptance claim for an unsaved preparation",
+          "passed": true
+        },
+        {
+          "name": "An ordinary media submission cannot implicitly replay the failed saved intent",
+          "passed": true
+        },
+        {
+          "name": "Retry converts a changed original to protected review rather than stealing its new session",
+          "passed": true
+        },
+        {
+          "name": "Closing a refused media retry retains its protected review",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "A durable media receipt binds the original native recovery view",
+          "passed": true
+        },
+        {
+          "name": "An early form adopts a superseding accepted media cohort before Apply",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save applies the actually accepted media session",
+          "passed": true
+        },
+        {
+          "name": "The accepted early media session closes cleanly",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "A different preview fingerprint cannot retry or rewrite the saved media request",
+          "passed": true
+        },
+        {
+          "name": "A foreign preview cannot cancel the actual pending media selection",
+          "passed": true
+        },
+        {
+          "name": "The actual rejected media preview can persist its cancellation barrier",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "A durable media receipt binds the original native recovery view",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save applies the actually accepted media session",
+          "passed": true
+        },
+        {
+          "name": "The accepted early media session closes cleanly",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "Cancel queues exact pending media cleanup",
+          "passed": true
+        },
+        {
+          "name": "Pending media Cancel waits for its publication owner",
+          "passed": true
+        },
+        {
+          "name": "Pending media Cancel settles to token-only retirement after acceptance",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "Failed media persistence retains the preview and enables explicit Retry save",
+          "passed": true
+        },
+        {
+          "name": "The browser never receives a durable-review or acceptance claim for an unsaved preparation",
+          "passed": true
+        },
+        {
+          "name": "An ordinary media submission cannot implicitly replay the failed saved intent",
+          "passed": true
+        },
+        {
+          "name": "Explicit Retry saves and binds the exact original media intent",
+          "passed": true
+        },
+        {
+          "name": "A durable media receipt binds the original native recovery view",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save applies the actually accepted media session",
+          "passed": true
+        },
+        {
+          "name": "The accepted early media session closes cleanly",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "Failed media persistence retains the preview and enables explicit Retry save",
+          "passed": true
+        },
+        {
+          "name": "The browser never receives a durable-review or acceptance claim for an unsaved preparation",
+          "passed": true
+        },
+        {
+          "name": "An ordinary media submission cannot implicitly replay the failed saved intent",
+          "passed": true
+        },
+        {
+          "name": "Retry converts a changed original to protected review rather than stealing its new session",
+          "passed": true
+        },
+        {
+          "name": "Closing a refused media retry retains its protected review",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "A durable media receipt binds the original native recovery view",
+          "passed": true
+        },
+        {
+          "name": "An early form adopts a superseding accepted media cohort before Apply",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save applies the actually accepted media session",
+          "passed": true
+        },
+        {
+          "name": "The accepted early media session closes cleanly",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "The existing native media recovery worker opens the original selection",
+          "passed": true
+        },
+        {
+          "name": "A weak advisory notification precedes real media publication",
+          "passed": true
+        },
+        {
+          "name": "The pending registry publishes one immutable media view",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata retains the exact original format, output, streaming kind and saved bytes",
+          "passed": true
+        },
+        {
+          "name": "Preview carries the original page and cannot install captured track addresses",
+          "passed": true
+        },
+        {
+          "name": "An already-open media session receives its pending capture",
+          "passed": true
+        },
+        {
+          "name": "An unaccepted media preview cannot authorize session application",
+          "passed": true
+        },
+        {
+          "name": "An early media form remains unbound while saving is held",
+          "passed": true
+        },
+        {
+          "name": "A different preview fingerprint cannot retry or rewrite the saved media request",
+          "passed": true
+        },
+        {
+          "name": "A foreign preview cannot cancel the actual pending media selection",
+          "passed": true
+        },
+        {
+          "name": "The actual rejected media preview can persist its cancellation barrier",
+          "passed": true
+        },
+        {
+          "name": "Early media acceptance, retry and cancellation preserve original history and partial bytes",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "PendingMediaRefreshUiTests": {
+      "checks": [
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Cancel keeps the media form alive while its owner publication resolves",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence keeps the original media details in the same native form",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "A changed original never enables media Apply and exposes Close to review",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Closing a superseded native media form leaves the protected review intact",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Cancel keeps the media form alive while its owner publication resolves",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence keeps the original media details in the same native form",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "A changed original never enables media Apply and exposes Close to review",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Closing a superseded native media form leaves the protected review intact",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Cancel keeps the media form alive while its owner publication resolves",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence keeps the original media details in the same native form",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "A changed original never enables media Apply and exposes Close to review",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Closing a superseded native media form leaves the protected review intact",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Cancel keeps the media form alive while its owner publication resolves",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence keeps the original media details in the same native form",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "A changed original never enables media Apply and exposes Close to review",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Closing a superseded native media form leaves the protected review intact",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Cancel keeps the media form alive while its owner publication resolves",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence keeps the original media details in the same native form",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "A changed original never enables media Apply and exposes Close to review",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Closing a superseded native media form leaves the protected review intact",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Cancel keeps the media form alive while its owner publication resolves",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence keeps the original media details in the same native form",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "A changed original never enables media Apply and exposes Close to review",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Closing a superseded native media form leaves the protected review intact",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Cancel keeps the media form alive while its owner publication resolves",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence keeps the original media details in the same native form",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "A changed original never enables media Apply and exposes Close to review",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Closing a superseded native media form leaves the protected review intact",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Cancel keeps the media form alive while its owner publication resolves",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence keeps the original media details in the same native form",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "A changed original never enables media Apply and exposes Close to review",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Closing a superseded native media form leaves the protected review intact",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "externalAppsControlled": false,
+      "passed": true
+    },
+    "PendingRefreshTaskTests": {
+      "checks": [
+        {
+          "name": "Ordinary refresh session opens before capture",
+          "passed": true
+        },
+        {
+          "name": "Actual catalog publication is held before replacement",
+          "passed": true
+        },
+        {
+          "name": "Registry exposes one immutable early refresh preview",
+          "passed": true
+        },
+        {
+          "name": "Preview contains the exact bound address and original progress",
+          "passed": true
+        },
+        {
+          "name": "Another worker owns the model during preview inspection",
+          "passed": true
+        },
+        {
+          "name": "Immutable preview stays readable while another worker owns the model",
+          "passed": true
+        },
+        {
+          "name": "An existing refresh form receives the pending capture",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata cannot authorize address application",
+          "passed": true
+        },
+        {
+          "name": "An early form remains unbound while its receipt is pending",
+          "passed": true
+        },
+        {
+          "name": "Accepted receipt binds a real original-job view",
+          "passed": true
+        },
+        {
+          "name": "Only explicit application of the accepted displayed offer changes the request",
+          "passed": true
+        },
+        {
+          "name": "Accepted early session closes cleanly",
+          "passed": true
+        },
+        {
+          "name": "Refresh preserves original identity, progress and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "Ordinary refresh session opens before capture",
+          "passed": true
+        },
+        {
+          "name": "Actual catalog publication is held before replacement",
+          "passed": true
+        },
+        {
+          "name": "Registry exposes one immutable early refresh preview",
+          "passed": true
+        },
+        {
+          "name": "Preview contains the exact bound address and original progress",
+          "passed": true
+        },
+        {
+          "name": "Another worker owns the model during preview inspection",
+          "passed": true
+        },
+        {
+          "name": "Immutable preview stays readable while another worker owns the model",
+          "passed": true
+        },
+        {
+          "name": "An existing refresh form receives the pending capture",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata cannot authorize address application",
+          "passed": true
+        },
+        {
+          "name": "An early form remains unbound while its receipt is pending",
+          "passed": true
+        },
+        {
+          "name": "Cancel queues exact pending ownership cleanup",
+          "passed": true
+        },
+        {
+          "name": "Cancel waits for publication rather than discarding an unresolved write",
+          "passed": true
+        },
+        {
+          "name": "Pending cancellation settles after acceptance",
+          "passed": true
+        },
+        {
+          "name": "Cancellation retires only the captured presentation",
+          "passed": true
+        },
+        {
+          "name": "Refresh preserves original identity, progress and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "Ordinary refresh session opens before capture",
+          "passed": true
+        },
+        {
+          "name": "Actual catalog publication is held before replacement",
+          "passed": true
+        },
+        {
+          "name": "Registry exposes one immutable early refresh preview",
+          "passed": true
+        },
+        {
+          "name": "Preview contains the exact bound address and original progress",
+          "passed": true
+        },
+        {
+          "name": "Another worker owns the model during preview inspection",
+          "passed": true
+        },
+        {
+          "name": "Immutable preview stays readable while another worker owns the model",
+          "passed": true
+        },
+        {
+          "name": "An existing refresh form receives the pending capture",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata cannot authorize address application",
+          "passed": true
+        },
+        {
+          "name": "An early form remains unbound while its receipt is pending",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence enables explicit save retry",
+          "passed": true
+        },
+        {
+          "name": "Existing form retains the failed preview for retry",
+          "passed": true
+        },
+        {
+          "name": "Retry durably reuses the original capture and binds the form",
+          "passed": true
+        },
+        {
+          "name": "Accepted receipt binds a real original-job view",
+          "passed": true
+        },
+        {
+          "name": "Only explicit application of the accepted displayed offer changes the request",
+          "passed": true
+        },
+        {
+          "name": "Accepted early session closes cleanly",
+          "passed": true
+        },
+        {
+          "name": "Refresh preserves original identity, progress and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "Ordinary refresh session opens before capture",
+          "passed": true
+        },
+        {
+          "name": "Actual catalog publication is held before replacement",
+          "passed": true
+        },
+        {
+          "name": "Registry exposes one immutable early refresh preview",
+          "passed": true
+        },
+        {
+          "name": "Preview contains the exact bound address and original progress",
+          "passed": true
+        },
+        {
+          "name": "Another worker owns the model during preview inspection",
+          "passed": true
+        },
+        {
+          "name": "Immutable preview stays readable while another worker owns the model",
+          "passed": true
+        },
+        {
+          "name": "An existing refresh form receives the pending capture",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata cannot authorize address application",
+          "passed": true
+        },
+        {
+          "name": "An early form remains unbound while its receipt is pending",
+          "passed": true
+        },
+        {
+          "name": "Accepted receipt binds a real original-job view",
+          "passed": true
+        },
+        {
+          "name": "A superseding accepted capture is rendered before it can be applied",
+          "passed": true
+        },
+        {
+          "name": "Only explicit application of the accepted displayed offer changes the request",
+          "passed": true
+        },
+        {
+          "name": "Accepted early session closes cleanly",
+          "passed": true
+        },
+        {
+          "name": "Refresh preserves original identity, progress and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "Ordinary refresh session opens before capture",
+          "passed": true
+        },
+        {
+          "name": "Actual catalog publication is held before replacement",
+          "passed": true
+        },
+        {
+          "name": "Registry exposes one immutable early refresh preview",
+          "passed": true
+        },
+        {
+          "name": "Preview contains the exact bound address and original progress",
+          "passed": true
+        },
+        {
+          "name": "Another worker owns the model during preview inspection",
+          "passed": true
+        },
+        {
+          "name": "Immutable preview stays readable while another worker owns the model",
+          "passed": true
+        },
+        {
+          "name": "An existing refresh form receives the pending capture",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata cannot authorize address application",
+          "passed": true
+        },
+        {
+          "name": "An early form remains unbound while its receipt is pending",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence enables explicit save retry",
+          "passed": true
+        },
+        {
+          "name": "Existing form retains the failed preview for retry",
+          "passed": true
+        },
+        {
+          "name": "A mismatched retry fingerprint preserves the prepared request",
+          "passed": true
+        },
+        {
+          "name": "Retry durably reuses the original capture and binds the form",
+          "passed": true
+        },
+        {
+          "name": "Accepted receipt binds a real original-job view",
+          "passed": true
+        },
+        {
+          "name": "Only explicit application of the accepted displayed offer changes the request",
+          "passed": true
+        },
+        {
+          "name": "Accepted early session closes cleanly",
+          "passed": true
+        },
+        {
+          "name": "Refresh preserves original identity, progress and partial bytes",
+          "passed": true
+        },
+        {
+          "name": "Ordinary refresh session opens before capture",
+          "passed": true
+        },
+        {
+          "name": "Actual catalog publication is held before replacement",
+          "passed": true
+        },
+        {
+          "name": "Registry exposes one immutable early refresh preview",
+          "passed": true
+        },
+        {
+          "name": "Preview contains the exact bound address and original progress",
+          "passed": true
+        },
+        {
+          "name": "Another worker owns the model during preview inspection",
+          "passed": true
+        },
+        {
+          "name": "Immutable preview stays readable while another worker owns the model",
+          "passed": true
+        },
+        {
+          "name": "An existing refresh form receives the pending capture",
+          "passed": true
+        },
+        {
+          "name": "Pending metadata cannot authorize address application",
+          "passed": true
+        },
+        {
+          "name": "An early form remains unbound while its receipt is pending",
+          "passed": true
+        },
+        {
+          "name": "A newer property edit reaches a containing publication",
+          "passed": true
+        },
+        {
+          "name": "The preview remains readable while the containing writer waits on disk",
+          "passed": true
+        },
+        {
+          "name": "A superseded capture cannot bind the early dialog",
+          "passed": true
+        },
+        {
+          "name": "Closing a superseded preview preserves its protected review request",
+          "passed": true
+        },
+        {
+          "name": "The newer property edit wins without being overwritten",
+          "passed": true
+        },
+        {
+          "name": "Refresh preserves original identity, progress and partial bytes",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "PendingRefreshUiTests": {
+      "checks": [
+        {
+          "name": "Native UI test holds the real admission write",
+          "passed": true
+        },
+        {
+          "name": "A real pending refresh preview is available",
+          "passed": true
+        },
+        {
+          "name": "Create private hidden refresh owner",
+          "passed": true
+        },
+        {
+          "name": "Actual refresh form displays the pending captured address",
+          "passed": true
+        },
+        {
+          "name": "Apply and Resume stay disabled before persistence resolves",
+          "passed": true
+        },
+        {
+          "name": "The native modal leaves its hidden main owner hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding retains the pending address in the same native window",
+          "passed": true
+        },
+        {
+          "name": "Native refresh Save, Cancel or Retry completes through the actual controls",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save changes the original address",
+          "passed": true
+        },
+        {
+          "name": "Native workflow preserves original partial bytes and history",
+          "passed": true
+        },
+        {
+          "name": "Main owner remains hidden after the refresh dialog closes",
+          "passed": true
+        },
+        {
+          "name": "Native UI test holds the real admission write",
+          "passed": true
+        },
+        {
+          "name": "A real pending refresh preview is available",
+          "passed": true
+        },
+        {
+          "name": "Create private hidden refresh owner",
+          "passed": true
+        },
+        {
+          "name": "Actual refresh form displays the pending captured address",
+          "passed": true
+        },
+        {
+          "name": "Apply and Resume stay disabled before persistence resolves",
+          "passed": true
+        },
+        {
+          "name": "The native modal leaves its hidden main owner hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Cancel does not destroy the form before pending ownership settles",
+          "passed": true
+        },
+        {
+          "name": "Native refresh Save, Cancel or Retry completes through the actual controls",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save changes the original address",
+          "passed": true
+        },
+        {
+          "name": "Native workflow preserves original partial bytes and history",
+          "passed": true
+        },
+        {
+          "name": "Main owner remains hidden after the refresh dialog closes",
+          "passed": true
+        },
+        {
+          "name": "Native UI test holds the real admission write",
+          "passed": true
+        },
+        {
+          "name": "A real pending refresh preview is available",
+          "passed": true
+        },
+        {
+          "name": "Create private hidden refresh owner",
+          "passed": true
+        },
+        {
+          "name": "Actual refresh form displays the pending captured address",
+          "passed": true
+        },
+        {
+          "name": "Apply and Resume stay disabled before persistence resolves",
+          "passed": true
+        },
+        {
+          "name": "The native modal leaves its hidden main owner hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "A failed save retains the same visible address without authorizing Apply",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding retains the pending address in the same native window",
+          "passed": true
+        },
+        {
+          "name": "Native refresh Save, Cancel or Retry completes through the actual controls",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save changes the original address",
+          "passed": true
+        },
+        {
+          "name": "Native workflow preserves original partial bytes and history",
+          "passed": true
+        },
+        {
+          "name": "Main owner remains hidden after the refresh dialog closes",
+          "passed": true
+        },
+        {
+          "name": "Native UI test holds the real admission write",
+          "passed": true
+        },
+        {
+          "name": "A real pending refresh preview is available",
+          "passed": true
+        },
+        {
+          "name": "Create private hidden refresh owner",
+          "passed": true
+        },
+        {
+          "name": "Actual refresh form displays the pending captured address",
+          "passed": true
+        },
+        {
+          "name": "Apply and Resume stay disabled before persistence resolves",
+          "passed": true
+        },
+        {
+          "name": "The native modal leaves its hidden main owner hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding retains the pending address in the same native window",
+          "passed": true
+        },
+        {
+          "name": "Native refresh Save, Cancel or Retry completes through the actual controls",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save changes the original address",
+          "passed": true
+        },
+        {
+          "name": "Native workflow preserves original partial bytes and history",
+          "passed": true
+        },
+        {
+          "name": "Main owner remains hidden after the refresh dialog closes",
+          "passed": true
+        },
+        {
+          "name": "Native UI test holds the real admission write",
+          "passed": true
+        },
+        {
+          "name": "A real pending refresh preview is available",
+          "passed": true
+        },
+        {
+          "name": "Create private hidden refresh owner",
+          "passed": true
+        },
+        {
+          "name": "Actual refresh form displays the pending captured address",
+          "passed": true
+        },
+        {
+          "name": "Apply and Resume stay disabled before persistence resolves",
+          "passed": true
+        },
+        {
+          "name": "The native modal leaves its hidden main owner hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Cancel does not destroy the form before pending ownership settles",
+          "passed": true
+        },
+        {
+          "name": "Native refresh Save, Cancel or Retry completes through the actual controls",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save changes the original address",
+          "passed": true
+        },
+        {
+          "name": "Native workflow preserves original partial bytes and history",
+          "passed": true
+        },
+        {
+          "name": "Main owner remains hidden after the refresh dialog closes",
+          "passed": true
+        },
+        {
+          "name": "Native UI test holds the real admission write",
+          "passed": true
+        },
+        {
+          "name": "A real pending refresh preview is available",
+          "passed": true
+        },
+        {
+          "name": "Create private hidden refresh owner",
+          "passed": true
+        },
+        {
+          "name": "Actual refresh form displays the pending captured address",
+          "passed": true
+        },
+        {
+          "name": "Apply and Resume stay disabled before persistence resolves",
+          "passed": true
+        },
+        {
+          "name": "The native modal leaves its hidden main owner hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "A failed save retains the same visible address without authorizing Apply",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding retains the pending address in the same native window",
+          "passed": true
+        },
+        {
+          "name": "Native refresh Save, Cancel or Retry completes through the actual controls",
+          "passed": true
+        },
+        {
+          "name": "Only explicit Save changes the original address",
+          "passed": true
+        },
+        {
+          "name": "Native workflow preserves original partial bytes and history",
+          "passed": true
+        },
+        {
+          "name": "Main owner remains hidden after the refresh dialog closes",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "PendingRefreshWakeUiTests": {
+      "checks": [
+        {
+          "name": "Actual refresh publication waits before the weak notification is dispatched",
+          "passed": true
+        },
+        {
+          "name": "The actual main-window wake owns the exact pending refresh identity",
+          "passed": true
+        },
+        {
+          "name": "Pending refresh notification does not reveal the main download list",
+          "passed": true
+        },
+        {
+          "name": "An active preview owns its accepted restore token",
+          "passed": true
+        },
+        {
+          "name": "Nested wake cannot present a second refresh dialog",
+          "passed": true
+        },
+        {
+          "name": "The weak notification presents a pending refresh without the main timer while another worker owns the model",
+          "passed": true
+        },
+        {
+          "name": "Preview presentation releases its active ownership on return",
+          "passed": true
+        },
+        {
+          "name": "Repeated notifications coalesce the same pending token",
+          "passed": true
+        },
+        {
+          "name": "Presentation alone never applies or duplicates the original request",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "externalAppsControlled": false,
+      "passed": true
+    },
+    "MediaRefreshProposalTests": {
+      "checks": [
+        {
+          "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "Refreshing media never publishes a provisional new-download File Info view",
+          "passed": true
+        },
+        {
+          "name": "A successful media proposal accepts only the original identity with explicit proposal ownership",
+          "passed": true
+        },
+        {
+          "name": "Acceptance changes only the media proposal while retaining current progress",
+          "passed": true
+        },
+        {
+          "name": "Accepted media target and proposal bindings restore the original refresh workflow",
+          "passed": true
+        },
+        {
+          "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+          "passed": true
+        },
+        {
+          "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+          "passed": true
+        },
+        {
+          "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+          "passed": true
+        },
+        {
+          "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "A current containing writer captures the pending media reservation",
+          "passed": true
+        },
+        {
+          "name": "Refreshing media never publishes a provisional new-download File Info view",
+          "passed": true
+        },
+        {
+          "name": "A successful media proposal accepts only the original identity with explicit proposal ownership",
+          "passed": true
+        },
+        {
+          "name": "Acceptance changes only the media proposal while retaining current progress",
+          "passed": true
+        },
+        {
+          "name": "Accepted media target and proposal bindings restore the original refresh workflow",
+          "passed": true
+        },
+        {
+          "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+          "passed": true
+        },
+        {
+          "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+          "passed": true
+        },
+        {
+          "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+          "passed": true
+        },
+        {
+          "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "A current containing writer captures the pending media reservation",
+          "passed": true
+        },
+        {
+          "name": "Refreshing media never publishes a provisional new-download File Info view",
+          "passed": true
+        },
+        {
+          "name": "Superseded media returns a durable review result instead of claiming acceptance",
+          "passed": true
+        },
+        {
+          "name": "The complete protected session is retained for native review without an accepted presentation",
+          "passed": true
+        },
+        {
+          "name": "A containing review does not resurrect a removed original or append another job",
+          "passed": true
+        },
+        {
+          "name": "Protocol-three review is available through the existing native captured-link workflow",
+          "passed": true
+        },
+        {
+          "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+          "passed": true
+        },
+        {
+          "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+          "passed": true
+        },
+        {
+          "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+          "passed": true
+        },
+        {
+          "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "A current containing writer captures the pending media reservation",
+          "passed": true
+        },
+        {
+          "name": "Refreshing media never publishes a provisional new-download File Info view",
+          "passed": true
+        },
+        {
+          "name": "Superseded media returns a durable review result instead of claiming acceptance",
+          "passed": true
+        },
+        {
+          "name": "The complete protected session is retained for native review without an accepted presentation",
+          "passed": true
+        },
+        {
+          "name": "A containing review does not resurrect a removed original or append another job",
+          "passed": true
+        },
+        {
+          "name": "Protocol-three review is available through the existing native captured-link workflow",
+          "passed": true
+        },
+        {
+          "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+          "passed": true
+        },
+        {
+          "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+          "passed": true
+        },
+        {
+          "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+          "passed": true
+        },
+        {
+          "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "A current containing writer captures the pending media reservation",
+          "passed": true
+        },
+        {
+          "name": "Refreshing media never publishes a provisional new-download File Info view",
+          "passed": true
+        },
+        {
+          "name": "Superseded media returns a durable review result instead of claiming acceptance",
+          "passed": true
+        },
+        {
+          "name": "The complete protected session is retained for native review without an accepted presentation",
+          "passed": true
+        },
+        {
+          "name": "A containing review does not resurrect a removed original or append another job",
+          "passed": true
+        },
+        {
+          "name": "Protocol-three review is available through the existing native captured-link workflow",
+          "passed": true
+        },
+        {
+          "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+          "passed": true
+        },
+        {
+          "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+          "passed": true
+        },
+        {
+          "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+          "passed": true
+        },
+        {
+          "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "A current containing writer captures the pending media reservation",
+          "passed": true
+        },
+        {
+          "name": "Refreshing media never publishes a provisional new-download File Info view",
+          "passed": true
+        },
+        {
+          "name": "Superseded media returns a durable review result instead of claiming acceptance",
+          "passed": true
+        },
+        {
+          "name": "The complete protected session is retained for native review without an accepted presentation",
+          "passed": true
+        },
+        {
+          "name": "A containing review does not resurrect a removed original or append another job",
+          "passed": true
+        },
+        {
+          "name": "Protocol-three review is available through the existing native captured-link workflow",
+          "passed": true
+        },
+        {
+          "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+          "passed": true
+        },
+        {
+          "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+          "passed": true
+        },
+        {
+          "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+          "passed": true
+        },
+        {
+          "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "Refreshing media never publishes a provisional new-download File Info view",
+          "passed": true
+        },
+        {
+          "name": "A successful media proposal accepts only the original identity with explicit proposal ownership",
+          "passed": true
+        },
+        {
+          "name": "Acceptance changes only the media proposal while retaining current progress",
+          "passed": true
+        },
+        {
+          "name": "Accepted media target and proposal bindings restore the original refresh workflow",
+          "passed": true
+        },
+        {
+          "name": "Cancelling accepted media refresh is token-only and preserves original streams and progress",
+          "passed": true
+        },
+        {
+          "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+          "passed": true
+        },
+        {
+          "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+          "passed": true
+        },
+        {
+          "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+          "passed": true
+        },
+        {
+          "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "Refreshing media never publishes a provisional new-download File Info view",
+          "passed": true
+        },
+        {
+          "name": "A failed uncontained media proposal restores the original and retains its exact preparation for explicit retry",
+          "passed": true
+        },
+        {
+          "name": "An explicitly retried failed media proposal reuses the original job",
+          "passed": true
+        },
+        {
+          "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+          "passed": true
+        },
+        {
+          "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+          "passed": true
+        },
+        {
+          "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+          "passed": true
+        },
+        {
+          "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "Refreshing media never publishes a provisional new-download File Info view",
+          "passed": true
+        },
+        {
+          "name": "A successful media proposal accepts only the original identity with explicit proposal ownership",
+          "passed": true
+        },
+        {
+          "name": "Acceptance changes only the media proposal while retaining current progress",
+          "passed": true
+        },
+        {
+          "name": "Accepted media target and proposal bindings restore the original refresh workflow",
+          "passed": true
+        },
+        {
+          "name": "A newer accepted media proposal retires only the exact known prior refresh token",
+          "passed": true
+        },
+        {
+          "name": "Cancellation of superseded media cannot remove the newer accepted proposal",
+          "passed": true
+        },
+        {
+          "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+          "passed": true
+        },
+        {
+          "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+          "passed": true
+        },
+        {
+          "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+          "passed": true
+        },
+        {
+          "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "A current containing writer captures the pending media reservation",
+          "passed": true
+        },
+        {
+          "name": "Refreshing media never publishes a provisional new-download File Info view",
+          "passed": true
+        },
+        {
+          "name": "Superseded media returns a durable review result instead of claiming acceptance",
+          "passed": true
+        },
+        {
+          "name": "The complete protected session is retained for native review without an accepted presentation",
+          "passed": true
+        },
+        {
+          "name": "A containing review does not resurrect a removed original or append another job",
+          "passed": true
+        },
+        {
+          "name": "Protocol-three review is available through the existing native captured-link workflow",
+          "passed": true
+        },
+        {
+          "name": "Explicit new media review creates a confirmation-only job without changing the edited original",
+          "passed": true
+        },
+        {
+          "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+          "passed": true
+        },
+        {
+          "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+          "passed": true
+        },
+        {
+          "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+          "passed": true
+        },
+        {
+          "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "A current containing writer captures the pending media reservation",
+          "passed": true
+        },
+        {
+          "name": "Refreshing media never publishes a provisional new-download File Info view",
+          "passed": true
+        },
+        {
+          "name": "Superseded media returns a durable review result instead of claiming acceptance",
+          "passed": true
+        },
+        {
+          "name": "The complete protected session is retained for native review without an accepted presentation",
+          "passed": true
+        },
+        {
+          "name": "A containing review does not resurrect a removed original or append another job",
+          "passed": true
+        },
+        {
+          "name": "Protocol-three review is available through the existing native captured-link workflow",
+          "passed": true
+        },
+        {
+          "name": "A changed original invalidates a previously displayed media review",
+          "passed": true
+        },
+        {
+          "name": "Explicit media review retires only the previously known accepted refresh presentation",
+          "passed": true
+        },
+        {
+          "name": "Explicit media review revalidates the original quality and saves a bound refresh proposal",
+          "passed": true
+        },
+        {
+          "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+          "passed": true
+        },
+        {
+          "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+          "passed": true
+        },
+        {
+          "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+          "passed": true
+        },
+        {
+          "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "A current containing writer captures the pending media reservation",
+          "passed": true
+        },
+        {
+          "name": "Refreshing media never publishes a provisional new-download File Info view",
+          "passed": true
+        },
+        {
+          "name": "Superseded media returns a durable review result instead of claiming acceptance",
+          "passed": true
+        },
+        {
+          "name": "The complete protected session is retained for native review without an accepted presentation",
+          "passed": true
+        },
+        {
+          "name": "A containing review does not resurrect a removed original or append another job",
+          "passed": true
+        },
+        {
+          "name": "Protocol-three review is available through the existing native captured-link workflow",
+          "passed": true
+        },
+        {
+          "name": "Explicit discard closes the native media review and releases only its browser notice",
+          "passed": true
+        },
+        {
+          "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+          "passed": true
+        },
+        {
+          "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+          "passed": true
+        },
+        {
+          "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "MediaRefreshKindsTests": {
+      "checks": [
+        {
+          "name": "Captured media has its original retained track identity",
+          "passed": true
+        },
+        {
+          "name": "Direct video, SABR video and SABR audio refresh use conditional detached proposal ownership",
+          "passed": true
+        },
+        {
+          "name": "Both parent and child media sessions remain unchanged and readable during held persistence",
+          "passed": true
+        },
+        {
+          "name": "An accepted media proposal binds the parent and its existing child identities",
+          "passed": true
+        },
+        {
+          "name": "Original track files, current progress and parent history survive media proposal installation",
+          "passed": true
+        },
+        {
+          "name": "Captured media has its original retained track identity",
+          "passed": true
+        },
+        {
+          "name": "Direct video, SABR video and SABR audio refresh use conditional detached proposal ownership",
+          "passed": true
+        },
+        {
+          "name": "Both parent and child media sessions remain unchanged and readable during held persistence",
+          "passed": true
+        },
+        {
+          "name": "An accepted media proposal binds the parent and its existing child identities",
+          "passed": true
+        },
+        {
+          "name": "Original track files, current progress and parent history survive media proposal installation",
+          "passed": true
+        },
+        {
+          "name": "Captured media has its original retained track identity",
+          "passed": true
+        },
+        {
+          "name": "Direct video, SABR video and SABR audio refresh use conditional detached proposal ownership",
+          "passed": true
+        },
+        {
+          "name": "Both parent and child media sessions remain unchanged and readable during held persistence",
+          "passed": true
+        },
+        {
+          "name": "A canonical child-session writer captures the conflicting media proposal",
+          "passed": true
+        },
+        {
+          "name": "A changed child request retains the captured session for review without overwriting that child",
+          "passed": true
+        },
+        {
+          "name": "Original track files, current progress and parent history survive media proposal installation",
+          "passed": true
+        },
+        {
+          "name": "Captured media has its original retained track identity",
+          "passed": true
+        },
+        {
+          "name": "Direct video, SABR video and SABR audio refresh use conditional detached proposal ownership",
+          "passed": true
+        },
+        {
+          "name": "Both parent and child media sessions remain unchanged and readable during held persistence",
+          "passed": true
+        },
+        {
+          "name": "An accepted media proposal binds the parent and its existing child identities",
+          "passed": true
+        },
+        {
+          "name": "Original track files, current progress and parent history survive media proposal installation",
+          "passed": true
+        },
+        {
+          "name": "Captured media has its original retained track identity",
+          "passed": true
+        },
+        {
+          "name": "Direct video, SABR video and SABR audio refresh use conditional detached proposal ownership",
+          "passed": true
+        },
+        {
+          "name": "Both parent and child media sessions remain unchanged and readable during held persistence",
+          "passed": true
+        },
+        {
+          "name": "An accepted media proposal binds the parent and its existing child identities",
+          "passed": true
+        },
+        {
+          "name": "Original track files, current progress and parent history survive media proposal installation",
+          "passed": true
+        },
+        {
+          "name": "Captured media has its original retained track identity",
+          "passed": true
+        },
+        {
+          "name": "Direct video, SABR video and SABR audio refresh use conditional detached proposal ownership",
+          "passed": true
+        },
+        {
+          "name": "Both parent and child media sessions remain unchanged and readable during held persistence",
+          "passed": true
+        },
+        {
+          "name": "A canonical child-session writer captures the conflicting media proposal",
+          "passed": true
+        },
+        {
+          "name": "A changed child request retains the captured session for review without overwriting that child",
+          "passed": true
+        },
+        {
+          "name": "Original track files, current progress and parent history survive media proposal installation",
+          "passed": true
+        },
+        {
+          "name": "Captured media has its original retained track identity",
+          "passed": true
+        },
+        {
+          "name": "Direct video, SABR video and SABR audio refresh use conditional detached proposal ownership",
+          "passed": true
+        },
+        {
+          "name": "Both parent and child media sessions remain unchanged and readable during held persistence",
+          "passed": true
+        },
+        {
+          "name": "An accepted media proposal binds the parent and its existing child identities",
+          "passed": true
+        },
+        {
+          "name": "Original track files, current progress and parent history survive media proposal installation",
+          "passed": true
+        },
+        {
+          "name": "Captured media has its original retained track identity",
+          "passed": true
+        },
+        {
+          "name": "Direct video, SABR video and SABR audio refresh use conditional detached proposal ownership",
+          "passed": true
+        },
+        {
+          "name": "Both parent and child media sessions remain unchanged and readable during held persistence",
+          "passed": true
+        },
+        {
+          "name": "An accepted media proposal binds the parent and its existing child identities",
+          "passed": true
+        },
+        {
+          "name": "Original track files, current progress and parent history survive media proposal installation",
+          "passed": true
+        },
+        {
+          "name": "Captured media has its original retained track identity",
+          "passed": true
+        },
+        {
+          "name": "Direct video, SABR video and SABR audio refresh use conditional detached proposal ownership",
+          "passed": true
+        },
+        {
+          "name": "Both parent and child media sessions remain unchanged and readable during held persistence",
+          "passed": true
+        },
+        {
+          "name": "A canonical child-session writer captures the conflicting media proposal",
+          "passed": true
+        },
+        {
+          "name": "A changed child request retains the captured session for review without overwriting that child",
+          "passed": true
+        },
+        {
+          "name": "Original track files, current progress and parent history survive media proposal installation",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "DownloadRefreshTaskTests": {
+      "checks": [
+        {
+          "name": "Begin durably prepares the ordinary recovery view and its saved progress/page",
+          "passed": true
+        },
+        {
+          "name": "Begin keeps the established paused recovery state",
+          "passed": true
+        },
+        {
+          "name": "Unchanged polls reuse the immutable decoded offer instead of reparsing it",
+          "passed": true
+        },
+        {
+          "name": "Save applies the new address durably while retaining saved bytes for validation",
+          "passed": true
+        },
+        {
+          "name": "Successful recovery returns the exact private saved selection for its owned parent continuation",
+          "passed": true
+        },
+        {
+          "name": "An already accepted address save cannot replay within the session",
+          "passed": true
+        },
+        {
+          "name": "Close settles the owned recovery session",
+          "passed": true
+        },
+        {
+          "name": "Read returns a real staged browser replacement",
+          "passed": true
+        },
+        {
+          "name": "Save rejects a newer undisplayed capture and returns it for explicit review",
+          "passed": true
+        },
+        {
+          "name": "A second explicit Save accepts the actually reviewed replacement",
+          "passed": true
+        },
+        {
+          "name": "Recovery captures the cohort actually available for display",
+          "passed": true
+        },
+        {
+          "name": "A real close-save failure retains the displayed receipt for explicit Retry",
+          "passed": true
+        },
+        {
+          "name": "Explicit Retry finishes the same owned close",
+          "passed": true
+        },
+        {
+          "name": "Close acknowledges only displayed tokens and preserves the later receipt",
+          "passed": true
+        },
+        {
+          "name": "A real address-save failure rolls back the request and does not report success",
+          "passed": true
+        },
+        {
+          "name": "An explicit Save retry succeeds after storage recovery",
+          "passed": true
+        },
+        {
+          "name": "File Info mode cannot save-and-resume through an unauthorized command",
+          "passed": true
+        },
+        {
+          "name": "A changed request route invalidates the recovery session before Save",
+          "passed": true
+        },
+        {
+          "name": "FTP recovery uses its ordinary immutable view without browser waiting",
+          "passed": true
+        },
+        {
+          "name": "FTP Save updates only the address without opening a transfer",
+          "passed": true
+        },
+        {
+          "name": "A real writer owns Manager before recovery Begin",
+          "passed": true
+        },
+        {
+          "name": "Begin waits on the owned worker instead of the requesting thread",
+          "passed": true
+        },
+        {
+          "name": "Initial cancellation settles before Manager must become readable",
+          "passed": true
+        },
+        {
+          "name": "A session never begun closes without acquiring or mutating the held model",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "A decision-race advisory read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Recovery cannot miss a decision release immediately before waiting",
+          "passed": true
+        },
+        {
+          "name": "A pre-wait cancellation read is accepted",
+          "passed": true
+        },
+        {
+          "name": "Cancellation wakes a foreign-decision wait without requiring its release",
+          "passed": true
+        },
+        {
+          "name": "The explicit Save is accepted behind a foreign decision",
+          "passed": true
+        },
+        {
+          "name": "Save respects foreign-decision ownership",
+          "passed": true
+        },
+        {
+          "name": "Read cancellation cannot drop an accepted Save",
+          "passed": true
+        },
+        {
+          "name": "The accepted Save resumes after decision release and durably applies its reviewed address",
+          "passed": true
+        },
+        {
+          "name": "Repeated advisory reads settle on the same owned session",
+          "passed": true
+        },
+        {
+          "name": "Repeated advisory reads settle on the same owned session",
+          "passed": true
+        },
+        {
+          "name": "Repeated advisory reads settle on the same owned session",
+          "passed": true
+        },
+        {
+          "name": "Advisory polls reuse one persistent worker rather than spawning a thread each time",
+          "passed": true
+        },
+        {
+          "name": "A joined session refuses further work",
+          "passed": true
+        },
+        {
+          "name": "Streaming recovery prepares the saved media selection without browser access",
+          "passed": true
+        },
+        {
+          "name": "Media page preparation preserves the live session marker and saved quality",
+          "passed": true
+        },
+        {
+          "name": "A real matching adaptive capture stages onto the original session",
+          "passed": true
+        },
+        {
+          "name": "Streaming recovery reads the actual staged adaptive selection",
+          "passed": true
+        },
+        {
+          "name": "Save applies the reviewed adaptive session while preserving deferred validation",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "BrowserRoutePreparationTests": {
+      "checks": [
+        {
+          "name": "Starting accepted route preparation never waits for the held catalog",
+          "passed": true
+        },
+        {
+          "name": "One decision lease protects the accepted route from a second Start",
+          "passed": true
+        },
+        {
+          "name": "Initial model contention is owned by the background worker",
+          "passed": true
+        },
+        {
+          "name": "A ready result keeps its decision lease until UI consumption",
+          "passed": true
+        },
+        {
+          "name": "Completion route and exact identity return without UI model reads",
+          "passed": true
+        },
+        {
+          "name": "Preparing completion does not acknowledge or rewrite its job",
+          "passed": true
+        },
+        {
+          "name": "A protected target revalidation finishes off the window thread",
+          "passed": true
+        },
+        {
+          "name": "A stale target releases its lease and preserves newer user intent and receipt ownership",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the initial read wakes without releasing the catalog",
+          "passed": true
+        },
+        {
+          "name": "Cancelled preparation consumes no route or decision lease",
+          "passed": true
+        },
+        {
+          "name": "Canonical resume does not inherit the preparation's model lease",
+          "passed": true
+        },
+        {
+          "name": "Canonical paused-job resume finishes on the worker",
+          "passed": true
+        },
+        {
+          "name": "Existing policy queues the original job exactly once",
+          "passed": true
+        },
+        {
+          "name": "Canonical Resume consumes presentation metadata without creating another job or body",
+          "passed": true
+        },
+        {
+          "name": "A consumed resume receipt cannot replay the command",
+          "passed": true
+        },
+        {
+          "name": "A canonical resume persistence failure returns to the owned result",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence releases its decision lease and preserves the original resumable receipt",
+          "passed": true
+        },
+        {
+          "name": "Retry after a failed canonical save resumes the same job",
+          "passed": true
+        },
+        {
+          "name": "A queued existing download routes directly to progress",
+          "passed": true
+        },
+        {
+          "name": "A fresh ordinary download prepares its native route",
+          "passed": true
+        },
+        {
+          "name": "Fresh File Info receives a prepared no-duplicate result and cancellation policy",
+          "passed": true
+        },
+        {
+          "name": "Address refresh preparation completes",
+          "passed": true
+        },
+        {
+          "name": "Refresh preserves its own recovery workflow and consumes no automatic context",
+          "passed": true
+        },
+        {
+          "name": "An automatic capture prepares its route",
+          "passed": true
+        },
+        {
+          "name": "Automatic context ownership moves with its exact route",
+          "passed": true
+        },
+        {
+          "name": "Cancellation accounting starts without a window-thread model wait",
+          "passed": true
+        },
+        {
+          "name": "Capture accounting cannot be submitted twice",
+          "passed": true
+        },
+        {
+          "name": "Cancellation accounting stays owned while another thread holds the model",
+          "passed": true
+        },
+        {
+          "name": "Owned capture accounting finishes",
+          "passed": true
+        },
+        {
+          "name": "The existing two-cancellation exclusion policy is preserved",
+          "passed": true
+        },
+        {
+          "name": "An automatic capture prepares its route",
+          "passed": true
+        },
+        {
+          "name": "Automatic context ownership moves with its exact route",
+          "passed": true
+        },
+        {
+          "name": "Cancellation accounting starts without a window-thread model wait",
+          "passed": true
+        },
+        {
+          "name": "Capture accounting cannot be submitted twice",
+          "passed": true
+        },
+        {
+          "name": "Cancellation accounting stays owned while another thread holds the model",
+          "passed": true
+        },
+        {
+          "name": "Owned capture accounting finishes",
+          "passed": true
+        },
+        {
+          "name": "The existing two-cancellation exclusion policy is preserved",
+          "passed": true
+        },
+        {
+          "name": "Duplicate routing metadata prepares off the window thread",
+          "passed": true
+        },
+        {
+          "name": "A duplicate remains a choice and does not resume or replace the original",
+          "passed": true
+        },
+        {
+          "name": "Every decision lease is released and no transfer body was created",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "RefreshProposalReservationTests": {
+      "checks": [
+        {
+          "name": "A refresh proposal owns no appended job or exclusive output destination",
+          "passed": true
+        },
+        {
+          "name": "An exact refresh overlays only its proposal and accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "A proved proposal is idempotent in later snapshots",
+          "passed": true
+        },
+        {
+          "name": "Unrelated live progress survives proposal overlay",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "A superseding control preserves current history and retains the exact capture for review",
+          "passed": true
+        },
+        {
+          "name": "Review cannot resurrect a proposal or missing job",
+          "passed": true
+        },
+        {
+          "name": "Retired accepted tokens cannot reapply their proposal",
+          "passed": true
+        },
+        {
+          "name": "A changed protected preparation cannot claim this reservation",
+          "passed": true
+        },
+        {
+          "name": "Receipt conflict validation changes no snapshot fields",
+          "passed": true
+        },
+        {
+          "name": "Duplicate target identities are rejected before proposal mutation",
+          "passed": true
+        },
+        {
+          "name": "Duplicate identity rejection preserves all snapshot bytes",
+          "passed": true
+        },
+        {
+          "name": "A full receipt store cannot mutate the target before capacity validation",
+          "passed": true
+        },
+        {
+          "name": "Capacity failure preserves both target and receipt store",
+          "passed": true
+        },
+        {
+          "name": "Generic receipt installation cannot omit refresh target validation",
+          "passed": true
+        },
+        {
+          "name": "Publishing a newer proposal retires only the exact older presentation and preserves its acceptance history",
+          "passed": true
+        },
+        {
+          "name": "Supersession cannot acknowledge a changed or unseen older token value",
+          "passed": true
+        },
+        {
+          "name": "A conflicted proposal never retires a previous dialog it did not supersede",
+          "passed": true
+        },
+        {
+          "name": "A supersession plan cannot retire a different job's acceptance",
+          "passed": true
+        },
+        {
+          "name": "An unbound refresh destination is rejected",
+          "passed": true
+        },
+        {
+          "name": "A refresh proposal cannot masquerade as an appended job",
+          "passed": true
+        },
+        {
+          "name": "An exact absent previous proposal may receive its first capture",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "DetachedMediaAdmissionTests": {
+      "checks": [
+        {
+          "name": "Admission reaches a real flushed-temporary-file gate",
+          "passed": true
+        },
+        {
+          "name": "Standalone child publication cannot take a detached browser destination while its write is in flight",
+          "passed": true
+        },
+        {
+          "name": "Rejected publication preserves staged bytes and child metadata without acquiring an owner or publishing a target",
+          "passed": true
+        },
+        {
+          "name": "History remains readable and excludes the tentative media job during disk IO",
+          "passed": true
+        },
+        {
+          "name": "Recovery can inspect an in-flight token without releasing or accepting it prematurely",
+          "passed": true
+        },
+        {
+          "name": "The hidden media destination remains reserved while its write is pending",
+          "passed": true
+        },
+        {
+          "name": "A concurrent ordinary write queues behind the gated publication",
+          "passed": true
+        },
+        {
+          "name": "Ordinary filename allocation respects pending media ownership",
+          "passed": true
+        },
+        {
+          "name": "Installing the accepted media preserves the concurrent ordinary job",
+          "passed": true
+        },
+        {
+          "name": "The accepted receipt identifies the installed job exactly once",
+          "passed": true
+        },
+        {
+          "name": "Replaying the accepted media token does not append another job",
+          "passed": true
+        },
+        {
+          "name": "The installed job releases its transient destination ownership",
+          "passed": true
+        },
+        {
+          "name": "A successful containing publication never sends a false prepared-dialog rejection",
+          "passed": true
+        },
+        {
+          "name": "Published history contains both jobs and the matching media receipt",
+          "passed": true
+        },
+        {
+          "name": "Admission reaches a real flushed-temporary-file gate",
+          "passed": true
+        },
+        {
+          "name": "Standalone child publication cannot take a detached browser destination while its write is in flight",
+          "passed": true
+        },
+        {
+          "name": "Rejected publication preserves staged bytes and child metadata without acquiring an owner or publishing a target",
+          "passed": true
+        },
+        {
+          "name": "History remains readable and excludes the tentative media job during disk IO",
+          "passed": true
+        },
+        {
+          "name": "Recovery can inspect an in-flight token without releasing or accepting it prematurely",
+          "passed": true
+        },
+        {
+          "name": "The hidden media destination remains reserved while its write is pending",
+          "passed": true
+        },
+        {
+          "name": "A concurrent ordinary write queues behind the gated publication",
+          "passed": true
+        },
+        {
+          "name": "Ordinary filename allocation respects pending media ownership",
+          "passed": true
+        },
+        {
+          "name": "Installing the accepted media preserves the concurrent ordinary job",
+          "passed": true
+        },
+        {
+          "name": "The accepted receipt identifies the installed job exactly once",
+          "passed": true
+        },
+        {
+          "name": "Replaying the accepted media token does not append another job",
+          "passed": true
+        },
+        {
+          "name": "The installed job releases its transient destination ownership",
+          "passed": true
+        },
+        {
+          "name": "A successful containing publication never sends a false prepared-dialog rejection",
+          "passed": true
+        },
+        {
+          "name": "Published history contains both jobs and the matching media receipt",
+          "passed": true
+        },
+        {
+          "name": "Browser admission arriving after an internal publisher selects an independent destination",
+          "passed": true
+        },
+        {
+          "name": "Browser admission preserves the earlier publication owner and staged bytes",
+          "passed": true
+        },
+        {
+          "name": "Publisher-first browser receipt durably identifies only its independently named job",
+          "passed": true
+        },
+        {
+          "name": "Both destinations remain independent when the earlier publisher completes",
+          "passed": true
+        },
+        {
+          "name": "Browser acceptance reaches its detached flushed-write gate while a completed source remains movable",
+          "passed": true
+        },
+        {
+          "name": "Move/Rename cannot occupy a pending browser acceptance's exact destination",
+          "passed": true
+        },
+        {
+          "name": "Move/Rename cannot replace a pending browser acceptance's required future directory with a file",
+          "passed": true
+        },
+        {
+          "name": "Rejected moves leave the source, catalog and recovery intent unchanged during pending acceptance",
+          "passed": true
+        },
+        {
+          "name": "The browser operation durably accepts its original destination after move conflicts reject",
+          "passed": true
+        },
+        {
+          "name": "An independent move succeeds after browser acceptance without changing its destination",
+          "passed": true
+        },
+        {
+          "name": "An uncommitted detached write preserves its failure even when the rejection observer throws",
+          "passed": true
+        },
+        {
+          "name": "Definite rejection identifies the delivered view and runs outside the Manager lock",
+          "passed": true
+        },
+        {
+          "name": "A failed detached admission leaves no live or transient orphan",
+          "passed": true
+        },
+        {
+          "name": "A detached admission with no successful write can retry once",
+          "passed": true
+        },
+        {
+          "name": "A lost acknowledgement still reports an error to its caller",
+          "passed": true
+        },
+        {
+          "name": "An error after durable acceptance never reports a rejected File Info operation",
+          "passed": true
+        },
+        {
+          "name": "Nested legacy callers keep synchronous admission and never wait for detached resolution under an outer lock",
+          "passed": true
+        },
+        {
+          "name": "The immutable File Info view is handed off before the catalog write",
+          "passed": true
+        },
+        {
+          "name": "A view consumer runs outside the Manager lock and cannot see a tentative history row",
+          "passed": true
+        },
+        {
+          "name": "Prepared File Info destination and name identify the accepted selection",
+          "passed": true
+        },
+        {
+          "name": "Prepared media flags and category choices match the existing dialog inputs",
+          "passed": true
+        },
+        {
+          "name": "The render snapshot preserves selected display-address precedence",
+          "passed": true
+        },
+        {
+          "name": "Later job, child-track and preference edits cannot mutate a retained view",
+          "passed": true
+        },
+        {
+          "name": "Render data excludes form bodies, segment history and adaptive plans",
+          "passed": true
+        },
+        {
+          "name": "Request kind and selected track size survive projection without copying their payloads",
+          "passed": true
+        },
+        {
+          "name": "Failed prepared-view delivery does not acknowledge an uncommitted operation",
+          "passed": true
+        },
+        {
+          "name": "Rejected delivery restores transient ownership and the same token can retry",
+          "passed": true
+        },
+        {
+          "name": "Prepared delivery uses a nonzero opaque key and rejects unknown messages",
+          "passed": true
+        },
+        {
+          "name": "An inbox message transfers its owned view exactly once",
+          "passed": true
+        },
+        {
+          "name": "UI can claim a view while its worker outcome is still pending",
+          "passed": true
+        },
+        {
+          "name": "A committed-offer timer can claim by identity before message dispatch and leave the queued key harmless",
+          "passed": true
+        },
+        {
+          "name": "A different accepted identity cannot bind this prepared view",
+          "passed": true
+        },
+        {
+          "name": "Worker destruction cannot erase a proven accepted outcome",
+          "passed": true
+        },
+        {
+          "name": "An interrupted acknowledgement remains uncertain rather than falsely failed",
+          "passed": true
+        },
+        {
+          "name": "A failed window notification rejects prepared delivery before persistence",
+          "passed": true
+        },
+        {
+          "name": "Failed notification retracts its unclaimed inbox entry",
+          "passed": true
+        },
+        {
+          "name": "Closing the UI inbox does not revoke a worker's later durable acceptance",
+          "passed": true
+        },
+        {
+          "name": "A closed inbox rejects new prepared views",
+          "passed": true
+        },
+        {
+          "name": "Closed delivery never posts another window message",
+          "passed": true
+        },
+        {
+          "name": "Restarted integration cannot interpret a stale message as a new view",
+          "passed": true
+        },
+        {
+          "name": "Unclaimed prepared deliveries have a fixed capacity",
+          "passed": true
+        },
+        {
+          "name": "A rejection for another job cannot terminate a prepared operation",
+          "passed": true
+        },
+        {
+          "name": "A matching proven rejection terminates the pending operation",
+          "passed": true
+        },
+        {
+          "name": "Ticket abandonment cannot replace a proven rejection with uncertainty",
+          "passed": true
+        },
+        {
+          "name": "A late rejection cannot downgrade proven acceptance",
+          "passed": true
+        },
+        {
+          "name": "Legacy nested admission masks the outer rejection observer",
+          "passed": true
+        },
+        {
+          "name": "Admission context restores rejection observers after nested and outer scopes",
+          "passed": true
+        },
+        {
+          "name": "An unchanged accepted job can reuse its exact prepared render inputs",
+          "passed": true
+        },
+        {
+          "name": "A later job edit invalidates prepared rendering instead of replacing the user's current values",
+          "passed": true
+        },
+        {
+          "name": "A media request without File Info creates no unused prepared delivery",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "PendingMediaRefreshWakeUiTests": {
+      "checks": [
+        {
+          "name": "Actual refresh publication waits before the weak notification is dispatched",
+          "passed": true
+        },
+        {
+          "name": "The actual main-window wake owns the exact pending refresh identity",
+          "passed": true
+        },
+        {
+          "name": "Pending refresh notification does not reveal the main download list",
+          "passed": true
+        },
+        {
+          "name": "An active preview owns its accepted restore token",
+          "passed": true
+        },
+        {
+          "name": "Nested wake cannot present a second refresh dialog",
+          "passed": true
+        },
+        {
+          "name": "The weak notification presents a pending refresh without the main timer while another worker owns the model",
+          "passed": true
+        },
+        {
+          "name": "Preview presentation releases its active ownership on return",
+          "passed": true
+        },
+        {
+          "name": "Repeated notifications coalesce the same pending token",
+          "passed": true
+        },
+        {
+          "name": "Presentation alone never applies or duplicates the original request",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "externalAppsControlled": false,
+      "passed": true
+    },
+    "PendingMediaRefreshRetryGuardsTests": {
+      "checks": [
+        {
+          "name": "A failed streaming capture retains its exact protected retry intent and original streams",
+          "passed": true
+        },
+        {
+          "name": "A rotated streaming marker or foreign armed target refuses the old pending retry",
+          "passed": true
+        },
+        {
+          "name": "Refused Retry preserves the current arm and every original stream field",
+          "passed": true
+        },
+        {
+          "name": "Refused streaming retries remain explicitly reviewable",
+          "passed": true
+        },
+        {
+          "name": "A failed streaming capture retains its exact protected retry intent and original streams",
+          "passed": true
+        },
+        {
+          "name": "A rotated streaming marker or foreign armed target refuses the old pending retry",
+          "passed": true
+        },
+        {
+          "name": "Refused Retry preserves the current arm and every original stream field",
+          "passed": true
+        },
+        {
+          "name": "Refused streaming retries remain explicitly reviewable",
+          "passed": true
+        },
+        {
+          "name": "A failed streaming capture retains its exact protected retry intent and original streams",
+          "passed": true
+        },
+        {
+          "name": "Explicit unmarked Retry can validate its saved original when no refresh is armed",
+          "passed": true
+        },
+        {
+          "name": "Temporary retry routing is restored before returning to callers",
+          "passed": true
+        },
+        {
+          "name": "Unarmed retry accepts exactly one original identity",
+          "passed": true
+        },
+        {
+          "name": "A failed streaming capture retains its exact protected retry intent and original streams",
+          "passed": true
+        },
+        {
+          "name": "Persisted failed media preparations do not expose captured credentials",
+          "passed": true
+        },
+        {
+          "name": "Restart offers inactive prepared media for explicit native review without claiming acceptance on the browser wire",
+          "passed": true
+        },
+        {
+          "name": "The protected failed streaming envelope survives native review reconstruction",
+          "passed": true
+        },
+        {
+          "name": "Explicit post-restart discard durably closes only the media handoff",
+          "passed": true
+        },
+        {
+          "name": "A failed streaming capture retains its exact protected retry intent and original streams",
+          "passed": true
+        },
+        {
+          "name": "A rotated streaming marker or foreign armed target refuses the old pending retry",
+          "passed": true
+        },
+        {
+          "name": "Refused Retry preserves the current arm and every original stream field",
+          "passed": true
+        },
+        {
+          "name": "Refused streaming retries remain explicitly reviewable",
+          "passed": true
+        },
+        {
+          "name": "A failed streaming capture retains its exact protected retry intent and original streams",
+          "passed": true
+        },
+        {
+          "name": "A rotated streaming marker or foreign armed target refuses the old pending retry",
+          "passed": true
+        },
+        {
+          "name": "Refused Retry preserves the current arm and every original stream field",
+          "passed": true
+        },
+        {
+          "name": "Refused streaming retries remain explicitly reviewable",
+          "passed": true
+        },
+        {
+          "name": "A failed streaming capture retains its exact protected retry intent and original streams",
+          "passed": true
+        },
+        {
+          "name": "Explicit unmarked Retry can validate its saved original when no refresh is armed",
+          "passed": true
+        },
+        {
+          "name": "Temporary retry routing is restored before returning to callers",
+          "passed": true
+        },
+        {
+          "name": "Unarmed retry accepts exactly one original identity",
+          "passed": true
+        },
+        {
+          "name": "A failed streaming capture retains its exact protected retry intent and original streams",
+          "passed": true
+        },
+        {
+          "name": "Persisted failed media preparations do not expose captured credentials",
+          "passed": true
+        },
+        {
+          "name": "Restart offers inactive prepared media for explicit native review without claiming acceptance on the browser wire",
+          "passed": true
+        },
+        {
+          "name": "The protected failed streaming envelope survives native review reconstruction",
+          "passed": true
+        },
+        {
+          "name": "Explicit post-restart discard durably closes only the media handoff",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    }
+  },
+  "productionInputCount": 389,
+  "coreObjectCount": 42,
+  "recompiledCoreNames": [
+    "Core",
+    "FileWorkflows",
+    "Transfer",
+    "DashManifest",
+    "Bridge",
+    "CaptureAdmission"
+  ],
+  "outputs": [
+    {
+      "name": "UDM.exe",
+      "sha256": "6B7274D71DA7D096805B7A251534AAB22529D582FC3546584773DE47EBCD694E",
+      "version": [
+        10,
+        91,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Udm.NativeHost.exe",
+      "sha256": "1F8D385428650726ACFE71A36CF19060DAE7E424F08D2DB79F65B53EDEF6AEFF",
+      "version": [
+        10,
+        91,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Udm.Monitor.exe",
+      "sha256": "99738CA2C86C35A01D72C79D6E2851598EF44548C280877F3F4B6294907B0E92",
+      "version": [
+        10,
+        91,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Udm.SetupHelper.exe",
+      "sha256": "E4255D77125E1B9C927132D476133595FD1304386BB4029A83D9B815D7967FAA",
+      "version": [
+        10,
+        91,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Udm.Automation.exe",
+      "sha256": "37E26660F16081A223549453716CBF6DD8160DDAF6E9A3B8CD8127FAC7A34039",
+      "version": [
+        10,
+        91,
+        0,
+        0
+      ]
+    }
+  ],
+  "actors": [
+    {
+      "source": "native/PendingMediaRefreshTaskTests.cpp",
+      "sha256": "2C0F197A4ED8A94FF6C1067955C4704F4D324C1F28C1AA2675B01EDD19EC3C15",
+      "quotedClosureCount": 30,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/PendingMediaRefreshUiTests.cpp",
+      "sha256": "49B9996763853D5EB38575918A50BA9967A16039DFB9236CD4DCB69A41F831D3",
+      "quotedClosureCount": 120,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "Od"
+    },
+    {
+      "source": "native/PendingRefreshTaskTests.cpp",
+      "sha256": "DF4F3F6307DE1B75205FB676BF3ED703E450F772DC1826E1673CB77F7E422842",
+      "quotedClosureCount": 28,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/PendingRefreshUiTests.cpp",
+      "sha256": "ECCC319C7F7E8A71499A634D60D4041D5A64D61A9F06EFA0DDBC193DACDD3DE5",
+      "quotedClosureCount": 118,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "Od"
+    },
+    {
+      "source": "native/PendingRefreshWakeUiTests.cpp",
+      "sha256": "8F9A6D9270ADB09A8D4ADD2E958488F89EE700D03CA2F05536A41A2ED4A2048F",
+      "quotedClosureCount": 238,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "Od"
+    },
+    {
+      "source": "native/MediaRefreshProposalTests.cpp",
+      "sha256": "004A749B20A971BDB99CB5C74DB1A3C92EE3CCBE37E0B1C271970AB895D645DD",
+      "quotedClosureCount": 22,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/MediaRefreshKindsTests.cpp",
+      "sha256": "9D85BD4BB48A356959A0F1C4347C860930F58EF55D3DA1B462BD9CCFDEE37693",
+      "quotedClosureCount": 23,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/DownloadRefreshTaskTests.cpp",
+      "sha256": "C2D6B738B88C568457896D21A36D9F575C6F36766B9871111F59EA0D115584B2",
+      "quotedClosureCount": 28,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/BrowserRoutePreparationTests.cpp",
+      "sha256": "F2CE2F36F4D7F4B9F6DB3D6FB93A00BCA89B28B52AA72E8EFF5127C57A45DA37",
+      "quotedClosureCount": 13,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/RefreshProposalReservationTests.cpp",
+      "sha256": "465A04C270BB8C1CECE723BA2000BF0DB0AEFFC10195ECA01BFFB0465050FF27",
+      "quotedClosureCount": 10,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/DetachedMediaAdmissionTests.cpp",
+      "sha256": "5D1CCE2BEA8E0C0AC439C391D95E6048B2FF0F16F1FC041626F5A70A8FCF708F",
+      "quotedClosureCount": 26,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/PendingMediaRefreshWakeUiTests.cpp",
+      "sha256": "C41EFF0BE5A578BF64A286039D9D7AEDD50ABDF3EE9EC40E1733EAA6978F4145",
+      "quotedClosureCount": 240,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "Od"
+    },
+    {
+      "source": "native/PendingMediaRefreshRetryGuardsTests.cpp",
+      "sha256": "989D4F8CB2D6184E0681093D42E2C679BB227E4C995F7AF62B424A9E43FDC004",
+      "quotedClosureCount": 30,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "O2"
+    }
+  ],
+  "installedFilesUnchanged": 9,
+  "browserJavaScriptUnchanged": true,
+  "retainedBrowserInputPinsUnchanged": true,
+  "browserReceiptCases": {
+    "passed": true,
+    "source": "tests/media-receipt-errors.test.cjs",
+    "sourceSha256": "D2F0147777073E1E74E7A174AE16BAD8A981686B5A33D1CC052C104D7358F2CB",
+    "receiptOutcomeCases": 8,
+    "reviewRestartAndReplayCases": 2,
+    "liveBrowserAcceptance": false
+  },
+  "installed": false,
+  "installerCreated": false,
+  "pairedIdmAcceptance": false,
+  "remaining": [
+    "Installed early media UI and browser input-to-paint timing",
+    "Direct M4A/special original-response/replacement targets and protocol 1",
+    "Generic mixed stale/newer receipt group classification",
+    "Abrupt process-death coverage of early media rejection/retry/cancellation and containing publication",
+    "Paired IDM timing including background writeback"
+  ]
+}

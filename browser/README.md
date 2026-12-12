@@ -1,6 +1,118 @@
 # UDM browser integration
 
-Version **0.43.0** accompanies native UDM **0.65.0**. Edge video selection now rejects unobserved player links that require an n transform and prefers an available same-quality adaptive route. It also corrects malformed quality-label separators. See [Edge verification and limits](../docs/parity-browser-0.43.0.md). Reload the unpacked extension and refresh video tabs after updating; no new permission is required.
+Current source version **0.75.56** accompanies native **11.92** and [top-level acknowledgement guards](../docs/root-position-11.92.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.55** accompanies native **11.91** and [native-created saved-generation/routing protocol support](../docs/restart-decision-11.91.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.54** accompanies native **11.90** and [captured restart-anchor protocol support](../docs/restart-anchor-11.90.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.53** accompanies native **11.89** and [structured progress diagnostic localization](../docs/progress-diagnostics-11.89.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.52** accompanies native **11.88** and [progress value/Information localization](../docs/progress-values-11.88.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.51** accompanies native **11.87** and [progress caption/power-choice localization](../docs/progress-captions-11.87.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.50** accompanies native **11.86** and [literal-safe localized progress messages](../docs/progress-status-language-11.86.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.49** accompanies native **11.85** and [localized download-list/Scheduler status captions](../docs/download-status-language-11.85.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.48** accompanies native **11.84** and [background saved-toolbar images](../docs/toolbar-skin-read-11.84.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.47** accompanies native **11.83** and [provisional File Info background details](../docs/pending-file-info-details-11.83.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.46** accompanies native **11.82** and [completion address background resolution](../docs/completion-address-read-11.82.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.45** accompanies native **11.81** and [unowned restart transaction refusal](../docs/restart-owner-refusal-11.81.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.44** accompanies native **11.80** and [synchronization restart publication guards](../docs/synchronization-restart-guards-11.80.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.43** accompanies native **11.79** and [actual-snapshot capture control witnesses](../docs/capture-control-resolution-11.79.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.42** accompanies native **11.78** and [idle capture-preview cost reduction](../docs/capture-preview-cost-11.78.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.41** accompanies native **11.77** and [pending-capture control outcomes](../docs/capture-control-outcomes-11.77.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.40** accompanies native **11.76** and [enclosing restart publication guards](../docs/enclosing-restart-guards-11.76.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.39** accompanies native **11.75** and [created restart generation guards](../docs/created-restart-generations-11.75.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.38** accompanies native **11.74** and [exact duplicate/batch generation witnesses](../docs/exact-control-rows-11.74.md). Extension runtime code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.37** accompanies native **11.73** and [original restart draft publication](../docs/restart-draft-creation-11.73.md). Runtime extension code and permissions are unchanged. These manifests are not installed or reloaded.
+
+Previous source version **0.75.36** accompanies native **11.72** and [raw recovery fingerprints/prototype acceptance descriptions](../docs/restart-descriptors-11.72.md). Runtime extension JS and permissions are unchanged; source manifests only, not installed or reloaded.
+
+Previous source version **0.75.35** accompanies native **11.71** and [exact Scheduler startup publication](../docs/root-control-publication-11.71.md). Runtime extension JS/permissions are unchanged; source manifests only, not installed or reloaded.
+
+Previous source version **0.75.34** accompanies native **11.70** and [unambiguous restart recovery](../docs/restart-records-11.70.md). Runtime extension JS and permissions are unchanged; source manifests only, not installed or reloaded.
+
+Previous source version **0.75.33** accompanies native **11.69** and [safe opt-in fresh-folder creation](../docs/fresh-catalog-root-11.69.md). Runtime extension code and permissions are unchanged; these source manifests are not installed or reloaded.
+
+Previous source version **0.75.32** accompanies native **11.68** and [origin-bound startup recovery](../docs/catalog-origin-11.68.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.31** accompanies native UDM **11.67** and its [cleanup, recovery and import safeguards](../docs/catalog-boundaries-11.67.md). Runtime extension code and permissions are unchanged; these source manifests are not installed or reloaded.
+
+Previous source version **0.75.30** accompanies native UDM **11.66** and [unambiguous startup catalog adoption](../docs/catalog-unambiguous-11.66.md). Runtime extension code and permissions are unchanged; these manifests have not been installed or reloaded.
+
+Previous source version **0.75.29** accompanies native UDM **11.65** and its [announced compatibility reader](../docs/catalog-compatibility-11.65.md). Browser runtime code and permissions are unchanged; source version only, not an installed extension update.
+
+Previous source version **0.75.28** accompanies native UDM **11.64** and its [cooperating catalog-root ownership](../docs/catalog-root-owner-11.64.md). Browser runtime code and permissions are unchanged; source version only, not an installed extension update.
+
+Previous source version **0.75.27** accompanies native UDM **11.63** and its [unavailable predecessor protection](../docs/restart-unavailable-11.63.md). Browser runtime code and permissions are unchanged; source version only, not an installed extension update.
+
+Previous source version **0.75.26** accompanies native UDM **11.62** and its [previously committed inventory binding](../docs/restart-committed-11.62.md). Browser runtime code and permissions are unchanged; source version only, not an installed extension update.
+
+Previous source version **0.75.25** accompanies native UDM **11.61** and its [identity-bound rejected receipt retirement](../docs/restart-rejected-11.61.md). Browser runtime code and permissions are unchanged; source version only, not an installed extension update.
+
+Previous source version **0.75.24** accompanies native UDM **11.60** and its [committed restart ancestry protection](../docs/restart-ancestry-11.60.md). Browser runtime code and permissions are unchanged; source version only, not an installed extension update.
+
+Previous source version **0.75.23** accompanies native UDM **11.59** and its [bounded restart preview and cancellation improvement](../docs/restart-preview-11.59.md). Browser runtime code and permissions are unchanged; source version only, not an installed extension update.
+
+Previous source version **0.75.22** accompanies native UDM **11.58** and its [read-only maintenance handoff](../docs/restart-discovery-11.58.md). Runtime JavaScript/permissions are unchanged. Installed activation and browser/IDM acceptance remain separate.
+
+Previous source version **0.75.21** accompanies native UDM **11.57** and its [immutable restart input view](../docs/restart-input-image-11.57.md). Runtime JavaScript/permissions are unchanged. Installed activation and browser/IDM acceptance remain separate.
+
+Previous source version **0.75.20** accompanies native UDM **11.56** and its [restart lifetime enrollment](../docs/restart-lifetime-11.56.md). Runtime JavaScript/permissions are unchanged. Installed extension activation and live browser/IDM acceptance remain separate.
+
+Previous source version **0.75.19** accompanies native UDM **11.55** and its [restart cleanup protection](../docs/restart-live-protection-11.55.md). Browser runtime JavaScript and permissions are unchanged. Installed activation and live browser/IDM acceptance remain separate.
+
+Previous source version **0.75.18** accompanies native UDM **11.54** and its [Move/Rename journal ownership](../docs/move-journal-owner-11.54.md). Runtime JavaScript and permissions are unchanged in this native increment. Installed activation and live browser/IDM acceptance remain separate.
+
+Previous source version **0.75.17** accompanies native UDM **11.53** and its [saved-file alias correction](../docs/guard-folder-alias-11.53.md). Runtime JavaScript and permissions are unchanged in this native increment. Installed activation and live browser/IDM acceptance remain separate.
+
+Previous source version **0.75.16** accompanies native UDM **11.52** and its [scoped ownership snapshots](../docs/guard-ownership-snapshot-11.52.md). Runtime JavaScript and permissions are unchanged in this native increment. Installed activation and live browser/IDM acceptance remain separate.
+
+Previous source version **0.75.15** accompanies native UDM **11.51** and its [detached guard inspection](../docs/history-guard-inspection-11.51.md). Runtime JavaScript and permissions are unchanged in this native increment. Installed activation and live browser/IDM acceptance remain separate.
+
+Previous source version **0.75.14** accompanies native UDM **11.50** and its [private removal confirmation preferences](../docs/removal-preferences-11.50.md). Runtime JavaScript and permissions are unchanged in this native increment. Installed activation and live browser/IDM acceptance remain separate.
+
+Previous source version **0.75.13** accompanies native UDM **11.49** and its [private initial history-removal save](../docs/history-removal-save-11.49.md). Browser JavaScript and permissions are unchanged in this increment. Installed activation and live browser/IDM acceptance remain separate.
+
+Previous source version **0.75.12** accompanies native UDM **11.48** and its [private acknowledgement save](../docs/history-acknowledgement-11.48.md). No browser runtime code or permissions were edited for this native increment. Installed extension activation and live browser/IDM acceptance remain separate.
+
+Previous source version **0.75.11** accompanies native UDM **11.47** and its [asynchronous Remove/Clean improvement](../docs/history-selection-11.47.md). Runtime JavaScript and permissions remain unchanged from 0.75.10. Installed extension activation and live browser/IDM acceptance are separate.
+
+Previous source version **0.75.10** accompanies native UDM **11.46** and its [history-maintenance responsiveness improvement](../docs/history-retirement-detached-11.46.md). Runtime JavaScript and permissions remain unchanged from 0.75.9. Installed activation and live browser/IDM acceptance remain separate.
+
+Previous source version **0.75.9** accompanies native UDM **11.45** and its [recoverable ordinary history cleanup](../docs/history-retirement-11.45.md). Runtime JavaScript and permissions remain unchanged from 0.75.8. Installed browser activation and live IDM acceptance remain separate.
+
+Previous source version **0.75.8** accompanies native UDM **11.44** and its [history cleanup compatibility guard](../docs/history-cleanup-format-11.44.md). JavaScript and permissions remain unchanged from 0.75.7. Generic history retirement is not activated; installed extension/browser acceptance is separate.
+
+Previous source version **0.75.7** accompanies native UDM **11.43** and its [legacy history removal](../docs/history-absence-binding-11.43.md). Runtime JavaScript and permissions remain unchanged from 0.75.6. Installed activation and live browser behavior are separate from the native qualification.
+
+Previous source version **0.75.6** accompanies native UDM **11.42** and its [history removal publication](../docs/history-removal-publication-11.42.md). Runtime JavaScript and permissions remain unchanged from 0.75.5. Installed activation and live browser behavior are not claimed by the native publication checks.
+
+Previous source version **0.75.5** accompanies native UDM **11.41** and its [completion icon wake](../docs/completion-icon-wake-11.41.md). Runtime JavaScript and permissions remain unchanged from 0.75.4. Installed browser activation and live parity remain separate from native notification qualification.
+
+Previous source version **0.75.4** accompanies native UDM **11.40** and its [initial File Info output-size display](../docs/file-info-initial-size-11.40.md). JavaScript and permissions remain unchanged from 0.75.3. Browser runtime and installed activation are not claimed by the native size-propagation checks.
+
+Previous source version **0.75.3** accompanies native UDM **11.39** and its [desktop/recovery directory lease](../docs/catalog-directory-lease-11.39.md). JavaScript and permissions remain unchanged from 0.75.2. Browser runtime tests and installed activation are separate from native startup qualification.
+
+Previous source version **0.75.2** accompanies native UDM **11.38** and its [final synchronization result recovery](../docs/synchronization-result-11.38.md). Runtime JavaScript and permissions remain unchanged from 0.75.1. Browser tests are not rerun for this native increment; installed extension activation and IDM acceptance remain separate.
+
+Previous source version **0.75.1** accompanies native UDM **11.37** and its [automatic pending cleanup recovery](../docs/pending-duplicate-recovery-11.37.md). JavaScript and permissions remain unchanged from 0.75.0. Previous browser-module assertions are historical, not rerun for this native increment. Source builds do not activate installed extensions. Installed browser/driver acceptance remains separate from native recovery checks.
+
+Historical **0.43.0 / native 0.65.0** rejected unobserved player links requiring an n transform and preferred an available same-quality adaptive route. It also corrected malformed quality-label separators. See [historical Edge verification and limits](../docs/parity-browser-0.43.0.md).
 
 These are development extensions. Automatic download capture and cookie transfer are disabled initially. Right-clicking a link or selecting a discovered direct media URL explicitly sends it to UDM.
 

@@ -1,6 +1,9 @@
 #include "Core.hpp"
+#include "ControlCatalogSave.hpp"
+#include "RestartDraftScope.hpp"
 #include "FileInfoInitialView.hpp"
 #include "PublicationOwnership.hpp"
+#include "OriginalResponseResumeSeed.hpp"
 #include "CatalogAdmissionRegistry.hpp"
 #include "FileIdentity.hpp"
 #include "MediaPublication.hpp"
@@ -22,6 +25,8 @@
 #include "AdaptiveCapture.hpp"
 #include <algorithm>
 #include <limits>
+#include <unordered_map>
+#include <unordered_set>
 namespace udm {
 static std::wstring pathKey(const fs::path& path){return windowsPath::key(fs::absolute(path));}
 struct RelocationReporter {
@@ -76,8 +81,10 @@ void Manager::setDownloadLogin(JobPtr job,const std::string& user,const std::str
 }
 
 void Manager::finishStoppedFileInfo(JobPtr job,const Json& edit,const FileInfoFolderChoice& folderChoice,const std::optional<FileInfoLogin>& login,bool defer,const DownloadQueueChoice* queueChoice){
+ ConsumeOriginalResponseResumeContext preparationContext;
  recoverBeforeConfigure(job,!defer);
- Lock lock(mutex);
+ std::unique_lock lock(mutex);
+ if(stopping)throw std::runtime_error("UDM is closing.");
  if(!job||std::find(jobs.begin(),jobs.end(),job)==jobs.end())throw std::runtime_error("This download is no longer in the list.");
  if(!defer&&!isActive(job)){
   const auto response=job->data.find("OriginalResponse");
@@ -85,6 +92,33 @@ void Manager::finishStoppedFileInfo(JobPtr job,const Json& edit,const FileInfoFo
    const auto phase=str(*response,"State");
    if(phase!="Ready"&&phase!="Publishing"&&phase!="Published")recoverOriginalResponses();
   }
+ }
+ std::optional<Json> preparedSeed;
+ // FileInfoDecisionTask is an audited caller with no outer model lease.
+ // Keep the edit/settings private until the same stopped job can accept it.
+ if(preparationContext.permit().allowed&&!defer&&!isActive(job)&&job->data.contains("OriginalResponse")&&str(job->data["OriginalResponse"],"State")=="Interrupted"){
+  auto next=configuredDownload(job,edit,false),settings=state["Settings"];
+  rememberFileInfoDestination(settings,str(next,"Category"),fs::path(wide(str(next,"Folder"))),folderChoice);
+  validateOptionsModel(settings);
+  if(login)applyDownloadLogin(next,settings,login->user,login->password,login->remember,login->enabled);
+  const auto expected=job->data;const auto previousLimit=job->sessionLimit;const auto dataRoot=root;const auto id=job->id();
+  const auto target=fs::path(wide(str(next,"Folder")))/wide(str(next,"FileName"));
+  const auto part=dataRoot/L"responses"/wide(id)/L"continuation"/L"0000.part";
+  auto cancel=std::make_shared<Cancel>();PublicationOwnership ownership(*this,{job},{job->target(),target,part});
+  if(!active.emplace(id,cancel).second)throw std::runtime_error("This captured response is already being resumed.");
+  std::exception_ptr failure;lock.unlock();
+  try{originalResponseResume::stage(dataRoot,id,next,cancel.get(),preparationContext.permit().observer);}catch(...){failure=std::current_exception();}
+  lock.lock();const auto found=active.find(id);const bool ours=found!=active.end()&&found->second==cancel;
+  if(ours)active.erase(found);ownership.release();
+  const bool member=std::find(jobs.begin(),jobs.end(),job)!=jobs.end();
+  if(cancel->cancelled()||stopping){
+   if(member&&ours&&str(job->data,"Status")=="Pausing"){job->data["Status"]="Paused";if(!stopping)save();}
+   throw Cancelled();
+  }
+  if(failure)std::rethrow_exception(failure);
+  if(!ours||!member||root!=dataRoot||job->data!=expected||job->sessionLimit!=previousLimit)
+   throw std::runtime_error("The download changed while preparing Start. Review its current File Info and try again.");
+  accountOriginalResponseBytes(job,num(next,"Received"));preparedSeed=std::move(next);
  }
  auto queues=queuesWithDownloadDraft(str(edit,"Queue"),defer?queueChoice:nullptr);
  if(queues)state["Queues"].swap(*queues);
@@ -101,8 +135,12 @@ void Manager::finishStoppedFileInfo(JobPtr job,const Json& edit,const FileInfoFo
   const auto response=next.find("OriginalResponse");
   const auto responseState=response==next.end()?std::string{}:str(*response,"State");
   const bool publishCapturedResponse=!defer&&(responseState=="Ready"||responseState=="Publishing");
-  if(!defer&&response!=next.end()&&responseState!="Published"&&!publishCapturedResponse)
-   stageOriginalResponseResume(job,next);
+  if(!defer&&response!=next.end()&&responseState!="Published"&&!publishCapturedResponse){
+   if(preparedSeed){
+    next["OriginalResponseHistory"]=next["OriginalResponse"];next.erase("OriginalResponse");
+    for(const auto* field:{"PartsFolder","Segments","Received","PreserveResumeIdentity","RefreshPendingValidation"})next[field]=preparedSeed->at(field);
+   }else stageOriginalResponseResume(job,next);
+  }
   job->data.swap(next);state["Settings"].swap(settings);
   try{
    if(defer)pause(job); // Save the edited record with the existing durable pause transition.
@@ -142,8 +180,9 @@ JobPtr Manager::addScheduledDownload(const std::string& address,const fs::path& 
   Json edit={{"Category",category},{"CategoryExplicit",true},{"Description",description},{"LimitKbps",speedLimit}};
   if(connections)edit["Connections"]=*connections;
   job->data=configuredDownload(job,edit,false);
+  const Json identity={{"Id",job->id()}};const auto record=job->snapshot();const PublicationCatalogProof::SettingsRow preferences{settings,state.at("Settings")};
   catalogTransaction=false;
-  save();
+  saveControlCatalog(*this,{{identity,record,true}},choice.name,nullptr,{},&preferences);
  }catch(...){
   catalogTransaction=false;
   jobs.resize(count);
@@ -177,7 +216,7 @@ std::vector<JobPtr> Manager::offerDownloadBatch(const std::vector<BatchDownloadE
  auto previousJobs=jobs;
  auto previousOffers=existingOffers;
  auto captures=state.value("BrowserCaptures",Json());
- auto previousSettings=state["Settings"];
+ auto previousSettings=state["Settings"];RestartDraftScope restartSources(*this);
  std::vector<JobPtr> admitted;
  admitted.reserve(entries.size());
  if(queues)state["Queues"].swap(*queues);
@@ -214,8 +253,31 @@ std::vector<JobPtr> Manager::offerDownloadBatch(const std::vector<BatchDownloadE
    if(!changes.empty())configure(job,changes);
   }
   if(choice&&choice->dontAsk)state["Settings"]["QueuePromptBatch"]=false;
+  // Retain the whole accepted selection after a lost save reply. Borrow old
+  // Replace rows already retained for rollback; snapshot only affected rows.
+  std::unordered_set<const Job*> previous,selected;std::unordered_set<std::string> related;
+  for(const auto& job:previousJobs)previous.insert(job.get());
+  for(const auto& job:admitted){selected.insert(job.get());for(const char* key:{"DuplicateOf","ReplacementOf"})if(!str(job->data,key).empty())related.insert(str(job->data,key));}
+  std::unordered_map<const Job*,const Json*> priorRows;
+  for(const auto& old:before)priorRows.emplace(old.job.get(),&old.data);
+  std::vector<Json> identities,records;identities.reserve(jobs.size());records.reserve(jobs.size());
+  std::vector<PublicationCatalogProof::ControlRow> controls;controls.reserve(jobs.size());
+  for(const auto& job:jobs){
+   const auto old=priorRows.find(job.get());const bool created=!previous.count(job.get());
+   if(!created&&!selected.count(job.get())&&!related.count(job->id())&&(old==priorRows.end()||*old->second==job->data))continue;
+   identities.push_back(Json{{"Id",job->id()}});records.push_back(job->snapshot());
+   const auto& original=created||related.count(job->id())?identities.back():old==priorRows.end()||*old->second==job->data?records.back():*old->second;
+   controls.push_back({original,records.back(),true,true});
+  }
+  const Json empty=Json::object();const auto& priorCaptures=captures.is_null()?empty:captures;
+  const auto current=state.find("BrowserCaptures");const auto& currentCaptures=current==state.end()||current->is_null()?empty:*current;
+  if(!priorCaptures.is_object()||!currentCaptures.is_object())throw std::runtime_error("Invalid batch capture inventory.");
+  std::vector<PublicationCatalogProof::ReceiptRow> receipts;receipts.reserve(priorCaptures.size()+currentCaptures.size());
+  for(auto item=currentCaptures.begin();item!=currentCaptures.end();++item){auto old=priorCaptures.find(item.key());if(old==priorCaptures.end()||*old!=item.value())receipts.push_back({item.key(),&item.value()});}
+  for(auto item=priorCaptures.begin();item!=priorCaptures.end();++item)if(!currentCaptures.contains(item.key()))receipts.push_back({item.key(),nullptr});
+  const PublicationCatalogProof::SettingsRow preferences{previousSettings,state.at("Settings")};
   catalogTransaction=false;
-  save();
+  saveEnclosingRestartCatalog(*this,restartSources,controls,queue,receipts,&preferences);
  }catch(...){
   catalogTransaction=false;
   jobs.swap(previousJobs);existingOffers.swap(previousOffers);
@@ -223,11 +285,11 @@ std::vector<JobPtr> Manager::offerDownloadBatch(const std::vector<BatchDownloadE
   if(queues)state["Queues"].swap(*queues);
   restoreCaptureRows(state,captures);
   for(auto& old:before){old.job->data.swap(old.data);old.job->workers.swap(old.workers);old.job->speed=old.speed;std::swap(old.job->speedMeter,old.meter);old.job->sessionLimit=old.limit;}
-  if(!before.empty())recoverRestarts();
+  restartSources.release();if(!before.empty())recoverRestarts();
   throw;
  }
  for(const auto& old:before)
-  if(str(old.data,"RestartAttempt")!=str(old.job->data,"RestartAttempt"))discardRetainedMediaOutput(old.data);
+  if(str(old.data,"RestartAttempt")!=str(old.job->data,"RestartAttempt"))discardRetainedMediaOutput(*this,old.data);
  if(!before.empty())recoverRestarts();
  return admitted;
 }
@@ -235,6 +297,7 @@ std::vector<JobPtr> Manager::offerDownloadBatch(const std::vector<BatchDownloadE
 // Called under the catalog lock after removal has committed.
 void Manager::discardCancelledPrefetch(const JobPtr& removed) noexcept{
  try{
+  Lock lock(mutex);
   auto rangeFolder=[this](const JobPtr& job){
    const auto saved=str(job->data,"PartsFolder");
    return saved.empty()?root/L"parts"/wide(job->id()):fs::path(wide(saved));
@@ -272,7 +335,7 @@ void Manager::discardCancelledPrefetch(const JobPtr& removed) noexcept{
    return leases;
   };
   auto discard=[&](const fs::path& path){
-   if(protectedFiles.count(pathKey(path))||relocationReserves(path))return;
+   if(protectedFiles.count(pathKey(path))||relocationReserves(path)||historyProtectsPath(*this,path))return;
    Handle file(CreateFileW(path.c_str(),DELETE|FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_DELETE,
                           nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));
    FILE_ATTRIBUTE_TAG_INFO attributes{};
@@ -384,7 +447,7 @@ void Manager::recoverFileOperation(JobPtr scope){
 }
 void Manager::relocate(JobPtr job,const fs::path& requested,const Cancel* cancellation,const RelocationObserver& observer){
  RelocationReporter reporter{cancellation,observer};reporter.check();reporter.report(RelocationPhase::Preparing);
- std::unique_lock<std::recursive_mutex> lock(mutex);if(stopping)throw std::runtime_error("UDM is closing.");if(!relocationId.empty())throw std::runtime_error("Another file move is in progress.");if(!job||std::find(jobs.begin(),jobs.end(),job)==jobs.end()||isActive(job)||str(job->data,"Status")!="Complete")throw std::runtime_error("Move/Rename is available for completed downloads.");if(catalogTransaction)throw std::runtime_error("Finish the catalog operation before moving a file.");if(fs::exists(root/L"file-operation.json"))recoverFileOperation();
+ std::unique_lock<ModelMutex> lock(mutex);if(stopping)throw std::runtime_error("UDM is closing.");if(!relocationId.empty())throw std::runtime_error("Another file move is in progress.");if(!job||std::find(jobs.begin(),jobs.end(),job)==jobs.end()||isActive(job)||str(job->data,"Status")!="Complete")throw std::runtime_error("Move/Rename is available for completed downloads.");if(catalogTransaction)throw std::runtime_error("Finish the catalog operation before moving a file.");if(fs::exists(root/L"file-operation.json"))recoverFileOperation();
  lock.unlock();recoverReplacements(job,true);lock.lock();
  if(stopping||!relocationId.empty()||std::find(jobs.begin(),jobs.end(),job)==jobs.end()||isActive(job)||catalogTransaction)throw std::runtime_error("The download changed while preparing its move. Review it before retrying.");
  if(str(job->data,"Status")!="Complete")throw std::runtime_error("Recovery changed this download's status. Review it before moving its file.");
@@ -408,7 +471,12 @@ void Manager::relocate(JobPtr job,const fs::path& requested,const Cancel* cancel
   if(windowsPath::descendant(pathKey(other->target()),destinationKey)||(!str(other->data,"PreviousPath").empty()&&windowsPath::descendant(pathKey(fs::path(wide(str(other->data,"PreviousPath")))),destinationKey)))throw std::runtime_error("That destination is needed as a folder by another download.");
  }
  auto before=job->data,after=before;after["Folder"]=utf8(dest.parent_path().wstring());after["FileName"]=utf8(dest.filename().wstring());
- fs::create_directories(dest.parent_path());auto journal=root/L"file-operation.json";
+ auto journal=root/L"file-operation.json";
+ // Enrol actual move work, not just replacement recovery, before any journal
+ // can appear. Detached history inspection must observe this lifetime even
+ // when a failed move restores identical catalog data and removes its journal.
+ PublicationOwnership publication(*this,{job},{source,dest,journal});
+ fs::create_directories(dest.parent_path());
  const auto operationId=job->id();auto managedCancel=std::make_shared<Cancel>();bool reserved=false;
  RelocationRelease release{[&]{if(!reserved)return;if(!lock.owns_lock())lock.lock();active.erase(operationId);schedulePaused.erase(operationId);relocationId.clear();relocationDestination.clear();relocationFinished.notify_all();}};
  // Enrol under the manager lock before releasing it for filesystem work. The
@@ -516,7 +584,7 @@ JobPtr Manager::redownload(JobPtr job){
  try{for(const char* key:{"Description","DownloadPage","Connections","LimitKbps","Category","CategoryExplicit","ProtectedBrowserSession","RequiresBrowserSessionCapture"})if(job->data.contains(key))copy->data[key]=job->data[key];if(renderedArchive)for(const char* key:{"OfflineProject","ProtectedRenderedPage","ProjectId"})if(job->data.contains(key))copy->data[key]=job->data[key];copy->data["RedownloadOf"]=job->id();save();}catch(...){jobs.erase(std::remove(jobs.begin(),jobs.end(),copy),jobs.end());throw;}return copy;
  };
  auto previousJobs=jobs;catalogTransaction=true;
- try{auto copy=createCopy();catalogTransaction=false;save();return copy;}
+ try{auto copy=createCopy();const Json identity={{"Id",copy->id()}};const auto record=copy->snapshot();catalogTransaction=false;saveControlCatalog(*this,{{identity,record,true}});return copy;}
  catch(...){catalogTransaction=false;jobs.swap(previousJobs);throw;}
 }
 void Manager::setMembership(JobPtr job,bool member,const std::string& queue){
@@ -534,7 +602,7 @@ void Manager::setCompletionPlan(JobPtr job,const std::vector<std::string>& reque
  if(!actions.empty()&&str(job->data,"Status")=="Complete")throw std::runtime_error("Set completion actions before the download finishes.");
  auto before=job->data;job->data["CompletionActions"]=actions;job->data["CompletionAction"]=actions.empty()?"None":actions.size()==1?actions[0]:"Multiple actions";
  if(std::any_of(actions.begin(),actions.end(),completionUsesPowerOptions))job->data["SuppressCompletionDialog"]=true;
- job->data["CompletionForce"]=force;job->data["CompletionActionDelay"]=delay;job->data["CompletionWaitForOthers"]=wait;job->data["CompletionActionArmed"]=!actions.empty();
+ job->data["CompletionForce"]=force;job->data["CompletionActionDelay"]=delay;job->data["CompletionWaitForOthers"]=wait;job->data["CompletionActionArmed"]=!actions.empty();job->data["CompletionPlanGeneration"]=guid();
  try{save();}catch(...){job->data=before;throw;}
 }
 Json Manager::takeDownloadCompletion(JobPtr job){
@@ -542,9 +610,9 @@ Json Manager::takeDownloadCompletion(JobPtr job){
  std::vector<std::string> actions;try{actions=completionSteps(job->data);}catch(...){actions.clear();}
  if(showDownloadCompletionDialog(job->data,yes(state["Settings"],"SuppressCompletionDialog")))
   actions.erase(std::remove_if(actions.begin(),actions.end(),completionUsesPowerOptions),actions.end());
- auto before=job->data;job->data["CompletionActionArmed"]=false;try{save();}catch(...){job->data=before;throw;}
+ auto before=job->data;job->data["CompletionActionArmed"]=false;if(str(job->data,"CompletionPlanGeneration").empty())job->data["CompletionPlanGeneration"]=guid();try{save();}catch(...){job->data=before;throw;}
  if(actions.empty())return Json::object();
- return {{"Id",job->id()},{"Action",completionSummary(actions)},{"Actions",actions},{"Force",yes(job->data,"CompletionForce")&&completionCanForce(actions)},{"DelaySeconds",std::clamp<i64>(num(job->data,"CompletionActionDelay",30),15,3600)},{"WaitForOthers",yes(job->data,"CompletionWaitForOthers",true)}};
+ return {{"Id",job->id()},{"Generation",str(job->data,"CompletionPlanGeneration")},{"Action",completionSummary(actions)},{"Actions",actions},{"Force",yes(job->data,"CompletionForce")&&completionCanForce(actions)},{"DelaySeconds",std::clamp<i64>(num(job->data,"CompletionActionDelay",30),15,3600)},{"WaitForOthers",yes(job->data,"CompletionWaitForOthers",true)}};
 }
 PrefetchAdmission Manager::beginPrefetch(JobPtr job){
  Lock lock(mutex);

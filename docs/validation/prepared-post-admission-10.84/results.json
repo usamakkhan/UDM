@@ -1,0 +1,4992 @@
+{
+  "version": "10.84",
+  "extensionSourceVersion": "0.74.48",
+  "passed": true,
+  "totalAssertions": 1144,
+  "assertionCounts": {
+    "preparedPost": 42,
+    "preparedGet": 85,
+    "cleanup": 24,
+    "directAudio": 25,
+    "detachedMedia": 78,
+    "reservation": 92,
+    "registry": 55,
+    "binding": 188,
+    "postUi": 104,
+    "preparedUi": 96,
+    "audioUi": 96,
+    "pendingUi": 259
+  },
+  "reports": {
+    "preparedPost": {
+      "checks": [
+        {
+          "name": "Prepared POST commits one job and accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "Prepared POST delivers immutable File Info before its catalog write finishes",
+          "passed": true
+        },
+        {
+          "name": "Readers remain responsive and see only the durable prepared request during admission",
+          "passed": true
+        },
+        {
+          "name": "The prepared POST view retains ordinary controls and private receipt ownership",
+          "passed": true
+        },
+        {
+          "name": "Accepted prepared POST replay returns its exact original identity",
+          "passed": true
+        },
+        {
+          "name": "The pending view carries its protocol independently of media receipts",
+          "passed": true
+        },
+        {
+          "name": "An active prepared POST is uncertain to status/release and cannot lose its owned request",
+          "passed": true
+        },
+        {
+          "name": "A newer containing write accepts POST even if its original writer fails",
+          "passed": true
+        },
+        {
+          "name": "Detached installation preserves concurrent settings and one job",
+          "passed": true
+        },
+        {
+          "name": "Restart observes the same accepted transition as live POST history",
+          "passed": true
+        },
+        {
+          "name": "A failed POST write does not report accepted ownership",
+          "passed": true
+        },
+        {
+          "name": "Failure rejects its exact provisional identity and preserves protected preparation on disk and in memory",
+          "passed": true
+        },
+        {
+          "name": "Explicit retry uses the saved prepared request and one new accepted identity",
+          "passed": true
+        },
+        {
+          "name": "A lost POST acknowledgement remains observable as a failure",
+          "passed": true
+        },
+        {
+          "name": "Lost reply cannot authorize a second POST job",
+          "passed": true
+        },
+        {
+          "name": "POST cancellation joins its original admission before touching accepted history",
+          "passed": true
+        },
+        {
+          "name": "Cancel preserves accepted ownership or writes the exact prepared-release barrier",
+          "passed": true
+        },
+        {
+          "name": "Late POST commit cannot recreate a cancelled provisional download",
+          "passed": true
+        },
+        {
+          "name": "POST cancellation joins its original admission before touching accepted history",
+          "passed": true
+        },
+        {
+          "name": "Cancel preserves accepted ownership or writes the exact prepared-release barrier",
+          "passed": true
+        },
+        {
+          "name": "Late POST commit cannot recreate a cancelled provisional download",
+          "passed": true
+        },
+        {
+          "name": "Existing, legacy and side-effect paths retain their complete synchronous transaction",
+          "passed": true
+        },
+        {
+          "name": "Existing, legacy and side-effect paths retain their complete synchronous transaction",
+          "passed": true
+        },
+        {
+          "name": "Existing, legacy and side-effect paths retain their complete synchronous transaction",
+          "passed": true
+        },
+        {
+          "name": "Fallback preserves a non-receipt transaction side effect",
+          "passed": true
+        },
+        {
+          "name": "The isolated production pipe prepares POST without requesting any window",
+          "passed": true
+        },
+        {
+          "name": "The real pipe publishes the provisional POST outside the model lock and never activates the main window on failure",
+          "passed": true
+        },
+        {
+          "name": "A failed production pipe commit exposes explicit retry while retaining protected preparation",
+          "passed": true
+        },
+        {
+          "name": "Remove only the owned empty failure-injection directory",
+          "passed": true
+        },
+        {
+          "name": "The actual pipe retry handler accepts one user retry",
+          "passed": true
+        },
+        {
+          "name": "Production retry binds a new accepted POST generation in the same session",
+          "passed": true
+        },
+        {
+          "name": "Retry does not request main-window activation or a second generic presentation",
+          "passed": true
+        },
+        {
+          "name": "Production inbox cancellation removes the unconfirmed POST and preserves exact accepted ownership",
+          "passed": true
+        },
+        {
+          "name": "The real pipe prepares a second independent POST after cancellation",
+          "passed": true
+        },
+        {
+          "name": "A successful production handoff posts and accepts exactly one ordinary POST identity",
+          "passed": true
+        },
+        {
+          "name": "Successful POST handoff requests File Info presentation once without activating the main window",
+          "passed": true
+        },
+        {
+          "name": "The second real-pipe POST can be cancelled without leaving an unexpected job",
+          "passed": true
+        },
+        {
+          "name": "Opening and accepting form File Info ownership sends no request to the local origin",
+          "passed": true
+        },
+        {
+          "name": "Fresh POST preview and prefetch remain unavailable even when prefetch is enabled",
+          "passed": true
+        },
+        {
+          "name": "The form body stays out of render data and plaintext catalog bytes",
+          "passed": true
+        },
+        {
+          "name": "Explicit Start downloads the complete 8 KiB POST response byte-for-byte",
+          "passed": true
+        },
+        {
+          "name": "Exactly one POST carries the original binary body after explicit Start",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "preparedGet": {
+      "checks": [
+        {
+          "name": "Prepared GET commits one job and accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "Prepared GET delivers immutable File Info before its catalog write finishes",
+          "passed": true
+        },
+        {
+          "name": "Readers remain responsive and see only the durable prepared request during admission",
+          "passed": true
+        },
+        {
+          "name": "The prepared GET view retains ordinary controls and private receipt ownership",
+          "passed": true
+        },
+        {
+          "name": "Accepted prepared GET replay returns its exact original identity",
+          "passed": true
+        },
+        {
+          "name": "The pending view carries its protocol independently of media receipts",
+          "passed": true
+        },
+        {
+          "name": "An active prepared GET is uncertain to status/release and cannot lose its owned request",
+          "passed": true
+        },
+        {
+          "name": "A newer containing write accepts GET even if its original writer fails",
+          "passed": true
+        },
+        {
+          "name": "Detached installation preserves concurrent settings and one job",
+          "passed": true
+        },
+        {
+          "name": "Restart observes the same accepted transition as live GET history",
+          "passed": true
+        },
+        {
+          "name": "A failed GET write does not report accepted ownership",
+          "passed": true
+        },
+        {
+          "name": "Failure rejects its exact provisional identity and preserves protected preparation on disk and in memory",
+          "passed": true
+        },
+        {
+          "name": "Explicit retry uses the saved prepared request and one new accepted identity",
+          "passed": true
+        },
+        {
+          "name": "A lost GET acknowledgement remains observable as a failure",
+          "passed": true
+        },
+        {
+          "name": "Lost reply cannot authorize a second GET job",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation joins its original admission before touching accepted history",
+          "passed": true
+        },
+        {
+          "name": "Cancel preserves accepted ownership or writes the exact prepared-release barrier",
+          "passed": true
+        },
+        {
+          "name": "Late GET commit cannot recreate a cancelled provisional download",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation joins its original admission before touching accepted history",
+          "passed": true
+        },
+        {
+          "name": "Cancel preserves accepted ownership or writes the exact prepared-release barrier",
+          "passed": true
+        },
+        {
+          "name": "Late GET commit cannot recreate a cancelled provisional download",
+          "passed": true
+        },
+        {
+          "name": "Existing, legacy and side-effect paths retain their complete synchronous transaction",
+          "passed": true
+        },
+        {
+          "name": "Existing, legacy and side-effect paths retain their complete synchronous transaction",
+          "passed": true
+        },
+        {
+          "name": "Existing, legacy and side-effect paths retain their complete synchronous transaction",
+          "passed": true
+        },
+        {
+          "name": "Fallback preserves a non-receipt transaction side effect",
+          "passed": true
+        },
+        {
+          "name": "The isolated production pipe prepares GET without requesting any window",
+          "passed": true
+        },
+        {
+          "name": "The real pipe publishes the provisional GET outside the model lock and never activates the main window on failure",
+          "passed": true
+        },
+        {
+          "name": "A failed production pipe commit exposes explicit retry while retaining protected preparation",
+          "passed": true
+        },
+        {
+          "name": "Remove only the owned empty failure-injection directory",
+          "passed": true
+        },
+        {
+          "name": "The actual pipe retry handler accepts one user retry",
+          "passed": true
+        },
+        {
+          "name": "Production retry binds a new accepted GET generation in the same session",
+          "passed": true
+        },
+        {
+          "name": "Retry does not request main-window activation or a second generic presentation",
+          "passed": true
+        },
+        {
+          "name": "Production inbox cancellation removes the unconfirmed GET and preserves exact accepted ownership",
+          "passed": true
+        },
+        {
+          "name": "The real pipe prepares a second independent GET after cancellation",
+          "passed": true
+        },
+        {
+          "name": "A successful production handoff posts and accepts exactly one ordinary GET identity",
+          "passed": true
+        },
+        {
+          "name": "Successful GET handoff requests File Info presentation once without activating the main window",
+          "passed": true
+        },
+        {
+          "name": "The second real-pipe GET can be cancelled without leaving an unexpected job",
+          "passed": true
+        },
+        {
+          "name": "Preparing a browser handoff creates no native job",
+          "passed": true
+        },
+        {
+          "name": "Lost prepare reply can be retried without admission",
+          "passed": true
+        },
+        {
+          "name": "Routine status lookup does not disclose prepared request metadata",
+          "passed": true
+        },
+        {
+          "name": "Explicit review summary returns only filename, host and method",
+          "passed": true
+        },
+        {
+          "name": "POST review summary preserves chosen filename without URL path, query, credentials or body",
+          "passed": true
+        },
+        {
+          "name": "Released request no longer exposes a review summary",
+          "passed": true
+        },
+        {
+          "name": "Prepared URLs and credentials are protected in the native catalog",
+          "passed": true
+        },
+        {
+          "name": "Prepared request decrypts without changing headers or URL",
+          "passed": true
+        },
+        {
+          "name": "A prepare token cannot be rebound to another request",
+          "passed": true
+        },
+        {
+          "name": "Legacy reconciliation cannot release a prepared transaction",
+          "passed": true
+        },
+        {
+          "name": "Legacy Add cannot bypass the prepared commit boundary",
+          "passed": true
+        },
+        {
+          "name": "Status before prepare establishes a durable release barrier",
+          "passed": true
+        },
+        {
+          "name": "Delayed preparation cannot cross a release barrier",
+          "passed": true
+        },
+        {
+          "name": "Releasing a prepared handoff removes its protected request",
+          "passed": true
+        },
+        {
+          "name": "Commit after release never creates a native download",
+          "passed": true
+        },
+        {
+          "name": "Preparation rejects nonordinary download actions",
+          "passed": true
+        },
+        {
+          "name": "Preparation rejects nonnetwork URLs",
+          "passed": true
+        },
+        {
+          "name": "Preparation validates browser request headers before cancellation",
+          "passed": true
+        },
+        {
+          "name": "Fresh preparation rejects expired capture identities",
+          "passed": true
+        },
+        {
+          "name": "Prepared handoff survives desktop restart without starting a transfer",
+          "passed": true
+        },
+        {
+          "name": "Confirmed browser cancellation permits one native admission",
+          "passed": true
+        },
+        {
+          "name": "Lost commit reply does not create a second native job",
+          "passed": true
+        },
+        {
+          "name": "Accepted transaction removes the extra encrypted request copy",
+          "passed": true
+        },
+        {
+          "name": "Late release cannot revoke an accepted native job",
+          "passed": true
+        },
+        {
+          "name": "Exact 4 MiB POST is durably prepared without starting a job",
+          "passed": true
+        },
+        {
+          "name": "Two concurrent 4 MiB POST captures fit the bounded prepared-request budget",
+          "passed": true
+        },
+        {
+          "name": "Prepared 4 MiB POST body is absent from plaintext capture metadata",
+          "passed": true
+        },
+        {
+          "name": "Concurrent 4 MiB POST requests remain byte-identical after native restart",
+          "passed": true
+        },
+        {
+          "name": "Committing restarted 4 MiB POST creates one protected job with exact bytes",
+          "passed": true
+        },
+        {
+          "name": "Second 4 MiB POST commits once without changing the first capture",
+          "passed": true
+        },
+        {
+          "name": "Accepted transaction remains identifiable after restart",
+          "passed": true
+        },
+        {
+          "name": "Deleted history never resurrects an accepted transaction",
+          "passed": true
+        },
+        {
+          "name": "Interrupted native admission cannot replay or release ambiguously",
+          "passed": true
+        },
+        {
+          "name": "Unresolved protected requests are not discarded by receipt aging",
+          "passed": true
+        },
+        {
+          "name": "Commit refuses admission when the durable reservation cannot be written",
+          "passed": true
+        },
+        {
+          "name": "Failed commit checkpoint preserves the prepared request and empty catalog",
+          "passed": true
+        },
+        {
+          "name": "Release requires a durable barrier before browser resumption",
+          "passed": true
+        },
+        {
+          "name": "Release succeeds after storage recovers",
+          "passed": true
+        },
+        {
+          "name": "GET can open File Info for a URL with an unreadable saved POST",
+          "passed": true
+        },
+        {
+          "name": "Unrelated POST can open File Info without decoding the saved form",
+          "passed": true
+        },
+        {
+          "name": "A matching URL and method still require the saved form identity",
+          "passed": true
+        },
+        {
+          "name": "Unreadable matching form leaves the protected prepared handoff recoverable",
+          "passed": true
+        },
+        {
+          "name": "The same URL, method and POST body reuse the existing record",
+          "passed": true
+        },
+        {
+          "name": "A different POST body retains a separate download",
+          "passed": true
+        },
+        {
+          "name": "Cancelled move releases its reservation and preserves the original file",
+          "passed": true
+        },
+        {
+          "name": "File Info chooses the first name free of disk, case-insensitive history, backup and move reservations",
+          "passed": true
+        },
+        {
+          "name": "Numbered destination is durable and leaves the existing file untouched",
+          "passed": true
+        },
+        {
+          "name": "The lowest numbered gap is usable after the move reservation is released",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "cleanup": {
+      "checks": [
+        {
+          "name": "Receipt cleanup retains early immutable File Info delivery",
+          "passed": true
+        },
+        {
+          "name": "Accepted live history removes expired receipts, including a previously full journal",
+          "passed": true
+        },
+        {
+          "name": "Cleaned live history supports exact same-token replay",
+          "passed": true
+        },
+        {
+          "name": "Restart retains the same cleaned receipt history",
+          "passed": true
+        },
+        {
+          "name": "Receipt cleanup retains early immutable File Info delivery",
+          "passed": true
+        },
+        {
+          "name": "Accepted live history removes expired receipts, including a previously full journal",
+          "passed": true
+        },
+        {
+          "name": "Cleaned live history supports exact same-token replay",
+          "passed": true
+        },
+        {
+          "name": "Restart retains the same cleaned receipt history",
+          "passed": true
+        },
+        {
+          "name": "Containing snapshot is prepared before the original writer is explicitly released",
+          "passed": true
+        },
+        {
+          "name": "Cleanup admission remains detached during a held original write",
+          "passed": true
+        },
+        {
+          "name": "Failed cleanup admission restores original live receipts and jobs",
+          "passed": true
+        },
+        {
+          "name": "Failed cleanup leaves the previous durable catalog intact",
+          "passed": true
+        },
+        {
+          "name": "Containing snapshot is prepared before the original writer is explicitly released",
+          "passed": true
+        },
+        {
+          "name": "Cleanup admission remains detached during a held original write",
+          "passed": true
+        },
+        {
+          "name": "A containing write preserves acceptance despite original writer failure",
+          "passed": true
+        },
+        {
+          "name": "Cleanup preserves concurrent non-receipt settings",
+          "passed": true
+        },
+        {
+          "name": "Containing acceptance and live installation apply the same expired-receipt cleanup",
+          "passed": true
+        },
+        {
+          "name": "Restart and live receipt history agree after containing acceptance",
+          "passed": true
+        },
+        {
+          "name": "Containing snapshot is prepared before the original writer is explicitly released",
+          "passed": true
+        },
+        {
+          "name": "Cleanup admission remains detached during a held original write",
+          "passed": true
+        },
+        {
+          "name": "A containing write preserves acceptance despite original writer failure",
+          "passed": true
+        },
+        {
+          "name": "Cleanup preserves concurrent non-receipt settings",
+          "passed": true
+        },
+        {
+          "name": "Conditional cleanup preserves a concurrently updated old receipt",
+          "passed": true
+        },
+        {
+          "name": "Restart and live receipt history agree after containing acceptance",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "directAudio": {
+      "checks": [
+        {
+          "name": "Direct M4A admission reaches a held write and then one durable accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "A pure new direct M4A offer publishes its immutable File Info view before persistence finishes",
+          "passed": true
+        },
+        {
+          "name": "The model remains readable and hides the tentative audio job during persistence",
+          "passed": true
+        },
+        {
+          "name": "The early audio view keeps direct-response and no-POST semantics",
+          "passed": true
+        },
+        {
+          "name": "A repeated direct M4A receipt returns the same accepted job",
+          "passed": true
+        },
+        {
+          "name": "A newer containing commit accepts M4A even when its original writer fails",
+          "passed": true
+        },
+        {
+          "name": "Detached audio installation preserves unrelated history and concurrent settings",
+          "passed": true
+        },
+        {
+          "name": "The containing write and installed audio share one receipt identity",
+          "passed": true
+        },
+        {
+          "name": "A failed audio commit rejects its early view and restores all prior durable/live state",
+          "passed": true
+        },
+        {
+          "name": "Explicit same-token retry admits one audio job after a proven rejection",
+          "passed": true
+        },
+        {
+          "name": "A lost reply cannot roll back an already accepted direct audio receipt",
+          "passed": true
+        },
+        {
+          "name": "Recovery of a lost audio acknowledgement cannot duplicate history",
+          "passed": true
+        },
+        {
+          "name": "An admission with non-receipt side effects retains the synchronous fallback",
+          "passed": true
+        },
+        {
+          "name": "Fallback does not discard another state change while saving the receipt",
+          "passed": true
+        },
+        {
+          "name": "An existing audio download is never misrepresented as a new detached offer",
+          "passed": true
+        },
+        {
+          "name": "Legacy callers retaining an outer model lock never opt into detached audio admission",
+          "passed": true
+        },
+        {
+          "name": "Cancel joins the pending audio owner and removes only its unconfirmed accepted offer",
+          "passed": true
+        },
+        {
+          "name": "Cancelled audio keeps an exact-once accepted receipt with no live job",
+          "passed": true
+        },
+        {
+          "name": "A late audio replay cannot recreate a cancelled history record",
+          "passed": true
+        },
+        {
+          "name": "Receipt pruning or another receipt mutation retains the complete synchronous transaction",
+          "passed": true
+        },
+        {
+          "name": "The fallback preserves another receipt update instead of restoring its older value",
+          "passed": true
+        },
+        {
+          "name": "Receipt pruning or another receipt mutation retains the complete synchronous transaction",
+          "passed": true
+        },
+        {
+          "name": "The fallback publishes expired-receipt cleanup together with the new audio offer",
+          "passed": true
+        },
+        {
+          "name": "Invalid audio extension or form submission cannot publish a tentative view",
+          "passed": true
+        },
+        {
+          "name": "Invalid audio extension or form submission cannot publish a tentative view",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "detachedMedia": {
+      "checks": [
+        {
+          "name": "Admission reaches a real flushed-temporary-file gate",
+          "passed": true
+        },
+        {
+          "name": "Standalone child publication cannot take a detached browser destination while its write is in flight",
+          "passed": true
+        },
+        {
+          "name": "Rejected publication preserves staged bytes and child metadata without acquiring an owner or publishing a target",
+          "passed": true
+        },
+        {
+          "name": "History remains readable and excludes the tentative media job during disk IO",
+          "passed": true
+        },
+        {
+          "name": "Recovery can inspect an in-flight token without releasing or accepting it prematurely",
+          "passed": true
+        },
+        {
+          "name": "The hidden media destination remains reserved while its write is pending",
+          "passed": true
+        },
+        {
+          "name": "A concurrent ordinary write queues behind the gated publication",
+          "passed": true
+        },
+        {
+          "name": "Ordinary filename allocation respects pending media ownership",
+          "passed": true
+        },
+        {
+          "name": "Installing the accepted media preserves the concurrent ordinary job",
+          "passed": true
+        },
+        {
+          "name": "The accepted receipt identifies the installed job exactly once",
+          "passed": true
+        },
+        {
+          "name": "Replaying the accepted media token does not append another job",
+          "passed": true
+        },
+        {
+          "name": "The installed job releases its transient destination ownership",
+          "passed": true
+        },
+        {
+          "name": "A successful containing publication never sends a false prepared-dialog rejection",
+          "passed": true
+        },
+        {
+          "name": "Published history contains both jobs and the matching media receipt",
+          "passed": true
+        },
+        {
+          "name": "Admission reaches a real flushed-temporary-file gate",
+          "passed": true
+        },
+        {
+          "name": "Standalone child publication cannot take a detached browser destination while its write is in flight",
+          "passed": true
+        },
+        {
+          "name": "Rejected publication preserves staged bytes and child metadata without acquiring an owner or publishing a target",
+          "passed": true
+        },
+        {
+          "name": "History remains readable and excludes the tentative media job during disk IO",
+          "passed": true
+        },
+        {
+          "name": "Recovery can inspect an in-flight token without releasing or accepting it prematurely",
+          "passed": true
+        },
+        {
+          "name": "The hidden media destination remains reserved while its write is pending",
+          "passed": true
+        },
+        {
+          "name": "A concurrent ordinary write queues behind the gated publication",
+          "passed": true
+        },
+        {
+          "name": "Ordinary filename allocation respects pending media ownership",
+          "passed": true
+        },
+        {
+          "name": "Installing the accepted media preserves the concurrent ordinary job",
+          "passed": true
+        },
+        {
+          "name": "The accepted receipt identifies the installed job exactly once",
+          "passed": true
+        },
+        {
+          "name": "Replaying the accepted media token does not append another job",
+          "passed": true
+        },
+        {
+          "name": "The installed job releases its transient destination ownership",
+          "passed": true
+        },
+        {
+          "name": "A successful containing publication never sends a false prepared-dialog rejection",
+          "passed": true
+        },
+        {
+          "name": "Published history contains both jobs and the matching media receipt",
+          "passed": true
+        },
+        {
+          "name": "Browser admission arriving after an internal publisher selects an independent destination",
+          "passed": true
+        },
+        {
+          "name": "Browser admission preserves the earlier publication owner and staged bytes",
+          "passed": true
+        },
+        {
+          "name": "Publisher-first browser receipt durably identifies only its independently named job",
+          "passed": true
+        },
+        {
+          "name": "Both destinations remain independent when the earlier publisher completes",
+          "passed": true
+        },
+        {
+          "name": "Browser acceptance reaches its detached flushed-write gate while a completed source remains movable",
+          "passed": true
+        },
+        {
+          "name": "Move/Rename cannot occupy a pending browser acceptance's exact destination",
+          "passed": true
+        },
+        {
+          "name": "Move/Rename cannot replace a pending browser acceptance's required future directory with a file",
+          "passed": true
+        },
+        {
+          "name": "Rejected moves leave the source, catalog and recovery intent unchanged during pending acceptance",
+          "passed": true
+        },
+        {
+          "name": "The browser operation durably accepts its original destination after move conflicts reject",
+          "passed": true
+        },
+        {
+          "name": "An independent move succeeds after browser acceptance without changing its destination",
+          "passed": true
+        },
+        {
+          "name": "An uncommitted detached write preserves its failure even when the rejection observer throws",
+          "passed": true
+        },
+        {
+          "name": "Definite rejection identifies the delivered view and runs outside the Manager lock",
+          "passed": true
+        },
+        {
+          "name": "A failed detached admission leaves no live or transient orphan",
+          "passed": true
+        },
+        {
+          "name": "A detached admission with no successful write can retry once",
+          "passed": true
+        },
+        {
+          "name": "A lost acknowledgement still reports an error to its caller",
+          "passed": true
+        },
+        {
+          "name": "An error after durable acceptance never reports a rejected File Info operation",
+          "passed": true
+        },
+        {
+          "name": "Nested legacy callers keep synchronous admission and never wait for detached resolution under an outer lock",
+          "passed": true
+        },
+        {
+          "name": "The immutable File Info view is handed off before the catalog write",
+          "passed": true
+        },
+        {
+          "name": "A view consumer runs outside the Manager lock and cannot see a tentative history row",
+          "passed": true
+        },
+        {
+          "name": "Prepared File Info destination and name identify the accepted selection",
+          "passed": true
+        },
+        {
+          "name": "Prepared media flags and category choices match the existing dialog inputs",
+          "passed": true
+        },
+        {
+          "name": "The render snapshot preserves selected display-address precedence",
+          "passed": true
+        },
+        {
+          "name": "Later job, child-track and preference edits cannot mutate a retained view",
+          "passed": true
+        },
+        {
+          "name": "Render data excludes form bodies, segment history and adaptive plans",
+          "passed": true
+        },
+        {
+          "name": "Request kind and selected track size survive projection without copying their payloads",
+          "passed": true
+        },
+        {
+          "name": "Failed prepared-view delivery does not acknowledge an uncommitted operation",
+          "passed": true
+        },
+        {
+          "name": "Rejected delivery restores transient ownership and the same token can retry",
+          "passed": true
+        },
+        {
+          "name": "Prepared delivery uses a nonzero opaque key and rejects unknown messages",
+          "passed": true
+        },
+        {
+          "name": "An inbox message transfers its owned view exactly once",
+          "passed": true
+        },
+        {
+          "name": "UI can claim a view while its worker outcome is still pending",
+          "passed": true
+        },
+        {
+          "name": "A committed-offer timer can claim by identity before message dispatch and leave the queued key harmless",
+          "passed": true
+        },
+        {
+          "name": "A different accepted identity cannot bind this prepared view",
+          "passed": true
+        },
+        {
+          "name": "Worker destruction cannot erase a proven accepted outcome",
+          "passed": true
+        },
+        {
+          "name": "An interrupted acknowledgement remains uncertain rather than falsely failed",
+          "passed": true
+        },
+        {
+          "name": "A failed window notification rejects prepared delivery before persistence",
+          "passed": true
+        },
+        {
+          "name": "Failed notification retracts its unclaimed inbox entry",
+          "passed": true
+        },
+        {
+          "name": "Closing the UI inbox does not revoke a worker's later durable acceptance",
+          "passed": true
+        },
+        {
+          "name": "A closed inbox rejects new prepared views",
+          "passed": true
+        },
+        {
+          "name": "Closed delivery never posts another window message",
+          "passed": true
+        },
+        {
+          "name": "Restarted integration cannot interpret a stale message as a new view",
+          "passed": true
+        },
+        {
+          "name": "Unclaimed prepared deliveries have a fixed capacity",
+          "passed": true
+        },
+        {
+          "name": "A rejection for another job cannot terminate a prepared operation",
+          "passed": true
+        },
+        {
+          "name": "A matching proven rejection terminates the pending operation",
+          "passed": true
+        },
+        {
+          "name": "Ticket abandonment cannot replace a proven rejection with uncertainty",
+          "passed": true
+        },
+        {
+          "name": "A late rejection cannot downgrade proven acceptance",
+          "passed": true
+        },
+        {
+          "name": "Legacy nested admission masks the outer rejection observer",
+          "passed": true
+        },
+        {
+          "name": "Admission context restores rejection observers after nested and outer scopes",
+          "passed": true
+        },
+        {
+          "name": "An unchanged accepted job can reuse its exact prepared render inputs",
+          "passed": true
+        },
+        {
+          "name": "A later job edit invalidates prepared rendering instead of replacing the user's current values",
+          "passed": true
+        },
+        {
+          "name": "A media request without File Info creates no unused prepared delivery",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "reservation": {
+      "checks": [
+        {
+          "name": "Overlay adds the exact reserved job and receipt together",
+          "passed": true
+        },
+        {
+          "name": "Repeating the same reservation is idempotent",
+          "passed": true
+        },
+        {
+          "name": "Preparing a persistence overlay leaves the source catalog unchanged",
+          "passed": true
+        },
+        {
+          "name": "Changed job content cannot reuse a reserved identity",
+          "passed": true
+        },
+        {
+          "name": "Job conflict leaves the detached snapshot unchanged",
+          "passed": true
+        },
+        {
+          "name": "Changed receipt fingerprint cannot reuse a reserved token",
+          "passed": true
+        },
+        {
+          "name": "Receipt conflict leaves the detached snapshot unchanged",
+          "passed": true
+        },
+        {
+          "name": "Duplicate reserved IDs in a snapshot are rejected",
+          "passed": true
+        },
+        {
+          "name": "An unrelated job cannot take a missing reservation's destination",
+          "passed": true
+        },
+        {
+          "name": "Destination conflict publishes neither receipt nor reserved job",
+          "passed": true
+        },
+        {
+          "name": "Independent overlays preserve other reservations and unrelated settings",
+          "passed": true
+        },
+        {
+          "name": "Reservation owns immutable copies of its supplied job and receipt",
+          "passed": true
+        },
+        {
+          "name": "Malformed receipt stores are rejected",
+          "passed": true
+        },
+        {
+          "name": "A null media receipt cannot masquerade as an optional expected preparation",
+          "passed": true
+        },
+        {
+          "name": "Null receipt rejection leaves the original snapshot unchanged",
+          "passed": true
+        },
+        {
+          "name": "An invalid reservation identity is rejected before overlay",
+          "passed": true
+        },
+        {
+          "name": "An admission overlay removes the exact receipt values retired by its transaction",
+          "passed": true
+        },
+        {
+          "name": "Receipt cleanup is idempotent across containing writes",
+          "passed": true
+        },
+        {
+          "name": "An older cleanup reservation cannot remove a newer receipt value",
+          "passed": true
+        },
+        {
+          "name": "An overlay cannot publish more receipts than the reader accepts",
+          "passed": true
+        },
+        {
+          "name": "Capacity rejection leaves both job and receipt snapshot unchanged",
+          "passed": true
+        },
+        {
+          "name": "A full expired journal can be cleaned and admitted within the same snapshot",
+          "passed": true
+        },
+        {
+          "name": "Malformed cleanup metadata is rejected",
+          "passed": true
+        },
+        {
+          "name": "An admission cannot retire its own accepted token",
+          "passed": true
+        },
+        {
+          "name": "Prepared GET overlay atomically replaces its exact expected receipt and adds its job",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET transition is idempotent in later containing snapshots",
+          "passed": true
+        },
+        {
+          "name": "GET transition rejects missing, released or changed preparation",
+          "passed": true
+        },
+        {
+          "name": "An obsolete GET transition leaves its snapshot unchanged",
+          "passed": true
+        },
+        {
+          "name": "GET transition rejects missing, released or changed preparation",
+          "passed": true
+        },
+        {
+          "name": "An obsolete GET transition leaves its snapshot unchanged",
+          "passed": true
+        },
+        {
+          "name": "GET transition rejects missing, released or changed preparation",
+          "passed": true
+        },
+        {
+          "name": "An obsolete GET transition leaves its snapshot unchanged",
+          "passed": true
+        },
+        {
+          "name": "Protocol 2 cannot use a media reservation without its exact expected preparation",
+          "passed": true
+        },
+        {
+          "name": "Adaptive admission persists its job and accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "Repeated adaptive submission returns the same job",
+          "passed": true
+        },
+        {
+          "name": "Native reply correlation ID is not part of the media selection",
+          "passed": true
+        },
+        {
+          "name": "Receipt replay cannot duplicate a completed media job",
+          "passed": true
+        },
+        {
+          "name": "Receipt token cannot be reused for changed selection metadata",
+          "passed": true
+        },
+        {
+          "name": "Receipt token binds the exact media credential context",
+          "passed": true
+        },
+        {
+          "name": "Media receipts do not store plaintext credentials or URLs",
+          "passed": true
+        },
+        {
+          "name": "Restart retains accepted media identity",
+          "passed": true
+        },
+        {
+          "name": "Removed history remains an accepted receipt with no current record",
+          "passed": true
+        },
+        {
+          "name": "Deleting history cannot authorize replay",
+          "passed": true
+        },
+        {
+          "name": "Missing fresh media receipt creates a durable late-submission barrier",
+          "passed": true
+        },
+        {
+          "name": "Submission after receipt release cannot create a late job",
+          "passed": true
+        },
+        {
+          "name": "Expired missing receipt remains uncertain",
+          "passed": true
+        },
+        {
+          "name": "Expired media token cannot create a new job",
+          "passed": true
+        },
+        {
+          "name": "Malformed media identity is rejected",
+          "passed": true
+        },
+        {
+          "name": "Ordinary-download token cannot be interpreted as media receipt",
+          "passed": true
+        },
+        {
+          "name": "Invalid media is rejected before admission",
+          "passed": true
+        },
+        {
+          "name": "Rejected media cannot leave a job or receipt",
+          "passed": true
+        },
+        {
+          "name": "Media admission reports failure at deferred-save",
+          "passed": true
+        },
+        {
+          "name": "Media admission rolls back before commit at deferred-save",
+          "passed": true
+        },
+        {
+          "name": "A rolled-back media admission can be retried once",
+          "passed": true
+        },
+        {
+          "name": "Media admission reports failure at before-commit",
+          "passed": true
+        },
+        {
+          "name": "Media admission rolls back before commit at before-commit",
+          "passed": true
+        },
+        {
+          "name": "A rolled-back media admission can be retried once",
+          "passed": true
+        },
+        {
+          "name": "Media admission reports failure at temporary-flushed",
+          "passed": true
+        },
+        {
+          "name": "Media admission rolls back before commit at temporary-flushed",
+          "passed": true
+        },
+        {
+          "name": "A rolled-back media admission can be retried once",
+          "passed": true
+        },
+        {
+          "name": "Lost acknowledgement is observable after commit",
+          "passed": true
+        },
+        {
+          "name": "Lost reply preserves the committed receipt and job",
+          "passed": true
+        },
+        {
+          "name": "Retry after a lost reply reuses the committed job",
+          "passed": true
+        },
+        {
+          "name": "Media process terminates at deferred-save",
+          "passed": true
+        },
+        {
+          "name": "Restart has no orphan media job at deferred-save",
+          "passed": true
+        },
+        {
+          "name": "Restart reconciles media acceptance with durable state",
+          "passed": true
+        },
+        {
+          "name": "Uncommitted crash reconciliation rejects a delayed old submission",
+          "passed": true
+        },
+        {
+          "name": "Media process terminates at before-commit",
+          "passed": true
+        },
+        {
+          "name": "Restart has no orphan media job at before-commit",
+          "passed": true
+        },
+        {
+          "name": "Restart reconciles media acceptance with durable state",
+          "passed": true
+        },
+        {
+          "name": "Uncommitted crash reconciliation rejects a delayed old submission",
+          "passed": true
+        },
+        {
+          "name": "Media process terminates at temporary-flushed",
+          "passed": true
+        },
+        {
+          "name": "Restart has no orphan media job at temporary-flushed",
+          "passed": true
+        },
+        {
+          "name": "Restart reconciles media acceptance with durable state",
+          "passed": true
+        },
+        {
+          "name": "Uncommitted crash reconciliation rejects a delayed old submission",
+          "passed": true
+        },
+        {
+          "name": "Media process terminates at committed",
+          "passed": true
+        },
+        {
+          "name": "Restart has no orphan media job at committed",
+          "passed": true
+        },
+        {
+          "name": "Restart reconciles media acceptance with durable state",
+          "passed": true
+        },
+        {
+          "name": "Committed crash recovery cannot duplicate media",
+          "passed": true
+        },
+        {
+          "name": "Receipt admission preserves an explicitly armed adaptive refresh target",
+          "passed": true
+        },
+        {
+          "name": "Accepted adaptive refresh retains its review presentation",
+          "passed": true
+        },
+        {
+          "name": "Replaying a refresh receipt does not create another download",
+          "passed": true
+        },
+        {
+          "name": "Recovered media refresh preserves the captured replacement",
+          "passed": true
+        },
+        {
+          "name": "Explicit new media recovery clears the previous captured session",
+          "passed": true
+        },
+        {
+          "name": "Atomic media refresh fixture locks catalog replacement",
+          "passed": true
+        },
+        {
+          "name": "Failed session save reports catalog write failure",
+          "passed": true
+        },
+        {
+          "name": "Failed session save restores job and review receipt together",
+          "passed": true
+        },
+        {
+          "name": "Failed session save retains the review prompt for retry",
+          "passed": true
+        },
+        {
+          "name": "Process terminates immediately after applying a media session",
+          "passed": true
+        },
+        {
+          "name": "Applied media session survives termination",
+          "passed": true
+        },
+        {
+          "name": "Applied session cannot resurrect its consumed refresh prompt after termination",
+          "passed": true
+        },
+        {
+          "name": "Consuming the prompt preserves receipt identity and the original job",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "registry": {
+      "checks": [
+        {
+          "name": "Token ownership is visible before a job is prepared",
+          "passed": true
+        },
+        {
+          "name": "A second owner cannot reuse an in-flight token",
+          "passed": true
+        },
+        {
+          "name": "Changing the binding cannot take an in-flight token",
+          "passed": true
+        },
+        {
+          "name": "A prepared reservation must match its owner token",
+          "passed": true
+        },
+        {
+          "name": "A prepared reservation must match its owner binding",
+          "passed": true
+        },
+        {
+          "name": "Preparing the same immutable object is idempotent",
+          "passed": true
+        },
+        {
+          "name": "Ordinal Unicode case-insensitive destination collisions are rejected",
+          "passed": true
+        },
+        {
+          "name": "A second operation cannot mutate an already reserved job identity",
+          "passed": true
+        },
+        {
+          "name": "A persistence ticket captures every prepared reservation in its snapshot",
+          "passed": true
+        },
+        {
+          "name": "Building a snapshot does not acknowledge acceptance",
+          "passed": true
+        },
+        {
+          "name": "A zero sequence cannot prove publication",
+          "passed": true
+        },
+        {
+          "name": "Successful publication acknowledges only the included reservations",
+          "passed": true
+        },
+        {
+          "name": "A late older publication cannot downgrade a durable proof",
+          "passed": true
+        },
+        {
+          "name": "Committed reservations remain in snapshots until live-state installation",
+          "passed": true
+        },
+        {
+          "name": "Installed jobs stop being overlaid and must come from the live catalog",
+          "passed": true
+        },
+        {
+          "name": "Outstanding snapshot tickets keep token ownership after owner release",
+          "passed": true
+        },
+        {
+          "name": "Installed token ownership retires after its final snapshot completes",
+          "passed": true
+        },
+        {
+          "name": "Independent installed ownership retires without affecting other tokens",
+          "passed": true
+        },
+        {
+          "name": "An earlier snapshot that omits a token cannot prove its later admission",
+          "passed": true
+        },
+        {
+          "name": "A containing newer success survives failure of another captured write",
+          "passed": true
+        },
+        {
+          "name": "Completing the accepted handoff releases all transient ownership",
+          "passed": true
+        },
+        {
+          "name": "An abandoned owner cannot release a token while its snapshot is in flight",
+          "passed": true
+        },
+        {
+          "name": "A failed terminal snapshot releases abandoned uncommitted ownership",
+          "passed": true
+        },
+        {
+          "name": "Abandoned accepted data remains overlaid until an explicit live-state handoff",
+          "passed": true
+        },
+        {
+          "name": "Concurrent owner acquisition completes",
+          "passed": true
+        },
+        {
+          "name": "Concurrent acquisition admits exactly one owner for a token",
+          "passed": true
+        },
+        {
+          "name": "Moving a lease across threads preserves correct retirement",
+          "passed": true
+        },
+        {
+          "name": "An outstanding lease safely retains state after its registry facade is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Failure resolution blocks newer snapshots while a captured outcome is unknown",
+          "passed": true
+        },
+        {
+          "name": "Resolution waits while a captured publication is still in flight",
+          "passed": true
+        },
+        {
+          "name": "Resolution wakes on a containing success or terminal failure",
+          "passed": true
+        },
+        {
+          "name": "Resolved ownership retires after publication and handoff",
+          "passed": true
+        },
+        {
+          "name": "Failure resolution blocks newer snapshots while a captured outcome is unknown",
+          "passed": true
+        },
+        {
+          "name": "Resolution waits while a captured publication is still in flight",
+          "passed": true
+        },
+        {
+          "name": "Resolution wakes on a containing success or terminal failure",
+          "passed": true
+        },
+        {
+          "name": "Resolved ownership retires after publication and handoff",
+          "passed": true
+        },
+        {
+          "name": "Observing an absent token creates no ownership",
+          "passed": true
+        },
+        {
+          "name": "A different fingerprint cannot observe an owned token",
+          "passed": true
+        },
+        {
+          "name": "A missing fingerprint cannot join an owned token",
+          "passed": true
+        },
+        {
+          "name": "An observer waits without stealing or releasing admission ownership",
+          "passed": true
+        },
+        {
+          "name": "Observers require live installation after publication, or all captured failures after owner release",
+          "passed": true
+        },
+        {
+          "name": "An observer wakes on the exact installed success or terminal failed ownership",
+          "passed": true
+        },
+        {
+          "name": "An observer retains evidence without keeping the token reserved",
+          "passed": true
+        },
+        {
+          "name": "Observing an absent token creates no ownership",
+          "passed": true
+        },
+        {
+          "name": "A different fingerprint cannot observe an owned token",
+          "passed": true
+        },
+        {
+          "name": "A missing fingerprint cannot join an owned token",
+          "passed": true
+        },
+        {
+          "name": "An observer waits without stealing or releasing admission ownership",
+          "passed": true
+        },
+        {
+          "name": "Observers require live installation after publication, or all captured failures after owner release",
+          "passed": true
+        },
+        {
+          "name": "An observer wakes on the exact installed success or terminal failed ownership",
+          "passed": true
+        },
+        {
+          "name": "An observer retains evidence without keeping the token reserved",
+          "passed": true
+        },
+        {
+          "name": "A terminal durable-but-uninstalled owner remains a publication proof, never permission to resubmit",
+          "passed": true
+        },
+        {
+          "name": "Only explicit joined contexts enable ownership waiting",
+          "passed": true
+        },
+        {
+          "name": "Nested ordinary contexts keep the non-waiting contract",
+          "passed": true
+        },
+        {
+          "name": "Nested contexts restore the outer join policy",
+          "passed": true
+        },
+        {
+          "name": "Joined context lifetime restores the thread's original policy",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "binding": {
+      "checks": [
+        {
+          "name": "An already accepted prepared view resolves on an owned reader",
+          "passed": true
+        },
+        {
+          "name": "An unconsumed binding request cannot be replayed",
+          "passed": true
+        },
+        {
+          "name": "Binding returns the exact job and captured grouped presentation",
+          "passed": true
+        },
+        {
+          "name": "Reading and acknowledgement do not mutate admission, presentation or the catalog",
+          "passed": true
+        },
+        {
+          "name": "Acknowledging only the captured tokens preserves a later presentation",
+          "passed": true
+        },
+        {
+          "name": "A Cancel that wins after the read prevents UI attachment",
+          "passed": true
+        },
+        {
+          "name": "The real model is held before accepted binding is requested",
+          "passed": true
+        },
+        {
+          "name": "Request and observation return while the reader waits for the held model",
+          "passed": true
+        },
+        {
+          "name": "Teardown cancels and joins a model-waiting reader before the external model hold is released",
+          "passed": true
+        },
+        {
+          "name": "Joined cancellation leaves no pending result or model callback",
+          "passed": true
+        },
+        {
+          "name": "An already cancelled session never binds an accepted job",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "A real writer precedes session cancellation of the binding reader",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the pending offer wakes its model-waiting binding reader before the writer is released",
+          "passed": true
+        },
+        {
+          "name": "An externally cancelled read retains its offer identity and returns no job or acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Disconnecting a cancellation watch drains notifications before its borrowed model is destroyed",
+          "passed": true
+        },
+        {
+          "name": "Another accepted command holds the same binding reader without cadence retries",
+          "passed": true
+        },
+        {
+          "name": "Decision acknowledgement releases the existing binding reader without another start",
+          "passed": true
+        },
+        {
+          "name": "An uncommitted offer retains one binding worker until its producer reports an outcome",
+          "passed": true
+        },
+        {
+          "name": "Admission completion or Cancel wakes the binding worker without cadence polling",
+          "passed": true
+        },
+        {
+          "name": "Only an explicitly accepted current offer returns a bindable job",
+          "passed": true
+        },
+        {
+          "name": "An uncommitted offer retains one binding worker until its producer reports an outcome",
+          "passed": true
+        },
+        {
+          "name": "Admission completion or Cancel wakes the binding worker without cadence polling",
+          "passed": true
+        },
+        {
+          "name": "Only an explicitly accepted current offer returns a bindable job",
+          "passed": true
+        },
+        {
+          "name": "An uncommitted offer retains one binding worker until its producer reports an outcome",
+          "passed": true
+        },
+        {
+          "name": "Admission completion or Cancel wakes the binding worker without cadence polling",
+          "passed": true
+        },
+        {
+          "name": "Only an explicitly accepted current offer returns a bindable job",
+          "passed": true
+        },
+        {
+          "name": "An uncommitted offer retains one binding worker until its producer reports an outcome",
+          "passed": true
+        },
+        {
+          "name": "Admission completion or Cancel wakes the binding worker without cadence polling",
+          "passed": true
+        },
+        {
+          "name": "Only an explicitly accepted current offer returns a bindable job",
+          "passed": true
+        },
+        {
+          "name": "An uncommitted offer retains one binding worker until its producer reports an outcome",
+          "passed": true
+        },
+        {
+          "name": "Closing an admission waiter joins it without deciding or cancelling the offer",
+          "passed": true
+        },
+        {
+          "name": "A rejected offer waits for the original producer lease to finish before publishing its terminal binding result",
+          "passed": true
+        },
+        {
+          "name": "Producer retirement or Cancel releases the terminal-result reader without a timer",
+          "passed": true
+        },
+        {
+          "name": "Producer retirement reports rejection while cancellation does not impersonate producer completion",
+          "passed": true
+        },
+        {
+          "name": "A rejected offer waits for the original producer lease to finish before publishing its terminal binding result",
+          "passed": true
+        },
+        {
+          "name": "Producer retirement or Cancel releases the terminal-result reader without a timer",
+          "passed": true
+        },
+        {
+          "name": "Producer retirement reports rejection while cancellation does not impersonate producer completion",
+          "passed": true
+        },
+        {
+          "name": "Metadata and preference refreshes settle asynchronously",
+          "passed": true
+        },
+        {
+          "name": "Harmless display refreshes preserve binding without rewriting the draft or catalog",
+          "passed": true
+        },
+        {
+          "name": "Binding freshness is distinct from rendering-cache freshness",
+          "passed": true
+        },
+        {
+          "name": "An obsolete or invalid prepared binding settles asynchronously",
+          "passed": true
+        },
+        {
+          "name": "Receipt, membership, presentation, view and individual-start changes cannot attach or mutate a different download",
+          "passed": true
+        },
+        {
+          "name": "An obsolete or invalid prepared binding settles asynchronously",
+          "passed": true
+        },
+        {
+          "name": "Receipt, membership, presentation, view and individual-start changes cannot attach or mutate a different download",
+          "passed": true
+        },
+        {
+          "name": "An obsolete or invalid prepared binding settles asynchronously",
+          "passed": true
+        },
+        {
+          "name": "Receipt, membership, presentation, view and individual-start changes cannot attach or mutate a different download",
+          "passed": true
+        },
+        {
+          "name": "An obsolete or invalid prepared binding settles asynchronously",
+          "passed": true
+        },
+        {
+          "name": "Receipt, membership, presentation, view and individual-start changes cannot attach or mutate a different download",
+          "passed": true
+        },
+        {
+          "name": "An obsolete or invalid prepared binding settles asynchronously",
+          "passed": true
+        },
+        {
+          "name": "Receipt, membership, presentation, view and individual-start changes cannot attach or mutate a different download",
+          "passed": true
+        },
+        {
+          "name": "An obsolete or invalid prepared binding settles asynchronously",
+          "passed": true
+        },
+        {
+          "name": "Receipt, membership, presentation, view and individual-start changes cannot attach or mutate a different download",
+          "passed": true
+        },
+        {
+          "name": "An obsolete or invalid prepared binding settles asynchronously",
+          "passed": true
+        },
+        {
+          "name": "Receipt, membership, presentation, view and individual-start changes cannot attach or mutate a different download",
+          "passed": true
+        },
+        {
+          "name": "An obsolete or invalid prepared binding settles asynchronously",
+          "passed": true
+        },
+        {
+          "name": "Receipt, membership, presentation, view and individual-start changes cannot attach or mutate a different download",
+          "passed": true
+        },
+        {
+          "name": "An obsolete or invalid prepared binding settles asynchronously",
+          "passed": true
+        },
+        {
+          "name": "Receipt, membership, presentation, view and individual-start changes cannot attach or mutate a different download",
+          "passed": true
+        },
+        {
+          "name": "An obsolete or invalid prepared binding settles asynchronously",
+          "passed": true
+        },
+        {
+          "name": "Receipt, membership, presentation, view and individual-start changes cannot attach or mutate a different download",
+          "passed": true
+        },
+        {
+          "name": "An obsolete or invalid prepared binding settles asynchronously",
+          "passed": true
+        },
+        {
+          "name": "Receipt, membership, presentation, view and individual-start changes cannot attach or mutate a different download",
+          "passed": true
+        },
+        {
+          "name": "An obsolete or invalid prepared binding settles asynchronously",
+          "passed": true
+        },
+        {
+          "name": "Receipt, membership, presentation, view and individual-start changes cannot attach or mutate a different download",
+          "passed": true
+        },
+        {
+          "name": "An obsolete or invalid prepared binding settles asynchronously",
+          "passed": true
+        },
+        {
+          "name": "Receipt, membership, presentation, view and individual-start changes cannot attach or mutate a different download",
+          "passed": true
+        },
+        {
+          "name": "An obsolete or invalid prepared binding settles asynchronously",
+          "passed": true
+        },
+        {
+          "name": "Receipt, membership, presentation, view and individual-start changes cannot attach or mutate a different download",
+          "passed": true
+        },
+        {
+          "name": "An obsolete or invalid prepared binding settles asynchronously",
+          "passed": true
+        },
+        {
+          "name": "Receipt, membership, presentation, view and individual-start changes cannot attach or mutate a different download",
+          "passed": true
+        },
+        {
+          "name": "A reader exception settles without a UI callback into the model",
+          "passed": true
+        },
+        {
+          "name": "The failure is consumed without cancelling or acknowledging the user's offer",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "postUi": {
+      "checks": [
+        {
+          "name": "POST admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The POST producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden POST owner",
+          "passed": true
+        },
+        {
+          "name": "The provisional form renderer excludes its protected body",
+          "passed": true
+        },
+        {
+          "name": "The real POST File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending POST dialog retains its form identity without exposing the form body",
+          "passed": true
+        },
+        {
+          "name": "The direct-POST destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Accepted POST binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "POST review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "POST cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the POST workflow",
+          "passed": true
+        },
+        {
+          "name": "POST admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The POST producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden POST owner",
+          "passed": true
+        },
+        {
+          "name": "The provisional form renderer excludes its protected body",
+          "passed": true
+        },
+        {
+          "name": "The real POST File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending POST dialog retains its form identity without exposing the form body",
+          "passed": true
+        },
+        {
+          "name": "The direct-POST destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Queued POST Start freezes the draft and retains Cancel",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the provisional POST dialog does not wait for persistence",
+          "passed": true
+        },
+        {
+          "name": "Closed provisional POST persists cancellation after acceptance resolves",
+          "passed": true
+        },
+        {
+          "name": "POST review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "POST cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the POST workflow",
+          "passed": true
+        },
+        {
+          "name": "POST admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The POST producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden POST owner",
+          "passed": true
+        },
+        {
+          "name": "The provisional form renderer excludes its protected body",
+          "passed": true
+        },
+        {
+          "name": "The real POST File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending POST dialog retains its form identity without exposing the form body",
+          "passed": true
+        },
+        {
+          "name": "The direct-POST destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Rejected POST admission preserves the destination draft in the same window",
+          "passed": true
+        },
+        {
+          "name": "Accepted POST binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Explicit POST retry binds its new accepted generation without replacing the dialog",
+          "passed": true
+        },
+        {
+          "name": "POST review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "POST cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the POST workflow",
+          "passed": true
+        },
+        {
+          "name": "POST admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The POST producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden POST owner",
+          "passed": true
+        },
+        {
+          "name": "The provisional form renderer excludes its protected body",
+          "passed": true
+        },
+        {
+          "name": "The real POST File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending POST dialog retains its form identity without exposing the form body",
+          "passed": true
+        },
+        {
+          "name": "The direct-POST destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "The pending basic-login panel retains its expanded Less caption",
+          "passed": true
+        },
+        {
+          "name": "Prepared basic-login details keep job-dependent Links disabled",
+          "passed": true
+        },
+        {
+          "name": "Captured ordinary login fields are prepared and locally editable without a live job",
+          "passed": true
+        },
+        {
+          "name": "Accepted POST binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Accepted basic-login POST enables job-dependent controls without collapsing the panel",
+          "passed": true
+        },
+        {
+          "name": "POST review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "POST cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the POST workflow",
+          "passed": true
+        },
+        {
+          "name": "POST admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The POST producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden POST owner",
+          "passed": true
+        },
+        {
+          "name": "The provisional form renderer excludes its protected body",
+          "passed": true
+        },
+        {
+          "name": "The real POST File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending POST dialog retains its form identity without exposing the form body",
+          "passed": true
+        },
+        {
+          "name": "The direct-POST destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Accepted POST binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "POST review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "POST cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the POST workflow",
+          "passed": true
+        },
+        {
+          "name": "POST admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The POST producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden POST owner",
+          "passed": true
+        },
+        {
+          "name": "The provisional form renderer excludes its protected body",
+          "passed": true
+        },
+        {
+          "name": "The real POST File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending POST dialog retains its form identity without exposing the form body",
+          "passed": true
+        },
+        {
+          "name": "The direct-POST destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Queued POST Start freezes the draft and retains Cancel",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the provisional POST dialog does not wait for persistence",
+          "passed": true
+        },
+        {
+          "name": "Closed provisional POST persists cancellation after acceptance resolves",
+          "passed": true
+        },
+        {
+          "name": "POST review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "POST cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the POST workflow",
+          "passed": true
+        },
+        {
+          "name": "POST admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The POST producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden POST owner",
+          "passed": true
+        },
+        {
+          "name": "The provisional form renderer excludes its protected body",
+          "passed": true
+        },
+        {
+          "name": "The real POST File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending POST dialog retains its form identity without exposing the form body",
+          "passed": true
+        },
+        {
+          "name": "The direct-POST destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Rejected POST admission preserves the destination draft in the same window",
+          "passed": true
+        },
+        {
+          "name": "Accepted POST binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Explicit POST retry binds its new accepted generation without replacing the dialog",
+          "passed": true
+        },
+        {
+          "name": "POST review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "POST cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the POST workflow",
+          "passed": true
+        },
+        {
+          "name": "POST admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The POST producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden POST owner",
+          "passed": true
+        },
+        {
+          "name": "The provisional form renderer excludes its protected body",
+          "passed": true
+        },
+        {
+          "name": "The real POST File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending POST dialog retains its form identity without exposing the form body",
+          "passed": true
+        },
+        {
+          "name": "The direct-POST destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "The pending basic-login panel retains its expanded Less caption",
+          "passed": true
+        },
+        {
+          "name": "Prepared basic-login details keep job-dependent Links disabled",
+          "passed": true
+        },
+        {
+          "name": "Captured ordinary login fields are prepared and locally editable without a live job",
+          "passed": true
+        },
+        {
+          "name": "Accepted POST binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Accepted basic-login POST enables job-dependent controls without collapsing the panel",
+          "passed": true
+        },
+        {
+          "name": "POST review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "POST cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the POST workflow",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "preparedUi": {
+      "checks": [
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Queued GET Start freezes the draft and retains Cancel",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the provisional GET dialog does not wait for persistence",
+          "passed": true
+        },
+        {
+          "name": "Closed provisional GET persists cancellation after acceptance resolves",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Rejected GET admission preserves the destination draft in the same window",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Explicit GET retry binds its new accepted generation without replacing the dialog",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "The pending basic-login panel retains its expanded Less caption",
+          "passed": true
+        },
+        {
+          "name": "Prepared basic-login details keep job-dependent Links disabled",
+          "passed": true
+        },
+        {
+          "name": "Captured ordinary login fields are prepared and locally editable without a live job",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Accepted basic-login GET enables job-dependent controls without collapsing the panel",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Queued GET Start freezes the draft and retains Cancel",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the provisional GET dialog does not wait for persistence",
+          "passed": true
+        },
+        {
+          "name": "Closed provisional GET persists cancellation after acceptance resolves",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Rejected GET admission preserves the destination draft in the same window",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Explicit GET retry binds its new accepted generation without replacing the dialog",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "The pending basic-login panel retains its expanded Less caption",
+          "passed": true
+        },
+        {
+          "name": "Prepared basic-login details keep job-dependent Links disabled",
+          "passed": true
+        },
+        {
+          "name": "Captured ordinary login fields are prepared and locally editable without a live job",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Accepted basic-login GET enables job-dependent controls without collapsing the panel",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "audioUi": {
+      "checks": [
+        {
+          "name": "Audio admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The audio producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden audio owner",
+          "passed": true
+        },
+        {
+          "name": "The real M4A File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending M4A dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-audio destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Accepted audio binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Audio review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "Audio cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the audio workflow",
+          "passed": true
+        },
+        {
+          "name": "Audio admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The audio producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden audio owner",
+          "passed": true
+        },
+        {
+          "name": "The real M4A File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending M4A dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-audio destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Queued audio Start freezes the draft and retains Cancel",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the provisional audio dialog does not wait for persistence",
+          "passed": true
+        },
+        {
+          "name": "Closed provisional audio persists cancellation after acceptance resolves",
+          "passed": true
+        },
+        {
+          "name": "Audio review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "Audio cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the audio workflow",
+          "passed": true
+        },
+        {
+          "name": "Audio admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The audio producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden audio owner",
+          "passed": true
+        },
+        {
+          "name": "The real M4A File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending M4A dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-audio destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Rejected audio admission preserves the destination draft in the same window",
+          "passed": true
+        },
+        {
+          "name": "Accepted audio binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Explicit M4A retry binds its new accepted generation without replacing the dialog",
+          "passed": true
+        },
+        {
+          "name": "Audio review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "Audio cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the audio workflow",
+          "passed": true
+        },
+        {
+          "name": "Audio admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The audio producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden audio owner",
+          "passed": true
+        },
+        {
+          "name": "The real M4A File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending M4A dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-audio destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "The pending basic-login panel retains its expanded Less caption",
+          "passed": true
+        },
+        {
+          "name": "Prepared basic-login details keep job-dependent Links disabled",
+          "passed": true
+        },
+        {
+          "name": "Captured ordinary login fields are prepared and locally editable without a live job",
+          "passed": true
+        },
+        {
+          "name": "Accepted audio binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Accepted basic-login audio enables job-dependent controls without collapsing the panel",
+          "passed": true
+        },
+        {
+          "name": "Audio review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "Audio cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the audio workflow",
+          "passed": true
+        },
+        {
+          "name": "Audio admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The audio producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden audio owner",
+          "passed": true
+        },
+        {
+          "name": "The real M4A File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending M4A dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-audio destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Accepted audio binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Audio review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "Audio cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the audio workflow",
+          "passed": true
+        },
+        {
+          "name": "Audio admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The audio producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden audio owner",
+          "passed": true
+        },
+        {
+          "name": "The real M4A File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending M4A dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-audio destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Queued audio Start freezes the draft and retains Cancel",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the provisional audio dialog does not wait for persistence",
+          "passed": true
+        },
+        {
+          "name": "Closed provisional audio persists cancellation after acceptance resolves",
+          "passed": true
+        },
+        {
+          "name": "Audio review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "Audio cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the audio workflow",
+          "passed": true
+        },
+        {
+          "name": "Audio admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The audio producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden audio owner",
+          "passed": true
+        },
+        {
+          "name": "The real M4A File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending M4A dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-audio destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Rejected audio admission preserves the destination draft in the same window",
+          "passed": true
+        },
+        {
+          "name": "Accepted audio binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Explicit M4A retry binds its new accepted generation without replacing the dialog",
+          "passed": true
+        },
+        {
+          "name": "Audio review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "Audio cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the audio workflow",
+          "passed": true
+        },
+        {
+          "name": "Audio admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The audio producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden audio owner",
+          "passed": true
+        },
+        {
+          "name": "The real M4A File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending M4A dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-audio destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "The pending basic-login panel retains its expanded Less caption",
+          "passed": true
+        },
+        {
+          "name": "Prepared basic-login details keep job-dependent Links disabled",
+          "passed": true
+        },
+        {
+          "name": "Captured ordinary login fields are prepared and locally editable without a live job",
+          "passed": true
+        },
+        {
+          "name": "Accepted audio binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Accepted basic-login audio enables job-dependent controls without collapsing the panel",
+          "passed": true
+        },
+        {
+          "name": "Audio review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "Audio cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the audio workflow",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "pendingUi": {
+      "checks": [
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "Acceptance binds the same File Info window without replacement",
+          "passed": true
+        },
+        {
+          "name": "Admission notification binds with native File Info timer delivery suppressed",
+          "passed": true
+        },
+        {
+          "name": "Acceptance preserves the destination and description edited while pending",
+          "passed": true
+        },
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "Acceptance binds the same File Info window without replacement",
+          "passed": true
+        },
+        {
+          "name": "The rendered dialog binds after real accepted size and preference refreshes",
+          "passed": true
+        },
+        {
+          "name": "Acceptance preserves the destination and description edited while pending",
+          "passed": true
+        },
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "A pending decision freezes one draft and keeps the same dialog alive",
+          "passed": true
+        },
+        {
+          "name": "The queued decision applies the complete edited draft after acceptance",
+          "passed": true
+        },
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "A pending decision freezes one draft and keeps the same dialog alive",
+          "passed": true
+        },
+        {
+          "name": "The queued decision applies the complete edited draft after acceptance",
+          "passed": true
+        },
+        {
+          "name": "Pending Download Later remains paused without starting media transfer",
+          "passed": true
+        },
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "Pending Cancel returns to the modal loop without releasing or waiting for the disk write",
+          "passed": true
+        },
+        {
+          "name": "Pending Cancel does not expose or delete a tentative history row",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog closes completely while its admission write remains held",
+          "passed": true
+        },
+        {
+          "name": "The cancellation worker resolves the accepted pending offer",
+          "passed": true
+        },
+        {
+          "name": "Pending cancellation preserves unrelated downloads",
+          "passed": true
+        },
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "A pending decision freezes one draft and keeps the same dialog alive",
+          "passed": true
+        },
+        {
+          "name": "A queued decision reports its actual backend validation error",
+          "passed": true
+        },
+        {
+          "name": "A rejected queued decision retains the same window and complete draft",
+          "passed": true
+        },
+        {
+          "name": "The rejected decision restores editable controls for recovery",
+          "passed": true
+        },
+        {
+          "name": "The queued decision applies the complete edited draft after acceptance",
+          "passed": true
+        },
+        {
+          "name": "Recovery succeeds without replacing the other download or creating a duplicate",
+          "passed": true
+        },
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "A pending decision freezes one draft and keeps the same dialog alive",
+          "passed": true
+        },
+        {
+          "name": "A queued decision reports its actual backend validation error",
+          "passed": true
+        },
+        {
+          "name": "A rejected queued decision retains the same window and complete draft",
+          "passed": true
+        },
+        {
+          "name": "The rejected decision restores editable controls for recovery",
+          "passed": true
+        },
+        {
+          "name": "The queued decision applies the complete edited draft after acceptance",
+          "passed": true
+        },
+        {
+          "name": "Pending Download Later remains paused without starting media transfer",
+          "passed": true
+        },
+        {
+          "name": "Recovery succeeds without replacing the other download or creating a duplicate",
+          "passed": true
+        },
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "Admission outcome reporting retains the same dialog and edited draft",
+          "passed": true
+        },
+        {
+          "name": "An unresolved or rejected admission cannot accidentally submit a second decision",
+          "passed": true
+        },
+        {
+          "name": "Reporting a failed admission does not create another download",
+          "passed": true
+        },
+        {
+          "name": "The dialog distinguishes a proven rejection from an abandoned acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "Admission outcome reporting retains the same dialog and edited draft",
+          "passed": true
+        },
+        {
+          "name": "An unresolved or rejected admission cannot accidentally submit a second decision",
+          "passed": true
+        },
+        {
+          "name": "Reporting a failed admission does not create another download",
+          "passed": true
+        },
+        {
+          "name": "The dialog distinguishes a proven rejection from an abandoned acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "Retry becomes actionable only after the rejected producer has finished",
+          "passed": true
+        },
+        {
+          "name": "Retry becomes actionable with native File Info timer delivery suppressed",
+          "passed": true
+        },
+        {
+          "name": "A retry binds a new accepted identity to the same window and complete edited draft",
+          "passed": true
+        },
+        {
+          "name": "Retry uses a fresh prepared identity and preserves the original media receipt token",
+          "passed": true
+        },
+        {
+          "name": "The corrected draft is applied once after retry and Download Later stays paused",
+          "passed": true
+        },
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "Retry becomes actionable only after the rejected producer has finished",
+          "passed": true
+        },
+        {
+          "name": "The same rendered dialog and draft survive a held same-token browser/Retry join",
+          "passed": true
+        },
+        {
+          "name": "The join leaves the main window hidden and tentative history absent while UI timers dispatch",
+          "passed": true
+        },
+        {
+          "name": "A retry binds a new accepted identity to the same window and complete edited draft",
+          "passed": true
+        },
+        {
+          "name": "Retry uses a fresh prepared identity and preserves the original media receipt token",
+          "passed": true
+        },
+        {
+          "name": "Rendered File Info binds the competing winner, or the explicit retry after proven rejection",
+          "passed": true
+        },
+        {
+          "name": "The corrected draft is applied once after retry and Download Later stays paused",
+          "passed": true
+        },
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "Retry becomes actionable only after the rejected producer has finished",
+          "passed": true
+        },
+        {
+          "name": "The same rendered dialog and draft survive a held same-token browser/Retry join",
+          "passed": true
+        },
+        {
+          "name": "The join leaves the main window hidden and tentative history absent while UI timers dispatch",
+          "passed": true
+        },
+        {
+          "name": "A retry binds a new accepted identity to the same window and complete edited draft",
+          "passed": true
+        },
+        {
+          "name": "Retry uses a fresh prepared identity and preserves the original media receipt token",
+          "passed": true
+        },
+        {
+          "name": "Rendered File Info binds the competing winner, or the explicit retry after proven rejection",
+          "passed": true
+        },
+        {
+          "name": "The corrected draft is applied once after retry and Download Later stays paused",
+          "passed": true
+        },
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "Retry becomes actionable only after the rejected producer has finished",
+          "passed": true
+        },
+        {
+          "name": "The second producer publishes into the same rendered presentation without another notification",
+          "passed": true
+        },
+        {
+          "name": "The same rendered dialog and draft survive a held same-token browser/Retry join",
+          "passed": true
+        },
+        {
+          "name": "The join leaves the main window hidden and tentative history absent while UI timers dispatch",
+          "passed": true
+        },
+        {
+          "name": "A retry binds a new accepted identity to the same window and complete edited draft",
+          "passed": true
+        },
+        {
+          "name": "Retry uses a fresh prepared identity and preserves the original media receipt token",
+          "passed": true
+        },
+        {
+          "name": "Rendered File Info binds the competing winner, or the explicit retry after proven rejection",
+          "passed": true
+        },
+        {
+          "name": "The corrected draft is applied once after retry and Download Later stays paused",
+          "passed": true
+        },
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "Retry becomes actionable only after the rejected producer has finished",
+          "passed": true
+        },
+        {
+          "name": "The second producer publishes into the same rendered presentation without another notification",
+          "passed": true
+        },
+        {
+          "name": "The same rendered dialog and draft survive a held same-token browser/Retry join",
+          "passed": true
+        },
+        {
+          "name": "The join leaves the main window hidden and tentative history absent while UI timers dispatch",
+          "passed": true
+        },
+        {
+          "name": "A retry binds a new accepted identity to the same window and complete edited draft",
+          "passed": true
+        },
+        {
+          "name": "Retry uses a fresh prepared identity and preserves the original media receipt token",
+          "passed": true
+        },
+        {
+          "name": "Rendered File Info binds the competing winner, or the explicit retry after proven rejection",
+          "passed": true
+        },
+        {
+          "name": "The corrected draft is applied once after retry and Download Later stays paused",
+          "passed": true
+        },
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "Retry becomes actionable only after the rejected producer has finished",
+          "passed": true
+        },
+        {
+          "name": "The second producer publishes into the same rendered presentation without another notification",
+          "passed": true
+        },
+        {
+          "name": "The same rendered dialog and draft survive a held same-token browser/Retry join",
+          "passed": true
+        },
+        {
+          "name": "The join leaves the main window hidden and tentative history absent while UI timers dispatch",
+          "passed": true
+        },
+        {
+          "name": "Cancel closes the single dialog while the second producer's write is still held",
+          "passed": true
+        },
+        {
+          "name": "Rendered File Info binds the competing winner, or the explicit retry after proven rejection",
+          "passed": true
+        },
+        {
+          "name": "Cancellation resolves the notified successor without binding or reopening the original dialog",
+          "passed": true
+        },
+        {
+          "name": "A cancelled two-producer handoff leaves no download or extra window notification",
+          "passed": true
+        },
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "Admission outcome reporting retains the same dialog and edited draft",
+          "passed": true
+        },
+        {
+          "name": "An unresolved or rejected admission cannot accidentally submit a second decision",
+          "passed": true
+        },
+        {
+          "name": "Reporting a failed admission does not create another download",
+          "passed": true
+        },
+        {
+          "name": "Cancel closes the single dialog while the second producer's write is still held",
+          "passed": true
+        },
+        {
+          "name": "The closed dialog cancellation owns the late producer before its notification",
+          "passed": true
+        },
+        {
+          "name": "A producer inside the cancellation callback opens no new dialog or main window",
+          "passed": true
+        },
+        {
+          "name": "Rendered File Info binds the competing winner, or the explicit retry after proven rejection",
+          "passed": true
+        },
+        {
+          "name": "Cancellation resolves the notified successor without binding or reopening the original dialog",
+          "passed": true
+        },
+        {
+          "name": "A cancelled two-producer handoff leaves no download or extra window notification",
+          "passed": true
+        },
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "A pending decision freezes one draft and keeps the same dialog alive",
+          "passed": true
+        },
+        {
+          "name": "The UI timer continues dispatching while decision persistence holds the Manager lock",
+          "passed": true
+        },
+        {
+          "name": "An in-flight durable decision blocks duplicate Start and conflicting Cancel",
+          "passed": true
+        },
+        {
+          "name": "Decision completion wakes File Info without its polling timer and clears the UI acknowledgement guard",
+          "passed": true
+        },
+        {
+          "name": "The queued decision applies the complete edited draft after acceptance",
+          "passed": true
+        },
+        {
+          "name": "An eligible held admission delivers its owned view to the UI",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden native dialog owner",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info keeps its main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The actual dialog paints while its catalog write is held and its job remains absent from history",
+          "passed": true
+        },
+        {
+          "name": "The pending dialog exposes an actionable Start button",
+          "passed": true
+        },
+        {
+          "name": "Pending File Info creates the real destination and description editors",
+          "passed": true
+        },
+        {
+          "name": "Destination edits are accepted before durable admission",
+          "passed": true
+        },
+        {
+          "name": "A pending decision freezes one draft and keeps the same dialog alive",
+          "passed": true
+        },
+        {
+          "name": "The UI timer continues dispatching while decision persistence holds the Manager lock",
+          "passed": true
+        },
+        {
+          "name": "An in-flight durable decision blocks duplicate Start and conflicting Cancel",
+          "passed": true
+        },
+        {
+          "name": "Decision completion wakes File Info without its polling timer and clears the UI acknowledgement guard",
+          "passed": true
+        },
+        {
+          "name": "The queued decision applies the complete edited draft after acceptance",
+          "passed": true
+        },
+        {
+          "name": "Pending Download Later remains paused without starting media transfer",
+          "passed": true
+        },
+        {
+          "name": "Recovery UI setup reaches a real rejected admission",
+          "passed": true
+        },
+        {
+          "name": "A real cancellation write failure feeds the recovery UI",
+          "passed": true
+        },
+        {
+          "name": "Create the hidden cancellation recovery owner",
+          "passed": true
+        },
+        {
+          "name": "Cancellation recovery keeps the main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The failure dialog explains the unresolved outcome and offers explicit Retry",
+          "passed": true
+        },
+        {
+          "name": "The recovery dialog shows the actual saved failure detail",
+          "passed": true
+        },
+        {
+          "name": "Retry disables duplicate decisions without closing the recovery dialog",
+          "passed": true
+        },
+        {
+          "name": "The recovery timer dispatches while cancellation persistence holds the Manager lock",
+          "passed": true
+        },
+        {
+          "name": "Window close cannot abandon an in-flight cancellation retry",
+          "passed": true
+        },
+        {
+          "name": "Cancellation recovery completes its actual modal interaction",
+          "passed": true
+        },
+        {
+          "name": "Recovery releases its decision guard without showing the main window",
+          "passed": true
+        },
+        {
+          "name": "Successful UI Retry closes only after the cancellation barrier is saved",
+          "passed": true
+        },
+        {
+          "name": "Recovery UI setup reaches a real rejected admission",
+          "passed": true
+        },
+        {
+          "name": "A real cancellation write failure feeds the recovery UI",
+          "passed": true
+        },
+        {
+          "name": "Create the hidden cancellation recovery owner",
+          "passed": true
+        },
+        {
+          "name": "Cancellation recovery keeps the main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The failure dialog explains the unresolved outcome and offers explicit Retry",
+          "passed": true
+        },
+        {
+          "name": "The recovery dialog shows the actual saved failure detail",
+          "passed": true
+        },
+        {
+          "name": "Retry disables duplicate decisions without closing the recovery dialog",
+          "passed": true
+        },
+        {
+          "name": "A repeated persistence failure remains visibly unresolved",
+          "passed": true
+        },
+        {
+          "name": "A failed retry releases the UI decision guard",
+          "passed": true
+        },
+        {
+          "name": "Cancellation recovery completes its actual modal interaction",
+          "passed": true
+        },
+        {
+          "name": "Recovery releases its decision guard without showing the main window",
+          "passed": true
+        },
+        {
+          "name": "Closing an unresolved failure acknowledges the notice without claiming cancellation or creating a release",
+          "passed": true
+        },
+        {
+          "name": "Recovery UI setup reaches a real rejected admission",
+          "passed": true
+        },
+        {
+          "name": "A real cancellation write failure feeds the recovery UI",
+          "passed": true
+        },
+        {
+          "name": "Create the hidden cancellation recovery owner",
+          "passed": true
+        },
+        {
+          "name": "Cancellation recovery keeps the main owner hidden",
+          "passed": true
+        },
+        {
+          "name": "The failure dialog explains the unresolved outcome and offers explicit Retry",
+          "passed": true
+        },
+        {
+          "name": "The recovery dialog shows the actual saved failure detail",
+          "passed": true
+        },
+        {
+          "name": "Cancellation recovery completes its actual modal interaction",
+          "passed": true
+        },
+        {
+          "name": "Recovery releases its decision guard without showing the main window",
+          "passed": true
+        },
+        {
+          "name": "Closing an unresolved failure acknowledges the notice without claiming cancellation or creating a release",
+          "passed": true
+        }
+      ],
+      "darkMode": false,
+      "error": "",
+      "passed": true
+    }
+  },
+  "integrity": {
+    "passed": true,
+    "sourceInputCount": 379,
+    "coreObjectCount": 42,
+    "productCount": 5,
+    "resourceVerified": true,
+    "actorVerification": [
+      {
+        "source": "native/PreparedPostAdmissionTests.cpp",
+        "sha256": "998815891212D0ECF0B156B2156415636070200D29E28CBC767AEB59D8F5A4A8",
+        "quotedClosureCount": 26,
+        "quotedClosureVerified": true
+      },
+      {
+        "source": "native/PreparedCaptureAdmissionTests.cpp",
+        "sha256": "EC653A550D1C788F901CEA6FC4E88FE323BD2C66962DF4756C39E24BFA3589BB",
+        "quotedClosureCount": 25,
+        "quotedClosureVerified": true
+      },
+      {
+        "source": "native/MediaReceiptCleanupTests.cpp",
+        "sha256": "B712CA61B41FEE4334962BF388D8DFEDA17671DFD52891685F311248FAA1EA00",
+        "quotedClosureCount": 15,
+        "quotedClosureVerified": true
+      },
+      {
+        "source": "native/DirectAudioAdmissionTests.cpp",
+        "sha256": "BCBBE55819BC60FF7E0CB1944A0D613C2ADF358B53912390BC58D635D3B6276B",
+        "quotedClosureCount": 15,
+        "quotedClosureVerified": true
+      },
+      {
+        "source": "native/DetachedMediaAdmissionTests.cpp",
+        "sha256": "9858BE68DF17641721E6572E180BD6D94B9D2E228FC5AF23FC94CFDA9F4F4F06",
+        "quotedClosureCount": 26,
+        "quotedClosureVerified": true
+      },
+      {
+        "source": "native/CatalogAdmissionReservationTests.cpp",
+        "sha256": "6B89A01822135D6F7E32269605B03D86FE844AC35C7034B05626C7FD54533D66",
+        "quotedClosureCount": 12,
+        "quotedClosureVerified": true
+      },
+      {
+        "source": "native/CatalogAdmissionRegistryTests.cpp",
+        "sha256": "4D00E517153104BE28B510BB79D47C3D6CB0A9C276B669D740DFEB6E8DFE96BE",
+        "quotedClosureCount": 10,
+        "quotedClosureVerified": true
+      },
+      {
+        "source": "native/FileInfoBindingTaskTests.cpp",
+        "sha256": "45E429BC7966BB3B302D0ADE45653D68F5EC3BDFAB543E917FED268098E62396",
+        "quotedClosureCount": 16,
+        "quotedClosureVerified": true
+      },
+      {
+        "source": "native/PreparedPostAdmissionUiTests.cpp",
+        "sha256": "FEA2B2715B4C570E198CE3BDAEE0BA51257584C7F366F5269B8A1BB983CB2F0D",
+        "quotedClosureCount": 113,
+        "quotedClosureVerified": true
+      },
+      {
+        "source": "native/PreparedCaptureAdmissionUiTests.cpp",
+        "sha256": "83730EB7891DD2072749B64BA2339783295A23B923A5E1561841230A4C2864BA",
+        "quotedClosureCount": 113,
+        "quotedClosureVerified": true
+      },
+      {
+        "source": "native/DirectAudioAdmissionUiTests.cpp",
+        "sha256": "D00D3E83A96AA96D16C8D912D87C5B50CB51EDC421F1439926286E07B4F8C2FC",
+        "quotedClosureCount": 107,
+        "quotedClosureVerified": true
+      },
+      {
+        "source": "native/PendingFileInfoUiTests.cpp",
+        "sha256": "AAC8108EBEB960C7CB82414DAF4C31077272CCD46C1F97D11FAE0BD7330C1B0F",
+        "quotedClosureCount": 107,
+        "quotedClosureVerified": true
+      }
+    ],
+    "installedFilesVerified": 9,
+    "browserPinsVerified": 4,
+    "versions": [
+      {
+        "FileVersion": "10.84",
+        "FileMajorPart": 10,
+        "FileMinorPart": 84,
+        "FileBuildPart": 0,
+        "FilePrivatePart": 0
+      },
+      {
+        "FileVersion": "10.84",
+        "FileMajorPart": 10,
+        "FileMinorPart": 84,
+        "FileBuildPart": 0,
+        "FilePrivatePart": 0
+      },
+      {
+        "FileVersion": "10.84",
+        "FileMajorPart": 10,
+        "FileMinorPart": 84,
+        "FileBuildPart": 0,
+        "FilePrivatePart": 0
+      },
+      {
+        "FileVersion": "10.84",
+        "FileMajorPart": 10,
+        "FileMinorPart": 84,
+        "FileBuildPart": 0,
+        "FilePrivatePart": 0
+      },
+      {
+        "FileVersion": "10.84",
+        "FileMajorPart": 10,
+        "FileMinorPart": 84,
+        "FileBuildPart": 0,
+        "FilePrivatePart": 0
+      }
+    ]
+  },
+  "baseline": {
+    "version": "10.83",
+    "report": {
+      "checks": [
+        {
+          "name": "Prepared POST commits one job and accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "Prepared POST delivers immutable File Info before its catalog write finishes",
+          "passed": false
+        }
+      ],
+      "error": "Prepared POST delivers immutable File Info before its catalog write finishes",
+      "passed": false
+    },
+    "scope": "Owned held-write POST fixture: accepted job persists, but the immutable early form view is absent. Not an installed browser timing comparison."
+  },
+  "intermediateFixtureReport": {
+    "checks": [
+      {
+        "name": "Prepared POST commits one job and accepted receipt",
+        "passed": true
+      },
+      {
+        "name": "Prepared POST delivers immutable File Info before its catalog write finishes",
+        "passed": true
+      },
+      {
+        "name": "Readers remain responsive and see only the durable prepared request during admission",
+        "passed": true
+      },
+      {
+        "name": "The prepared POST view retains ordinary controls and private receipt ownership",
+        "passed": true
+      },
+      {
+        "name": "Accepted prepared POST replay returns its exact original identity",
+        "passed": true
+      },
+      {
+        "name": "The pending view carries its protocol independently of media receipts",
+        "passed": true
+      },
+      {
+        "name": "An active prepared POST is uncertain to status/release and cannot lose its owned request",
+        "passed": true
+      },
+      {
+        "name": "A newer containing write accepts POST even if its original writer fails",
+        "passed": true
+      },
+      {
+        "name": "Detached installation preserves concurrent settings and one job",
+        "passed": true
+      },
+      {
+        "name": "Restart observes the same accepted transition as live POST history",
+        "passed": true
+      },
+      {
+        "name": "A failed POST write does not report accepted ownership",
+        "passed": true
+      },
+      {
+        "name": "Failure rejects its exact provisional identity and preserves protected preparation on disk and in memory",
+        "passed": true
+      },
+      {
+        "name": "Explicit retry uses the saved prepared request and one new accepted identity",
+        "passed": true
+      },
+      {
+        "name": "A lost POST acknowledgement remains observable as a failure",
+        "passed": true
+      },
+      {
+        "name": "Lost reply cannot authorize a second POST job",
+        "passed": true
+      },
+      {
+        "name": "POST cancellation joins its original admission before touching accepted history",
+        "passed": true
+      },
+      {
+        "name": "Cancel preserves accepted ownership or writes the exact prepared-release barrier",
+        "passed": true
+      },
+      {
+        "name": "Late POST commit cannot recreate a cancelled provisional download",
+        "passed": true
+      },
+      {
+        "name": "POST cancellation joins its original admission before touching accepted history",
+        "passed": true
+      },
+      {
+        "name": "Cancel preserves accepted ownership or writes the exact prepared-release barrier",
+        "passed": true
+      },
+      {
+        "name": "Late POST commit cannot recreate a cancelled provisional download",
+        "passed": true
+      },
+      {
+        "name": "Existing, legacy and side-effect paths retain their complete synchronous transaction",
+        "passed": false
+      }
+    ],
+    "error": "Existing, legacy and side-effect paths retain their complete synchronous transaction",
+    "passed": false
+  },
+  "intermediateFixtureScope": "The first fixture compile omitted the required draft-login argument to canPreviewDownload. After correction, its duplicate case incorrectly created a GET instead of the matching POST. Create the prior job from the same form request, then rerun in a fresh folder. These intermediate attempts do not count as final passing evidence.",
+  "build": {
+    "compiledCoreNames": [
+      "Core",
+      "FileWorkflows",
+      "Transfer",
+      "DashManifest",
+      "Bridge",
+      "CaptureAdmission"
+    ],
+    "borrowedCoreObjectCount": 36,
+    "products": [
+      {
+        "name": "UDM.exe",
+        "sha256": "C5679B3A218FBA9D02D839FEACA156AD47976E27E0F458D6805A0CEB316942E0"
+      },
+      {
+        "name": "Udm.NativeHost.exe",
+        "sha256": "E83537E60CEF42C60B1FA813403A2388202C05D4754734AE42DCEDC9046FCAE8"
+      },
+      {
+        "name": "Udm.Monitor.exe",
+        "sha256": "29F2FF98ED8C525A7DB3AAE8319531B9E02B7D21D52CDD79390312D04F904441"
+      },
+      {
+        "name": "Udm.SetupHelper.exe",
+        "sha256": "46CBE79BA99F0F98DE8D3DC33F0565458E47BE3CFC02DB6F3866430D7E8F6CA2"
+      },
+      {
+        "name": "Udm.Automation.exe",
+        "sha256": "1EDFAF9774017BB04944114376C742DA2A3AFCD32306CC091C853D0C880387A0"
+      }
+    ],
+    "actors": [
+      {
+        "source": "native/PreparedPostAdmissionTests.cpp",
+        "sha256": "998815891212D0ECF0B156B2156415636070200D29E28CBC767AEB59D8F5A4A8"
+      },
+      {
+        "source": "native/PreparedCaptureAdmissionTests.cpp",
+        "sha256": "EC653A550D1C788F901CEA6FC4E88FE323BD2C66962DF4756C39E24BFA3589BB"
+      },
+      {
+        "source": "native/MediaReceiptCleanupTests.cpp",
+        "sha256": "B712CA61B41FEE4334962BF388D8DFEDA17671DFD52891685F311248FAA1EA00"
+      },
+      {
+        "source": "native/DirectAudioAdmissionTests.cpp",
+        "sha256": "BCBBE55819BC60FF7E0CB1944A0D613C2ADF358B53912390BC58D635D3B6276B"
+      },
+      {
+        "source": "native/DetachedMediaAdmissionTests.cpp",
+        "sha256": "9858BE68DF17641721E6572E180BD6D94B9D2E228FC5AF23FC94CFDA9F4F4F06"
+      },
+      {
+        "source": "native/CatalogAdmissionReservationTests.cpp",
+        "sha256": "6B89A01822135D6F7E32269605B03D86FE844AC35C7034B05626C7FD54533D66"
+      },
+      {
+        "source": "native/CatalogAdmissionRegistryTests.cpp",
+        "sha256": "4D00E517153104BE28B510BB79D47C3D6CB0A9C276B669D740DFEB6E8DFE96BE"
+      },
+      {
+        "source": "native/FileInfoBindingTaskTests.cpp",
+        "sha256": "45E429BC7966BB3B302D0ADE45653D68F5EC3BDFAB543E917FED268098E62396"
+      },
+      {
+        "source": "native/PreparedPostAdmissionUiTests.cpp",
+        "sha256": "FEA2B2715B4C570E198CE3BDAEE0BA51257584C7F366F5269B8A1BB983CB2F0D"
+      },
+      {
+        "source": "native/PreparedCaptureAdmissionUiTests.cpp",
+        "sha256": "83730EB7891DD2072749B64BA2339783295A23B923A5E1561841230A4C2864BA"
+      },
+      {
+        "source": "native/DirectAudioAdmissionUiTests.cpp",
+        "sha256": "D00D3E83A96AA96D16C8D912D87C5B50CB51EDC421F1439926286E07B4F8C2FC"
+      },
+      {
+        "source": "native/PendingFileInfoUiTests.cpp",
+        "sha256": "AAC8108EBEB960C7CB82414DAF4C31077272CCD46C1F97D11FAE0BD7330C1B0F"
+      }
+    ]
+  },
+  "limits": [
+    "Isolated real pipe/native dialogs and one 8 KiB loopback POST; no activated browser, installed acceptance, real website form or paired IDM timing.",
+    "Protocol 1 and existing-record/refresh variants remain synchronous. Fresh form preview/prefetch remain unavailable; this feature does not submit POST speculatively.",
+    "No installer, installation, Git publication, elevated recorder or release. Retained 10.79 observer needs source rebinding before a current trace."
+  ]
+}

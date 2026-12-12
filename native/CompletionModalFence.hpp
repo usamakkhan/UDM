@@ -15,7 +15,11 @@ private:
  CompletionModalFence* next=nullptr;
  HWND root=nullptr;
  std::function<void()> notify;
- bool waiting=false;
+ // The two admission policies can be queried by different continuations.
+ // A modal-only check must not disarm a full-owner wait on a disabled root.
+ bool fullWaiting=false,modalWaiting=false;
+ bool waiting()const noexcept{return fullWaiting||modalWaiting;}
+ ULONGLONG ownershipRevision=0;
  bool owns(HWND window)const noexcept{
   for(unsigned depth=0;window&&depth<64;++depth){if(window==root)return true;window=GetWindow(window,GW_OWNER);}
   return false;
@@ -23,9 +27,12 @@ private:
  static LRESULT CALLBACK observe(int code,WPARAM parameter,LPARAM detail)noexcept{
   if(code>=0&&detail){
    const auto* message=reinterpret_cast<const CWPSTRUCT*>(detail);
-   if((message->message==WM_ENABLE&&message->wParam)||message->message==WM_NCDESTROY)
+   if(message->message==WM_ENABLE||message->message==WM_NCDESTROY)
     for(auto* fence=first;fence;fence=fence->next)
-     if(fence->waiting&&fence->owns(message->hwnd))try{fence->notify();}catch(...){/* Main timer retries. */}
+     if(fence->owns(message->hwnd)){
+      if(message->message==WM_ENABLE)++fence->ownershipRevision;
+      if(fence->waiting()&&(message->message==WM_NCDESTROY||message->wParam))try{fence->notify();}catch(...){/* Main timer retries. */}
+     }
   }
   return CallNextHookEx(hook,code,parameter,detail);
  }
@@ -34,13 +41,13 @@ public:
   friend class CompletionModalFence;
   HWND owner;ModalScope* next;
  public:
-  explicit ModalScope(HWND window)noexcept:owner(window),next(scopes){scopes=this;}
+  explicit ModalScope(HWND window)noexcept:owner(window),next(scopes){scopes=this;for(auto* fence=first;fence;fence=fence->next)if(fence->owns(owner))++fence->ownershipRevision;}
   ModalScope(const ModalScope&)=delete;ModalScope& operator=(const ModalScope&)=delete;
   ~ModalScope(){
    auto** current=&scopes;while(*current&&*current!=this)current=&(*current)->next;
    if(*current)*current=next;
    for(auto* fence=first;fence;fence=fence->next)
-    if(fence->waiting&&fence->owns(owner))try{fence->notify();}catch(...){/* Main timer retries. */}
+    if(fence->owns(owner)){++fence->ownershipRevision;if(fence->waiting())try{fence->notify();}catch(...){/* Main timer retries. */}}
   }
  };
  CompletionModalFence()=default;
@@ -53,13 +60,15 @@ public:
   // Hook failure leaves the live-state check intact; the main timer retries.
  }
  void detach()noexcept{
+  ++ownershipRevision;
   auto** current=&first;while(*current&&*current!=this)current=&(*current)->next;
   if(*current)*current=next;
-  root=nullptr;next=nullptr;waiting=false;notify=nullptr;
+  root=nullptr;next=nullptr;fullWaiting=false;modalWaiting=false;notify=nullptr;
   if(!first&&hook){UnhookWindowsHookEx(hook);hook=nullptr;}
  }
 private:
  bool query(bool enabledPopupOnly)noexcept{
+  auto& waiting=enabledPopupOnly?modalWaiting:fullWaiting;
   if(!root||!IsWindow(root))return false;
   // Reserve ownership before a native dialog pumps messages or creates its
   // HWND, and retain it through the native function's teardown/return.
@@ -81,6 +90,9 @@ private:
   waiting=search.blocked||!complete;return waiting;
  }
 public:
+ // UI-thread token: a prepared view can detect ownership cycles even if its
+ // ready message was not dispatched until after the dialog already returned.
+ ULONGLONG revision()const noexcept{return ownershipRevision;}
  bool blocked()noexcept{return query(false);}
  // An enabled popup in a disabled owner's chain witnesses active modality.
  // Exit's own frame disable can disable its modeless progress windows too;

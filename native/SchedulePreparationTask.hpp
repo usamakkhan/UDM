@@ -1,7 +1,6 @@
 #pragma once
 #include "OptionsModel.hpp"
 #include <future>
-#include <condition_variable>
 namespace udm {
 enum class SchedulePreparationMode {Defaults,Listed,Revise};
 struct ScheduleListedContext {
@@ -19,19 +18,24 @@ using SchedulePreparationObserver=std::function<void(const char*)>;
 // Advisory read ownership only. Accepted schedule writes keep their existing
 // FileInfoDecisionTask and revalidate the current catalog at commit time.
 class SchedulePreparationTask {
- std::future<SchedulePreparationResult> future;std::thread worker;std::atomic_bool cancelled=false;std::mutex mutex;std::condition_variable wake;
+ std::future<SchedulePreparationResult> future;std::thread worker;std::atomic_bool cancelled=false;std::mutex mutex;Manager* owner=nullptr;
 public:
  SchedulePreparationTask()=default;SchedulePreparationTask(const SchedulePreparationTask&)=delete;SchedulePreparationTask& operator=(const SchedulePreparationTask&)=delete;~SchedulePreparationTask(){finish();}
  bool valid()const noexcept{return future.valid();}bool ready()const{return valid()&&future.wait_for(std::chrono::seconds(0))==std::future_status::ready;}
  void start(Manager& manager,JobPtr job={},std::function<void()> notify={},SchedulePreparationObserver observe={},SchedulePreparationMode mode=SchedulePreparationMode::Defaults){
-  if(valid()||worker.joinable())throw std::runtime_error("Schedule details are already being prepared.");cancelled=false;std::promise<SchedulePreparationResult> promise;future=promise.get_future();
+  if(valid()||worker.joinable())throw std::runtime_error("Schedule details are already being prepared.");cancelled=false;std::promise<SchedulePreparationResult> promise;future=promise.get_future();{std::lock_guard lock(mutex);owner=&manager;}
   try{worker=std::thread([this,&manager,job=std::move(job),notify=std::move(notify),observe=std::move(observe),mode,promise=std::move(promise)]()mutable{
    SchedulePreparationResult result;
    try{
     for(;;){
      if(cancelled){result.cancelled=true;break;}
      std::unique_lock lock(manager.mutex,std::try_to_lock);
-     if(lock.owns_lock()&&!manager.fileInfoDecisionPending){
+     if(!lock.owns_lock()){
+      if(observe)observe("waiting-model");if(!manager.mutex.lockUnless([this]{return cancelled.load();})){result.cancelled=true;break;}
+      lock=std::unique_lock<ModelMutex>(manager.mutex,std::adopt_lock);
+     }
+     if(cancelled){result.cancelled=true;break;}
+     if(!manager.fileInfoDecisionPending){
       if(observe)observe("before-read");
       if(job&&std::find(manager.jobs.begin(),manager.jobs.end(),job)==manager.jobs.end())throw std::runtime_error("This download is no longer available. Close the wizard and choose another download.");
       if(mode!=SchedulePreparationMode::Defaults){
@@ -47,7 +51,8 @@ public:
       if(job){result.connections=num(job->data,"Connections",8);result.speedLimit=num(job->data,"LimitKbps");}
       break;
      }
-     if(lock.owns_lock())lock.unlock();if(observe)observe("waiting-model");std::unique_lock waiting(mutex);wake.wait_for(waiting,std::chrono::milliseconds(10),[&]{return cancelled.load();});
+     lock.unlock();if(observe)observe("waiting-model");const auto ticket=manager.fileInfoDecisionPending.waitTicket();
+     if(manager.fileInfoDecisionPending&&!manager.fileInfoDecisionPending.waitForChange(ticket,[this]{return cancelled.load();})){result.cancelled=true;break;}
     }
     if(!result.cancelled){
      Json history=Json::array();std::vector<std::string> seen;
@@ -57,11 +62,11 @@ public:
     result.cancelled=result.cancelled||cancelled.load();if(observe&&!result.cancelled)observe("captured");
    }catch(const std::exception& error){result.error=error.what();result.cancelled=cancelled;}catch(...){result.error="The schedule details could not be prepared. Retry or cancel.";result.cancelled=cancelled;}
    promise.set_value(std::move(result));if(notify)try{notify();}catch(...){}
-  });}catch(...){future={};throw;}
+  });}catch(...){future={};std::lock_guard lock(mutex);owner=nullptr;throw;}
  }
- void cancelRead()noexcept{cancelled=true;wake.notify_all();}
- SchedulePreparationResult take(){if(!ready())throw std::runtime_error("Schedule details are still being prepared.");auto result=future.get();if(worker.joinable())worker.join();return result;}
- void finish()noexcept{cancelRead();if(worker.joinable())worker.join();future={};}
+ void cancelRead()noexcept{cancelled=true;std::lock_guard lock(mutex);if(owner){owner->mutex.wakeWaiters();owner->fileInfoDecisionPending.wakeWaiters();}}
+ SchedulePreparationResult take(){if(!ready())throw std::runtime_error("Schedule details are still being prepared.");auto result=future.get();if(worker.joinable())worker.join();{std::lock_guard lock(mutex);owner=nullptr;}return result;}
+ void finish()noexcept{cancelRead();if(worker.joinable())worker.join();future={};std::lock_guard lock(mutex);owner=nullptr;}
 };
 #ifdef UDM_SCHEDULE_WIZARD_COMPONENT_TEST
 inline SchedulePreparationObserver schedulePreparationTestObserver;

@@ -1,4 +1,5 @@
 #include "HttpRouteRetention.hpp"
+#include "Version.hpp"
 #include "PreparedTransferCommit.hpp"
 #include "CreatedStagingFile.hpp"
 #include "PublishedWriteback.hpp"
@@ -61,6 +62,7 @@
 #include <algorithm>
 #include <condition_variable>
 namespace udm {
+std::string httpUserAgent(const Json& prefs){auto agent=str(prefs,"UserAgent");return agent.empty()?std::string("UDM/")+UDM_VERSION_STRING:agent;}
 static void internetError(const char* operation){throw InternetFailure(operation,GetLastError());}
 // Worker read size. Each read is one asynchronous WinHTTP round trip plus the
 // Manager lock traffic of progress accounting, so 16 KiB reads capped a fast
@@ -91,7 +93,7 @@ HttpSession::HttpSession(const Json& prefs,std::function<void(const Json&)> save
  if(prefs.contains("ActiveBrowserSession"))browserCookies=std::make_unique<BrowserCookieJar>(prefs["ActiveBrowserSession"],std::move(saveBrowserSession)); validateProtocolProxies(prefs);validatePacSettings(prefs);
  auto proxy=wide(str(prefs,"Proxy")),bypass=wide(str(prefs,"ProxyBypass"));auto mode=str(prefs,"ProxyMode",proxy.empty()?"Use Windows proxy / PAC settings":"Use a proxy server");DWORD access=(mode=="Connect directly"||usesPacScript(prefs))?WINHTTP_ACCESS_TYPE_NO_PROXY:mode=="Use a proxy server"?WINHTTP_ACCESS_TYPE_NAMED_PROXY:WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY;
  if(isSocksProxy(prefs)){socks=std::make_unique<SocksProxy>(prefs);proxy=socks->address();access=WINHTTP_ACCESS_TYPE_NAMED_PROXY;}
- auto userAgent=wide(str(prefs,"UserAgent").empty()?"UDM/0.35.0":str(prefs,"UserAgent"));session=WinHttpOpen(userAgent.c_str(),access,access==WINHTTP_ACCESS_TYPE_NAMED_PROXY?proxy.c_str():WINHTTP_NO_PROXY_NAME,bypass.empty()?WINHTTP_NO_PROXY_BYPASS:bypass.c_str(),WINHTTP_FLAG_ASYNC);
+ auto userAgent=wide(httpUserAgent(prefs));session=WinHttpOpen(userAgent.c_str(),access,access==WINHTTP_ACCESS_TYPE_NAMED_PROXY?proxy.c_str():WINHTTP_NO_PROXY_NAME,bypass.empty()?WINHTTP_NO_PROXY_BYPASS:bypass.c_str(),WINHTTP_FLAG_ASYNC);
  if(!session)internetError("HTTP initialization");
  const auto responseTimeout=serverResponseSeconds(prefs)*1000;
  DWORD headerTimeout=(DWORD)responseTimeout;
@@ -188,6 +190,49 @@ DWORD Http::awaitOperation(BOOL started,const Cancel& cancel,const char* operati
  if(error){SetLastError(error);internetError(operation);}return count;
 }
 Http::~Http(){closeRequest();}
+// Stop an unused response tail before storage/model work, but keep its callback
+// context owned by Http until HANDLE_CLOSING. Only the receiving worker uses
+// this guard, and it must be destroyed before the owning response.
+class HttpUnreadBodyRetirement {
+ Http& response;HINTERNET handle=nullptr;HttpAsyncState* context=nullptr;bool closing=false;
+public:
+ explicit HttpUnreadBodyRetirement(Http& value,bool enabled)noexcept:response(value){
+  if(!enabled||!response.request)return;
+  const auto previous=GetLastError();DWORD_PTR address=0;DWORD bytes=sizeof(address);
+  if(WinHttpQueryOption(response.request,WINHTTP_OPTION_CONTEXT_VALUE,&address,&bytes)&&bytes==sizeof(address)&&address){
+   auto* candidate=reinterpret_cast<HttpAsyncState*>(address);
+   if(candidate->registered){handle=response.request;context=candidate;}
+  }
+  SetLastError(previous);
+ }
+ HttpUnreadBodyRetirement(const HttpUnreadBodyRetirement&)=delete;
+ HttpUnreadBodyRetirement& operator=(const HttpUnreadBodyRetirement&)=delete;
+ bool available()const noexcept{return context&&!closing&&response.request==handle;}
+ bool begin(bool readPending)noexcept{
+  if(closing)return true;
+  if(readPending||!available())return false;
+  const auto previous=GetLastError();const bool started=WinHttpCloseHandle(handle)!=FALSE;
+  if(started){response.request=nullptr;closing=true;}
+  SetLastError(previous);return started;
+ }
+ ~HttpUnreadBodyRetirement(){
+  if(closing){std::unique_lock lock(context->mutex);context->changed.wait(lock,[&]{return context->closed;});}
+ }
+};
+// A helper still waiting for its response may return its untouched tail to
+// this donor. Check every active child, including a slot that could become
+// the last slot after another refused split is removed. Caller holds mutex.
+static bool httpTailReturnPending(const std::vector<int>& owners,
+ const std::vector<size_t>& parents,const std::vector<unsigned char>& accepted,
+ size_t parent,int donor)noexcept{
+ for(const auto child:owners){
+  if(child<0||child==donor)continue;
+  const auto worker=static_cast<size_t>(child);
+  if(worker>=parents.size()||worker>=accepted.size())return true;
+  if(parents[worker]==parent&&!accepted[worker])return true;
+ }
+ return false;
+}
 static Json curlSettingsFor(Json settings,const Json& prefs){if(yes(prefs,"DisableHttp2"))settings["DisableHttp2"]=true;return settings;}
 Http::Http(const std::string& address,const Headers& headers,const Json& prefs,const Cancel& c,std::optional<i64> begin,std::optional<i64> end,std::string validator,const Bytes* body,bool redirects,std::shared_ptr<HttpSession> shared,bool head){
  try {
@@ -993,6 +1038,9 @@ static void transferHttp(Manager& m,JobPtr job,const std::shared_ptr<Cancel>& ca
    if(resetParts){data["HttpPartsResetPending"]=true;m.save();}
    }catch(...){if(resetParts)data=std::move(before);throw;}
    }
+   // File Info can display the selected response headers before allocation or
+   // body IO finishes, without a second metadata request or a cadence wait.
+   m.prefetchReadSignal().wakeWaiters();
    if(resetParts)clearParts(parts);
    // File work happens outside the catalog lock: folding an older layout into the
    // single file may copy a lot of data. No worker exists yet, so the plan is ours.
@@ -1532,7 +1580,9 @@ static void transferHttp(Manager& m,JobPtr job,const std::shared_ptr<Cancel>& ca
         group->check();
        }
        ResponseActivity responseActivity{m,workerProgressTick[worker],inflightEnd[worker],acceptedResponses[worker],responseEnd[worker]};
-       auto& response=*ownedResponse;lastProtocol=response.protocol();{Lock lock(m.mutex);job->data["Protocol"]=lastProtocol;} // the negotiated protocol, for the speed notes
+       auto& response=*ownedResponse;
+       HttpUnreadBodyRetirement unreadRetirement(response,connections>1);
+       lastProtocol=response.protocol();{Lock lock(m.mutex);job->data["Protocol"]=lastProtocol;} // the negotiated protocol, for the speed notes
        if(ranges&&!retainedInitial){
         if(response.status==200||response.status==416){
          if(response.status==200&&!restartTried&&!preserveIdentity&&!protectSavedRefresh){
@@ -1652,15 +1702,18 @@ static void transferHttp(Manager& m,JobPtr job,const std::shared_ptr<Cancel>& ca
        };
        for(;;){
         i64 ownedBytes=-1;
+        bool ownershipFinished=false,retireAtBoundary=false;
         if(ranges){
          Lock lock(m.mutex);const auto& actual=job->data["Segments"][index];
          ownedBytes=num(actual,"End")-num(actual,"Start")+1-num(actual,"Done");
          const bool unreadBody=need<0||readBytes<need-have;
          if(unreadBody&&(retainedInitial||num(actual,"End")<num(segment,"End"))&&ownedBytes==0){
+          retireAtBoundary=!httpTailReturnPending(owners,splitParent,acceptedResponses,index,worker);
           acceptedResponses[worker]=0;
-          break;
+          ownershipFinished=true;
          }
         }
+        if(ownershipFinished){if(retireAtBoundary)unreadRetirement.begin(pendingRead);break;}
         if(!pendingRead&&!beginBodyRead(buffers[current],ownedBytes))break;
         BYTE* const buffer=buffers[current];auto n=response.finishRead(*group);pendingRead=false;pendingReadEnd=0;if(!n)break;
         if(canSplitRead){
@@ -1673,7 +1726,7 @@ static void transferHttp(Manager& m,JobPtr job,const std::shared_ptr<Cancel>& ca
         if(need>=0&&(i64)n>need-have-readBytes)throw std::runtime_error("Server sent more bytes than the declared range.");
         readBytes+=(i64)n;m.charge(n,*group,*rate,limitOwner);
         if(ordered){Lock lock(m.mutex);job->data["TransferredBytes"]=num(job->data,"TransferredBytes")+n;}
-        size_t keep;i64 at,ownedAfterWrite=-1;
+        size_t keep;i64 at,ownedAfterWrite=-1,retiredResponseEnd=-1;bool retireBeforeWrite=false;
         {
          Lock lock(m.mutex);const auto& actual=job->data["Segments"][index];
          const auto tick=GetTickCount64();ULONGLONG none=0;
@@ -1689,6 +1742,20 @@ static void transferHttp(Manager& m,JobPtr job,const std::shared_ptr<Cancel>& ca
           if(keep<n)responseEnd[worker]=-1;
          }
          inflightEnd[worker]=at+(i64)keep;
+         if(ownedAfterWrite==0&&(need<0||readBytes<need-have)&&unreadRetirement.available()&&
+            !httpTailReturnPending(owners,splitParent,acceptedResponses,index,worker)){
+          // A refused helper may restore its untouched tail to this response.
+          // Reserve retirement under the same lock as that ownership change.
+          // Keep the worker accepted while it saves its final buffer so other
+          // range admission does not mistake it for an outstanding new open.
+          retiredResponseEnd=responseEnd[worker];responseEnd[worker]=-1;retireBeforeWrite=true;
+         }
+        }
+        if(retireBeforeWrite&&!unreadRetirement.begin(pendingRead)){
+         // Optional retirement failed; retain ordinary teardown and restore
+         // tail-restoration eligibility only for the unchanged assignment.
+         Lock lock(m.mutex);const auto& actual=job->data["Segments"][index];
+         if(responseEnd[worker]==-1&&acceptedResponses[worker]&&num(actual,"End")+1==at+(i64)keep)responseEnd[worker]=retiredResponseEnd;
         }
         // The next read is in flight while this buffer is written; the disk write runs outside
         // the catalog lock so the other workers and the window never wait on it, and a split
@@ -1730,8 +1797,9 @@ static void transferHttp(Manager& m,JobPtr job,const std::shared_ptr<Cancel>& ca
          if(finalSize>=0){
           Lock lock(m.mutex);
           auto& current=job->data;
-          if(!group->cancelled()&&yes(current,"ConfirmationPending")&&num(current,"Size",-1)==responseSize)
-           current["PrefetchedFinalSize"]=finalSize;
+          if(!group->cancelled()&&yes(current,"ConfirmationPending")&&num(current,"Size",-1)==responseSize){
+           current["PrefetchedFinalSize"]=finalSize;m.prefetchReadSignal().wakeWaiters();
+          }
          }
         }
         current=1-current;
@@ -2130,7 +2198,7 @@ static void checkPrefetchedDirectSize(Manager& m,const JobPtr& job,const fs::pat
  if(finalSize<0)return;
  Lock lock(m.mutex);
  cancel.check();
- if(yes(job->data,"ConfirmationPending"))job->data["PrefetchedFinalSize"]=finalSize;
+ if(yes(job->data,"ConfirmationPending")){job->data["PrefetchedFinalSize"]=finalSize;m.prefetchReadSignal().wakeWaiters();}
 }
 // A completed response is reusable after Download Later without spending its URL
 // again. Bind the receipt to the request and exact saved plan, then verify every

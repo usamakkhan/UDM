@@ -1,0 +1,272 @@
+[
+  {
+    "name": "warm",
+    "target": "http://files.example.test/warm",
+    "proxyPort": 58714,
+    "clientPort": 58716,
+    "accepted": false,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "warm",
+    "target": "http://files.example.test/warm",
+    "proxyPort": 58714,
+    "clientPort": 58716,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtb25lOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "same",
+    "target": "http://files.example.test/same",
+    "proxyPort": 58714,
+    "clientPort": 58716,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtb25lOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "partial",
+    "target": "http://files.example.test/partial",
+    "proxyPort": 58714,
+    "clientPort": 58716,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtb25lOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "after-partial",
+    "target": "http://files.example.test/after-partial",
+    "proxyPort": 58714,
+    "clientPort": 58716,
+    "accepted": false,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "after-partial",
+    "target": "http://files.example.test/after-partial",
+    "proxyPort": 58714,
+    "clientPort": 58716,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtb25lOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "cancel-body",
+    "target": "http://files.example.test/cancel-body",
+    "proxyPort": 58714,
+    "clientPort": 58716,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtb25lOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "after-body-cancel",
+    "target": "http://files.example.test/after-body-cancel",
+    "proxyPort": 58714,
+    "clientPort": 58716,
+    "accepted": false,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "after-body-cancel",
+    "target": "http://files.example.test/after-body-cancel",
+    "proxyPort": 58714,
+    "clientPort": 58716,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtb25lOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "truncated",
+    "target": "http://files.example.test/truncated",
+    "proxyPort": 58714,
+    "clientPort": 58716,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtb25lOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "after-truncated",
+    "target": "http://files.example.test/after-truncated",
+    "proxyPort": 58714,
+    "clientPort": 58717,
+    "accepted": false,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "after-truncated",
+    "target": "http://files.example.test/after-truncated",
+    "proxyPort": 58714,
+    "clientPort": 58717,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtb25lOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "cancel-headers",
+    "target": "http://files.example.test/cancel-headers",
+    "proxyPort": 58714,
+    "clientPort": 58717,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtb25lOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "after-header-cancel",
+    "target": "http://files.example.test/after-header-cancel",
+    "proxyPort": 58714,
+    "clientPort": 58718,
+    "accepted": false,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "after-header-cancel",
+    "target": "http://files.example.test/after-header-cancel",
+    "proxyPort": 58714,
+    "clientPort": 58718,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtb25lOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "changed-user",
+    "target": "http://files.example.test/changed-user",
+    "proxyPort": 58714,
+    "clientPort": 58719,
+    "accepted": false,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "changed-user",
+    "target": "http://files.example.test/changed-user",
+    "proxyPort": 58714,
+    "clientPort": 58719,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtdHdvOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "after-user",
+    "target": "http://files.example.test/after-user",
+    "proxyPort": 58714,
+    "clientPort": 58718,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtb25lOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "changed-cookie",
+    "target": "http://files.example.test/changed-cookie",
+    "proxyPort": 58714,
+    "clientPort": 58718,
+    "accepted": false,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=changed"
+  },
+  {
+    "name": "changed-cookie",
+    "target": "http://files.example.test/changed-cookie",
+    "proxyPort": 58714,
+    "clientPort": 58718,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtb25lOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=changed"
+  },
+  {
+    "name": "after-cookie",
+    "target": "http://files.example.test/after-cookie",
+    "proxyPort": 58714,
+    "clientPort": 58718,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtb25lOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "changed-origin",
+    "target": "http://other.example.test/changed-origin",
+    "proxyPort": 58714,
+    "clientPort": 58718,
+    "accepted": false,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "changed-origin",
+    "target": "http://other.example.test/changed-origin",
+    "proxyPort": 58714,
+    "clientPort": 58718,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtb25lOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "after-origin",
+    "target": "http://files.example.test/after-origin",
+    "proxyPort": 58714,
+    "clientPort": 58718,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtb25lOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "changed-route",
+    "target": "http://files.example.test/changed-route",
+    "proxyPort": 58715,
+    "clientPort": 58720,
+    "accepted": false,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "changed-route",
+    "target": "http://files.example.test/changed-route",
+    "proxyPort": 58715,
+    "clientPort": 58720,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtb25lOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  },
+  {
+    "name": "after-route",
+    "target": "http://files.example.test/after-route",
+    "proxyPort": 58714,
+    "clientPort": 58718,
+    "accepted": true,
+    "proxyAuthorization": "Basic b3duZWQtb25lOg==",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=original"
+  }
+]

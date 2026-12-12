@@ -44,7 +44,7 @@ inline bool sessionLogout(const Json& session,const std::string& address){
 inline Headers browserSessionHeaders(const Json& session,const std::string& address,Headers headers){
  if(session.empty())return headers;if(sessionLogout(session,address))throw std::runtime_error("This address is excluded as a website logout page.");
  Url target(address);setHeader(headers,"Cookie","");if(target.origin!=str(session,"Origin"))return headers;
- headers["User-Agent"]=str(session,"UserAgent");std::vector<Json> selected;
+ setHeader(headers,"User-Agent",str(session,"UserAgent"));std::vector<Json> selected;
  for(const auto& cookie:session["Cookies"]){
   auto path=str(cookie,"path");if(yes(cookie,"secure")&&target.scheme!="https")continue;if(cookie.contains("expirationDate")&&real(cookie,"expirationDate")<=epoch()/1000.0)continue;
   if(!sessionDomainMatches(target.host,str(cookie,"domain"),yes(cookie,"hostOnly")))continue;

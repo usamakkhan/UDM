@@ -1,0 +1,27 @@
+from pathlib import Path
+import os,json,hashlib,subprocess,statistics,math
+area=Path(__file__).parent;repo=Path('D:/UDM')
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest().upper()
+recipe=sha(Path(__file__));source=sha(repo/'benchmarks/speed/listed_open_warm_workflow.cpp');records=[]
+for index,role in enumerate(['Frozen12','Current','Current','Frozen12','Frozen12','Current']):
+ actor=area/'release-native'/('Udm.WarmOpen'+role+'.exe');pin=sha(actor);folder=area/(str(index)+'-'+role)
+ with (area/(str(index)+'-'+role+'.log')).open('w',encoding='utf-8') as log:
+  result=subprocess.run([str(actor),str(folder)],env=dict(os.environ,TEMP=str(area),TMP=str(area)),stdout=log,stderr=subprocess.STDOUT,timeout=90)
+ q=json.loads((folder/'results.json').read_text(encoding='utf-8-sig'))
+ assert result.returncode==0 and q['passed'] and len(q['samples'])==220,(role,q.get('error'))
+ assert len([e for e in q['samples'] if not e['warmup']])==200
+ assert sha(actor)==pin and sha(repo/'benchmarks/speed/listed_open_warm_workflow.cpp')==source
+ records.append(dict(index=index,role=role,actorSha256=pin,results=str(folder/'results.json'),resultsSha256=sha(folder/'results.json')))
+ print(role+' run '+str(index)+': passed',flush=True)
+summary=[]
+for role in ['Frozen12','Current']:
+ for command in ['Open','Open with']:
+  values=[]
+  for r in records:
+   if r['role']==role:
+    q=json.loads(Path(r['results']).read_text(encoding='utf-8-sig'));values.extend(e['commandToBoundaryMs'] for e in q['samples'] if not e['warmup'] and e['command']==command)
+  values.sort();assert len(values)==300
+  summary.append(dict(role=role,command=command,samples=len(values),medianMs=statistics.median(values),p95Ms=values[math.ceil(.95*len(values))-1],minMs=values[0],maxMs=values[-1]))
+assert sha(Path(__file__))==recipe
+(area/'comparison.json').write_text(json.dumps(dict(passed=True,records=records,summary=summary,sourceSha256=source,recipeSha256=recipe,metric='Command start to owned Windows API boundary; actual application launch not measured',installed=False,actualIdmComparison=False),indent=2),encoding='utf-8')
+print(json.dumps(summary,indent=2))

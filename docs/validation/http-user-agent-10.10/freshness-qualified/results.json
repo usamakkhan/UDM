@@ -1,0 +1,301 @@
+{
+  "records": [
+    {
+      "case": "transient",
+      "exitCode": 0,
+      "requests": 3,
+      "result": {
+        "cancelled": false,
+        "completed": true,
+        "elapsedMs": 414.5598,
+        "error": "",
+        "events": [
+          {
+            "bytes": 672,
+            "callback": 1,
+            "endMs": 409.9743,
+            "requestedHoldMs": 350,
+            "startMs": 16.8606
+          },
+          {
+            "bytes": 672,
+            "callback": 2,
+            "endMs": 413.6508,
+            "requestedHoldMs": 0,
+            "startMs": 413.649
+          }
+        ],
+        "freshAtReturn": true,
+        "initialFetchAndParseMs": 13.6875,
+        "inputSnapshotUnchanged": true,
+        "metadataCallbacks": 2,
+        "originalBodyAnchorPreserved": false,
+        "segments": 2,
+        "transition": false
+      }
+    },
+    {
+      "case": "always",
+      "exitCode": 1,
+      "requests": 4,
+      "result": {
+        "cancelled": false,
+        "elapsedMs": 1174.0829,
+        "error": "DASH manifest expired during all three bounded freshness attempts.",
+        "events": [
+          {
+            "bytes": 669,
+            "callback": 1,
+            "endMs": 406.2441,
+            "requestedHoldMs": 350,
+            "startMs": 17.0574
+          },
+          {
+            "bytes": 669,
+            "callback": 2,
+            "endMs": 789.9065,
+            "requestedHoldMs": 350,
+            "startMs": 410.3447
+          },
+          {
+            "bytes": 669,
+            "callback": 3,
+            "endMs": 1173.5144,
+            "requestedHoldMs": 350,
+            "startMs": 793.3677
+          }
+        ],
+        "initialFetchAndParseMs": 14.2053,
+        "inputSnapshotUnchanged": true,
+        "metadataCallbacks": 3
+      }
+    },
+    {
+      "case": "identity",
+      "exitCode": 1,
+      "requests": 3,
+      "result": {
+        "cancelled": false,
+        "elapsedMs": 415.1476,
+        "error": "DASH presentation identity changed during refresh.",
+        "events": [
+          {
+            "bytes": 671,
+            "callback": 1,
+            "endMs": 410.9801,
+            "requestedHoldMs": 350,
+            "startMs": 15.9659
+          },
+          {
+            "bytes": 654,
+            "callback": 2,
+            "endMs": 414.7521,
+            "requestedHoldMs": 0,
+            "startMs": 414.7504
+          }
+        ],
+        "initialFetchAndParseMs": 12.9915,
+        "inputSnapshotUnchanged": true,
+        "metadataCallbacks": 2
+      }
+    },
+    {
+      "case": "http503",
+      "exitCode": 1,
+      "requests": 3,
+      "result": {
+        "cancelled": false,
+        "elapsedMs": 396.8662,
+        "error": "The server rejected the download URL (HTTP 503).",
+        "events": [
+          {
+            "bytes": 670,
+            "callback": 1,
+            "endMs": 393.3684,
+            "requestedHoldMs": 350,
+            "startMs": 16.2922
+          }
+        ],
+        "initialFetchAndParseMs": 13.4315,
+        "inputSnapshotUnchanged": true,
+        "metadataCallbacks": 1
+      }
+    },
+    {
+      "case": "cached304",
+      "exitCode": 0,
+      "requests": 3,
+      "result": {
+        "cancelled": false,
+        "completed": true,
+        "elapsedMs": 370.4354,
+        "error": "",
+        "events": [],
+        "freshAtReturn": true,
+        "initialFetchAndParseMs": 13.9013,
+        "inputSnapshotUnchanged": true,
+        "metadataCallbacks": 0,
+        "originalBodyAnchorPreserved": true,
+        "segments": 2,
+        "transition": false
+      }
+    },
+    {
+      "case": "cancel",
+      "exitCode": 3,
+      "requests": 3,
+      "result": {
+        "cancelled": true,
+        "elapsedMs": 389.5863,
+        "error": "Download paused.",
+        "events": [
+          {
+            "bytes": 669,
+            "callback": 1,
+            "endMs": 385.8356,
+            "requestedHoldMs": 350,
+            "startMs": 15.7392
+          }
+        ],
+        "initialFetchAndParseMs": 13.0092,
+        "inputSnapshotUnchanged": true,
+        "metadataCallbacks": 2
+      }
+    }
+  ],
+  "requests": [
+    {
+      "case": "transient",
+      "request": 1,
+      "status": 200,
+      "conditional": null,
+      "responseMs": 0.1733999997668434
+    },
+    {
+      "case": "transient",
+      "request": 2,
+      "status": 200,
+      "conditional": "\"1\"",
+      "responseMs": 0.2119999999194988
+    },
+    {
+      "case": "transient",
+      "request": 3,
+      "status": 200,
+      "conditional": "\"2\"",
+      "responseMs": 0.1619000004211557
+    },
+    {
+      "case": "always",
+      "request": 1,
+      "status": 200,
+      "conditional": null,
+      "responseMs": 0.17250000018975697
+    },
+    {
+      "case": "always",
+      "request": 2,
+      "status": 200,
+      "conditional": "\"1\"",
+      "responseMs": 0.16959999993559904
+    },
+    {
+      "case": "always",
+      "request": 3,
+      "status": 200,
+      "conditional": "\"2\"",
+      "responseMs": 0.41280000004917383
+    },
+    {
+      "case": "always",
+      "request": 4,
+      "status": 200,
+      "conditional": "\"3\"",
+      "responseMs": 0.16379999988203053
+    },
+    {
+      "case": "identity",
+      "request": 1,
+      "status": 200,
+      "conditional": null,
+      "responseMs": 0.16920000007303315
+    },
+    {
+      "case": "identity",
+      "request": 2,
+      "status": 200,
+      "conditional": "\"1\"",
+      "responseMs": 0.14310000005934853
+    },
+    {
+      "case": "identity",
+      "request": 3,
+      "status": 200,
+      "conditional": "\"2\"",
+      "responseMs": 0.14109999983702437
+    },
+    {
+      "case": "http503",
+      "request": 1,
+      "status": 200,
+      "conditional": null,
+      "responseMs": 0.3054999997402774
+    },
+    {
+      "case": "http503",
+      "request": 2,
+      "status": 200,
+      "conditional": "\"1\"",
+      "responseMs": 0.1467000001866836
+    },
+    {
+      "case": "http503",
+      "request": 3,
+      "status": 503,
+      "conditional": "\"2\"",
+      "responseMs": 0.10939999992842786
+    },
+    {
+      "case": "cached304",
+      "request": 1,
+      "status": 200,
+      "conditional": null,
+      "responseMs": 0.21960000003673485
+    },
+    {
+      "case": "cached304",
+      "request": 2,
+      "status": 304,
+      "conditional": "\"cached\"",
+      "responseMs": 350.3067999999985
+    },
+    {
+      "case": "cached304",
+      "request": 3,
+      "status": 304,
+      "conditional": "\"cached\"",
+      "responseMs": 0.08579999985158793
+    },
+    {
+      "case": "cancel",
+      "request": 1,
+      "status": 200,
+      "conditional": null,
+      "responseMs": 0.1457999997001025
+    },
+    {
+      "case": "cancel",
+      "request": 2,
+      "status": 200,
+      "conditional": "\"1\"",
+      "responseMs": 0.13770000032309326
+    },
+    {
+      "case": "cancel",
+      "request": 3,
+      "status": 200,
+      "conditional": "\"2\"",
+      "responseMs": 0.14419999979509157
+    }
+  ]
+}

@@ -137,11 +137,14 @@ def linked_disk_intervals(target, begin, end, a, b, tid, hz):
         linkedDiskFlushes=[{k:v for k,v in d.items() if k not in ('interval','opcode','transferBytes')} for d in flushes])
 
 
-def join_records(kernel, snapshot, receipt, identity, expected_pid, expected_image, expected_hash, controls):
+def join_records(kernel, snapshot, receipt, identity, expected_pid, expected_image, expected_hash, controls,
+                 *, phase_selector=native_phase, phase_public=public_native, inventory_record_limit=16384):
     result=dict(passed=False,kernelJoined=False,fullSchemaQualificationPassed=False,
                 kernelCauseVerified=False,performanceComparison=False,payloadIntegrityReverified=False,
                 fileAttributionFromKernelVerified=False)
     try:
+        require(integer(inventory_record_limit) and inventory_record_limit in (16384,65536), 'Approved inventory capacity')
+        result['inventoryRecordLimit']=inventory_record_limit
         verify_controls(controls)
         require(integer(expected_pid) and expected_pid>0,'Expected PID')
         require(receipt.get('passed') is True and receipt.get('normalProcessExit') is True
@@ -153,7 +156,7 @@ def join_records(kernel, snapshot, receipt, identity, expected_pid, expected_ima
                 and receipt['job'].get('Sha256','').upper()==digest.upper(),'App integrity/catalog receipt')
         require(identity.get('pid')==expected_pid
                 and Path(identity.get('image','')).name.lower()==expected_image.lower(),'Native identity')
-        phase=native_phase(snapshot,receipt['bytes'],receipt['appReturn'])
+        phase=phase_selector(snapshot,receipt['bytes'],receipt['appReturn'])
         require(identity.get('frequency')==phase['frequency'],'Native identity clock')
         require(kernel.get('traceProfile')=='disk-scheduling-target-threads-v3'
                 and kernel.get('enabledFlags')==0x10000D13
@@ -189,7 +192,7 @@ def join_records(kernel, snapshot, receipt, identity, expected_pid, expected_ima
                 and inventory['schemas'][KEY]['count']==kernel.get('unknownMetadataEvents'),
                 'Unknown schema accounting')
         raw=inventory['threadWindowRecords']
-        require(0<len(raw)<=16384 and inventory.get('retainedTargetThreadEvents')==len(raw)
+        require(0<len(raw)<=inventory_record_limit and inventory.get('retainedTargetThreadEvents')==len(raw)
                 and inventory.get('unsupportedTargetThreadForms')==0
                 and inventory.get('threadWindowEvents')==len(raw)+inventory.get('unmatchedTargetThreadEvents',-1),
                 'Filtered record accounting')
@@ -203,7 +206,7 @@ def join_records(kernel, snapshot, receipt, identity, expected_pid, expected_ima
                 'Record outside known target thread lifetime')
         flush=phase['flush'];a,b,tid=flush['begin'],flush['end'],flush['tid'];hz=phase['frequency']
         require(belongs(tid,a,b),'Native flush outside known thread lifetime')
-        result.update(nativePhaseValidated=True,**public_native(phase),
+        result.update(nativePhaseValidated=True,**phase_public(phase),
                       **linked_disk_intervals(target,begin,end,a,b,tid,hz))
         relevant=[r for r in rows if tid in (r['newThread'],r['oldThread'])
                   and belongs(tid,r['counter'],r['counter'])]
@@ -231,7 +234,7 @@ def join_records(kernel, snapshot, receipt, identity, expected_pid, expected_ima
         require(after and (after[-1]['newThread']==tid or after[-1]['counter']==b),
                 'No running-thread witness at native return')
         off_union=union_ticks(off)
-        result.update(passed=True,kernelJoined=True,failures=[],**public_native(phase),
+        result.update(passed=True,kernelJoined=True,failures=[],**phase_public(phase),
                       observedOffCpuMs=off_union*1000/hz,
                       notClassifiedOffCpuMs=(b-a-off_union)*1000/hz,
                       offCpuIntervals=state_rows,

@@ -42,6 +42,25 @@ int wmain(int argc,wchar_t** argv){
    auto job=make("draining.bin");job->data["ConfirmationPending"]=true;auto selected=fileInfoSelection(*job);std::promise<void> release;auto gate=release.get_future().share();std::atomic_bool saving=false,joined=false;CatalogCheckpointTestAccess::observe(manager,[&](const char* stage){if(std::string(stage)=="temporary-flushed"){saving=true;gate.wait();}});
    FileInfoRefreshTask task;std::thread closer;struct Clear{Manager& m;std::promise<void>& release;std::thread& closer;~Clear(){try{release.set_value();}catch(...){}if(closer.joinable())closer.join();CatalogCheckpointTestAccess::observe(m,{});}} cleanup{manager,release,closer};task.start(manager,job,selected);check(until([&]{return saving.load();}),"A real accepted prefetch-stop checkpoint remains in flight");task.cancel();closer=std::thread([&]{task.finish();joined=true;});Sleep(30);check(!joined,"Cancellation does not abandon an accepted durable stop");release.set_value();closer.join();check(joined&&!yes(job->data,"ConfirmationPending")&&!task.valid(),"Owner release joins the accepted stop before discarding its cancelled reply");CatalogCheckpointTestAccess::observe(manager,{});
   }
+  for(const bool afterStop:{false,true})for(const bool cancel:{false,true}){
+   auto job=make("decision.bin");job->data["ConfirmationPending"]=true;const auto selected=fileInfoSelection(*job);std::atomic_bool waiting=false;manager.fileInfoDecisionPending=!afterStop;
+   struct Decision{Manager& manager;~Decision(){manager.fileInfoDecisionPending=false;}} decision{manager};FileInfoRefreshTask task;
+   task.start(manager,job,selected,{},[&](const char* stage){if(afterStop&&std::string(stage)=="stopped-prefetch")manager.fileInfoDecisionPending=true;if(std::string(stage)=="waiting-model")waiting=true;});
+   check(until([&]{return waiting.load();})&&!task.ready(),"Both selection capture and post-stop capture wait behind the foreign decision without retrying");
+   if(cancel)task.cancel();else manager.fileInfoDecisionPending=false;
+   check(until([&]{return task.ready();}),"Decision release or cancellation wakes the same refresh continuation");auto result=task.take();
+   check(result.cancelled==cancel&&result.error.empty()&&(cancel?result.selection.empty():result.selection==selected)&&manager.fileInfoDecisionPending.load()==cancel,"A cancelled continuation returns no launch selection and preserves the foreign decision");
+   check(yes(job->data,"ConfirmationPending")==(!afterStop&&cancel),"Only a stop accepted before cancellation changes confirmation ownership");
+  }
+  for(int attempt=0;attempt<30;++attempt){
+   auto job=make("cancel-race.bin");FileInfoRefreshTask task;std::atomic_bool waiting=false;std::promise<void> release;auto gate=release.get_future().share();manager.fileInfoDecisionPending=true;
+   struct Decision{Manager& manager;std::promise<void>& release;~Decision(){manager.fileInfoDecisionPending=false;try{release.set_value();}catch(...){}}} decision{manager,release};
+   task.start(manager,job,fileInfoSelection(*job),{},[&](const char* stage){if(std::string(stage)=="waiting-model"){waiting=true;gate.wait();}});const bool reached=until([&]{return waiting.load();});task.cancel();release.set_value();check(reached&&until([&]{return task.ready();})&&task.take().cancelled&&manager.fileInfoDecisionPending,"Cancellation immediately before a refresh decision wait cannot lose its wake-up or release the foreign guard");
+  }
+  {
+   FileInfoRefreshTask task;{Manager other(root/L"retired-owner");auto job=other.add("http://127.0.0.1:1/other",utf8((root/L"other-files").native()),"other.bin","Main queue",true);task.start(other,job,fileInfoSelection(*job));check(until([&]{return task.ready();})&&task.take().error.empty(),"A consumed refresh result releases its temporary Manager wake owner");other.stop();}
+   task.cancel();task.finish();auto job=make("reused.bin");task.start(manager,job,fileInfoSelection(*job));check(until([&]{return task.ready();})&&task.take().error.empty(),"An idle refresh owner survives its old Manager and can be reused");
+  }
   {
    auto job=make("notify.bin");FileInfoRefreshTask task;std::atomic_bool notified=false;task.start(manager,job,fileInfoSelection(*job),[&]{notified=true;throw std::runtime_error("Owned notification failure");});check(!task.start(manager,job,fileInfoSelection(*job)),"An in-flight continuation refuses duplicate submissions");check(until([&]{return notified.load();})&&task.ready()&&task.take().error.empty(),"Publication precedes notification and a throwing wake-up cannot undo the result");
   }

@@ -13,15 +13,28 @@
 #include "GrabberDestinations.hpp"
 #include "PublicationPreparation.hpp"
 #include "PublicationOwnership.hpp"
+#include "RestartLiveProtection.hpp"
+#include "RestartAncestry.hpp"
 #include "PublicationCommit.hpp"
 #include "PublicationCatalogProof.hpp"
+#include "ControlCatalogSave.hpp"
+#include "CreatedRestartDraft.hpp"
+#include "RestartDraftScope.hpp"
+#include "CanonicalAdmission.hpp"
+#include "RemovalPublicationContext.hpp"
 #include "ReplacementCommit.hpp"
 #include "PublicationRecovery.hpp"
 #include "RecoveryJournal.hpp"
+#include "RestartRecord.hpp"
 #include "MediaPublication.hpp"
 #include "FileIdentity.hpp"
 #include "Scanner.hpp"
 #include "SiteLogins.hpp"
+#include "DuplicateReplacementContext.hpp"
+#include "DuplicateChoicePersistence.hpp"
+#include "DuplicateAcknowledgement.hpp"
+#include "ExistingOfferIntent.hpp"
+#include "CatalogAdmissionRegistry.hpp"
 #include <algorithm>
 #include <regex>
 #include <unordered_map>
@@ -43,7 +56,10 @@ JobPtr Manager::findDuplicate(const std::string& address,const Headers& headers,
   const auto candidateAddress=str(data,"Url");
   // A saved request can be large or unavailable to the current Windows account.
   // Compare the method and URL before opening its protected fields.
-  if(resourceKey(candidateAddress)!=key||(isPost&&readPostRequest(data)!=post)||
+  if(resourceKey(candidateAddress)!=key)continue;
+  // Unrelated history rows must not acquire the ownership registry lock.
+  if(DuplicateChoicePersistence::retiring(*this,job)||PublicationCatalogProof::historyRemovalBusy(*this,job))continue;
+  if((isPost&&readPostRequest(data)!=post)||
      accountHeaders(siteRequestHeaders(candidateAddress,readHeaders(data),settings))!=account)continue;
   if(isActive(job)||str(job->data,"Status")=="Queued"||str(job->data,"Status")=="Awaiting confirmation"||!str(job->data,"DuplicateOf").empty()||!str(job->data,"ReplacementOf").empty())return job;
   if(!newest)newest=job;
@@ -56,6 +72,9 @@ JobPtr Manager::offerDownload(const std::string& address,const std::string& fold
 JobPtr Manager::offerDownload(const std::string& address,const std::string& folder,const std::string& name,
  const std::string& queue,bool paused,const Headers& headers,const Json& request,const Json& browserProxy,
  const Json& browserSession,const JobPtr* knownDuplicate){
+ Lock admissionLock(mutex);
+ if(!catalogTransaction){CanonicalAdmission admission(*this,{catalogTransaction,pendingOffers,existingOffers,refreshId,refreshUntil,streamRefreshToken});auto result=offerDownload(address,folder,name,queue,paused,headers,request,browserProxy,browserSession,knownDuplicate);admission.commit(result);return result;}
+
  auto candidate=add(address,folder,name,queue,true,headers,"",request,browserProxy,browserSession);
  try{
   auto existing=knownDuplicate?*knownDuplicate:findDuplicate(address,readHeaders(candidate->data),candidate,request);
@@ -64,56 +83,131 @@ JobPtr Manager::offerDownload(const std::string& address,const std::string& fold
    if(catalogTransaction)jobs.pop_back(); // This unpresented draft was just appended.
    else remove(candidate);
    if(policy=="Existing"&&str(existing->data,"Status")!="Awaiting confirmation"&&str(existing->data,"DuplicateOf").empty())existingOffers.insert(existing->id());return existing;}
+  if(existing&&policy=="Replace")CanonicalAdmission::observe(*this,existing,true);
   if(existing&&(policy=="Ask"||policy=="Replace")){candidate->data["DuplicateOf"]=existing->id();candidate->data["Status"]="Awaiting duplicate choice";if(policy=="Replace"){candidate->data["DuplicateQueue"]=!paused;return resolveDuplicate(candidate,"Replace");}}
   else candidate->data["Status"]=paused?"Paused":"Queued";
   save();return candidate;
  }catch(...){jobs.erase(std::remove(jobs.begin(),jobs.end(),candidate),jobs.end());try{save();}catch(...){}throw;}
 }
+// One side-effect-free complete-file plan shared by owned and canonical callers.
+// The measured handle stays open in resolveDuplicate through accepted saving.
+static Json completedDuplicatePlan(Manager& manager,const JobPtr& candidate,const JobPtr& existing,const std::string& knownHash={},HANDLE measured=INVALID_HANDLE_VALUE){
+ if(!existing||str(existing->data,"Status")!="Complete"||!fs::is_regular_file(existing->target()))throw std::runtime_error("The existing destination is not a completed file.");
+ for(const auto& job:manager.jobs)if(str(job->data,"ReplacementOf")==existing->id())throw std::runtime_error("A replacement for this file already exists.");
+ if(fs::exists(candidate->target()))throw std::runtime_error("The backup location is now occupied. Add this link again to choose a free name.");
+ if(measured!=INVALID_HANDLE_VALUE&&measured){
+  Handle current(CreateFileW(existing->target().c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr));BY_HANDLE_FILE_INFORMATION a{},b{};
+  if(!current||!GetFileInformationByHandle(measured,&a)||!GetFileInformationByHandle(current.h,&b)||a.dwVolumeSerialNumber!=b.dwVolumeSerialNumber||a.nFileIndexHigh!=b.nFileIndexHigh||a.nFileIndexLow!=b.nFileIndexLow)throw std::runtime_error("The synchronization destination changed before replacement.");
+ }
+ const auto hash=knownHash.empty()?fileHash(existing->target()):knownHash;const auto target=existing->target();const auto stem=target.stem().wstring(),extension=target.extension().wstring();fs::path priorPath;
+ for(int index=1;;++index){priorPath=target.parent_path()/(stem+L" (previous "+std::to_wstring(index)+L")"+extension);if(!fs::exists(priorPath)&&!manager.relocationReserves(priorPath)&&!manager.downloadDestinationReserved(priorPath,candidate))break;}
+ auto after=candidate->data;after["PreviousPath"]=utf8(priorPath.wstring());after["ReplacementOf"]=existing->id();after["ReplacementHash"]=hash;after["Folder"]=existing->data["Folder"];after["FileName"]=existing->data["FileName"];after.erase("DuplicateOf");after["Status"]=yes(after,"DuplicateQueue")?"Queued":"Paused";after.erase("DuplicateQueue");return after;
+}
+// Canonical remembered choices own only their policy field. Nested calls keep
+// the surrounding setting snapshot and restore the previous scope on exit.
+static thread_local const Json* duplicatePolicyBefore=nullptr;
+static thread_local const Manager* duplicatePolicyOwner=nullptr;
+struct DuplicatePolicyScope {const Json* previous;const Manager* owner;DuplicatePolicyScope(const Manager& manager,const Json* before):previous(duplicatePolicyBefore),owner(duplicatePolicyOwner){duplicatePolicyBefore=before;duplicatePolicyOwner=&manager;}~DuplicatePolicyScope(){duplicatePolicyBefore=previous;duplicatePolicyOwner=owner;}};
+static void saveDuplicateCatalog(Manager& manager,const std::vector<PublicationCatalogProof::ControlRow>& rows,const Json* captures=nullptr){
+ std::vector<PublicationCatalogProof::ReceiptRow> receipts;
+ if(captures){const Json empty=Json::object();const auto& prior=captures->is_null()?empty:*captures;
+ auto current=manager.state.find("BrowserCaptures");const auto& now=current==manager.state.end()||current->is_null()?empty:*current;
+ if(!prior.is_object()||!now.is_object())throw std::runtime_error("Invalid duplicate capture inventory.");
+ receipts.reserve(prior.size()+now.size());
+ for(auto item=now.begin();item!=now.end();++item){auto old=prior.find(item.key());if(old==prior.end()||*old!=item.value())receipts.push_back({item.key(),&item.value()});}
+ for(auto item=prior.begin();item!=prior.end();++item)if(!now.contains(item.key()))receipts.push_back({item.key(),nullptr});
+ }
+ Json preferences;std::optional<PublicationCatalogProof::SettingsRow> settings;
+ if(duplicatePolicyBefore&&duplicatePolicyOwner==&manager){preferences=manager.state.at("Settings");if(duplicatePolicyBefore->contains("DuplicatePolicy"))preferences["DuplicatePolicy"]=duplicatePolicyBefore->at("DuplicatePolicy");else preferences.erase("DuplicatePolicy");settings.emplace(PublicationCatalogProof::SettingsRow{preferences,manager.state.at("Settings")});}
+ std::vector<PublicationCatalogProof::ControlRow> exactRows;exactRows.reserve(rows.size());for(const auto& row:rows)exactRows.push_back({row.before,row.after,row.inCatalog,true});
+ std::vector<std::string> roots;roots.reserve(exactRows.size());for(const auto& row:exactRows)if(row.inCatalog)roots.push_back(str(row.after,"Id"));
+ saveControlCatalog(manager,exactRows,{},nullptr,receipts,settings?&*settings:nullptr,{},{},{},roots);
+}
 JobPtr Manager::resolveDuplicate(JobPtr candidate,const std::string& choice,bool remember){
- Lock lock(mutex);auto settings=state["Settings"];
+ ConsumeDuplicateReplacementContext preparation;std::unique_lock lock(mutex);
+ if(const auto permit=preparation.get();permit&&choice=="Numbered"){
+  if(stopping)throw std::runtime_error("UDM is closing. The duplicate choice was not changed.");
+  if(catalogTransaction)throw std::runtime_error("Finish the current catalog operation before choosing this duplicate.");
+  if(permit->validate)permit->validate();
+  if(!candidate||std::find(jobs.begin(),jobs.end(),candidate)==jobs.end()||(isActive(candidate)&&!DuplicateChoicePersistence::reconcilable(*this,candidate))||str(candidate->data,"DuplicateOf").empty())throw std::runtime_error("This download has no pending duplicate choice.");
+  if(admissionRegistry->ownsPendingJob(candidate->id()))throw std::runtime_error("Wait for the browser request to finish saving before choosing this duplicate.");
+  PublicationOwnership ownership(*this,{candidate},{candidate->target()});ownership.beginCommit();
+  auto decision=DuplicateChoicePersistence::numbered(*this,candidate,remember);const auto checkpoint=catalogCheckpoint;
+  lock.unlock();std::exception_ptr failure;
+  try{if(permit->observe)permit->observe("duplicate-choice-private");saveCatalog(false,&checkpoint);}catch(...){failure=std::current_exception();}
+  const bool accepted=decision.resolve();lock.lock();
+  if(!accepted){if(failure)std::rethrow_exception(failure);throw std::runtime_error("The duplicate choice was not saved. Review it and try again.");}
+  if(permit->observe)permit->observe("duplicate-choice-before-install");
+  decision.install(*this,candidate);return candidate;
+ }
+ std::unique_ptr<ReplacementVerification> verified;
+ if(const auto permit=preparation.get();permit&&choice=="Replace"){
+  if(stopping)throw std::runtime_error("UDM is closing. The duplicate choice was not changed.");
+  if(permit->validate)permit->validate();
+  JobPtr original;if(candidate)for(const auto& job:jobs)if(job->id()==str(candidate->data,"DuplicateOf"))original=job;
+  if(original&&str(original->data,"Status")=="Complete"&&fs::exists(original->target())){
+   const auto target=original->target();auto lifetime=PublicationOwnership::discovery(*this);Cancel cancel;
+   lock.unlock();
+   {ScopedDuplicateHashObserver observe([&](const char* phase){if(permit->observe)permit->observe(phase);{Lock current(mutex);if(stopping)cancel.stop=true;}cancel.check();});verified=std::make_unique<ReplacementVerification>(original,target,cancel);}
+   lock.lock();if(stopping)throw Cancelled();if(permit->validate)permit->validate();
+   if(catalogTransaction)throw std::runtime_error("Finish the current catalog operation before choosing this replacement.");
+   if(verified->job!=original||verified->target!=original->target()||!verified->file)throw std::runtime_error("The measured original changed before replacement.");
+   if(admissionRegistry->ownsPendingJob(candidate->id())||admissionRegistry->ownsPendingJob(original->id()))throw std::runtime_error("Wait for the browser request to finish saving before choosing this replacement.");
+   auto after=completedDuplicatePlan(*this,candidate,original,verified->hash,verified->file.h);const auto previous=fs::path(wide(str(after,"PreviousPath")));
+   PublicationOwnership ownership(*this,{candidate,original},{candidate->target(),original->target(),previous});ownership.beginCommit();
+   auto decision=DuplicateChoicePersistence::completedReplacement(*this,candidate,original,after,remember);const auto checkpoint=catalogCheckpoint;
+   lock.unlock();std::exception_ptr failure;
+   try{if(permit->observe)permit->observe("duplicate-choice-private");saveCatalog(false,&checkpoint);}catch(...){failure=std::current_exception();}
+   const bool accepted=decision.resolve();lock.lock();
+   if(!accepted){if(failure)std::rethrow_exception(failure);throw std::runtime_error("The replacement choice was not saved. Review it and try again.");}
+   if(permit->observe)permit->observe("duplicate-choice-before-install");decision.install(*this,candidate);return candidate;
+  }
+ }
+ // Remember only after off-model verification and revalidation. A failed hash
+ // must not roll current settings back over another writer's newer choices.
+ auto settings=state["Settings"];
+ if(remember)DuplicateChoicePersistence::checkPolicyChange(*this,str(settings,"DuplicatePolicy","Ask"),choice);
  if(remember){if(choice!="Numbered"&&choice!="Existing"&&choice!="Replace")throw std::runtime_error("Choose a duplicate policy before remembering it.");state["Settings"]["DuplicatePolicy"]=choice;}
- try{return resolveDuplicateChoice(candidate,choice);}catch(...){state["Settings"]=settings;throw;}
+ DuplicatePolicyScope policyScope(*this,remember?&settings:nullptr);
+ try{return resolveDuplicateChoice(candidate,choice,verified.get());}catch(...){state["Settings"]=settings;throw;}
 }
 Manager::ReplacementVerification::ReplacementVerification(JobPtr owner,const fs::path& path,const Cancel& cancel):job(owner),target(path),file(CreateFileW(path.c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr)){
- if(!file)throw std::runtime_error("The saved file could not be opened for synchronization verification.");
- hash=fileHash(file.h,[&]{cancel.check();});cancel.check();
+ if(!file)throw std::runtime_error("The saved file could not be opened for replacement verification.");
+ auto observe=duplicateReplacementHashObserver?*duplicateReplacementHashObserver:DuplicateReplacementObserver{};ScopedDuplicateHashObserver nested({});
+ if(observe)observe("replacement-verification-opened");
+ hash=fileHash(file.h,[&]{cancel.check();if(observe)observe("replacement-hash-read");});cancel.check();if(observe)observe("replacement-hash-complete");
 }
 JobPtr Manager::resolveDuplicateChoice(JobPtr candidate,const std::string& choice,const ReplacementVerification* prepared){
  Lock lock(mutex);if(!candidate||std::find(jobs.begin(),jobs.end(),candidate)==jobs.end()||isActive(candidate)||str(candidate->data,"DuplicateOf").empty())throw std::runtime_error("This download has no pending duplicate choice.");
  JobPtr existing;for(auto job:jobs)if(job->id()==str(candidate->data,"DuplicateOf"))existing=job;
- if(choice=="Cancel"){remove(candidate);return {};}
- if(choice=="Existing"){
-  if(!existing)throw std::runtime_error("The previous record was removed. Choose a numbered copy.");
-  auto captures=state.value("BrowserCaptures",Json());retargetCapturePresentations(state,candidate->id(),existing->id(),"existing");
-  try{remove(candidate);}catch(...){restoreCaptureRows(state,captures);throw;}
-  existingOffers.insert(existing->id());return existing;
+ if(choice=="Cancel"||choice=="Existing"){
+  const bool useExisting=choice=="Existing";
+  if(useExisting&&!existing)throw std::runtime_error("The previous record was removed. Choose a numbered copy.");
+  const auto removalKey=[](const JobPtr& job){Json row=Json::object();for(const char* key:{"Id","Folder","FileName","Status"})if(job->data.contains(key))row[key]=job->data.at(key);return row;};
+  const Json removed=removalKey(candidate);auto captures=useExisting?state.value("BrowserCaptures",Json()):Json();
+  const bool alreadyOffered=useExisting&&existingOffers.count(existing->id());
+  RemovalPublicationContext publication(*this,candidate,[&](Manager& owner,const Json& beforeCaptures){
+   std::vector<PublicationCatalogProof::ControlRow> rows{{removed,removed,false}};Json related;
+   if(useExisting){related=existing->snapshot();rows.push_back({related,related,true});}
+   saveDuplicateCatalog(owner,rows,useExisting?&captures:&beforeCaptures);
+  });
+  try{
+   // Reserve this fallible runtime insertion before publication. The model lock
+   // prevents presentation until the exact choice is accepted.
+   if(useExisting){existingOffers.insert(existing->id());retargetCapturePresentations(state,candidate->id(),existing->id(),"existing");}
+   remove(candidate);
+  }catch(...){if(useExisting){restoreCaptureRows(state,captures);if(!alreadyOffered)existingOffers.erase(existing->id());}throw;}
+  return useExisting?existing:JobPtr{};
  }
  if(choice!="Numbered"&&choice!="Replace")throw std::runtime_error("Choose an existing download, numbered copy or replacement.");
  auto before=candidate->data;
  if(choice=="Replace"){
   if(!existing||isActive(existing)||(str(existing->data,"Status")!="Complete"&&str(existing->data,"Status")!="Paused"&&str(existing->data,"Status")!="Failed")||!str(existing->data,"ReplacementOf").empty())throw std::runtime_error("Pause the existing download before overwriting it.");
   if(str(existing->data,"Status")!="Complete"||!fs::exists(existing->target()))return restartDuplicate(candidate,existing);
-  if(!fs::is_regular_file(existing->target()))throw std::runtime_error("The existing destination is not a file.");
-  for(auto job:jobs)if(str(job->data,"ReplacementOf")==existing->id())throw std::runtime_error("A replacement for this file already exists.");
-  if(fs::exists(candidate->target()))throw std::runtime_error("The backup location is now occupied. Add this link again to choose a free name.");
-  if(prepared){
-   if(prepared->job!=existing||prepared->target!=existing->target()||!prepared->file)throw std::runtime_error("The synchronization destination changed before replacement.");
-   Handle current(CreateFileW(existing->target().c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr));BY_HANDLE_FILE_INFORMATION a{},b{};
-   if(!current||!GetFileInformationByHandle(prepared->file.h,&a)||!GetFileInformationByHandle(current.h,&b)||a.dwVolumeSerialNumber!=b.dwVolumeSerialNumber||a.nFileIndexHigh!=b.nFileIndexHigh||a.nFileIndexLow!=b.nFileIndexLow)throw std::runtime_error("The synchronization destination changed before replacement.");
-  }
-  auto hash=prepared?prepared->hash:fileHash(existing->target());
-  const auto target=existing->target();
-  const auto stem=target.stem().wstring(),extension=target.extension().wstring();
-  fs::path priorPath;
-  for(int index=1;;++index){
-   priorPath=target.parent_path()/(stem+L" (previous "+std::to_wstring(index)+L")"+extension);
-   if(!fs::exists(priorPath)&&!relocationReserves(priorPath)&&!downloadDestinationReserved(priorPath))break;
-  }
-  candidate->data["PreviousPath"]=utf8(priorPath.wstring());candidate->data["ReplacementOf"]=existing->id();candidate->data["ReplacementHash"]=hash;
-  candidate->data["Folder"]=existing->data["Folder"];candidate->data["FileName"]=existing->data["FileName"];
- }
- candidate->data.erase("DuplicateOf");candidate->data["Status"]=yes(candidate->data,"DuplicateQueue")?"Queued":"Paused";candidate->data.erase("DuplicateQueue");
- try{save();}catch(...){candidate->data=before;throw;}return candidate;
+  if(prepared&&(prepared->job!=existing||prepared->target!=existing->target()||!prepared->file))throw std::runtime_error("The synchronization destination changed before replacement.");
+  candidate->data=completedDuplicatePlan(*this,candidate,existing,prepared?prepared->hash:std::string{},prepared?prepared->file.h:INVALID_HANDLE_VALUE);
+ }else{candidate->data.erase("DuplicateOf");candidate->data["Status"]=yes(candidate->data,"DuplicateQueue")?"Queued":"Paused";candidate->data.erase("DuplicateQueue");}
+ try{if(catalogTransaction)save();else{const auto record=candidate->snapshot();if(choice=="Replace"){const auto original=existing->snapshot();const Json identity={{"Id",existing->id()}};saveDuplicateCatalog(*this,{{before,record,true},{identity,original,true}});}else saveDuplicateCatalog(*this,{{before,record,true}});}}catch(...){candidate->data=before;throw;}return candidate;
 }
 // Files that hold an unfinished download's bytes: one NNNN.part per range in the
 // layout before 1.1, one <job-id>.data file since. Nothing else in a parts folder
@@ -122,6 +216,10 @@ bool partialFileName(const std::string& name){static const std::regex pattern("[
 // An overwrite of an unfinished file starts a new parts generation, then retires
 // only the old generation's unchanged partial files after the catalog commit.
 JobPtr Manager::restartDuplicate(JobPtr candidate,JobPtr existing){
+ if(stopping)throw std::runtime_error("UDM is closing. The restart was not staged.");
+ // The caller owns the model lease, including containing admission paths.
+ // Enrol actual journal production, not only its preliminary recovery pass.
+ auto restartLifetime=PublicationOwnership::discovery(*this);
  if(fs::exists(existing->target()))throw std::runtime_error("Another file occupies this unfinished download's destination. Choose a numbered copy or another file name.");
  for(auto job:jobs)if(str(job->data,"ReplacementOf")==existing->id())throw std::runtime_error("A pending replacement already uses this download.");
  recoverRestarts();auto before=existing->data,after=candidate->data;auto previousJobs=jobs;
@@ -132,60 +230,152 @@ JobPtr Manager::restartDuplicate(JobPtr candidate,JobPtr existing){
  if(!prior.is_absolute())throw std::runtime_error("The saved temporary folder is invalid.");
  Json files=Json::array();if(fs::exists(prior))for(const auto& entry:fs::directory_iterator(prior)){
   auto name=utf8(entry.path().filename().wstring());if(!partialFileName(name)||!entry.is_regular_file()||entry.is_symlink())continue;
-  files.push_back({{"Name",name},{"Size",entry.file_size()},{"Stamp",entry.last_write_time().time_since_epoch().count()}});
+  Handle file(CreateFileW(entry.path().c_str(),FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));
+  files.push_back({{"Name",name},{"Size",entry.file_size()},{"Stamp",entry.last_write_time().time_since_epoch().count()},{"Identity",file?stableFileIdentity(file.h):Json()}});
  }
  for(const char* key:{"Id","FileName","Folder","Category","CategoryExplicit","Queue","Description","Connections","LimitKbps","ExpectedSha256","DownloadPage","Added","SuppressCompletionDialog","OpenFolderOnCompletion","CloseProgressOnCompletion"})if(before.contains(key))after[key]=before[key];
  after.erase("DuplicateOf");after["Status"]=yes(after,"DuplicateQueue")?"Queued":"Paused";after.erase("DuplicateQueue");after["PartsFolder"]=utf8(fresh.wstring());after["RestartAttempt"]=attempt;after["Restarted"]=date();
  auto journal=root/L"restarts"/(wide(attempt)+L".json");
  auto operation=Json{{"Schema",1},{"Id",existing->id()},{"Attempt",attempt},{"Parts",utf8(prior.wstring())},{"Files",files},{"Before",before},{"Committed",false}};
- atomicText(journal,operation.dump(),false);
+ std::unique_ptr<CreatedRestartDraft> createdDraft;{auto generation=after;generation["Video"]=existing->video?existing->video->snapshot():Json();generation["Audio"]=existing->audio?existing->audio->snapshot():Json();
+ fs::create_directories(journal.parent_path());createdDraft=CreatedRestartDraft::create(journal,operation,generation);}operation=Json();
+ if(catalogCheckpoint)catalogCheckpoint("restart-journal-written");
+ const auto removed=candidate->snapshot();
  auto captures=state.value("BrowserCaptures",Json());retargetCapturePresentations(state,candidate->id(),existing->id(),"download");
  existing->data=after;jobs.erase(std::remove(jobs.begin(),jobs.end(),candidate),jobs.end());
- try{save();}catch(...){existing->data=before;jobs=previousJobs;restoreCaptureRows(state,captures);std::error_code ec;fs::remove(journal,ec);throw;}
+ try{const auto record=existing->snapshot();createdDraft->pinGeneration(record);if(catalogTransaction){save();if(!RestartDraftScope::retain(*this,std::move(createdDraft),candidate->id()))throw std::runtime_error("The enclosing catalog operation has no active restart owner. The previous download was preserved.");}else saveDuplicateCatalog(*this,{{before,record,true},{removed,removed,false}},&captures);}catch(...){existing->data=before;jobs=previousJobs;restoreCaptureRows(state,captures);if(createdDraft)createdDraft->rollback();throw;}
+ createdDraft.reset();
  existing->workers.clear();existing->speed=0;existing->speedMeter.reset(0);existing->sessionLimit.reset();existingOffers.erase(existing->id());
- if(!catalogTransaction)discardRetainedMediaOutput(before);
+ if(!catalogTransaction)discardRetainedMediaOutput(*this,before);
  recoverRestarts();return existing;
 }
 void Manager::recoverRestarts(){try{
- Lock lock(mutex);if(catalogTransaction)return;auto directory=root/L"restarts";if(!fs::exists(directory))return;
- auto entries=fs::directory_iterator(directory);if(entries==fs::directory_iterator())return;
- std::unordered_map<std::string,JobPtr> jobsById;
- std::unordered_set<fs::path> occupiedParts;
- jobsById.reserve(jobs.size());occupiedParts.reserve(jobs.size());
- for(auto item:jobs){
-  jobsById[item->id()]=item;
-  auto selected=str(item->data,"PartsFolder");
-  auto path=selected.empty()?root/L"parts"/wide(item->id()):fs::path(wide(selected));
-  occupiedParts.insert(path.lexically_normal());
+ Lock lock(mutex);if(catalogTransaction||stopping)return;
+ // A discovery lifetime invalidates detached negative proofs even if this
+ // pass restores identical state or retires its last journal before returning.
+ auto recoveryLifetime=PublicationOwnership::discovery(*this);
+ const auto directory=root/L"restarts";if(!fs::exists(directory))return;
+ const auto ordinaryPath=[](fs::path path){
+  for(;!path.empty();){const auto attributes=GetFileAttributesW(path.c_str());
+   if(attributes!=INVALID_FILE_ATTRIBUTES){if(attributes&FILE_ATTRIBUTE_REPARSE_POINT)return false;}
+   else{const auto error=GetLastError();if(error!=ERROR_FILE_NOT_FOUND&&error!=ERROR_PATH_NOT_FOUND)return false;}
+   const auto parent=path.parent_path();if(parent==path)break;path=parent;
+  }return true;
+ };
+ if(!ordinaryPath(directory))return;
+ struct Restart {fs::path path;Json operation;std::string id,attempt;std::unique_ptr<RecoveryJournal> receipt;bool markedThisPass=false;};
+ std::vector<Restart> entries;std::unordered_map<std::string,size_t> byAttempt;std::set<std::string> unavailable;
+ const std::regex identity("[a-fA-F0-9]{32}");
+ for(const auto& entry:fs::directory_iterator(directory)){
+  if(lower(utf8(entry.path().extension().wstring()))!=".json")continue;
+  const auto namedAttempt=utf8(entry.path().stem().wstring());if(std::regex_match(namedAttempt,identity))unavailable.insert(lower(namedAttempt));
+  if(!ordinaryPath(entry.path())||!entry.is_regular_file())continue;
+  try{auto held=RecoveryJournal::snapshot(entry.path());auto operation=parseRestartRecord(held->text());held->discardSnapshotText();
+   if(num(operation,"Schema")!=1||!operation.contains("Before")||!operation.at("Before").is_object()||!operation.contains("Files")||!operation.at("Files").is_array())continue;
+   const auto id=str(operation,"Id"),attempt=str(operation,"Attempt");
+   if(!std::regex_match(id,identity)||!std::regex_match(attempt,identity)||id!=str(operation.at("Before"),"Id")||attempt!=utf8(entry.path().stem().wstring()))continue;
+   if(!byAttempt.emplace(lower(attempt),entries.size()).second)return;
+   entries.push_back({entry.path(),std::move(operation),id,attempt,std::move(held)});unavailable.erase(lower(attempt));
+  }catch(const std::exception&){/* Unknown receipts remain available for inspection. */}
  }
- for(const auto& entry:entries){
-  if(!entry.is_regular_file()||entry.path().extension()!=L".json")continue;
-  try{
-   auto operation=Json::parse(readText(entry.path()));if(num(operation,"Schema")!=1||!operation.contains("Before")||!operation["Files"].is_array())continue;
-   auto id=str(operation,"Id"),attempt=str(operation,"Attempt");if(id!=str(operation["Before"],"Id")||attempt!=utf8(entry.path().stem().wstring()))continue;
-   JobPtr job;auto found=jobsById.find(id);if(found!=jobsById.end())job=found->second;
-   if(!yes(operation,"Committed")){
-    if(!job||str(job->data,"RestartAttempt")!=attempt){fs::remove(entry.path());continue;}
-    operation["Committed"]=true;atomicText(entry.path(),operation.dump(),false);
+ if(entries.empty())return;
+ const auto partsOf=[&](const Json& row){const auto selected=str(row,"PartsFolder");return selected.empty()?root/L"parts"/wide(str(row,"Id")):fs::path(wide(selected));};
+ const auto generation=[&](const Json& row,const std::string& id,const std::string& attempt){
+  if(str(row,"Id")!=id||str(row,"RestartAttempt")!=attempt||!std::regex_match(attempt,identity)||str(row,"Restarted").empty())return false;
+  const auto parts=partsOf(row);if(!parts.is_absolute()||!windowsPath::equal(parts.filename().wstring(),wide(attempt)))return false;
+  const auto parent=parts.parent_path();return windowsPath::equal(windowsPath::key(parent),windowsPath::key(root/L"parts"))||windowsPath::equal(parent.filename().wstring(),L"UDM-parts");
+ };
+ const auto sameGeneration=[&](const Json& left,const Json& right){return str(left,"Id")==str(right,"Id")&&str(left,"RestartAttempt")==str(right,"RestartAttempt")&&str(left,"Restarted")==str(right,"Restarted")&&windowsPath::equal(windowsPath::key(partsOf(left)),windowsPath::key(partsOf(right)));};
+ std::vector<JobPtr> live;std::unordered_map<std::string,JobPtr> jobsById;std::set<const Job*> seen;
+ auto pending=jobs;while(!pending.empty()){auto job=pending.back();pending.pop_back();if(!seen.insert(job.get()).second)continue;
+  if(!jobsById.emplace(job->id(),job).second)return;live.push_back(job);if(job->video)pending.push_back(job->video);if(job->audio)pending.push_back(job->audio);
+ }
+ const auto ancestry=RestartAncestry::valid(entries,byAttempt,generation,unavailable);
+ std::vector<bool> accepted(entries.size()),rejected(entries.size()),unresolved(entries.size());
+ for(size_t i=0;i<entries.size();++i){unresolved[i]=!ancestry[i];accepted[i]=ancestry[i]&&yes(entries[i].operation,"Committed");}
+ // Read every predecessor before deleting anything. A missing predecessor may
+ // already have retired; a present but invalid/cyclic chain is kept intact.
+ for(const auto& job:live){const auto rootAttempt=str(job->data,"RestartAttempt");auto found=byAttempt.find(lower(rootAttempt));if(found==byAttempt.end())continue;if(!generation(job->data,job->id(),rootAttempt)){unresolved[found->second]=true;continue;}
+  std::vector<size_t> chain;std::set<size_t> visited;auto current=found->second;bool valid=true;
+  for(;;){const auto& entry=entries[current];if(entry.id!=job->id()||!visited.insert(current).second){unresolved[current]=true;valid=false;break;}chain.push_back(current);
+   const auto& before=entry.operation.at("Before");const auto previous=str(before,"RestartAttempt");if(previous.empty())break;
+   const auto prior=byAttempt.find(lower(previous));if(prior==byAttempt.end())break;
+   if(!generation(before,entry.id,previous)){valid=false;break;}current=prior->second;
+  }
+  if(valid){for(const auto index:chain)accepted[index]=true;}else for(const auto index:chain)unresolved[index]=true;
+ }
+ // Invalid present ancestry cannot be rescued by an old marker or live root.
+ for(size_t i=0;i<entries.size();++i)if(!ancestry[i]){accepted[i]=false;unresolved[i]=true;}
+ // An exact live predecessor proves a rejected draft. Its staged descendants
+ // can lose their receipts too, but never their partial-file inventories.
+ std::unordered_map<std::string,std::vector<size_t>> children;std::vector<size_t> rejectionQueue;
+ for(size_t i=0;i<entries.size();++i){const auto& entry=entries[i];const auto& before=entry.operation.at("Before");const auto previous=str(before,"RestartAttempt");
+  if(!previous.empty()&&generation(before,entry.id,previous))children[lower(previous)].push_back(i);
+  auto liveJob=jobsById.find(entry.id);if(!accepted[i]&&!unresolved[i]&&liveJob!=jobsById.end()&&sameGeneration(liveJob->second->data,before)){rejected[i]=true;rejectionQueue.push_back(i);}
+ }
+ for(size_t at=0;at<rejectionQueue.size();++at){const auto parent=rejectionQueue[at];auto found=children.find(lower(entries[parent].attempt));if(found==children.end())continue;
+  for(const auto child:found->second)if(!accepted[child]&&!unresolved[child]&&!rejected[child]&&entries[child].id==entries[parent].id){rejected[child]=true;rejectionQueue.push_back(child);}
+ }
+ // All acceptance markers reach disk before a descendant receipt can vanish.
+ // A failed marker defers cleanup; previously written markers remain retryable.
+ for(size_t i=0;i<entries.size();++i)if(accepted[i]&&!yes(entries[i].operation,"Committed")){
+  entries[i].operation["Committed"]=true;atomicText(entries[i].path,entries[i].operation.dump(),false);entries[i].markedThisPass=true;
+  if(catalogCheckpoint)catalogCheckpoint("restart-chain-marked");
+ }
+ if(catalogCheckpoint)catalogCheckpoint("restart-cleanup-ready");
+ std::optional<RestartLiveProtection::Image> liveInputs;
+ windowsPath::Keys occupiedParts,protectedTargets;std::vector<fs::path> occupied;
+ // Observer callbacks can register or attach another job. Protect the current
+ // graph, not the earlier graph used to establish restart ancestry.
+ auto protectionJobs=jobs;std::set<const Job*> protectedSeen;
+ while(!protectionJobs.empty()){auto job=protectionJobs.back();protectionJobs.pop_back();if(!protectedSeen.insert(job.get()).second)continue;
+  const auto parts=partsOf(job->data);occupiedParts.insert(windowsPath::key(parts));occupied.push_back(parts);protectedTargets.insert(windowsPath::key(job->target()));
+  if(job->video)protectionJobs.push_back(job->video);if(job->audio)protectionJobs.push_back(job->audio);
+ }
+ for(size_t i=0;i<entries.size();++i){auto& entry=entries[i];
+  if(rejected[i]){try{
+   const auto observe=[&](const char* phase){if(catalogCheckpoint)catalogCheckpoint(phase);};
+   // The path can now refer to a different receipt, including identical bytes.
+   // Claim the inspected object; never remove a successor through its old name.
+   auto receipt=RecoveryJournal::claim(entry.path,*entry.receipt,observe);receipt->retire(observe);
+  }catch(const std::exception&){/* Preserve busy/replaced rejected receipts for a fresh pass. */}continue;}
+  if(!accepted[i])continue;
+  try{std::unique_ptr<RecoveryJournal> acceptedReceipt;
+   // Previously committed records retain their inspected file binding. A
+   // replaced, missing or busy receipt cannot authorize any inventory deletion.
+   // Freshly published markers require a separate writer-to-reader binding;
+   // keep that legacy path explicit until the marker protocol supplies it.
+   if(!entry.markedThisPass)acceptedReceipt=RecoveryJournal::claim(entry.path,*entry.receipt);
+   const auto parts=fs::path(wide(str(entry.operation,"Parts"))),expected=partsOf(entry.operation.at("Before"));
+   if(!parts.is_absolute()||!windowsPath::equal(windowsPath::key(parts),windowsPath::key(expected))||!ordinaryPath(parts)||occupiedParts.count(windowsPath::key(parts)))continue;
+   bool shared=false;for(const auto& other:occupied){std::error_code failure;if(fs::equivalent(parts,other,failure)){shared=true;break;}if(failure&&failure!=std::errc::no_such_file_or_directory)throw std::runtime_error("Cannot establish parts ownership.");}if(shared)continue;
+   bool retained=false;for(const auto& file:entry.operation.at("Files")){const auto name=str(file,"Name");if(!partialFileName(name)){retained=true;continue;}const auto path=parts/wide(name);
+    if(historyProtectsPath(*this,path,true))continue; // Saved provenance permanently retires this deletion right.
+    if(protectedTargets.count(windowsPath::key(path))){retained=true;continue;}
+    // Capture current inputs once, after the cleanup observer, only if needed.
+    // The outer model lease still excludes mutation through handle deletion.
+    if(!liveInputs)liveInputs.emplace(RestartLiveProtection::capture(root,jobs));
+    if(liveInputs->protects(path)){retained=true;continue;}
+    if(!ordinaryPath(path)||historyProtectsPath(*this,path)){retained=true;continue;}
+    if(!fs::exists(path))continue;
+    // Delete the measured file through its handle, not a subsequently replaced
+    // path. Sharing excludes concurrent writers while identity is rechecked.
+    Handle handle(CreateFileW(path.c_str(),FILE_READ_ATTRIBUTES|DELETE,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));
+    if(!handle){retained=true;continue;}const auto current=stableFileIdentity(handle.h);
+    if(current.is_null()||fs::file_size(path)!=(uintmax_t)num(file,"Size")||fs::last_write_time(path).time_since_epoch().count()!=num(file,"Stamp")||(file.contains("Identity")&&(file.at("Identity").is_null()||file.at("Identity")!=current))){retained=true;continue;}
+    FILE_DISPOSITION_INFO disposition{TRUE};if(!SetFileInformationByHandle(handle.h,FileDispositionInfo,&disposition,sizeof(disposition)))retained=true;
    }
-   auto parts=fs::path(wide(str(operation,"Parts")));auto recorded=str(operation["Before"],"PartsFolder");
-   auto expected=recorded.empty()?root/L"parts"/wide(id):fs::path(wide(recorded));
-   if(!parts.is_absolute()||parts.lexically_normal()!=expected.lexically_normal()||fs::is_symlink(parts)||(GetFileAttributesW(parts.c_str())!=INVALID_FILE_ATTRIBUTES&&(GetFileAttributesW(parts.c_str())&FILE_ATTRIBUTE_REPARSE_POINT)))continue;
-   if(occupiedParts.count(parts.lexically_normal()))continue;
-   bool retained=false;for(const auto& file:operation["Files"]){auto name=str(file,"Name");if(!partialFileName(name)){retained=true;continue;}auto path=parts/wide(name);if(!fs::exists(path))continue;
-    if(fs::is_symlink(path)||!fs::is_regular_file(path)||fs::file_size(path)!=(uintmax_t)num(file,"Size")||fs::last_write_time(path).time_since_epoch().count()!=num(file,"Stamp")){retained=true;continue;}
-    std::error_code failure;fs::remove(path,failure);if(failure)retained=true;
-   }
-   if(!retained){std::error_code ec;if(fs::exists(parts)&&fs::is_empty(parts))fs::remove(parts,ec);fs::remove(entry.path());}
-  }catch(const std::exception&){/* Retain the cleanup receipt and old files for a later retry. */}
+   if(!retained){std::error_code failure;if(ordinaryPath(parts)&&fs::exists(parts)&&fs::is_empty(parts))fs::remove(parts,failure);if(acceptedReceipt)acceptedReceipt->retire();else fs::remove(entry.path,failure);}
+  }catch(const std::exception&){/* Retain accepted inventory for a later retry. */}
  }
 }catch(const std::exception&){/* Cleanup never prevents opening or saving the catalog. */}}
 
 OfferPresentation Manager::presentOffer(JobPtr job){
- std::unique_lock<std::recursive_mutex> lock(mutex);if(!job||std::find(jobs.begin(),jobs.end(),job)==jobs.end())throw std::runtime_error("This download was removed.");
+ ConsumeExistingOfferPresentationContext presentationContext;
+ std::unique_lock<ModelMutex> lock(mutex);if(!job||std::find(jobs.begin(),jobs.end(),job)==jobs.end())throw std::runtime_error("This download was removed.");
  if(!str(job->data,"DuplicateOf").empty())throw std::runtime_error("Choose how to handle this duplicate first.");
  if(str(job->data,"Status")=="Complete"){existingOffers.erase(job->id());return OfferPresentation::Complete;}
- if(existingOffers.count(job->id())&&!isActive(job)&&str(job->data,"Status")!="Queued"){lock.unlock();resume(job);lock.lock();if(std::find(jobs.begin(),jobs.end(),job)==jobs.end())throw std::runtime_error("This download was removed.");if(str(job->data,"Status")=="Complete"){existingOffers.erase(job->id());return OfferPresentation::Complete;}}
+ if((existingOffers.count(job->id())||(presentationContext.get()&&presentationContext.get()->explicitExisting))&&!isActive(job)&&str(job->data,"Status")!="Queued"){lock.unlock();if(const auto permit=presentationContext.get()){if(permit->observer)permit->observer("existing-offer-before-resume");resumeIf(job,permit->allowed);}else resume(job);lock.lock();if(std::find(jobs.begin(),jobs.end(),job)==jobs.end())throw std::runtime_error("This download was removed.");if(str(job->data,"Status")=="Complete"){existingOffers.erase(job->id());return OfferPresentation::Complete;}}
  existingOffers.erase(job->id());
  return isActive(job)||str(job->data,"Status")=="Queued"?OfferPresentation::Progress:OfferPresentation::Information;
 }
@@ -257,7 +447,7 @@ void Manager::publishFile(JobPtr job,const fs::path& staging,const std::string& 
  // filesystem metadata atomic. Revalidate model inputs only after this IO.
  prepared.validateDirectories();
  if(publicationObservation)publicationObservation("publication-directories-validated");
- std::unique_lock<std::recursive_mutex> lock(mutex);checkpoint();
+ std::unique_lock<ModelMutex> lock(mutex);checkpoint();
  // Internal audio/video track jobs are deliberately absent from the catalog.
  // Preserve that membership state, rather than rejecting all child publication.
  if((std::find(jobs.begin(),jobs.end(),job)!=jobs.end())!=registered||job->target()!=target||str(job->data,"ReplacementOf")!=originalId||str(job->data,"ReplacementHash")!=replacementHash||str(job->data,"PreviousPath")!=previousPath||publicationDestinationInputs(job->data)!=destinationInputs)throw std::runtime_error("The download changed before publication. Its file was not replaced.");
@@ -411,16 +601,16 @@ static std::optional<RecoveredPublicationBytes> recoverPublicationBytes(const Js
  }
  return RecoveredPublicationBytes(std::move(file),std::move(digest),size.QuadPart);
 }
-static void finishRetainedMediaRecovery(const Json& before,const fs::path& target){
+static void finishRetainedMediaRecovery(Manager& manager,const Json& before,const fs::path& target){
  const auto source=retainedMediaOutputPath(before);
  if(source.empty())return;
  markZone(target);
  const auto from=source.lexically_normal().wstring(),to=target.lexically_normal().wstring();
- if(CompareStringOrdinal(from.c_str(),-1,to.c_str(),-1,TRUE)!=CSTR_EQUAL)discardRetainedMediaOutput(before);
+ if(CompareStringOrdinal(from.c_str(),-1,to.c_str(),-1,TRUE)!=CSTR_EQUAL)discardRetainedMediaOutput(manager,before);
 }
 void Manager::recoverReplacements(JobPtr scope,bool requireCatalogMember){recoverReplacementsWithContinuation(scope,requireCatalogMember,{},{});}
 void Manager::recoverReplacementsWithContinuation(JobPtr scope,bool requireCatalogMember,const std::function<bool()>& before,const std::function<void()>& after){
- std::unique_lock<std::recursive_mutex> recoveryLock(mutex);
+ std::unique_lock<ModelMutex> recoveryLock(mutex);
  if(stopping)throw std::runtime_error("UDM is closing.");
  if(before&&!before())return;
  if(requireCatalogMember&&(!scope||std::find(jobs.begin(),jobs.end(),scope)==jobs.end()))throw std::runtime_error("This download is no longer in the list.");
@@ -516,7 +706,7 @@ void Manager::recoverReplacementsWithContinuation(JobPtr scope,bool requireCatal
    // An active replacement legitimately discovers its predecessor before it
    // publishes. Do not reserve that predecessor out from under the worker.
    // Discovery is read-only; any actual operation still needs full ownership.
-   if(!relatedWorker){selected=std::make_unique<PublicationOwnership>(*this,roots,recoveryPaths(roots,{}));selected->beginCommit();}
+   if(!relatedWorker){selected=PublicationOwnership::discoverySelection(*this,roots,recoveryPaths(roots,{}));selected->beginCommit();}
    rows=captureIo(roots);if(relatedWorker)for(auto& row:rows)row.owned=false;
   }
   const auto observation=catalogCheckpoint;
@@ -634,7 +824,7 @@ void Manager::recoverReplacementsWithContinuation(JobPtr scope,bool requireCatal
   checkpointRecovery({capturedRow(job,before,inCatalog,registered)},receipt,insertedReceipt);
   cleanupRecovery({job},owner,ephemeral&&published?receipt:Json(),[&](const auto& point){
    point("recovery-cleanup-release");if(published)published->release();
-   point("recovery-cleanup-metadata");if(published){if(retainedMediaOutputPath(op.at("Before")).empty())markZone(target);else finishRetainedMediaRecovery(op.at("Before"),target);}
+   point("recovery-cleanup-metadata");if(published){if(retainedMediaOutputPath(op.at("Before")).empty())markZone(target);else finishRetainedMediaRecovery(*this,op.at("Before"),target);}
    point("recovery-cleanup-metadata-complete");journal->retire(point);
   });
   if(ephemeral&&published)PublicationCatalogProof::eraseReceipt(*this,receipt);
@@ -765,7 +955,7 @@ void Manager::recoverReplacementsWithContinuation(JobPtr scope,bool requireCatal
   checkpointRecovery({capturedRow(job,recovered,inCatalog,registered),capturedRow(original,recoveredOriginal,true,true)},receipt,inserted);
   cleanupRecovery({job,original},owner,ephemeral&&published?receipt:Json(),[&](const auto& point){
    point("recovery-cleanup-release");newBytes.reset();previousBytes.reset();originalBytes.reset();
-   point("recovery-cleanup-metadata");if(published)finishRetainedMediaRecovery(op.at("Before"),target);
+   point("recovery-cleanup-metadata");if(published)finishRetainedMediaRecovery(*this,op.at("Before"),target);
    point("recovery-cleanup-metadata-complete");journal->retire(point);
   });
   if(ephemeral&&published)PublicationCatalogProof::eraseReceipt(*this,receipt);

@@ -19,6 +19,20 @@ int wmain(int argc,wchar_t** argv){
    Hold writer(manager);std::atomic_bool waiting=false;preparation.start(manager,false,"Main queue",{},[&](const char* stage){if(std::string(stage)=="waiting-model")waiting=true;});check(until([&]{return waiting.load();})&&!preparation.ready()&&writer.held,"Preparation returns while a real catalog writer remains held");bool duplicate=false;try{preparation.start(manager,true,"");}catch(...){duplicate=true;}check(duplicate,"An outstanding batch reader rejects duplicate preparation");preparation.cancelRead();check(until([&]{return preparation.ready();})&&preparation.take().cancelled&&writer.held,"Cancelling preparation settles before the external writer releases");
   }
   manager.fileInfoDecisionPending=true;preparation.start(manager,false,"Main queue");Sleep(25);check(!preparation.ready(),"An unrelated accepted command defers batch policy reading");preparation.finish();check(!preparation.valid()&&manager.fileInfoDecisionPending,"Advisory cleanup leaves the other command's guard intact");manager.fileInfoDecisionPending=false;
+  for(unsigned iteration=0;iteration<20;++iteration){
+   manager.fileInfoDecisionPending=true;unsigned waits=0;
+   {auto observer=[&](const char* stage){if(std::string(stage)=="waiting-model"){++waits;manager.fileInfoDecisionPending=false;}};preparation.start(manager,false,"Main queue",{},observer);}
+   check(until([&]{return preparation.ready();}),"A batch decision release before wait registration still settles");auto result=preparation.take();
+   check(!result.cancelled&&result.error.empty()&&result.queue=="Main queue"&&waits==1,"The released batch read publishes its current options exactly once");
+   manager.fileInfoDecisionPending=true;
+   {auto observer=[&](const char* stage){if(std::string(stage)=="waiting-model")preparation.cancelRead();};preparation.start(manager,false,"Main queue",{},observer);}
+   check(until([&]{return preparation.ready();})&&preparation.take().cancelled&&manager.fileInfoDecisionPending,"Pre-wait batch cancellation preserves foreign accepted ownership");manager.fileInfoDecisionPending=false;
+  }
+  {
+   BatchPreparationTask reusable; auto retired=std::make_unique<Manager>(root/L"retired-batch-owner");reusable.start(*retired,false,"Main queue");
+   check(until([&]{return reusable.ready();}),"A separate batch manager publishes its owned read");auto value=reusable.take();check(value.error.empty()&&value.queue=="Main queue","The retired-manager probe publishes valid options");
+   retired.reset();reusable.cancelRead();reusable.finish();reusable.finish();
+  }
   auto failed=read(false,"Main queue",[](const char* stage){if(std::string(stage)=="before-read")throw std::runtime_error("Owned batch read failure");});check(failed.error=="Owned batch read failure"&&read(false).error.empty(),"Read failure is consumed and a fresh preparation can retry");
   const auto queues=manager.state["Queues"];manager.state["Queues"]=Json::array({Json{{"Name","Sync only"},{"Synchronize",true}},Json{{"Name","Fallback"}},Json{{"Name","Role queue"},{"DefaultQueueRole","Download"}}});check(read(true,"").queue=="Role queue","Browser preparation prefers the download role and skips synchronization queues");manager.state["Queues"]=Json::array();check(!read(true,"").error.empty()&&!read(false,"").error.empty(),"Missing browser/default or import identities cannot authorize acceptance");manager.state["Queues"]=queues;manager.save();
   Json session={{"Origin","https://files.example.test"},{"UserAgent","Owned browser agent"},{"LogoutPages",""},{"Cookies",Json::array()}};

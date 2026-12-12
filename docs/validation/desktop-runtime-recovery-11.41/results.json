@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-10",
+  "nativeVersion": "11.41",
+  "extensionSourceVersion": "0.75.5",
+  "applicationSourceEdited": false,
+  "newBuildProduced": false,
+  "priorQualificationAssertions": 150,
+  "priorAssertionsRerun": false,
+  "scope": "Supported JavaScript runtime recovery, real window observation and an incomplete isolated live comparison. No completed download or paired timing result.",
+  "initialMinimalJsError": "failed to write kernel assets: The system cannot find the path specified. (os error 3)",
+  "ordinaryJsRuntimeIdentified": true,
+  "readOnlyInspection": {
+    "privateBytesRead": 4718592,
+    "regionsVisited": 633,
+    "rawMemoryDumpRetained": false,
+    "extraction": "Only LocalAppData temporary-directory path strings from the one ordinary JavaScript runtime."
+  },
+  "recovery": {
+    "verifiedMissingCachedPaths": 2,
+    "createdEmptyDirectories": 2,
+    "permissionChanges": false,
+    "processRestarts": false,
+    "filesDeleted": 0,
+    "minimalJsAfterRepair": true,
+    "desktopInventoryAfterRepair": true,
+    "individualDirectoryNecessityNotIsolated": true
+  },
+  "runtimeDirectoryState": [
+    {
+      "label": "runtime-temp-1",
+      "exists": true,
+      "immediateEntries": 10
+    },
+    {
+      "label": "runtime-temp-2",
+      "exists": true,
+      "immediateEntries": 0
+    }
+  ],
+  "liveObservations": {
+    "referenceMainWindow": "Internet Download Manager 6.43",
+    "candidateMainWindow": "UDM 11.41",
+    "candidateAddressDialog": "Enter new address to download",
+    "explicitLeftClickObserved": true,
+    "earlierDefaultClickOutcomesInconclusive": true,
+    "setValueError": "element 75 is not available in cached app state for UDM.exe",
+    "typingError": "GetCursorPos failed: Access is denied. (0x80070005)",
+    "ownedUiThreadSample": [
+      "win32u!NtUserGetMessage",
+      "USER32!GetMessageW"
+    ],
+    "freezeAttributionWithdrawn": true
+  },
+  "windowsSession": {
+    "toolSession": 2,
+    "state": "Disconnected",
+    "anotherConsoleSessionActive": true,
+    "authenticationNotAutomated": true
+  },
+  "downloadEvidence": {
+    "serverRequests": [],
+    "candidateDownloads": 0,
+    "completedTestFiles": 0,
+    "preStartSizeCompared": false,
+    "finalHashCompared": false,
+    "pairedIdmTiming": false
+  },
+  "cleanup": {
+    "OwnedUdmProcessStopped": true,
+    "ExistingIdmProcessUntouched": true,
+    "TestCatalogDownloads": 0,
+    "DownloadedTestFiles": 0
+  },
+  "nextFixture": {
+    "observedSettings": {
+      "DarkMode": false,
+      "IdmCategoryDefaults": null
+    },
+    "preparedSettings": {
+      "DarkMode": true,
+      "IdmCategoryDefaults": true
+    },
+    "privateStoppedCatalogOnly": true
+  },
+  "installedCandidate": false,
+  "installerCreated": false,
+  "overallParityAccepted": false,
+  "sources": [
+    "https://github.com/openai/codex/issues/52969#issuecomment-6314830139",
+    "https://learn.chatgpt.com/docs/reference/troubleshooting"
+  ],
+  "limitations": [
+    "The runtime repair restored exactly two observed missing cached paths. One now holds kernel assets; the other is empty. Their individual necessity was not tested by deleting an active runtime directory.",
+    "The process that removed these paths is unknown. No disk cleaner or user cleanup action is attributed as cause.",
+    "Captures and an explicit native control click worked, but typing failed before the address was entered. Windows session inventory reports the tool session disconnected; reconnect/unlock is required before another interactive attempt.",
+    "The earlier freeze descriptions were withdrawn. The isolated UDM main thread was waiting normally in GetMessage; no clipboard blockage was proved. The IDM restart question was superseded and no IDM process was stopped.",
+    "The first cleanup guard safely refused because JSON time conversion was compared as a string. The verified process timestamp was compared by UTC ticks, alongside exact executable, PID, pinned handle and unique test tag, before stopping only the zero-job owned candidate.",
+    "The hand-seeded test profile represented a legacy category configuration. Its Images node is not proof of a fresh-default defect. The stopped next-run fixture now explicitly selects IDM-style category defaults and the observed reference dark theme.",
+    "No physical File Info size, download completion, final byte/hash, browser capture or IDM speed parity was verified in this live attempt. The previous 150-check native qualification remains historical, not newly rerun."
+  ]
+}

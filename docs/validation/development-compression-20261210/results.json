@@ -1,0 +1,43 @@
+{
+  "recordedUtc": "2026-12-11T06:22:16.152546+00:00",
+  "method": "Standard NTFS compression of individually pinned older compiler and test artifacts; SHA-256 and file identity checked before and after",
+  "deletedFiles": 0,
+  "applicationVersion": "11.58",
+  "extensionSourceVersion": "0.75.22",
+  "compression": {
+    "C": {
+      "files": 180,
+      "savedAllocatedBytes": 1795428840,
+      "skipped": 0,
+      "errors": 0,
+      "logicalHashesPreserved": true,
+      "modifiedTimesPreserved": true
+    },
+    "D": {
+      "files": 25,
+      "savedAllocatedBytes": 0,
+      "skipped": 5,
+      "errors": 0,
+      "logicalHashesPreserved": true,
+      "modifiedTimesPreserved": true
+    }
+  },
+  "verified": {
+    "sourcePins": 428,
+    "coreObjects": 42,
+    "productionOutputs": 5,
+    "productObjects": 5,
+    "resource": true,
+    "installedFiles": 91
+  },
+  "freeBytes": {
+    "C": 2143305728,
+    "D": 84803584
+  },
+  "limitations": [
+    "Volume free-space deltas include unrelated system writes. Saved allocation is measured separately per file.",
+    "No app installation, browser reload, UAC request, or IDM comparison was performed.",
+    "D: remains critically low; this pass did not delete or move any files.",
+    "Previously rejected scratch deletion was not retried. Runtime hard links and junctions were excluded."
+  ]
+}

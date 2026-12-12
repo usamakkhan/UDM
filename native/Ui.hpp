@@ -1,11 +1,17 @@
 #include "CompletionModalFence.hpp"
+#include "DownloadedFileTask.hpp"
+#include "ShellFolderTask.hpp"
 #include "ProgressPresentation.hpp"
+#include "ProgressCloseTask.hpp"
+#include "ProgressOpeningTask.hpp"
 #include "CategoryLabels.hpp"
 #include "ProgressRateHistory.hpp"
 #include "PropertiesRequestDraft.hpp"
 #include "PostResponse.hpp"
 #include "ProgressRecordView.hpp"
 #include "FileInfoDecision.hpp"
+#include "BrowserRoutePreparationTask.hpp"
+#include "AddAddressHistoryTask.hpp"
 #include "UiTaskSignal.hpp"
 #pragma once
 #include "SchedulerNumber.hpp"
@@ -24,6 +30,8 @@
 #pragma comment(lib,"dwmapi.lib")
 #include <type_traits>
 #include "Core.hpp"
+#include "ProgressCaptionText.hpp"
+#include "ProgressValueText.hpp"
 #include "QueueLabels.hpp"
 #include "QueueRetry.hpp"
 #include "CaptureExclusions.hpp"
@@ -39,6 +47,8 @@
 #include "PrefetchedZipReadTask.hpp"
 #include "FileInfoZipTask.hpp"
 #include "DownloadRefreshTask.hpp"
+#include "CaptureReviewTask.hpp"
+#include "ShellAddressTask.hpp"
 #include "FileInfoRefreshTask.hpp"
 #include "FileInfoCategoryTask.hpp"
 #include "FileInfoNameTask.hpp"
@@ -75,6 +85,7 @@
 namespace udm {
 #if defined(UDM_CAPTURE_PRESENTATION_COMPONENT_TEST) || defined(UDM_TOOLBAR_COMPONENT_TEST)
 inline std::function<void(const std::string&)> formRefreshPageObserver;
+inline ShellAddressTask::Launcher formRefreshPageLauncher;
 #endif
 #ifdef UDM_CAPTURE_PRESENTATION_COMPONENT_TEST
 inline Json formInitializationTiming=Json::array();
@@ -117,19 +128,14 @@ public:
 };
 inline CBrush& dialogBrush(){static CBrush dark(RGB(32,34,38));return uiDark?dark:*CBrush::FromHandle(GetSysColorBrush(COLOR_BTNFACE));}
 inline CBrush& uiBrush(){static CBrush dark(RGB(32,34,38));return uiDark?dark:*CBrush::FromHandle(GetSysColorBrush(COLOR_WINDOW));}
-inline void openWith(CWnd* owner,const fs::path& path){CompletionModalFence::ModalScope scope(owner?owner->GetSafeHwnd():nullptr);if(!fs::is_regular_file(path))throw std::runtime_error("The saved file is missing.");auto normalized=fs::absolute(path).lexically_normal().make_preferred();OPENASINFO info{normalized.c_str(),nullptr,OAIF_EXEC};auto filter=AfxOleGetMessageFilter();if(filter){filter->EnableBusyDialog(FALSE);filter->EnableNotRespondingDialog(FALSE);}auto result=SHOpenWithDialog(owner->GetSafeHwnd(),&info);if(filter){filter->EnableBusyDialog(TRUE);filter->EnableNotRespondingDialog(TRUE);}if(FAILED(result)&&result!=HRESULT_FROM_WIN32(ERROR_CANCELLED))throw std::runtime_error("Windows could not open the app chooser (HRESULT "+std::to_string((unsigned long)result)+").");}
+// Caller must supply a freshly inspected, policy-validated path. The chooser stays on its owner thread.
+inline void openInspectedFileWith(CWnd* owner,const fs::path& path){CompletionModalFence::ModalScope scope(owner?owner->GetSafeHwnd():nullptr);auto normalized=fs::absolute(path).lexically_normal().make_preferred();OPENASINFO info{normalized.c_str(),nullptr,OAIF_EXEC};auto filter=AfxOleGetMessageFilter();if(filter){filter->EnableBusyDialog(FALSE);filter->EnableNotRespondingDialog(FALSE);}auto result=SHOpenWithDialog(owner->GetSafeHwnd(),&info);if(filter){filter->EnableBusyDialog(TRUE);filter->EnableNotRespondingDialog(TRUE);}if(FAILED(result)&&result!=HRESULT_FROM_WIN32(ERROR_CANCELLED))throw std::runtime_error("Windows could not open the app chooser (HRESULT "+std::to_string((unsigned long)result)+").");}
+inline void openWith(CWnd* owner,const fs::path& path){if(!fs::is_regular_file(path))throw std::runtime_error("The saved file is missing.");openInspectedFileWith(owner,path);}
 inline CString cs(const std::string& s){return CString(wide(s).c_str());}
 inline std::string text(CWnd* w){CString s;w->GetWindowText(s);return utf8((LPCWSTR)s);}
 inline int themedMessage(CWnd* owner,LPCWSTR message,LPCWSTR title,UINT flags=MB_OK);
 inline void error(CWnd* owner,const std::exception& e){themedMessage(owner,cs(e.what()),L"UDM",MB_OK|MB_ICONWARNING);}
 inline void openFile(CWnd* owner,const fs::path& path){auto result=ShellExecuteW(owner->GetSafeHwnd(),L"open",path.c_str(),nullptr,nullptr,SW_SHOWNORMAL);if((INT_PTR)result<=32)throw std::runtime_error("Windows could not open this file.");}
-inline bool completedFileOpenReady(const Json& record,bool busy){
- if(busy||str(record,"Status")!="Complete")return false;
- const auto scan=record.find("ScanResult");
- if(scan==record.end())return true;
- const auto status=str(*scan,"Status");
- return status!="Pending"&&status!="Running";
-}
 inline bool confirmDownloadedFilePresent(CWnd* owner,const fs::path& path){
  std::error_code error;
  const auto status=fs::status(path,error);
@@ -178,6 +184,13 @@ class Form:public CDialog {
  afx_msg void OnNcDestroy(){if(taskSignal)taskSignal->disarm();CDialog::OnNcDestroy();}
  MenuBarTheme popupTheme;
  HWND invocationOwner=nullptr;std::string caption;int width,height;DialogUnits units;std::map<HWND,CRect> logicalRects;
+ std::map<HWND,int> comboPopupHeights;
+ void fitComboPopup(CComboBox* combo,int height){
+  CRect closed;combo->GetWindowRect(&closed);const auto row=combo->GetItemHeight(0);
+  // Themed combos otherwise default to 30 rows, ignoring the template height.
+  // Keep whole native rows within this control's logical popup extent.
+  if(row>0)combo->SendMessage(CB_SETMINVISIBLE,std::max(1,(rect(0,0,1,height).Height()-closed.Height()-2)/row),0);
+ }
  std::map<HWND,ResizeAnchor> resizeAnchors;
  CRect preferredWindowRect(){
   auto bounds=rect(0,0,width,height);
@@ -250,6 +263,7 @@ protected:
   measureFont(HIWORD(dpi));auto suggested=reinterpret_cast<RECT*>(position);
   if(!resizable)SetWindowPos(nullptr,suggested->left,suggested->top,0,0,SWP_NOSIZE|SWP_NOZORDER|SWP_NOACTIVATE);
   for(auto& item:controls){auto wnd=item.get();if(!wnd->GetSafeHwnd())continue;wnd->SetFont(&font);auto found=logicalRects.find(wnd->GetSafeHwnd());if(found!=logicalRects.end()&&!resizeAnchors.count(wnd->GetSafeHwnd())){auto r=found->second;wnd->MoveWindow(rect(r.left,r.top,r.Width(),r.Height()));}
+   if(auto combo=dynamic_cast<CComboBox*>(wnd)){auto popup=comboPopupHeights.find(wnd->GetSafeHwnd());if(popup!=comboPopupHeights.end())fitComboPopup(combo,popup->second);}
    if(auto list=dynamic_cast<CListCtrl*>(wnd))scaleListColumns(*list,dialogUnits?units.x:scale);
   }
   if(resizable){
@@ -270,6 +284,9 @@ protected:
   traceForm("form-init-entry");
 #endif
   CDialog::OnInitDialog();
+  // Preparations may finish before a native dialog exists. Arm their owned
+  // wake-up as soon as HWND creation completes; init also checks ready results.
+  if(taskSignal)taskSignal->arm(GetSafeHwnd());
 #ifdef UDM_CAPTURE_PRESENTATION_COMPONENT_TEST
   traceForm("form-base-ready");
 #endif
@@ -310,14 +327,15 @@ public:
  static constexpr UINT_PTR pulseTimer=7;
  void afterCurrentPulse(std::function<void()> action){if(deferredPulseAction)throw std::logic_error("A dialog transition is already queued.");deferredPulseAction=std::move(action);}
  // Keep IDs monotonic: an old queued command must never target a replacement.
- void clearOwnedControls(){actions.clear();changes.clear();logicalRects.clear();resizeAnchors.clear();for(auto& control:controls)if(control->GetSafeHwnd())control->DestroyWindow();controls.clear();}
+ void clearOwnedControls(){actions.clear();changes.clear();logicalRects.clear();comboPopupHeights.clear();resizeAnchors.clear();for(auto& control:controls)if(control->GetSafeHwnd())control->DestroyWindow();controls.clear();}
  void completeOwnedRebuild(CWnd* focus=nullptr){
   layoutAnchoredControls();refreshTheme(false);
   if(focus&&focus->GetSafeHwnd()&&::IsChild(m_hWnd,focus->GetSafeHwnd())&&focus->IsWindowEnabled()&&!IsIconic())
    SendMessage(WM_NEXTDLGCTL,reinterpret_cast<WPARAM>(focus->GetSafeHwnd()),TRUE);
  }
  bool taskPulseActive()const noexcept{return taskPulse;}
- std::function<void()> taskNotifier(){if(!GetSafeHwnd())throw std::runtime_error("The task dialog is not ready.");if(!taskSignal)taskSignal=std::make_shared<UiTaskSignal>();taskSignal->arm(GetSafeHwnd());return taskSignal->notifier();}
+ std::function<void()> preparedTaskNotifier(){if(!taskSignal)taskSignal=std::make_shared<UiTaskSignal>();if(GetSafeHwnd())taskSignal->arm(GetSafeHwnd());return taskSignal->notifier();}
+ std::function<void()> taskNotifier(){if(!GetSafeHwnd())throw std::runtime_error("The task dialog is not ready.");return preparedTaskNotifier();}
  static constexpr UINT pulseInterval=250;
  UINT pulsePeriod=pulseInterval;
  BOOL PreTranslateMessage(MSG* message)override{
@@ -404,11 +422,12 @@ if constexpr(std::is_same_v<T,CTabCtrl>)SetWindowTheme(control->GetSafeHwnd(),L"
  CWnd* link(std::string s,int x,int y,int w,std::function<void()> action,int h=-1){auto value=button(s,x,y,w,std::move(action),h<0?(dialogUnits?9:18):h);auto button=static_cast<ActionButton*>(value);button->hyperlink=true;button->ModifyStyle(BS_TYPEMASK,BS_OWNERDRAW);return value;}
  CWnd* staticLink(std::string value,int x,int y,int w,std::function<void()> action,int h=-1){if(h<0)h=dialogUnits?9:18;auto control=std::make_unique<StaticHyperlink>();if(!control->Create(cs(value),WS_CHILD|WS_VISIBLE|WS_TABSTOP|SS_OWNERDRAW|SS_NOTIFY,rect(x,y,w,h),this,nextId++))throw std::runtime_error("Cannot create source-page link");control->SetFont(&font);auto p=control.get();actions[p->GetDlgCtrlID()]=std::move(action);logicalRects[p->GetSafeHwnd()]=CRect(x,y,x+w,y+h);controls.push_back(std::move(control));return p;}
  CWnd* glyphCheck(std::string name,bool value,int x,int y,int w,int h=10){auto c=std::make_unique<GlyphCheckBox>(cs(name));if(!c->Create(L"",WS_CHILD|WS_VISIBLE|WS_TABSTOP|BS_AUTOCHECKBOX,rect(x,y,w,h),this,nextId++))throw std::runtime_error("Cannot create checkbox.");c->SetFont(&font);if(uiDark)SetWindowTheme(c->GetSafeHwnd(),L"",L"");c->SendMessage(BM_SETCHECK,value?BST_CHECKED:BST_UNCHECKED);auto p=c.get();logicalRects[p->GetSafeHwnd()]=CRect(x,y,x+w,y+h);controls.push_back(std::move(c));return p;}
- template<class Combo=ThemeCombo> Combo* combo(const std::vector<std::string>& values,std::string current,int x,int y,int w,bool free=false){
+ template<class Combo=ThemeCombo> Combo* combo(const std::vector<std::string>& values,std::string current,int x,int y,int w,bool free=false,int dropHeight=230){
 #ifdef UDM_CAPTURE_PRESENTATION_COMPONENT_TEST
   const double createStart=formClockMs();
 #endif
-  auto c=make<Combo>(WS_TABSTOP|WS_VSCROLL|(free?CBS_DROPDOWN|CBS_AUTOHSCROLL:CBS_DROPDOWNLIST),x,y,w,230,0,false);
+  auto c=make<Combo>(WS_TABSTOP|WS_VSCROLL|(free?CBS_DROPDOWN|CBS_AUTOHSCROLL:CBS_DROPDOWNLIST),x,y,w,dropHeight,0,false);
+  if(dropHeight!=230){comboPopupHeights[c->GetSafeHwnd()]=dropHeight;fitComboPopup(c,dropHeight);}
 #ifdef UDM_CAPTURE_PRESENTATION_COMPONENT_TEST
   formStage(caption,c->GetDlgCtrlID(),"create-and-font",createStart);const double populateStart=formClockMs();
 #endif
@@ -506,11 +525,22 @@ inline bool showBrowserOwnedDialog(Form& dialog,CWnd* owner,bool applyTheme=true
 #endif
  return true;
 }
-inline void openRefreshPage(HWND owner,const std::string& value){Url url(trim(value));if(url.scheme!="http"&&url.scheme!="https")throw std::runtime_error("Enter the original HTTP or HTTPS download page.");
+
+// The launcher receives an immutable address only; the form owns its notifier
+// and retains the task until the Windows handoff has settled.
+inline bool startRefreshPageHandoff(Form& dialog,ShellAddressTask& task,const std::string& value,const std::function<bool()>& canStart={}){const auto address=ShellAddressTask::validated(value);
+ if(canStart&&!canStart())return false;
 #if defined(UDM_CAPTURE_PRESENTATION_COMPONENT_TEST) || defined(UDM_TOOLBAR_COMPONENT_TEST)
- if(formRefreshPageObserver){formRefreshPageObserver(url.full);return;}
+ auto launcher=formRefreshPageLauncher;
+ if(formRefreshPageObserver){formRefreshPageObserver(address);if(!launcher)launcher=[](const std::string&){};}
+ if(canStart&&!canStart())return false;
+ task.start(address,dialog.taskNotifier(),std::move(launcher));
+#else
+ task.start(address,dialog.taskNotifier());
 #endif
- auto result=ShellExecuteW(owner,L"open",wide(url.full).c_str(),nullptr,nullptr,SW_SHOWNORMAL);if((INT_PTR)result<=32)throw std::runtime_error("Windows could not open the download page. Use the Open page button to try again.");}
+ return true;
+}
+
 enum class DownloadRefreshMode { AllowResume, FileInfo };
 #include "DownloadRefreshUi.hpp"
 inline std::string prompt(CWnd* parent,std::string title,std::string value=""){Form d(title,380,95,parent);CWnd* input=nullptr;std::string result;d.init=[&]{d.label("Name",10,12,48);input=d.edit(value,60,9,309);d.accept=[&]{result=trim(text(input));if(result.empty()||result.size()>80)throw std::runtime_error("Enter a name up to 80 characters.");d.close();};d.button("OK",205,58,78,d.accept);d.button("Cancel",291,58,78,[&]{d.close(IDCANCEL);});input->SetFocus();};return d.DoModal()==IDOK?result:"";}
@@ -634,8 +664,8 @@ inline void completedProperties(CWnd* parent,Manager& manager,JobPtr job){filePr
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
 inline std::function<void()> duplicateRenderObserver;
 #endif
-inline DuplicateChoiceResult chooseDuplicate(CWnd* parent,Manager& manager,JobPtr candidate,DuplicatePromptViewPtr prepared={},DuplicateDecisionObserver observer={}){
- const auto view=prepared?std::move(prepared):captureDuplicatePrompt(manager,candidate);if(!view)return {candidate};if(view->candidate!=candidate)throw std::runtime_error("The duplicate view belongs to another download.");
+inline DuplicateChoiceResult chooseDuplicate(CWnd* parent,Manager& manager,JobPtr candidate,DuplicatePromptViewPtr prepared={},DuplicateDecisionObserver observer={},bool alreadyRead=false){
+ const auto view=alreadyRead||prepared?std::move(prepared):captureDuplicatePrompt(manager,candidate);if(!view)return {candidate};if(view->candidate!=candidate)throw std::runtime_error("The duplicate view belongs to another download.");
  DuplicateDialogOwner presentation;
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
  if(duplicateRenderObserver)duplicateRenderObserver();
@@ -747,8 +777,21 @@ inline void presentDownload(CWnd* owner,Manager& manager,JobPtr job,bool automat
 }
 #include "CaptureReviewUi.hpp"
 using BrowserPresentationAcknowledger=std::function<void(const Json&)>;
-inline bool presentBrowserCapture(CWnd* owner,Manager& manager,const Json& offer,std::shared_ptr<const FileInfoInitialView> preparedView={},BrowserPresentationAcknowledger acknowledge={}){
- auto job=manager.restoreBrowserPresentation(offer);if(!job)return false;
+// All model-dependent routing inputs have already been prepared. The caller
+// owns context completion and acknowledgement after this native presentation.
+inline bool presentPreparedBrowserRoute(CWnd* parent,Manager& manager,const BrowserPreparedRoute& route,std::shared_ptr<const FileInfoInitialView> preparedView={}){
+ CaptureDialogOwner captureOwner(parent,true);auto owner=captureOwner.get(parent);
+ if(str(route.offer,"kind")=="refresh"){refreshDownloadAddress(owner,manager,route.job,false);return false;}
+ const auto choice=chooseDuplicate(owner,manager,route.job,route.duplicate,{},true);
+ if(!choice.job)return true;
+ const auto presentation=choice.chosen?choice.presentation:route.presentation;
+ if(!presentation)return false; // A saved duplicate choice already reported its warning.
+ if(*presentation==OfferPresentation::Complete){if(manager.showCompletedDownload)manager.showCompletedDownload(choice.job);return false;}
+ if(*presentation==OfferPresentation::Progress){if(manager.event)manager.event(choice.job,false);return false;}
+ return !downloadInfo(owner,manager,choice.job,false,route.freshOffer,std::move(preparedView));
+}
+inline bool presentRestoredBrowserCapture(CWnd* owner,Manager& manager,const Json& offer,JobPtr job,std::shared_ptr<const FileInfoInitialView> preparedView={},BrowserPresentationAcknowledger acknowledge={}){
+ if(!job)return false;
 #ifdef UDM_CAPTURE_PRESENTATION_COMPONENT_TEST
  traceCapturePresentation("offer-restored");
 #endif
@@ -763,6 +806,9 @@ inline bool presentBrowserCapture(CWnd* owner,Manager& manager,const Json& offer
  // Only the tokens offered to this dialog are acknowledged. A later request
  // must retain its own pending presentation if it arrived during the modal loop.
  if(acknowledge)acknowledge(offer);else manager.finishBrowserPresentation(offer);return true;
+}
+inline bool presentBrowserCapture(CWnd* owner,Manager& manager,const Json& offer,std::shared_ptr<const FileInfoInitialView> preparedView={},BrowserPresentationAcknowledger acknowledge={}){
+ return presentRestoredBrowserCapture(owner,manager,offer,manager.restoreBrowserPresentation(offer),std::move(preparedView),std::move(acknowledge));
 }
 inline void presentPendingBrowserCapture(CWnd* owner,Manager& manager,std::shared_ptr<const PendingFileInfoInbox::Operation> operation,BrowserPresentationAcknowledger acknowledge={}){
  CaptureDialogOwner captureOwner(owner,true);bool bound=false;Json presentation;
@@ -784,11 +830,18 @@ inline void presentBrowserAcknowledgementFailure(CWnd* owner,BrowserPresentation
  dialog.afterInit=[&]{showBrowserOwnedDialog(dialog,parent);};
  if(dialog.DoModal()==-1)throw std::runtime_error("Cannot open browser acknowledgement recovery.");
 }
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+inline AddAddressHistoryObserver addAddressHistoryTestObserver;
+inline std::function<void(const char*)> addAddressAdmissionTestObserver;
+inline std::function<void(CWnd*,Manager&,JobPtr)> addAddressTestPresent;
+#endif
 inline void addAddress(CWnd* parent,Manager& manager,const std::string& initial=""){
  Form d("Enter new address to download",373,57,parent);d.dialogUnits=true;JobPtr job;
+ AddAddressHistoryTask history;FileInfoDecisionTask admission;
+ std::vector<std::pair<HWND,BOOL>> frozen;
  d.init=[&]{
-  d.label("Address",8,9,35);std::vector<std::string> history;{Lock lock(manager.mutex);for(auto it=manager.jobs.rbegin();it!=manager.jobs.rend()&&history.size()<25;++it){auto value=str((*it)->data,"Url");if(std::find(history.begin(),history.end(),value)==history.end())history.push_back(value);}}
-  auto address=d.combo(history,initial,45,7,264,true);address->SetWindowText(cs(initial));
+  d.label("Address",8,9,35);
+  auto address=d.combo(std::vector<std::string>{},initial,45,7,264,true,153);address->SetWindowText(cs(initial));
   d.control(L"BUTTON","",BS_GROUPBOX,7,24,302,29);auto auth=d.check("Use &authorization",false,13,24,70,8);
   auto loginLabel=d.label("Login",13,36,60);auto user=d.edit("",77,34,78);
   auto passwordLabel=d.label("Password",160,36,64);auto password=d.edit("",228,34,75,14,false,false,true);
@@ -796,10 +849,51 @@ inline void addAddress(CWnd* parent,Manager& manager,const std::string& initial=
    const BOOL enabled=d.checked(auth);
    for(auto control:{loginLabel,user,passwordLabel,password})control->EnableWindow(enabled);
   };d.bind(auth,toggle);toggle();
-  d.accept=[&,address,auth,user,password]{Url url(trim(text(address)));if(hostIs(url.host,"youtube.com")||url.host=="youtu.be")throw std::runtime_error("Open this video in the browser and choose its quality using the UDM panel.");Headers headers;if(d.checked(auth))setBasicLogin(headers,text(user),text(password));job=manager.offerDownload(url.full,"","","Main queue",true,headers);d.close();};
-  d.defaultButton(d.button("O&K",316,7,50,d.accept,13));d.button("&Cancel",316,24,50,[&]{d.close(IDCANCEL);});
+  d.accept=[&,address,auth,user,password]{
+   if(admission.valid())return;
+   Url url(trim(text(address)));if(hostIs(url.host,"youtube.com")||url.host=="youtu.be")throw std::runtime_error("Open this video in the browser and choose its quality using the UDM panel.");Headers headers;if(d.checked(auth))setBasicLogin(headers,text(user),text(password));
+   history.cancelRead();
+   admission.startAction(manager,[&,value=url.full,headers=std::move(headers)]{
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+    if(addAddressAdmissionTestObserver)addAddressAdmissionTestObserver("before-offer");
+#endif
+    job=manager.offerDownload(value,"","","Main queue",true,headers);return FileInfoDecisionResult{};
+   },d.taskNotifier());
+   frozen.clear();for(auto control=d.GetWindow(GW_CHILD);control;control=control->GetNextWindow()){frozen.push_back({control->GetSafeHwnd(),control->IsWindowEnabled()});control->EnableWindow(FALSE);}
+   d.SetWindowText(L"Enter new address to download - Adding download...");
+  };
+  d.cancel=[&]{if(admission.valid())return;history.cancelRead();d.close(IDCANCEL);};
+  d.defaultButton(d.button("O&K",316,7,50,d.accept,13));d.button("&Cancel",316,24,50,d.cancel);
+  d.pulse=[&,address]{
+   if(admission.valid()){
+    if(!admission.ready())return;
+    std::exception_ptr failed;try{admission.get();}catch(...){failed=std::current_exception();}admission.release();
+    if(!failed){d.close();return;}
+    for(const auto& item:frozen)if(IsWindow(item.first))::EnableWindow(item.first,item.second);frozen.clear();d.SetWindowText(L"Enter new address to download");
+    try{std::rethrow_exception(failed);}catch(const std::exception& failure){error(&d,failure);}catch(...){const std::runtime_error failure("The download could not be added. Your address and login are retained.");error(&d,failure);}return;
+   }
+   if(history.ready()){
+    const auto result=history.take();if(result.cancelled||!result.error.empty())return;
+    const auto value=text(address);const DWORD selection=address->GetEditSel();const bool visible=address->IsWindowVisible()!=FALSE;
+    if(visible)address->SetRedraw(FALSE);for(const auto& entry:result.addresses)address->AddString(cs(entry));address->SetWindowText(cs(value));address->SetEditSel(LOWORD(selection),HIWORD(selection));
+    if(visible){address->SetRedraw(TRUE);address->Invalidate();}
+   }
+  };
+  history.start(manager,d.taskNotifier()
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+   ,addAddressHistoryTestObserver
+#endif
+  );
   address->SetFocus();address->SetEditSel(0,-1);
- };if(d.DoModal()==IDOK&&job)presentDownload(parent,manager,job);
+ };
+ INT_PTR result=IDCANCEL;try{result=d.DoModal();}catch(...){history.finish();admission.release();throw;}history.finish();admission.release();
+ if(result==-1)throw std::runtime_error("Cannot open Add URL.");
+ if(result==IDOK&&job){
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+  if(addAddressTestPresent){addAddressTestPresent(parent,manager,job);return;}
+#endif
+  presentDownload(parent,manager,job);
+ }
 }
 #include "BatchVirtualList.hpp"
 #include "SelectionUi.hpp"

@@ -142,7 +142,7 @@ class Options:public Form {
   const bool actual=std::get<bool>(*result->value);original["RunAtLogin"]=actual;if(!startupEdited){prefs["RunAtLogin"]=actual;startupControl->SendMessage(BM_SETCHECK,actual?BST_CHECKED:BST_UNCHECKED);}startupReadError.clear();startupStatus->SetWindowText(L"");startupRetry->ShowWindow(SW_HIDE);
  }}
  void initializeSettings(bool late=false){
-  if(settingsReady)return;{std::unique_lock<std::recursive_mutex> lock(manager.mutex,std::try_to_lock);if(!lock.owns_lock())return;prefs=manager.state["Settings"];}original=prefs;
+  if(settingsReady)return;{std::unique_lock<ModelMutex> lock(manager.mutex,std::try_to_lock);if(!lock.owns_lock())return;prefs=manager.state["Settings"];}original=prefs;
   tabs=make<ThemeTabs>(WS_TABSTOP|TCS_MULTILINE,5,4,315,283);const wchar_t* names[]={L"General",L"File types",L"Save to",L"Downloads",L"Connection",L"Proxy / Socks",L"Sites Logins",L"Dial Up / VPN",L"Sounds"};
   for(int pageId=0;pageId<9;++pageId){tabs->InsertItem(pageId,names[pageId]);const auto before=controls.size();switch(pageId){case 0:generalPage();break;case 1:typesPage();break;case 2:savePage();break;case 3:downloadsPage();break;case 4:connectionPage();break;case 5:proxyPage();break;case 6:loginsPage();break;case 7:dialPage();break;case 8:soundsPage();break;}std::vector<CWnd*> items;for(size_t i=before;i<controls.size();++i)items.push_back(controls[i].get());pages.push_back(std::move(items));}
   settingsReady=true;loadingStatus->ShowWindow(SW_HIDE);optionsOk->EnableWindow(TRUE);optionsOk->SetWindowPos(&CWnd::wndBottom,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE|SWP_NOACTIVATE);optionsHelp->SetWindowPos(&CWnd::wndBottom,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE|SWP_NOACTIVATE);page();if(late)refreshTheme(false);beginStartupRead();

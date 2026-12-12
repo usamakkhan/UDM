@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "baseline": false,
+  "cases": [
+    {
+      "passed": true,
+      "case": "run0",
+      "resourceRequests": 5,
+      "resourceTcpConnections": 1,
+      "clientAccountedBytes": 10240,
+      "storedResources": 5,
+      "cookieAndAuthorizationExact": true
+    },
+    {
+      "passed": true,
+      "case": "run1",
+      "resourceRequests": 5,
+      "resourceTcpConnections": 1,
+      "clientAccountedBytes": 10240,
+      "storedResources": 5,
+      "cookieAndAuthorizationExact": true
+    }
+  ],
+  "actorSha256": "33cd31da8b24070c52591bb94ef55c1d0b1b831aa904fba2cfb4d883706785a1",
+  "recipeSha256": "6efcf5ce8a8d3444bf3409a9ef30c57d2958a6f97c54da019863e91f1f4b5ae5",
+  "mappedIpv6SelectsCurl": true,
+  "tlsTest": false,
+  "installed": false
+}

@@ -1,0 +1,39 @@
+from pathlib import Path
+import json,hashlib,os
+r=Path('D:/UDM'); a=Path(os.environ['LOCALAPPDATA'])/'UDM-Development/http-user-agent-build-10.10'; p=r/'docs/validation/http-user-agent-10.10'; p.mkdir(exist_ok=True); s=p/'source-snapshot'; s.mkdir(exist_ok=True)
+sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest().upper()
+def clean(v):
+ if isinstance(v,str):
+  for x,y in [(str(a),'<candidate>'),(str(r),'<repository>'),(os.environ['USERPROFILE'],'<profile>'),('C:/Program Files/UDM','<host-install>'),('C:\\Program Files\\UDM','<host-install>')]:v=v.replace(x,y).replace(x.replace('\\','/'),y)
+  return v
+ if isinstance(v,list):return [clean(x) for x in v]
+ if isinstance(v,dict):return {k:clean(x) for k,x in v.items()}
+ return v
+def emit(name,v):
+ f=p/name;f.parent.mkdir(parents=True,exist_ok=True);f.write_text(json.dumps(clean(v),indent=2)+'\n',encoding='utf-8')
+read=lambda f:json.loads(f.read_text(encoding='utf-8-sig'))
+for name in ['verification.json','build-result.json','dependency-audit.json','alias-build.json','http-unit-build.json','cancellation-build.json','control-build.json','initial-control-build.json','browser-identity-build.json','raw-runtime-source-pins.json','media-runtime-source-pins.json','metadata-runtime-source-pins.json']:
+ emit(name,read(a/name))
+for d in a.iterdir():
+ if not d.is_dir() or d.name in ['objects','release-native']:continue
+ for name in ['qualification.json','requests.json','results.json','passed.json','diagnosis.json','candidate-terminal.json','actor/results.json','native/results.json']:
+  f=d/name
+  if f.is_file():emit(d.name+'/'+name,read(f))
+for name in ['Udm.BrowserIdentityChecks.log','compile-Transfer.log','compile-Bridge.log','continuous-qualified.log']:
+ (p/name).write_text(clean((a/name).read_text(encoding='utf-8',errors='replace')),encoding='utf-8')
+sources=[]
+for name in ['native/BrowserSession.hpp','native/CurlHttp.hpp','native/Transfer.cpp','native/Version.hpp','browser/chromium/manifest.json','browser/firefox/manifest.json','benchmarks/speed/http_user_agent_workflow.cpp','benchmarks/speed/browser_identity_checks.cpp','tests/http-user-agent.native-live.py','tests/dash-resource-anonymous.native-live.py','tests/dash-resource-proxy.native-live.py','tests/dash-resource-untrusted-tls.native-live.py']:
+ f=s/(name.replace('/','__')+'.txt');f.write_bytes((r/name).read_bytes());sources.append(dict(path=name,snapshot=f.relative_to(p).as_posix(),sha256=sha(f)))
+old=read(a.parent/'dash-resource-transport-build-10.9/build-result.json')
+for name in ['BrowserSession.hpp','CurlHttp.hpp','Transfer.cpp']:
+ f=a/('before-'+name);expected=next(x['sha256'] for x in old['sources'] if x['path']=='native/'+name);assert sha(f)==expected
+ target=s/('frozen-10.9-'+name+'.txt');target.write_bytes(f.read_bytes());sources.append(dict(path='native/'+name,version='10.9',snapshot=target.relative_to(p).as_posix(),sha256=expected))
+for name in ['build.py','build-control.py','build-browser-identity.py','build-extra.py','build-http-units.py','build-alias.py','build-cancellation.py','raw-validation.py','media-validation.py','metadata-validation.py','finish-validation.py','verify.py','initial-user-agent-workflow.cpp','export.py']:
+ f=s/(name+'.txt');f.write_bytes((a/name).read_bytes());sources.append(dict(recipe=name,snapshot=f.relative_to(p).as_posix(),sha256=sha(f)))
+emit('source-provenance.json',dict(sources=sources,rebuiltCoreCount=15,reusedCoreCount=27,initialControlFailureRetained=True,baselineCompleteNativeFailureExpected=True,technicalChecksPassed=True,releaseQualified=False,installed=False,actualIdmComparison=False))
+files=[dict(path=f.relative_to(p).as_posix(),sha256=sha(f),bytes=f.stat().st_size) for f in sorted(p.rglob('*')) if f.is_file() and f.name!='manifest.json']
+emit('manifest.json',dict(records=files,binariesIncluded=False,mediaIncluded=False,technicalChecksPassed=True,releaseQualified=False))
+for x in files:assert sha(p/x['path'])==x['sha256']
+for f in p.rglob('*'):
+ if f.is_file() and f.parent!=s:assert os.environ['USERPROFILE'].encode() not in f.read_bytes(),f
+print('Export verified:',len(files),'records')

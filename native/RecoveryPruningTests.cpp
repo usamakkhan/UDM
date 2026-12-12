@@ -40,7 +40,7 @@ int wmain(int argc,wchar_t** argv){
    auto work=std::async(std::launch::async,[&]{m.recoverReplacements();});struct Release {std::shared_ptr<PruningGate> gate;~Release(){gate->release();}}release{gate};
    check(gate->ready.wait_for(std::chrono::seconds(5))==std::future_status::ready,"Pruning reaches its actual inventory or persistence boundary");
    Json extra,successor;fs::path journal;std::future<void> stopper;
-   {std::unique_lock<std::recursive_mutex> lock(m.mutex,std::try_to_lock);check(lock.owns_lock(),"Receipt inventory and catalog IO leave Model available");m.snapshot();check(m.downloadDestinationReserved(target),"The private target stays reserved without a visible job");
+   {std::unique_lock<ModelMutex> lock(m.mutex,std::try_to_lock);check(lock.owns_lock(),"Receipt inventory and catalog IO leave Model available");m.snapshot();check(m.downloadDestinationReserved(target),"The private target stays reserved without a visible job");
     bool refused=false;try{auto other=PublicationOwnership::receiptRetirement(m,{}, {target});}catch(...){refused=true;}check(refused,"A second publisher cannot take the retained private destination");
     if(fault=="new-receipt"){extra=privateReceipt(files);PublicationCatalogProof::installReceipt(m,extra);}
     if(fault=="successor"||fault=="failure-successor"){successor=receipt;successor["Sha256"]=std::string(64,'b');m.state["PublicationReceipts"][id]=successor;}

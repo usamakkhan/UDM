@@ -11,7 +11,7 @@ struct LayoutReadProbe {
   auto& self=*reinterpret_cast<LayoutReadProbe*>(context);
   if(message==LVM_GETCOLUMNWIDTH||message==LVM_GETCOLUMNORDERARRAY){
    ++self.queries;bool acquired=false;
-   std::thread reader([&]{std::unique_lock<std::recursive_mutex> lock(self.manager.mutex,std::try_to_lock);if(lock.owns_lock()){self.manager.state["Settings"]["FixtureLayoutMarker"]="preserved";acquired=true;}});
+   std::thread reader([&]{std::unique_lock<ModelMutex> lock(self.manager.mutex,std::try_to_lock);if(lock.owns_lock()){self.manager.state["Settings"]["FixtureLayoutMarker"]="preserved";acquired=true;}});
    reader.join();if(acquired)++self.available;
   }
   return DefSubclassProc(window,message,w,l);
@@ -253,9 +253,21 @@ public:static void run(Manager& manager,MainWindow& frame){
  auto trayMenu=viewMenu->GetSubMenu(3);expect(trayMenu&&trayMenu->GetMenuItemCount()==3,"Tray choices are grouped in View submenu");
  for(auto id:{CMD_TRAY_COLOR,CMD_TRAY_SYSTEM,CMD_TRAY_HIDE}){frame.SendMessage(WM_COMMAND,id);{const auto deadline=GetTickCount64()+10000;while(frame.appearanceCommandTask.valid()&&GetTickCount64()<deadline){frame.pollAppearanceCommand();Sleep(1);}if(frame.appearanceCommandTask.valid())throw std::runtime_error("Appearance fixture deadline");}frame.SendMessage(WM_INITMENUPOPUP,(WPARAM)trayMenu->GetSafeHmenu(),MAKELPARAM(3,FALSE));expect((trayMenu->GetMenuState(id,MF_BYCOMMAND)&MF_CHECKED)!=0,"Selected tray choice is checked");}
  frame.SendMessage(WM_COMMAND,CMD_TRAY_COLOR);{const auto deadline=GetTickCount64()+10000;while(frame.appearanceCommandTask.valid()&&GetTickCount64()<deadline){frame.pollAppearanceCommand();Sleep(1);}if(frame.appearanceCommandTask.valid())throw std::runtime_error("Appearance fixture deadline");}
- auto languageMenu=viewMenu->GetSubMenu(8);auto beforeEnglish=manager.state["Settings"];frame.SendMessage(WM_COMMAND,CMD_LANGUAGE_ENGLISH);frame.SendMessage(WM_INITMENUPOPUP,(WPARAM)languageMenu->GetSafeHmenu(),MAKELPARAM(8,FALSE));
- expect(languageMenu->GetMenuItemCount()==1&&(languageMenu->GetMenuState(CMD_LANGUAGE_ENGLISH,MF_BYCOMMAND)&MF_CHECKED)!=0,"English is the supported checked language");
+ auto beforeEnglish=manager.state["Settings"];auto languageRecords=manager.snapshot()["Downloads"];
+ auto chooseLanguage=[&](UINT command){frame.SendMessage(WM_COMMAND,command);const auto deadline=GetTickCount64()+10000;while(frame.appearanceCommandTask.valid()&&GetTickCount64()<deadline){frame.pollAppearanceCommand();Sleep(1);}if(frame.appearanceCommandTask.valid())throw std::runtime_error("Language acknowledgement deadline");};
+ auto currentLanguageMenu=[&]{auto choices=frame.GetMenu()->GetSubMenu(3)->GetSubMenu(8);if(!choices)throw std::runtime_error("Missing language choices");frame.SendMessage(WM_INITMENUPOPUP,(WPARAM)choices->GetSafeHmenu(),MAKELPARAM(8,FALSE));return choices;};
+ chooseLanguage(CMD_LANGUAGE_ENGLISH);auto languageMenu=currentLanguageMenu();
+ expect(languageMenu->GetMenuItemCount()==2&&languageMenu->GetMenuItemID(0)==CMD_LANGUAGE_ENGLISH&&languageMenu->GetMenuItemID(1)==CMD_LANGUAGE_SPANISH,"Language menu exposes exactly English and Spanish with stable command identity");
+ expect((languageMenu->GetMenuState(CMD_LANGUAGE_ENGLISH,MF_BYCOMMAND)&MF_CHECKED)!=0&&(languageMenu->GetMenuState(CMD_LANGUAGE_SPANISH,MF_BYCOMMAND)&MF_CHECKED)==0,"English alone is checked in the initial language menu");
  expect(manager.state["Settings"]==beforeEnglish,"Selecting current English language preserves preferences");
+ for(const auto locale:{UiLocale::Spanish,UiLocale::English}){
+  const bool spanish=locale==UiLocale::Spanish;chooseLanguage(spanish?CMD_LANGUAGE_SPANISH:CMD_LANGUAGE_ENGLISH);languageMenu=currentLanguageMenu();auto expected=beforeEnglish;expected["UiLanguage"]=spanish?"es":"en";
+  expect(activeUiLocale()==locale&&manager.state["Settings"]==expected,"Acknowledged language changes only its own preference and current UI locale");
+  expect(Json::parse(readText(manager.root/L"state.json"))["Settings"]==expected,"Language selection is persisted before its displayed acknowledgement");
+  expect(manager.snapshot()["Downloads"]==languageRecords,"Changing and restoring language preserves every download record");
+  CString tasks;frame.GetMenu()->GetMenuString(0,tasks,MF_BYPOSITION);expect(withoutUiMnemonic(tasks.GetString())==(spanish?L"Tareas":L"Tasks"),"Language round trip updates the actual native static menu caption");
+  expect(languageMenu->GetMenuItemCount()==2&&languageMenu->GetMenuItemID(0)==CMD_LANGUAGE_ENGLISH&&languageMenu->GetMenuItemID(1)==CMD_LANGUAGE_SPANISH&&(languageMenu->GetMenuState(spanish?CMD_LANGUAGE_SPANISH:CMD_LANGUAGE_ENGLISH,MF_BYCOMMAND)&MF_CHECKED)!=0&&(languageMenu->GetMenuState(spanish?CMD_LANGUAGE_ENGLISH:CMD_LANGUAGE_SPANISH,MF_BYCOMMAND)&MF_CHECKED)==0,"Rebuilt language menu retains both command identities and exactly the acknowledged radio choice");
+ }
  auto fontMenu=frame.GetMenu()->GetSubMenu(3)->GetSubMenu(6);expect(fontMenu&&fontMenu->GetMenuItemCount()==2,"Font menu exposes Choose and Reset");
  auto custom=manager.state["Settings"];custom["FontName"]="Arial";custom["FontHeight"]=17;custom["FontWeight"]=700;manager.setSettings(custom);frame.applyAppearance();auto recordsBeforeFont=manager.snapshot()["Downloads"];
  frame.SendMessage(WM_INITMENUPOPUP,(WPARAM)fontMenu->GetSafeHmenu(),MAKELPARAM(6,FALSE));expect((fontMenu->GetMenuState(CMD_FONT_RESET,MF_BYCOMMAND)&3)==0,"Font Reset stays enabled in opened menu");

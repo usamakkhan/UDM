@@ -1,0 +1,152 @@
+{
+  "passed": false,
+  "technicalChecksPassed": true,
+  "buildVolumeReservePassed": true,
+  "buildVolume": "C:",
+  "buildVolumeFreeBytes": 6678212608,
+  "workspaceReservePassed": false,
+  "workspaceVolume": "D:",
+  "workspaceFreeBytes": 973602816,
+  "requiredFreeBytes": 1073741824,
+  "releaseQualified": false,
+  "version": "10.9",
+  "sourceExtensionVersion": "0.73.73",
+  "verifiedSourceInputs": 762,
+  "verifiedCoreObjects": 42,
+  "changedCoreObjects": [
+    "Transfer",
+    "Adaptive",
+    "DashManifest",
+    "Bridge"
+  ],
+  "mainBuildExecutables": 22,
+  "supplementalAliasExecutables": 1,
+  "supplementalHttpUnitExecutables": 3,
+  "resourceCancellationExecutables": 1,
+  "products": [
+    {
+      "name": "UDM",
+      "path": "<candidate>\\release-native\\UDM.exe",
+      "sha256": "D6008E348173B3CF00B4334C22173354CA3D95F9924151C0A7FE2D3D4F809F69"
+    },
+    {
+      "name": "Udm.NativeHost",
+      "path": "<candidate>\\release-native\\Udm.NativeHost.exe",
+      "sha256": "A5ABF45DD336F77083693E717AA6CC61631FB10E0169755CE602F820331F6CBB"
+    },
+    {
+      "name": "Udm.Monitor",
+      "path": "<candidate>\\release-native\\Udm.Monitor.exe",
+      "sha256": "119CFD9315FC4467684BEF9FB5BB7DC3451DC8CA82E26C030CBC5B8DBDEA4968"
+    },
+    {
+      "name": "Udm.SetupHelper",
+      "path": "<candidate>\\release-native\\Udm.SetupHelper.exe",
+      "sha256": "2A491405C67C91035E14CA5A0CFD8DE40A6C63210D9E29017FBDD274C6BFC71E"
+    },
+    {
+      "name": "Udm.Automation",
+      "path": "<candidate>\\release-native\\Udm.Automation.exe",
+      "sha256": "81802BE8447C3D2A6D09D4ED3560201403F5948F97F0D07E979CB83DFD093399"
+    }
+  ],
+  "backendSuites": [
+    {
+      "name": "DashResourceTransportTests",
+      "checks": 24
+    },
+    {
+      "name": "HttpRouteRetentionTests",
+      "checks": 10
+    },
+    {
+      "name": "DashPendingVersionTests",
+      "checks": 22
+    },
+    {
+      "name": "DashMetadataTransportTests",
+      "checks": 23
+    },
+    {
+      "name": "GaplessAacTailTests",
+      "checks": 20
+    },
+    {
+      "name": "RetiredDashBoundaryTests",
+      "checks": 42
+    }
+  ],
+  "distinctBackendAssertions": 141,
+  "winHttpResourceConnectionCounts": {
+    "frozen": 9,
+    "current": 1,
+    "runs": 3
+  },
+  "curlResourceConnectionCounts": {
+    "frozen": 5,
+    "current": 1,
+    "runs": 2
+  },
+  "resourceCancelToReleaseMs": 18.7871,
+  "resourceTransportsRetainedPerOwner": 16,
+  "resolvedRoutesRetainedPerSession": 16,
+  "headerWireRequests": 16,
+  "headerActorAssertions": 48,
+  "parallelAndOriginCases": 6,
+  "httpRegressionSuites": [
+    {
+      "name": "HttpAdmissionTests",
+      "assertions": 105
+    },
+    {
+      "name": "HttpGzipDecoderTests",
+      "assertions": 17
+    },
+    {
+      "name": "HttpReadReservationTests",
+      "assertions": 14
+    }
+  ],
+  "postResponseAssertions": 53,
+  "metadataWireRequests": 14,
+  "freshnessControls": 8,
+  "singlePassWorkflowCases": 17,
+  "hardProcessCrashCases": 3,
+  "segmentAliasFrozenFailureCorrected": true,
+  "initializationAliasFrozenFailureCorrected": true,
+  "continuousCases": 7,
+  "publishedFiles": [
+    {
+      "case": "av",
+      "bytes": 351173,
+      "sha256": "5148A911238626CE0F9BFE51732B7738A9B1D36FC20652A360873492DF87C814"
+    },
+    {
+      "case": "video",
+      "bytes": 324776,
+      "sha256": "F4E564AD0FA6C9E1743AF201B765AE2ECA5CDAC844B05B8F468C9C7D44D65D1C"
+    },
+    {
+      "case": "audio",
+      "bytes": 26450,
+      "sha256": "6403995E71D9CB9D8AF67C3D9B4D9083F786053324B3C649B022FA3783BDD53B"
+    },
+    {
+      "case": "save",
+      "bytes": 97822,
+      "sha256": "9D9362E150F24A2B62B0B67884C448DA7F26FB26D675D6509A57E044095C7694"
+    }
+  ],
+  "directMediaCases": 5,
+  "captionSessionCases": 4,
+  "hostProtectedFilesUnchanged": 9,
+  "ownedBuildAreaBytesExcludingSharedTools": 152558608,
+  "allFinalRuntimesPassed": true,
+  "fullBuildEntrypointExecuted": false,
+  "installed": false,
+  "installerCreated": false,
+  "actualBrowserTest": false,
+  "actualIdmComparison": false,
+  "fullIdmParityProven": false,
+  "temporaryFilesExplicitlyDeleted": false
+}

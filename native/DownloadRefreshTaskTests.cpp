@@ -50,6 +50,29 @@ int wmain(int argc,wchar_t** argv){
    struct Join{std::promise<void>& release;std::thread& thread;~Join(){try{release.set_value();}catch(...){}if(thread.joinable())thread.join();}} cleanup{release,writer};check(until([&]{return held.load();}),"A real writer owns Manager before recovery Begin");DownloadRefreshTask task(manager,job,true);task.start(command(DownloadRefreshAction::Begin),{},[&](const char* stage){if(std::string(stage)=="waiting-model")waiting=true;});check(until([&]{return waiting.load();})&&held,"Begin waits on the owned worker instead of the requesting thread");task.cancelRead();check(until([&]{return task.ready();})&&task.take().cancelled&&held,"Initial cancellation settles before Manager must become readable");check(run(task,command(DownloadRefreshAction::Close)).closed&&held,"A session never begun closes without acquiring or mutating the held model");release.set_value();writer.join();
   }
   {
+   auto job=make("decision-race.bin");DownloadRefreshTask task(manager,job,true);
+   struct ReleaseDecision{Manager& manager;~ReleaseDecision(){manager.fileInfoDecisionPending=false;}} release{manager};
+   run(task,command(DownloadRefreshAction::Begin));
+   for(unsigned iteration=0;iteration<20;++iteration){
+    manager.fileInfoDecisionPending=true;unsigned waits=0;
+    check(task.start(command(DownloadRefreshAction::Read),{},[&](const char* stage){if(std::string(stage)=="waiting-model"){++waits;manager.fileInfoDecisionPending=false;}}),"A decision-race advisory read is accepted");
+    check(until([&]{return task.ready();})&&task.take().view&&waits==1,"Recovery cannot miss a decision release immediately before waiting");
+    manager.fileInfoDecisionPending=true;
+    check(task.start(command(DownloadRefreshAction::Read),{},[&](const char* stage){if(std::string(stage)=="waiting-model")task.cancelRead();}),"A pre-wait cancellation read is accepted");
+    check(until([&]{return task.ready();})&&task.take().cancelled&&manager.fileInfoDecisionPending,"Cancellation wakes a foreign-decision wait without requiring its release");
+    manager.fileInfoDecisionPending=false;
+   }
+   auto shown=run(task,command(DownloadRefreshAction::Read)).view;
+   auto apply=command(DownloadRefreshAction::Apply,shown);apply.address="http://127.0.0.1:1/decision-race.bin?committed=1";
+   manager.fileInfoDecisionPending=true;std::atomic_bool waiting=false;
+   check(task.start(apply,{},[&](const char* stage){if(std::string(stage)=="waiting-model")waiting=true;}),"The explicit Save is accepted behind a foreign decision");
+   check(until([&]{return waiting.load();})&&!task.ready(),"Save respects foreign-decision ownership");
+   task.cancelRead();check(!task.ready(),"Read cancellation cannot drop an accepted Save");
+   manager.fileInfoDecisionPending=false;
+   check(until([&]{return task.ready();})&&task.take().applied&&str(job->data,"Url")==apply.address,"The accepted Save resumes after decision release and durably applies its reviewed address");
+   run(task,command(DownloadRefreshAction::Close,shown));task.finish();
+  }
+  {
    auto job=make("persistent.bin");DownloadRefreshTask task(manager,job,true);run(task,command(DownloadRefreshAction::Begin));std::vector<std::thread::id> threads;const auto owner=std::this_thread::get_id();
    for(int i=0;i<3;++i){task.start(command(DownloadRefreshAction::Read),{},[&](const char* stage){if(std::string(stage)=="before-read")threads.push_back(std::this_thread::get_id());});check(until([&]{return task.ready();})&&task.take().view!=nullptr,"Repeated advisory reads settle on the same owned session");}
    check(threads.size()==3&&threads[0]!=owner&&threads[0]==threads[1]&&threads[1]==threads[2],"Advisory polls reuse one persistent worker rather than spawning a thread each time");run(task,command(DownloadRefreshAction::Close));task.finish();check(!task.start(command(DownloadRefreshAction::Read)),"A joined session refuses further work");

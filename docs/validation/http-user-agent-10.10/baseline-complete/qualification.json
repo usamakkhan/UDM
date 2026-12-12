@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "baseline": true,
+  "expectedNativeVersion": "10.10",
+  "wireRequests": 13,
+  "actorAssertions": 26,
+  "nativeCaseFailures": [
+    {
+      "backend": "winhttp",
+      "case": "captured-lower",
+      "error": "HTTP send failed (Windows error 183).",
+      "passed": false
+    }
+  ],
+  "identityMismatchCases": [
+    {
+      "backend": "winhttp",
+      "case": "default",
+      "userAgent": [
+        "UDM/0.35.0"
+      ],
+      "expectedCurrentIdentity": "UDM/10.10",
+      "matchesCurrentIdentity": false
+    },
+    {
+      "backend": "winhttp",
+      "case": "empty",
+      "userAgent": [
+        "UDM/0.35.0"
+      ],
+      "expectedCurrentIdentity": "UDM/10.10",
+      "matchesCurrentIdentity": false
+    },
+    {
+      "backend": "curl",
+      "case": "default",
+      "userAgent": [
+        "UDM/0.67.0"
+      ],
+      "expectedCurrentIdentity": "UDM/10.10",
+      "matchesCurrentIdentity": false
+    },
+    {
+      "backend": "curl",
+      "case": "empty",
+      "userAgent": [
+        "UDM/0.67.0"
+      ],
+      "expectedCurrentIdentity": "UDM/10.10",
+      "matchesCurrentIdentity": false
+    },
+    {
+      "backend": "curl",
+      "case": "captured-lower",
+      "userAgent": [
+        "OwnedCaptured/9",
+        "OwnedLower/8"
+      ],
+      "expectedCurrentIdentity": "OwnedCaptured/9",
+      "matchesCurrentIdentity": false
+    }
+  ],
+  "allCurrentIdentitiesCorrect": false,
+  "actorSha256": "631bf7115557ecc5635681b40002e3c43f60918a0086718c8391af6b9ddf9bae",
+  "recipeSha256": "411730acd6535b6ae9094a79dbcf1251af1cfb187bd32f0f5413a177670399aa",
+  "installed": false
+}

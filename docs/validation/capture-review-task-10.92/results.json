@@ -1,0 +1,5907 @@
+{
+  "buildEntryPoint": {
+    "passed": true,
+    "syntaxChecked": true,
+    "source": "native/build.ps1",
+    "sha256": "5B6E89612AE57D62F31F0B19FD76B0C78FCD5D445B794103C4900074052DFF47",
+    "registered": [
+      "CaptureReviewTaskTests",
+      "CaptureReviewUiTests",
+      "CaptureReviewExitUiTests"
+    ],
+    "fullBuilderRun": false
+  },
+  "reviewDialogCases": 66,
+  "mainWindowExitCases": 6,
+  "version": "10.92",
+  "extensionSourceVersion": "0.74.56",
+  "passed": true,
+  "totalAssertions": 1305,
+  "assertionCounts": {
+    "CaptureReviewTaskTests": 104,
+    "CaptureReviewUiTests": 610,
+    "CaptureReviewExitUiTests": 48,
+    "BrowserPresentationRestoreUiTests": 77,
+    "PendingMediaRefreshUiTests": 384,
+    "BrowserRoutePreparationTests": 40,
+    "PreparedPostAdmissionTests": 42
+  },
+  "reports": {
+    "CaptureReviewTaskTests": {
+      "checks": [
+        {
+          "name": "Read returns the actual retained review through an immutable view",
+          "passed": true
+        },
+        {
+          "name": "Repeated review reads use one reusable worker rather than the window thread",
+          "passed": true
+        },
+        {
+          "name": "An obsolete displayed target cannot authorize a new review decision",
+          "passed": true
+        },
+        {
+          "name": "An explicit current choice finishes through the canonical saved resolver",
+          "passed": true
+        },
+        {
+          "name": "New creates only one confirmation-owned download",
+          "passed": true
+        },
+        {
+          "name": "An already handled token cannot replay its prior mutation",
+          "passed": true
+        },
+        {
+          "name": "All review choices preserve the original partial bytes and retained progress",
+          "passed": true
+        },
+        {
+          "name": "Read returns the actual retained review through an immutable view",
+          "passed": true
+        },
+        {
+          "name": "Repeated review reads use one reusable worker rather than the window thread",
+          "passed": true
+        },
+        {
+          "name": "An obsolete displayed target cannot authorize a new review decision",
+          "passed": true
+        },
+        {
+          "name": "An explicit current choice finishes through the canonical saved resolver",
+          "passed": true
+        },
+        {
+          "name": "Refresh saves only a proposal for the original media/file identity",
+          "passed": true
+        },
+        {
+          "name": "An already handled token cannot replay its prior mutation",
+          "passed": true
+        },
+        {
+          "name": "All review choices preserve the original partial bytes and retained progress",
+          "passed": true
+        },
+        {
+          "name": "Read returns the actual retained review through an immutable view",
+          "passed": true
+        },
+        {
+          "name": "Repeated review reads use one reusable worker rather than the window thread",
+          "passed": true
+        },
+        {
+          "name": "An obsolete displayed target cannot authorize a new review decision",
+          "passed": true
+        },
+        {
+          "name": "An explicit current choice finishes through the canonical saved resolver",
+          "passed": true
+        },
+        {
+          "name": "Discard retires the selected capture without removing the original",
+          "passed": true
+        },
+        {
+          "name": "An already handled token cannot replay its prior mutation",
+          "passed": true
+        },
+        {
+          "name": "All review choices preserve the original partial bytes and retained progress",
+          "passed": true
+        },
+        {
+          "name": "Read returns the actual retained review through an immutable view",
+          "passed": true
+        },
+        {
+          "name": "Repeated review reads use one reusable worker rather than the window thread",
+          "passed": true
+        },
+        {
+          "name": "An obsolete displayed target cannot authorize a new review decision",
+          "passed": true
+        },
+        {
+          "name": "An explicit current choice finishes through the canonical saved resolver",
+          "passed": true
+        },
+        {
+          "name": "New creates only one confirmation-owned download",
+          "passed": true
+        },
+        {
+          "name": "POST review retains the exact protected request bytes",
+          "passed": true
+        },
+        {
+          "name": "An already handled token cannot replay its prior mutation",
+          "passed": true
+        },
+        {
+          "name": "All review choices preserve the original partial bytes and retained progress",
+          "passed": true
+        },
+        {
+          "name": "Read returns the actual retained review through an immutable view",
+          "passed": true
+        },
+        {
+          "name": "Repeated review reads use one reusable worker rather than the window thread",
+          "passed": true
+        },
+        {
+          "name": "An obsolete displayed target cannot authorize a new review decision",
+          "passed": true
+        },
+        {
+          "name": "POST retained review cannot refresh an ordinary original request",
+          "passed": true
+        },
+        {
+          "name": "All review choices preserve the original partial bytes and retained progress",
+          "passed": true
+        },
+        {
+          "name": "Read returns the actual retained review through an immutable view",
+          "passed": true
+        },
+        {
+          "name": "Repeated review reads use one reusable worker rather than the window thread",
+          "passed": true
+        },
+        {
+          "name": "An obsolete displayed target cannot authorize a new review decision",
+          "passed": true
+        },
+        {
+          "name": "An explicit current choice finishes through the canonical saved resolver",
+          "passed": true
+        },
+        {
+          "name": "Discard retires the selected capture without removing the original",
+          "passed": true
+        },
+        {
+          "name": "An already handled token cannot replay its prior mutation",
+          "passed": true
+        },
+        {
+          "name": "All review choices preserve the original partial bytes and retained progress",
+          "passed": true
+        },
+        {
+          "name": "Read returns the actual retained review through an immutable view",
+          "passed": true
+        },
+        {
+          "name": "Repeated review reads use one reusable worker rather than the window thread",
+          "passed": true
+        },
+        {
+          "name": "An obsolete displayed target cannot authorize a new review decision",
+          "passed": true
+        },
+        {
+          "name": "An explicit current choice finishes through the canonical saved resolver",
+          "passed": true
+        },
+        {
+          "name": "New creates only one confirmation-owned download",
+          "passed": true
+        },
+        {
+          "name": "An already handled token cannot replay its prior mutation",
+          "passed": true
+        },
+        {
+          "name": "All review choices preserve the original partial bytes and retained progress",
+          "passed": true
+        },
+        {
+          "name": "Read returns the actual retained review through an immutable view",
+          "passed": true
+        },
+        {
+          "name": "Repeated review reads use one reusable worker rather than the window thread",
+          "passed": true
+        },
+        {
+          "name": "An obsolete displayed target cannot authorize a new review decision",
+          "passed": true
+        },
+        {
+          "name": "An explicit current choice finishes through the canonical saved resolver",
+          "passed": true
+        },
+        {
+          "name": "Refresh saves only a proposal for the original media/file identity",
+          "passed": true
+        },
+        {
+          "name": "An already handled token cannot replay its prior mutation",
+          "passed": true
+        },
+        {
+          "name": "All review choices preserve the original partial bytes and retained progress",
+          "passed": true
+        },
+        {
+          "name": "Read returns the actual retained review through an immutable view",
+          "passed": true
+        },
+        {
+          "name": "Repeated review reads use one reusable worker rather than the window thread",
+          "passed": true
+        },
+        {
+          "name": "An obsolete displayed target cannot authorize a new review decision",
+          "passed": true
+        },
+        {
+          "name": "An explicit current choice finishes through the canonical saved resolver",
+          "passed": true
+        },
+        {
+          "name": "Discard retires the selected capture without removing the original",
+          "passed": true
+        },
+        {
+          "name": "An already handled token cannot replay its prior mutation",
+          "passed": true
+        },
+        {
+          "name": "All review choices preserve the original partial bytes and retained progress",
+          "passed": true
+        },
+        {
+          "name": "Read returns the actual retained review through an immutable view",
+          "passed": true
+        },
+        {
+          "name": "Repeated review reads use one reusable worker rather than the window thread",
+          "passed": true
+        },
+        {
+          "name": "An obsolete displayed target cannot authorize a new review decision",
+          "passed": true
+        },
+        {
+          "name": "An explicit current choice finishes through the canonical saved resolver",
+          "passed": true
+        },
+        {
+          "name": "New creates only one confirmation-owned download",
+          "passed": true
+        },
+        {
+          "name": "An already handled token cannot replay its prior mutation",
+          "passed": true
+        },
+        {
+          "name": "All review choices preserve the original partial bytes and retained progress",
+          "passed": true
+        },
+        {
+          "name": "Read returns the actual retained review through an immutable view",
+          "passed": true
+        },
+        {
+          "name": "Repeated review reads use one reusable worker rather than the window thread",
+          "passed": true
+        },
+        {
+          "name": "An obsolete displayed target cannot authorize a new review decision",
+          "passed": true
+        },
+        {
+          "name": "An explicit current choice finishes through the canonical saved resolver",
+          "passed": true
+        },
+        {
+          "name": "Refresh saves only a proposal for the original media/file identity",
+          "passed": true
+        },
+        {
+          "name": "An already handled token cannot replay its prior mutation",
+          "passed": true
+        },
+        {
+          "name": "All review choices preserve the original partial bytes and retained progress",
+          "passed": true
+        },
+        {
+          "name": "Read returns the actual retained review through an immutable view",
+          "passed": true
+        },
+        {
+          "name": "Repeated review reads use one reusable worker rather than the window thread",
+          "passed": true
+        },
+        {
+          "name": "An obsolete displayed target cannot authorize a new review decision",
+          "passed": true
+        },
+        {
+          "name": "An explicit current choice finishes through the canonical saved resolver",
+          "passed": true
+        },
+        {
+          "name": "Discard retires the selected capture without removing the original",
+          "passed": true
+        },
+        {
+          "name": "An already handled token cannot replay its prior mutation",
+          "passed": true
+        },
+        {
+          "name": "All review choices preserve the original partial bytes and retained progress",
+          "passed": true
+        },
+        {
+          "name": "Queue an advisory read behind a held model",
+          "passed": true
+        },
+        {
+          "name": "The held model does not complete a premature review read",
+          "passed": true
+        },
+        {
+          "name": "Advisory read cancellation settles while the model remains held",
+          "passed": true
+        },
+        {
+          "name": "Cancellation and save/reply failures never change original partial contents",
+          "passed": true
+        },
+        {
+          "name": "Queue review work behind a foreign File Info decision",
+          "passed": true
+        },
+        {
+          "name": "Review work honors foreign decision ownership",
+          "passed": true
+        },
+        {
+          "name": "A waiting advisory read is cancellable without releasing foreign ownership",
+          "passed": true
+        },
+        {
+          "name": "Cancellation and save/reply failures never change original partial contents",
+          "passed": true
+        },
+        {
+          "name": "Queue review work behind a foreign File Info decision",
+          "passed": true
+        },
+        {
+          "name": "Review work honors foreign decision ownership",
+          "passed": true
+        },
+        {
+          "name": "Cancellation cannot drop a choice already accepted by the dialog",
+          "passed": true
+        },
+        {
+          "name": "An accepted choice completes after foreign ownership is released",
+          "passed": true
+        },
+        {
+          "name": "Cancellation and save/reply failures never change original partial contents",
+          "passed": true
+        },
+        {
+          "name": "Actual save failure reclassifies the retained review without enabling a blind mutation replay",
+          "passed": true
+        },
+        {
+          "name": "A new explicit choice against confirmed current details retries once",
+          "passed": true
+        },
+        {
+          "name": "Cancellation and save/reply failures never change original partial contents",
+          "passed": true
+        },
+        {
+          "name": "A known saved result remains terminal after a notification/reply failure",
+          "passed": true
+        },
+        {
+          "name": "Post-save error is never permission to create a second copy",
+          "passed": true
+        },
+        {
+          "name": "Cancellation and save/reply failures never change original partial contents",
+          "passed": true
+        },
+        {
+          "name": "Another actor resolving the token is reported as handled rather than this window's successful choice",
+          "passed": true
+        },
+        {
+          "name": "Cancellation and save/reply failures never change original partial contents",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "CaptureReviewUiTests": {
+      "checks": [
+        {
+          "name": "A real worker holds the model before constructing the native review",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The complete native review shell is visible while another worker still owns the model",
+          "passed": true
+        },
+        {
+          "name": "No mutation is enabled before an immutable review view arrives",
+          "passed": true
+        },
+        {
+          "name": "Later remains actionable during a blocked initial read",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the blocked read closes the modal before the model holder is released",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "A real worker holds the model before constructing the native review",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The complete native review shell is visible while another worker still owns the model",
+          "passed": true
+        },
+        {
+          "name": "No mutation is enabled before an immutable review view arrives",
+          "passed": true
+        },
+        {
+          "name": "Later remains actionable during a blocked initial read",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the blocked read closes the modal before the model holder is released",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "Close/Enter cannot destroy a native review while its accepted save is held",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "Close/Enter cannot destroy a native review while its accepted save is held",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "A failed initial read keeps decisions disabled and exposes explicit Retry details",
+          "passed": true
+        },
+        {
+          "name": "Retry details renders the actual retained address in the same window",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "An actual save error preserves the modal and permits explicit current-detail retry",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "A newer original is rendered for a second explicit choice rather than automatically replaying New",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "A real worker holds the model before constructing the native review",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The complete native review shell is visible while another worker still owns the model",
+          "passed": true
+        },
+        {
+          "name": "No mutation is enabled before an immutable review view arrives",
+          "passed": true
+        },
+        {
+          "name": "Later remains actionable during a blocked initial read",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the blocked read closes the modal before the model holder is released",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "A real worker holds the model before constructing the native review",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The complete native review shell is visible while another worker still owns the model",
+          "passed": true
+        },
+        {
+          "name": "No mutation is enabled before an immutable review view arrives",
+          "passed": true
+        },
+        {
+          "name": "Later remains actionable during a blocked initial read",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the blocked read closes the modal before the model holder is released",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "Close/Enter cannot destroy a native review while its accepted save is held",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "Close/Enter cannot destroy a native review while its accepted save is held",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "POST recovery does not offer an invalid original-address refresh",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "An actual save error preserves the modal and permits explicit current-detail retry",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "A newer original is rendered for a second explicit choice rather than automatically replaying New",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "A real worker holds the model before constructing the native review",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The complete native review shell is visible while another worker still owns the model",
+          "passed": true
+        },
+        {
+          "name": "No mutation is enabled before an immutable review view arrives",
+          "passed": true
+        },
+        {
+          "name": "Later remains actionable during a blocked initial read",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the blocked read closes the modal before the model holder is released",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "A real worker holds the model before constructing the native review",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The complete native review shell is visible while another worker still owns the model",
+          "passed": true
+        },
+        {
+          "name": "No mutation is enabled before an immutable review view arrives",
+          "passed": true
+        },
+        {
+          "name": "Later remains actionable during a blocked initial read",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the blocked read closes the modal before the model holder is released",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "Close/Enter cannot destroy a native review while its accepted save is held",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "Close/Enter cannot destroy a native review while its accepted save is held",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "An actual save error preserves the modal and permits explicit current-detail retry",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "A newer original is rendered for a second explicit choice rather than automatically replaying New",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "A real worker holds the model before constructing the native review",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The complete native review shell is visible while another worker still owns the model",
+          "passed": true
+        },
+        {
+          "name": "No mutation is enabled before an immutable review view arrives",
+          "passed": true
+        },
+        {
+          "name": "Later remains actionable during a blocked initial read",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the blocked read closes the modal before the model holder is released",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "A real worker holds the model before constructing the native review",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The complete native review shell is visible while another worker still owns the model",
+          "passed": true
+        },
+        {
+          "name": "No mutation is enabled before an immutable review view arrives",
+          "passed": true
+        },
+        {
+          "name": "Later remains actionable during a blocked initial read",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the blocked read closes the modal before the model holder is released",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "Close/Enter cannot destroy a native review while its accepted save is held",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "Close/Enter cannot destroy a native review while its accepted save is held",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "An actual save error preserves the modal and permits explicit current-detail retry",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "A newer original is rendered for a second explicit choice rather than automatically replaying New",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "A real worker holds the model before constructing the native review",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The complete native review shell is visible while another worker still owns the model",
+          "passed": true
+        },
+        {
+          "name": "No mutation is enabled before an immutable review view arrives",
+          "passed": true
+        },
+        {
+          "name": "Later remains actionable during a blocked initial read",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the blocked read closes the modal before the model holder is released",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "A real worker holds the model before constructing the native review",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The complete native review shell is visible while another worker still owns the model",
+          "passed": true
+        },
+        {
+          "name": "No mutation is enabled before an immutable review view arrives",
+          "passed": true
+        },
+        {
+          "name": "Later remains actionable during a blocked initial read",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the blocked read closes the modal before the model holder is released",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "Close/Enter cannot destroy a native review while its accepted save is held",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "Close/Enter cannot destroy a native review while its accepted save is held",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "A failed initial read keeps decisions disabled and exposes explicit Retry details",
+          "passed": true
+        },
+        {
+          "name": "Retry details renders the actual retained address in the same window",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "An actual save error preserves the modal and permits explicit current-detail retry",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "A newer original is rendered for a second explicit choice rather than automatically replaying New",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "A real worker holds the model before constructing the native review",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The complete native review shell is visible while another worker still owns the model",
+          "passed": true
+        },
+        {
+          "name": "No mutation is enabled before an immutable review view arrives",
+          "passed": true
+        },
+        {
+          "name": "Later remains actionable during a blocked initial read",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the blocked read closes the modal before the model holder is released",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "A real worker holds the model before constructing the native review",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The complete native review shell is visible while another worker still owns the model",
+          "passed": true
+        },
+        {
+          "name": "No mutation is enabled before an immutable review view arrives",
+          "passed": true
+        },
+        {
+          "name": "Later remains actionable during a blocked initial read",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the blocked read closes the modal before the model holder is released",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "Close/Enter cannot destroy a native review while its accepted save is held",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "Close/Enter cannot destroy a native review while its accepted save is held",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "POST recovery does not offer an invalid original-address refresh",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "An actual save error preserves the modal and permits explicit current-detail retry",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "A newer original is rendered for a second explicit choice rather than automatically replaying New",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "A real worker holds the model before constructing the native review",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The complete native review shell is visible while another worker still owns the model",
+          "passed": true
+        },
+        {
+          "name": "No mutation is enabled before an immutable review view arrives",
+          "passed": true
+        },
+        {
+          "name": "Later remains actionable during a blocked initial read",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the blocked read closes the modal before the model holder is released",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "A real worker holds the model before constructing the native review",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The complete native review shell is visible while another worker still owns the model",
+          "passed": true
+        },
+        {
+          "name": "No mutation is enabled before an immutable review view arrives",
+          "passed": true
+        },
+        {
+          "name": "Later remains actionable during a blocked initial read",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the blocked read closes the modal before the model holder is released",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "Close/Enter cannot destroy a native review while its accepted save is held",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "Close/Enter cannot destroy a native review while its accepted save is held",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "An actual save error preserves the modal and permits explicit current-detail retry",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "A newer original is rendered for a second explicit choice rather than automatically replaying New",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "A real worker holds the model before constructing the native review",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The complete native review shell is visible while another worker still owns the model",
+          "passed": true
+        },
+        {
+          "name": "No mutation is enabled before an immutable review view arrives",
+          "passed": true
+        },
+        {
+          "name": "Later remains actionable during a blocked initial read",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the blocked read closes the modal before the model holder is released",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "A real worker holds the model before constructing the native review",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The complete native review shell is visible while another worker still owns the model",
+          "passed": true
+        },
+        {
+          "name": "No mutation is enabled before an immutable review view arrives",
+          "passed": true
+        },
+        {
+          "name": "Later remains actionable during a blocked initial read",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the blocked read closes the modal before the model holder is released",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "Close/Enter cannot destroy a native review while its accepted save is held",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "Close/Enter cannot destroy a native review while its accepted save is held",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "An actual save error preserves the modal and permits explicit current-detail retry",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        },
+        {
+          "name": "Create only this fixture's hidden owner",
+          "passed": true
+        },
+        {
+          "name": "The isolated native review owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "The current-download status caption has no malformed UTF-8 separator",
+          "passed": true
+        },
+        {
+          "name": "A newer original is rendered for a second explicit choice rather than automatically replaying New",
+          "passed": true
+        },
+        {
+          "name": "The actual native controls complete their owned review workflow",
+          "passed": true
+        },
+        {
+          "name": "Later/read cancellation retain the request; only confirmed choices handle it",
+          "passed": true
+        },
+        {
+          "name": "Accepted choices create at most their one explicitly requested new job",
+          "passed": true
+        },
+        {
+          "name": "Native async review preserves original files and byte progress",
+          "passed": true
+        },
+        {
+          "name": "The main list stays hidden after native review closes",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "externalAppsControlled": false,
+      "observations": [
+        {
+          "closedBeforeModelRelease": true,
+          "kind": "ordinary",
+          "mode": "loading-later",
+          "theme": "light",
+          "visibleControlMilliseconds": 187
+        },
+        {
+          "closedBeforeModelRelease": true,
+          "kind": "ordinary",
+          "mode": "loading-enter",
+          "theme": "light",
+          "visibleControlMilliseconds": 171
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "ordinary",
+          "mode": "new-close",
+          "theme": "light",
+          "visibleControlMilliseconds": 219
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "ordinary",
+          "mode": "new-enter",
+          "theme": "light",
+          "visibleControlMilliseconds": 297
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "ordinary",
+          "mode": "discard",
+          "theme": "light",
+          "visibleControlMilliseconds": 250
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "ordinary",
+          "mode": "refresh",
+          "theme": "light",
+          "visibleControlMilliseconds": 219
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "ordinary",
+          "mode": "read-error",
+          "theme": "light",
+          "visibleControlMilliseconds": 188
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "ordinary",
+          "mode": "save-error",
+          "theme": "light",
+          "visibleControlMilliseconds": 219
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "ordinary",
+          "mode": "stale",
+          "theme": "light",
+          "visibleControlMilliseconds": 296
+        },
+        {
+          "closedBeforeModelRelease": true,
+          "kind": "post",
+          "mode": "loading-later",
+          "theme": "light",
+          "visibleControlMilliseconds": 203
+        },
+        {
+          "closedBeforeModelRelease": true,
+          "kind": "post",
+          "mode": "loading-enter",
+          "theme": "light",
+          "visibleControlMilliseconds": 203
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "post",
+          "mode": "new-close",
+          "theme": "light",
+          "visibleControlMilliseconds": 235
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "post",
+          "mode": "new-enter",
+          "theme": "light",
+          "visibleControlMilliseconds": 203
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "post",
+          "mode": "discard",
+          "theme": "light",
+          "visibleControlMilliseconds": 218
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "post",
+          "mode": "refresh",
+          "theme": "light",
+          "visibleControlMilliseconds": 235
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "post",
+          "mode": "save-error",
+          "theme": "light",
+          "visibleControlMilliseconds": 328
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "post",
+          "mode": "stale",
+          "theme": "light",
+          "visibleControlMilliseconds": 219
+        },
+        {
+          "closedBeforeModelRelease": true,
+          "kind": "media",
+          "mode": "loading-later",
+          "theme": "light",
+          "visibleControlMilliseconds": 203
+        },
+        {
+          "closedBeforeModelRelease": true,
+          "kind": "media",
+          "mode": "loading-enter",
+          "theme": "light",
+          "visibleControlMilliseconds": 235
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "media",
+          "mode": "new-close",
+          "theme": "light",
+          "visibleControlMilliseconds": 250
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "media",
+          "mode": "new-enter",
+          "theme": "light",
+          "visibleControlMilliseconds": 250
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "media",
+          "mode": "discard",
+          "theme": "light",
+          "visibleControlMilliseconds": 235
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "media",
+          "mode": "refresh",
+          "theme": "light",
+          "visibleControlMilliseconds": 219
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "media",
+          "mode": "save-error",
+          "theme": "light",
+          "visibleControlMilliseconds": 235
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "media",
+          "mode": "stale",
+          "theme": "light",
+          "visibleControlMilliseconds": 203
+        },
+        {
+          "closedBeforeModelRelease": true,
+          "kind": "prepared-media",
+          "mode": "loading-later",
+          "theme": "light",
+          "visibleControlMilliseconds": 328
+        },
+        {
+          "closedBeforeModelRelease": true,
+          "kind": "prepared-media",
+          "mode": "loading-enter",
+          "theme": "light",
+          "visibleControlMilliseconds": 203
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "prepared-media",
+          "mode": "new-close",
+          "theme": "light",
+          "visibleControlMilliseconds": 187
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "prepared-media",
+          "mode": "new-enter",
+          "theme": "light",
+          "visibleControlMilliseconds": 219
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "prepared-media",
+          "mode": "discard",
+          "theme": "light",
+          "visibleControlMilliseconds": 204
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "prepared-media",
+          "mode": "refresh",
+          "theme": "light",
+          "visibleControlMilliseconds": 234
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "prepared-media",
+          "mode": "save-error",
+          "theme": "light",
+          "visibleControlMilliseconds": 250
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "prepared-media",
+          "mode": "stale",
+          "theme": "light",
+          "visibleControlMilliseconds": 219
+        },
+        {
+          "closedBeforeModelRelease": true,
+          "kind": "ordinary",
+          "mode": "loading-later",
+          "theme": "dark",
+          "visibleControlMilliseconds": 171
+        },
+        {
+          "closedBeforeModelRelease": true,
+          "kind": "ordinary",
+          "mode": "loading-enter",
+          "theme": "dark",
+          "visibleControlMilliseconds": 187
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "ordinary",
+          "mode": "new-close",
+          "theme": "dark",
+          "visibleControlMilliseconds": 219
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "ordinary",
+          "mode": "new-enter",
+          "theme": "dark",
+          "visibleControlMilliseconds": 219
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "ordinary",
+          "mode": "discard",
+          "theme": "dark",
+          "visibleControlMilliseconds": 234
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "ordinary",
+          "mode": "refresh",
+          "theme": "dark",
+          "visibleControlMilliseconds": 266
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "ordinary",
+          "mode": "read-error",
+          "theme": "dark",
+          "visibleControlMilliseconds": 219
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "ordinary",
+          "mode": "save-error",
+          "theme": "dark",
+          "visibleControlMilliseconds": 235
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "ordinary",
+          "mode": "stale",
+          "theme": "dark",
+          "visibleControlMilliseconds": 235
+        },
+        {
+          "closedBeforeModelRelease": true,
+          "kind": "post",
+          "mode": "loading-later",
+          "theme": "dark",
+          "visibleControlMilliseconds": 203
+        },
+        {
+          "closedBeforeModelRelease": true,
+          "kind": "post",
+          "mode": "loading-enter",
+          "theme": "dark",
+          "visibleControlMilliseconds": 282
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "post",
+          "mode": "new-close",
+          "theme": "dark",
+          "visibleControlMilliseconds": 265
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "post",
+          "mode": "new-enter",
+          "theme": "dark",
+          "visibleControlMilliseconds": 235
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "post",
+          "mode": "discard",
+          "theme": "dark",
+          "visibleControlMilliseconds": 281
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "post",
+          "mode": "refresh",
+          "theme": "dark",
+          "visibleControlMilliseconds": 297
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "post",
+          "mode": "save-error",
+          "theme": "dark",
+          "visibleControlMilliseconds": 312
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "post",
+          "mode": "stale",
+          "theme": "dark",
+          "visibleControlMilliseconds": 641
+        },
+        {
+          "closedBeforeModelRelease": true,
+          "kind": "media",
+          "mode": "loading-later",
+          "theme": "dark",
+          "visibleControlMilliseconds": 235
+        },
+        {
+          "closedBeforeModelRelease": true,
+          "kind": "media",
+          "mode": "loading-enter",
+          "theme": "dark",
+          "visibleControlMilliseconds": 203
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "media",
+          "mode": "new-close",
+          "theme": "dark",
+          "visibleControlMilliseconds": 234
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "media",
+          "mode": "new-enter",
+          "theme": "dark",
+          "visibleControlMilliseconds": 188
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "media",
+          "mode": "discard",
+          "theme": "dark",
+          "visibleControlMilliseconds": 219
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "media",
+          "mode": "refresh",
+          "theme": "dark",
+          "visibleControlMilliseconds": 235
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "media",
+          "mode": "save-error",
+          "theme": "dark",
+          "visibleControlMilliseconds": 187
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "media",
+          "mode": "stale",
+          "theme": "dark",
+          "visibleControlMilliseconds": 219
+        },
+        {
+          "closedBeforeModelRelease": true,
+          "kind": "prepared-media",
+          "mode": "loading-later",
+          "theme": "dark",
+          "visibleControlMilliseconds": 203
+        },
+        {
+          "closedBeforeModelRelease": true,
+          "kind": "prepared-media",
+          "mode": "loading-enter",
+          "theme": "dark",
+          "visibleControlMilliseconds": 234
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "prepared-media",
+          "mode": "new-close",
+          "theme": "dark",
+          "visibleControlMilliseconds": 312
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "prepared-media",
+          "mode": "new-enter",
+          "theme": "dark",
+          "visibleControlMilliseconds": 265
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "prepared-media",
+          "mode": "discard",
+          "theme": "dark",
+          "visibleControlMilliseconds": 234
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "prepared-media",
+          "mode": "refresh",
+          "theme": "dark",
+          "visibleControlMilliseconds": 313
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "prepared-media",
+          "mode": "save-error",
+          "theme": "dark",
+          "visibleControlMilliseconds": 219
+        },
+        {
+          "closedBeforeModelRelease": false,
+          "kind": "prepared-media",
+          "mode": "stale",
+          "theme": "dark",
+          "visibleControlMilliseconds": 282
+        }
+      ],
+      "pairedIdmAcceptance": false,
+      "passed": true
+    },
+    "CaptureReviewExitUiTests": {
+      "checks": [
+        {
+          "name": "Actual MainWindow opens its native review while the task's read is blocked",
+          "passed": true
+        },
+        {
+          "name": "The real MainWindow owns the active hidden-list review and its close callback",
+          "passed": true
+        },
+        {
+          "name": "Actual Exit returns promptly and defers destruction under the review modal",
+          "passed": true
+        },
+        {
+          "name": "The actual MainWindow/modal stack returns after its owned review closes",
+          "passed": true
+        },
+        {
+          "name": "Blocked-read Exit releases modal ownership before closing the frame",
+          "passed": true
+        },
+        {
+          "name": "Posted completion finishes actual Exit without the regular refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Exit drains a successful choice or retains a failed/cancelled review without duplicating history",
+          "passed": true
+        },
+        {
+          "name": "Full modal/Exit lifetime preserves original partial-file integrity",
+          "passed": true
+        },
+        {
+          "name": "The real MainWindow owns the active hidden-list review and its close callback",
+          "passed": true
+        },
+        {
+          "name": "Actual Exit returns promptly and defers destruction under the review modal",
+          "passed": true
+        },
+        {
+          "name": "Exit retains the real modal and main frame while the accepted catalog write is held",
+          "passed": true
+        },
+        {
+          "name": "The actual MainWindow/modal stack returns after its owned review closes",
+          "passed": true
+        },
+        {
+          "name": "Posted completion finishes actual Exit without the regular refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Exit drains a successful choice or retains a failed/cancelled review without duplicating history",
+          "passed": true
+        },
+        {
+          "name": "Full modal/Exit lifetime preserves original partial-file integrity",
+          "passed": true
+        },
+        {
+          "name": "The real MainWindow owns the active hidden-list review and its close callback",
+          "passed": true
+        },
+        {
+          "name": "Actual Exit returns promptly and defers destruction under the review modal",
+          "passed": true
+        },
+        {
+          "name": "Exit retains the real modal and main frame while the accepted catalog write is held",
+          "passed": true
+        },
+        {
+          "name": "A failed accepted save remains visible for explicit retry or acknowledged close",
+          "passed": true
+        },
+        {
+          "name": "Repeated automatic Exit does not hide an unacknowledged choice-save error",
+          "passed": true
+        },
+        {
+          "name": "The actual MainWindow/modal stack returns after its owned review closes",
+          "passed": true
+        },
+        {
+          "name": "Posted completion finishes actual Exit without the regular refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Exit drains a successful choice or retains a failed/cancelled review without duplicating history",
+          "passed": true
+        },
+        {
+          "name": "Full modal/Exit lifetime preserves original partial-file integrity",
+          "passed": true
+        },
+        {
+          "name": "Actual MainWindow opens its native review while the task's read is blocked",
+          "passed": true
+        },
+        {
+          "name": "The real MainWindow owns the active hidden-list review and its close callback",
+          "passed": true
+        },
+        {
+          "name": "Actual Exit returns promptly and defers destruction under the review modal",
+          "passed": true
+        },
+        {
+          "name": "The actual MainWindow/modal stack returns after its owned review closes",
+          "passed": true
+        },
+        {
+          "name": "Blocked-read Exit releases modal ownership before closing the frame",
+          "passed": true
+        },
+        {
+          "name": "Posted completion finishes actual Exit without the regular refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Exit drains a successful choice or retains a failed/cancelled review without duplicating history",
+          "passed": true
+        },
+        {
+          "name": "Full modal/Exit lifetime preserves original partial-file integrity",
+          "passed": true
+        },
+        {
+          "name": "The real MainWindow owns the active hidden-list review and its close callback",
+          "passed": true
+        },
+        {
+          "name": "Actual Exit returns promptly and defers destruction under the review modal",
+          "passed": true
+        },
+        {
+          "name": "Exit retains the real modal and main frame while the accepted catalog write is held",
+          "passed": true
+        },
+        {
+          "name": "The actual MainWindow/modal stack returns after its owned review closes",
+          "passed": true
+        },
+        {
+          "name": "Posted completion finishes actual Exit without the regular refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Exit drains a successful choice or retains a failed/cancelled review without duplicating history",
+          "passed": true
+        },
+        {
+          "name": "Full modal/Exit lifetime preserves original partial-file integrity",
+          "passed": true
+        },
+        {
+          "name": "The real MainWindow owns the active hidden-list review and its close callback",
+          "passed": true
+        },
+        {
+          "name": "Actual Exit returns promptly and defers destruction under the review modal",
+          "passed": true
+        },
+        {
+          "name": "Exit retains the real modal and main frame while the accepted catalog write is held",
+          "passed": true
+        },
+        {
+          "name": "A failed accepted save remains visible for explicit retry or acknowledged close",
+          "passed": true
+        },
+        {
+          "name": "Repeated automatic Exit does not hide an unacknowledged choice-save error",
+          "passed": true
+        },
+        {
+          "name": "The actual MainWindow/modal stack returns after its owned review closes",
+          "passed": true
+        },
+        {
+          "name": "Posted completion finishes actual Exit without the regular refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Exit drains a successful choice or retains a failed/cancelled review without duplicating history",
+          "passed": true
+        },
+        {
+          "name": "Full modal/Exit lifetime preserves original partial-file integrity",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "externalAppsControlled": false,
+      "passed": true
+    },
+    "BrowserPresentationRestoreUiTests": {
+      "checks": [
+        {
+          "name": "Repeated UI requests coalesce without waiting for the held model",
+          "passed": true
+        },
+        {
+          "name": "Real catalog contention leaves the owner available",
+          "passed": true
+        },
+        {
+          "name": "The main window handles input while validation waits",
+          "passed": true
+        },
+        {
+          "name": "Presentation returns to its owner with exact identity and tokens",
+          "passed": true
+        },
+        {
+          "name": "Nested presentation cannot duplicate the active route",
+          "passed": true
+        },
+        {
+          "name": "Completion drains without the main refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Each current route is shown once off-thread; obsolete tokens remain unseen",
+          "passed": true
+        },
+        {
+          "name": "Only successfully presented exact tokens are acknowledged after capture accounting",
+          "passed": true
+        },
+        {
+          "name": "Route preparation creates no duplicate job or transfer body",
+          "passed": true
+        },
+        {
+          "name": "Normal Exit joins owned restore work",
+          "passed": true
+        },
+        {
+          "name": "Repeated UI requests coalesce without waiting for the held model",
+          "passed": true
+        },
+        {
+          "name": "Real catalog contention leaves the owner available",
+          "passed": true
+        },
+        {
+          "name": "The main window handles input while validation waits",
+          "passed": true
+        },
+        {
+          "name": "Presentation returns to its owner with exact identity and tokens",
+          "passed": true
+        },
+        {
+          "name": "Nested presentation cannot duplicate the active route",
+          "passed": true
+        },
+        {
+          "name": "Completion drains without the main refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Each current route is shown once off-thread; obsolete tokens remain unseen",
+          "passed": true
+        },
+        {
+          "name": "Only successfully presented exact tokens are acknowledged after capture accounting",
+          "passed": true
+        },
+        {
+          "name": "Route preparation creates no duplicate job or transfer body",
+          "passed": true
+        },
+        {
+          "name": "Normal Exit joins owned restore work",
+          "passed": true
+        },
+        {
+          "name": "Repeated UI requests coalesce without waiting for the held model",
+          "passed": true
+        },
+        {
+          "name": "Real catalog contention leaves the owner available",
+          "passed": true
+        },
+        {
+          "name": "The main window handles input while validation waits",
+          "passed": true
+        },
+        {
+          "name": "The actual modal owns presentation before releasing validation",
+          "passed": true
+        },
+        {
+          "name": "A ready result survives a real modal without stealing presentation",
+          "passed": true
+        },
+        {
+          "name": "Presentation returns to its owner with exact identity and tokens",
+          "passed": true
+        },
+        {
+          "name": "Nested presentation cannot duplicate the active route",
+          "passed": true
+        },
+        {
+          "name": "Completion drains without the main refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Each current route is shown once off-thread; obsolete tokens remain unseen",
+          "passed": true
+        },
+        {
+          "name": "A modal does not replay an already accepted route command",
+          "passed": true
+        },
+        {
+          "name": "Only successfully presented exact tokens are acknowledged after capture accounting",
+          "passed": true
+        },
+        {
+          "name": "Route preparation creates no duplicate job or transfer body",
+          "passed": true
+        },
+        {
+          "name": "Normal Exit joins owned restore work",
+          "passed": true
+        },
+        {
+          "name": "Repeated UI requests coalesce without waiting for the held model",
+          "passed": true
+        },
+        {
+          "name": "Real catalog contention leaves the owner available",
+          "passed": true
+        },
+        {
+          "name": "The main window handles input while validation waits",
+          "passed": true
+        },
+        {
+          "name": "Owned errors are surfaced before presentation",
+          "passed": true
+        },
+        {
+          "name": "Presentation returns to its owner with exact identity and tokens",
+          "passed": true
+        },
+        {
+          "name": "Nested presentation cannot duplicate the active route",
+          "passed": true
+        },
+        {
+          "name": "Completion drains without the main refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Each current route is shown once off-thread; obsolete tokens remain unseen",
+          "passed": true
+        },
+        {
+          "name": "Only successfully presented exact tokens are acknowledged after capture accounting",
+          "passed": true
+        },
+        {
+          "name": "Route preparation creates no duplicate job or transfer body",
+          "passed": true
+        },
+        {
+          "name": "Normal Exit joins owned restore work",
+          "passed": true
+        },
+        {
+          "name": "Repeated UI requests coalesce without waiting for the held model",
+          "passed": true
+        },
+        {
+          "name": "Real catalog contention leaves the owner available",
+          "passed": true
+        },
+        {
+          "name": "The main window handles input while validation waits",
+          "passed": true
+        },
+        {
+          "name": "Completion drains without the main refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Each current route is shown once off-thread; obsolete tokens remain unseen",
+          "passed": true
+        },
+        {
+          "name": "Only successfully presented exact tokens are acknowledged after capture accounting",
+          "passed": true
+        },
+        {
+          "name": "Route preparation creates no duplicate job or transfer body",
+          "passed": true
+        },
+        {
+          "name": "Normal Exit joins owned restore work",
+          "passed": true
+        },
+        {
+          "name": "Repeated UI requests coalesce without waiting for the held model",
+          "passed": true
+        },
+        {
+          "name": "Real catalog contention leaves the owner available",
+          "passed": true
+        },
+        {
+          "name": "The main window handles input while validation waits",
+          "passed": true
+        },
+        {
+          "name": "Actual Exit is accepted without waiting for the model, including other owned close stages",
+          "passed": true
+        },
+        {
+          "name": "Completion notification finishes actual Exit without the refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Exit before restoration shows no dialog and leaves the original download intact",
+          "passed": true
+        },
+        {
+          "name": "Repeated UI requests coalesce without waiting for the held model",
+          "passed": true
+        },
+        {
+          "name": "Real catalog contention leaves the owner available",
+          "passed": true
+        },
+        {
+          "name": "The main window handles input while validation waits",
+          "passed": true
+        },
+        {
+          "name": "Presentation returns to its owner with exact identity and tokens",
+          "passed": true
+        },
+        {
+          "name": "Nested presentation cannot duplicate the active route",
+          "passed": true
+        },
+        {
+          "name": "Completion drains without the main refresh timer",
+          "passed": true
+        },
+        {
+          "name": "The window handles input while automatic capture accounting waits behind a real writer",
+          "passed": true
+        },
+        {
+          "name": "Each current route is shown once off-thread; obsolete tokens remain unseen",
+          "passed": true
+        },
+        {
+          "name": "Only successfully presented exact tokens are acknowledged after capture accounting",
+          "passed": true
+        },
+        {
+          "name": "Route preparation creates no duplicate job or transfer body",
+          "passed": true
+        },
+        {
+          "name": "Normal Exit joins owned restore work",
+          "passed": true
+        },
+        {
+          "name": "Repeated UI requests coalesce without waiting for the held model",
+          "passed": true
+        },
+        {
+          "name": "Real catalog contention leaves the owner available",
+          "passed": true
+        },
+        {
+          "name": "The main window handles input while validation waits",
+          "passed": true
+        },
+        {
+          "name": "Presentation returns to its owner with exact identity and tokens",
+          "passed": true
+        },
+        {
+          "name": "Nested presentation cannot duplicate the active route",
+          "passed": true
+        },
+        {
+          "name": "Exit from presentation defers until owned capture accounting drains",
+          "passed": true
+        },
+        {
+          "name": "Owned capture accounting drives actual Exit after the catalog writer finishes",
+          "passed": true
+        },
+        {
+          "name": "Exit after presentation preserves the original job and joins background work",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "externalAppsControlled": false,
+      "passed": true
+    },
+    "PendingMediaRefreshUiTests": {
+      "checks": [
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Cancel keeps the media form alive while its owner publication resolves",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence keeps the original media details in the same native form",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "A changed original never enables media Apply and exposes Close to review",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Closing a superseded native media form leaves the protected review intact",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Cancel keeps the media form alive while its owner publication resolves",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence keeps the original media details in the same native form",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "A changed original never enables media Apply and exposes Close to review",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Closing a superseded native media form leaves the protected review intact",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Cancel keeps the media form alive while its owner publication resolves",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence keeps the original media details in the same native form",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "A changed original never enables media Apply and exposes Close to review",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Closing a superseded native media form leaves the protected review intact",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Cancel keeps the media form alive while its owner publication resolves",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence keeps the original media details in the same native form",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "A changed original never enables media Apply and exposes Close to review",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Closing a superseded native media form leaves the protected review intact",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Cancel keeps the media form alive while its owner publication resolves",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence keeps the original media details in the same native form",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "A changed original never enables media Apply and exposes Close to review",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Closing a superseded native media form leaves the protected review intact",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Cancel keeps the media form alive while its owner publication resolves",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence keeps the original media details in the same native form",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "A changed original never enables media Apply and exposes Close to review",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Closing a superseded native media form leaves the protected review intact",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Cancel keeps the media form alive while its owner publication resolves",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence keeps the original media details in the same native form",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "A changed original never enables media Apply and exposes Close to review",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Closing a superseded native media form leaves the protected review intact",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Cancel keeps the media form alive while its owner publication resolves",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence keeps the original media details in the same native form",
+          "passed": true
+        },
+        {
+          "name": "Accepted binding preserves the visible format and source in the same media dialog",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Only explicit native Save applies the accepted session",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        },
+        {
+          "name": "The native media fixture holds actual catalog publication",
+          "passed": true
+        },
+        {
+          "name": "A typed pending media view is available without a live-job UI read",
+          "passed": true
+        },
+        {
+          "name": "Create a hidden owned main-list fixture",
+          "passed": true
+        },
+        {
+          "name": "The actual early media form renders the original format and source page before publication",
+          "passed": true
+        },
+        {
+          "name": "Early media Save and Resume are disabled until the receipt binds",
+          "passed": true
+        },
+        {
+          "name": "The actual isolated capture owner leaves the main list hidden and disabled",
+          "passed": true
+        },
+        {
+          "name": "Pending media has its own preparation status",
+          "passed": true
+        },
+        {
+          "name": "A changed original never enables media Apply and exposes Close to review",
+          "passed": true
+        },
+        {
+          "name": "Actual media Save, Cancel, Retry and Close-to-review controls finish their owned workflow",
+          "passed": true
+        },
+        {
+          "name": "All native media outcomes preserve original history, progress and track bytes",
+          "passed": true
+        },
+        {
+          "name": "Closing a superseded native media form leaves the protected review intact",
+          "passed": true
+        },
+        {
+          "name": "The main list remains hidden after the actual media dialog closes",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "externalAppsControlled": false,
+      "passed": true
+    },
+    "BrowserRoutePreparationTests": {
+      "checks": [
+        {
+          "name": "Starting accepted route preparation never waits for the held catalog",
+          "passed": true
+        },
+        {
+          "name": "One decision lease protects the accepted route from a second Start",
+          "passed": true
+        },
+        {
+          "name": "Initial model contention is owned by the background worker",
+          "passed": true
+        },
+        {
+          "name": "A ready result keeps its decision lease until UI consumption",
+          "passed": true
+        },
+        {
+          "name": "Completion route and exact identity return without UI model reads",
+          "passed": true
+        },
+        {
+          "name": "Preparing completion does not acknowledge or rewrite its job",
+          "passed": true
+        },
+        {
+          "name": "A protected target revalidation finishes off the window thread",
+          "passed": true
+        },
+        {
+          "name": "A stale target releases its lease and preserves newer user intent and receipt ownership",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the initial read wakes without releasing the catalog",
+          "passed": true
+        },
+        {
+          "name": "Cancelled preparation consumes no route or decision lease",
+          "passed": true
+        },
+        {
+          "name": "Canonical resume does not inherit the preparation's model lease",
+          "passed": true
+        },
+        {
+          "name": "Canonical paused-job resume finishes on the worker",
+          "passed": true
+        },
+        {
+          "name": "Existing policy queues the original job exactly once",
+          "passed": true
+        },
+        {
+          "name": "Canonical Resume consumes presentation metadata without creating another job or body",
+          "passed": true
+        },
+        {
+          "name": "A consumed resume receipt cannot replay the command",
+          "passed": true
+        },
+        {
+          "name": "A canonical resume persistence failure returns to the owned result",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence releases its decision lease and preserves the original resumable receipt",
+          "passed": true
+        },
+        {
+          "name": "Retry after a failed canonical save resumes the same job",
+          "passed": true
+        },
+        {
+          "name": "A queued existing download routes directly to progress",
+          "passed": true
+        },
+        {
+          "name": "A fresh ordinary download prepares its native route",
+          "passed": true
+        },
+        {
+          "name": "Fresh File Info receives a prepared no-duplicate result and cancellation policy",
+          "passed": true
+        },
+        {
+          "name": "Address refresh preparation completes",
+          "passed": true
+        },
+        {
+          "name": "Refresh preserves its own recovery workflow and consumes no automatic context",
+          "passed": true
+        },
+        {
+          "name": "An automatic capture prepares its route",
+          "passed": true
+        },
+        {
+          "name": "Automatic context ownership moves with its exact route",
+          "passed": true
+        },
+        {
+          "name": "Cancellation accounting starts without a window-thread model wait",
+          "passed": true
+        },
+        {
+          "name": "Capture accounting cannot be submitted twice",
+          "passed": true
+        },
+        {
+          "name": "Cancellation accounting stays owned while another thread holds the model",
+          "passed": true
+        },
+        {
+          "name": "Owned capture accounting finishes",
+          "passed": true
+        },
+        {
+          "name": "The existing two-cancellation exclusion policy is preserved",
+          "passed": true
+        },
+        {
+          "name": "An automatic capture prepares its route",
+          "passed": true
+        },
+        {
+          "name": "Automatic context ownership moves with its exact route",
+          "passed": true
+        },
+        {
+          "name": "Cancellation accounting starts without a window-thread model wait",
+          "passed": true
+        },
+        {
+          "name": "Capture accounting cannot be submitted twice",
+          "passed": true
+        },
+        {
+          "name": "Cancellation accounting stays owned while another thread holds the model",
+          "passed": true
+        },
+        {
+          "name": "Owned capture accounting finishes",
+          "passed": true
+        },
+        {
+          "name": "The existing two-cancellation exclusion policy is preserved",
+          "passed": true
+        },
+        {
+          "name": "Duplicate routing metadata prepares off the window thread",
+          "passed": true
+        },
+        {
+          "name": "A duplicate remains a choice and does not resume or replace the original",
+          "passed": true
+        },
+        {
+          "name": "Every decision lease is released and no transfer body was created",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "PreparedPostAdmissionTests": {
+      "checks": [
+        {
+          "name": "Prepared POST commits one job and accepted receipt",
+          "passed": true
+        },
+        {
+          "name": "Prepared POST delivers immutable File Info before its catalog write finishes",
+          "passed": true
+        },
+        {
+          "name": "Readers remain responsive and see only the durable prepared request during admission",
+          "passed": true
+        },
+        {
+          "name": "The prepared POST view retains ordinary controls and private receipt ownership",
+          "passed": true
+        },
+        {
+          "name": "Accepted prepared POST replay returns its exact original identity",
+          "passed": true
+        },
+        {
+          "name": "The pending view carries its protocol independently of media receipts",
+          "passed": true
+        },
+        {
+          "name": "An active prepared POST is uncertain to status/release and cannot lose its owned request",
+          "passed": true
+        },
+        {
+          "name": "A newer containing write accepts POST even if its original writer fails",
+          "passed": true
+        },
+        {
+          "name": "Detached installation preserves concurrent settings and one job",
+          "passed": true
+        },
+        {
+          "name": "Restart observes the same accepted transition as live POST history",
+          "passed": true
+        },
+        {
+          "name": "A failed POST write does not report accepted ownership",
+          "passed": true
+        },
+        {
+          "name": "Failure rejects its exact provisional identity and preserves protected preparation on disk and in memory",
+          "passed": true
+        },
+        {
+          "name": "Explicit retry uses the saved prepared request and one new accepted identity",
+          "passed": true
+        },
+        {
+          "name": "A lost POST acknowledgement remains observable as a failure",
+          "passed": true
+        },
+        {
+          "name": "Lost reply cannot authorize a second POST job",
+          "passed": true
+        },
+        {
+          "name": "POST cancellation joins its original admission before touching accepted history",
+          "passed": true
+        },
+        {
+          "name": "Cancel preserves accepted ownership or writes the exact prepared-release barrier",
+          "passed": true
+        },
+        {
+          "name": "Late POST commit cannot recreate a cancelled provisional download",
+          "passed": true
+        },
+        {
+          "name": "POST cancellation joins its original admission before touching accepted history",
+          "passed": true
+        },
+        {
+          "name": "Cancel preserves accepted ownership or writes the exact prepared-release barrier",
+          "passed": true
+        },
+        {
+          "name": "Late POST commit cannot recreate a cancelled provisional download",
+          "passed": true
+        },
+        {
+          "name": "Existing reuse and retained legacy/side-effect routes create no provisional new-download view",
+          "passed": true
+        },
+        {
+          "name": "Existing reuse and retained legacy/side-effect routes create no provisional new-download view",
+          "passed": true
+        },
+        {
+          "name": "Existing reuse and retained legacy/side-effect routes create no provisional new-download view",
+          "passed": true
+        },
+        {
+          "name": "Fallback preserves a non-receipt transaction side effect",
+          "passed": true
+        },
+        {
+          "name": "The isolated production pipe prepares POST without requesting any window",
+          "passed": true
+        },
+        {
+          "name": "The real pipe publishes the provisional POST outside the model lock and never activates the main window on failure",
+          "passed": true
+        },
+        {
+          "name": "A failed production pipe commit exposes explicit retry while retaining protected preparation",
+          "passed": true
+        },
+        {
+          "name": "Remove only the owned empty failure-injection directory",
+          "passed": true
+        },
+        {
+          "name": "The actual pipe retry handler accepts one user retry",
+          "passed": true
+        },
+        {
+          "name": "Production retry binds a new accepted POST generation in the same session",
+          "passed": true
+        },
+        {
+          "name": "Retry does not request main-window activation or a second generic presentation",
+          "passed": true
+        },
+        {
+          "name": "Production inbox cancellation removes the unconfirmed POST and preserves exact accepted ownership",
+          "passed": true
+        },
+        {
+          "name": "The real pipe prepares a second independent POST after cancellation",
+          "passed": true
+        },
+        {
+          "name": "A successful production handoff posts and accepts exactly one ordinary POST identity",
+          "passed": true
+        },
+        {
+          "name": "Successful POST handoff requests File Info presentation once without activating the main window",
+          "passed": true
+        },
+        {
+          "name": "The second real-pipe POST can be cancelled without leaving an unexpected job",
+          "passed": true
+        },
+        {
+          "name": "Opening and accepting form File Info ownership sends no request to the local origin",
+          "passed": true
+        },
+        {
+          "name": "Fresh POST preview and prefetch remain unavailable even when prefetch is enabled",
+          "passed": true
+        },
+        {
+          "name": "The form body stays out of render data and plaintext catalog bytes",
+          "passed": true
+        },
+        {
+          "name": "Explicit Start downloads the complete 8 KiB POST response byte-for-byte",
+          "passed": true
+        },
+        {
+          "name": "Exactly one POST carries the original binary body after explicit Start",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    }
+  },
+  "productionInputCount": 390,
+  "coreObjectCount": 42,
+  "recompiledCoreNames": [
+    "Transfer",
+    "DashManifest",
+    "Bridge"
+  ],
+  "outputs": [
+    {
+      "name": "UDM.exe",
+      "sha256": "35CACDEB095A72704DF4A5732BF198F8EC8D4A708CDD08D48248DB6D22179369",
+      "version": [
+        10,
+        92,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Udm.NativeHost.exe",
+      "sha256": "B5EBE9EFA7AB3253FC215B3BA7218E7C88EB1496AC861CB8DAB629824A806166",
+      "version": [
+        10,
+        92,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Udm.Monitor.exe",
+      "sha256": "4DA0493F475E0AF0F3B268E71121A9BD43840763498DB8705A739058A024830F",
+      "version": [
+        10,
+        92,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Udm.SetupHelper.exe",
+      "sha256": "58FB1F416EA08AE6AA8249F6721CA1F87C4C79186FBD2E96B1882FBEE9062866",
+      "version": [
+        10,
+        92,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Udm.Automation.exe",
+      "sha256": "5DC00B48B332BA9265CA5FCEFA5B5F40B25CCAE4C51202277048FF67FFFA59C7",
+      "version": [
+        10,
+        92,
+        0,
+        0
+      ]
+    }
+  ],
+  "actors": [
+    {
+      "source": "native/CaptureReviewTaskTests.cpp",
+      "sha256": "62812C515ABCE7614787EB7C07B985B6D7A32098F0A6599ED12FF209A4A675BD",
+      "quotedClosureCount": 25,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/CaptureReviewUiTests.cpp",
+      "sha256": "7DD1F63D653A703B101B95297DAED77F68740E4BCB00CB7A6D6916B9393BF7EF",
+      "quotedClosureCount": 122,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "Od"
+    },
+    {
+      "source": "native/CaptureReviewExitUiTests.cpp",
+      "sha256": "1DD779040AC0AAD68262C8593774F4795A9663FB0FE98B5296BFD3B9CC9943E6",
+      "quotedClosureCount": 242,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "Od"
+    },
+    {
+      "source": "native/BrowserPresentationRestoreUiTests.cpp",
+      "sha256": "2E3D2D1703DBE2A2A0745ADEA962B962819F4D4C49CDEE7391242B0972841915",
+      "quotedClosureCount": 239,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "Od"
+    },
+    {
+      "source": "native/PendingMediaRefreshUiTests.cpp",
+      "sha256": "AC5EACDC5C0811B060F94BF83A9CDECFA6CD2DFCD203FB9867D182AE7D12093C",
+      "quotedClosureCount": 121,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "Od"
+    },
+    {
+      "source": "native/BrowserRoutePreparationTests.cpp",
+      "sha256": "943519C1AD3CDF61F4B872CF62E644BC8247C21C8937D2FF3FE10A65A60BE9A2",
+      "quotedClosureCount": 13,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "O2"
+    },
+    {
+      "source": "native/PreparedPostAdmissionTests.cpp",
+      "sha256": "9628A6C289D0DCE4E9C397F38D0DF786AF9382E81B28D937DFE0414B436CFFEF",
+      "quotedClosureCount": 26,
+      "quotedClosureVerified": true,
+      "relinkedAgainstCurrentCore": false,
+      "reusedActorObjectSha256": null,
+      "fixtureOptimization": "O2"
+    }
+  ],
+  "installedFilesUnchanged": 9,
+  "browserJavaScriptUnchanged": true,
+  "retainedBrowserInputPinsUnchanged": true,
+  "browserReceiptCases": {
+    "passed": true,
+    "source": "tests/media-receipt-errors.test.cjs",
+    "sourceSha256": "D2F0147777073E1E74E7A174AE16BAD8A981686B5A33D1CC052C104D7358F2CB",
+    "receiptOutcomeCases": 8,
+    "reviewRestartAndReplayCases": 2,
+    "liveBrowserAcceptance": false
+  },
+  "installed": false,
+  "installerCreated": false,
+  "pairedIdmAcceptance": false,
+  "remaining": [
+    "Canonical review decision persistence still holds the model on its worker",
+    "Installed review/browser input-to-paint and larger-catalog/DPI acceptance",
+    "Generic mixed/stale groups and special/manual/legacy/protocol-one routes",
+    "Current review decision power-loss/storage faults and complete media integrity",
+    "Paired IDM timing including background writeback"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "baseline": false,
+  "runs": [
+    {
+      "passed": true,
+      "case": "run0",
+      "resourceRequests": 9,
+      "resourceTcpConnections": 1,
+      "nativeProcessElapsedMs": 624.9889999999141,
+      "clientAccountedBytes": 36864,
+      "storedResources": 9,
+      "cookieAndAuthorizationExact": true
+    },
+    {
+      "passed": true,
+      "case": "run1",
+      "resourceRequests": 9,
+      "resourceTcpConnections": 1,
+      "nativeProcessElapsedMs": 648.7630000001445,
+      "clientAccountedBytes": 36864,
+      "storedResources": 9,
+      "cookieAndAuthorizationExact": true
+    },
+    {
+      "passed": true,
+      "case": "run2",
+      "resourceRequests": 9,
+      "resourceTcpConnections": 1,
+      "nativeProcessElapsedMs": 607.2533999995358,
+      "clientAccountedBytes": 36864,
+      "storedResources": 9,
+      "cookieAndAuthorizationExact": true
+    }
+  ],
+  "actorSha256": "8c2e2ed6eca056ad628f23f9b7ea7fcaae01f4884a24937f39285dcf550af3bf",
+  "recipeSha256": "91522a03d37064940c8cb02f18c543e09e821a5369fa2a0fa07bc6a692d2a57c",
+  "tlsTest": false,
+  "latencyComparedWithIdm": false,
+  "installed": false
+}

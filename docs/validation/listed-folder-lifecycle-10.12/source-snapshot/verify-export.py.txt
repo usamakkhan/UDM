@@ -1,0 +1,41 @@
+from pathlib import Path
+import hashlib,json,os,shutil
+repo=Path('D:/UDM');area=Path(__file__).parent;prior=area.parent/'listed-folder-build-10.12'
+read=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest().upper()
+b=read(prior/'build-result.json');actor=read(area/'actor-build.json');q=read(area/'qualified-final/results.json');run=read(area/'final-run.json')
+assert b['passed'] and b['version']=='10.12' and len(b['coreObjects'])==42
+assert all(sha(repo/e['path'])==e['sha256'] for e in b['sources'])
+assert all(sha(Path(e['path']))==e['sha256'] for e in b['coreObjects']+b['outputs'])
+assert actor['passed'] and actor['sourceSha256']==sha(repo/'benchmarks/speed/listed_folder_lifecycle_workflow.cpp')
+assert len(actor['outputs'])==1 and actor['outputs'][0]['sha256']==run['actorSha256']==sha(Path(actor['outputs'][0]['path']))
+assert run['exitCode']==0 and run['sourceSha256']==actor['sourceSha256'] and run['resultsSha256']==sha(area/'qualified-final/results.json')
+assert q['passed'] and len(q['checks'])==22 and all(e['passed'] for e in q['checks'])
+assert len(q['observations'])==2 and {e['dark'] for e in q['observations']}=={False,True}
+assert all(e['queuedRequestsDrained']==64 and e['removedTargetErrors']==2 and e['exitDispatchMs']<250 and not e['actualExplorerTiming'] for e in q['observations'])
+protected=read(repo/'docs/validation/completion-claim-9.92/host-protection.json')['files']
+assert all(sha(Path(e['path'].replace('<host-install>',r'C:\Program Files\UDM')))==e['sha256'] for e in protected)
+assert shutil.disk_usage(area).free>1024**3
+public=repo/'docs/validation/listed-folder-lifecycle-10.12';public.mkdir(exist_ok=True);snap=public/'source-snapshot';snap.mkdir(exist_ok=True)
+def clean(value):
+ if isinstance(value,str):
+  for x,y in [(str(area),'<candidate>'),(str(repo),'<repository>'),(os.environ['USERPROFILE'],'<profile>')]:value=value.replace(x,y).replace(x.replace('\\','/'),y)
+  return value
+ if isinstance(value,list):return [clean(e) for e in value]
+ if isinstance(value,dict):return {k:clean(v) for k,v in value.items()}
+ return value
+def emit(name,value):(public/name).write_text(json.dumps(clean(value),indent=2)+'\n',encoding='utf-8')
+for source,name in [('actor-build.json','actor-build.json'),('initial-actor-build.json','initial-actor-build.json'),('qualified-final/results.json','results.json'),('qualified/results.json','initial-results.json'),('final-run.json','run.json')]:emit(name,read(area/source))
+sources=[]
+for name in ['native/App.cpp','native/ShellFolderReadTask.hpp','native/ShellFolderTask.hpp','benchmarks/speed/listed_folder_lifecycle_workflow.cpp']:
+ target=snap/(name.replace('/','__')+'.txt');target.write_bytes((repo/name).read_bytes());sources.append(dict(path=name,snapshot=target.relative_to(public).as_posix(),sha256=sha(target)))
+for name in ['initial-listed_folder_lifecycle_workflow.cpp','build.py','run-final.py','verify-export.py']:
+ target=snap/(name+'.txt');target.write_bytes((area/name).read_bytes());sources.append(dict(recipeOrPilotSource=name,snapshot=target.relative_to(public).as_posix(),sha256=sha(target)))
+emit('verification.json',dict(technicalChecksPassed=True,releaseQualified=False,version='10.12',extensionVersion='0.73.76',productChanges=False,verifiedSourceInputs=len(b['sources']),verifiedCoreObjects=42,mainBuildSha256=sha(prior/'build-result.json'),uiAssertions=22,themeConfigurations=2,acceptedQueuedRequestsPerTheme=64,removedTargetErrorsPerTheme=2,exitDispatchMs=[e['exitDispatchMs'] for e in q['observations']],protectedInstalledFilesUnchanged=len(protected),buildVolumeReservePassed=True,workspaceReservePassed=shutil.disk_usage(repo).free>1024**3,actualExplorerTiming=False,actualIdmComparison=False,actualBrowserTest=False,installed=False,installerCreated=False,explicitArtifactDeletion=False))
+emit('source-provenance.json',dict(sources=sources,mainProductionInputsUnchanged=True,initialPassingPilotRetained=True,finalFixtureUsesOwnedWorkerCaptureState=True))
+files=[dict(path=p.relative_to(public).as_posix(),sha256=sha(p),bytes=p.stat().st_size) for p in sorted(public.rglob('*')) if p.is_file() and p.name!='manifest.json']
+emit('manifest.json',dict(records=files,binariesIncluded=False,mediaIncluded=False,technicalChecksPassed=True,releaseQualified=False))
+for e in files:assert sha(public/e['path'])==e['sha256']
+for p in public.rglob('*'):
+ if p.is_file() and p.parent!=snap:assert os.environ['USERPROFILE'].encode() not in p.read_bytes(),p
+print('Verified 22 lifecycle assertions and '+str(len(files))+' sanitized source/evidence records')

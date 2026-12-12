@@ -1,0 +1,120 @@
+{
+  "passed": false,
+  "technicalChecksPassed": true,
+  "releaseQualified": false,
+  "version": "10.15",
+  "extensionVersion": "0.73.79",
+  "verifiedSourceInputs": 767,
+  "verifiedCoreObjects": 42,
+  "changedCoreObjects": [
+    "Transfer",
+    "Bridge"
+  ],
+  "mainExecutables": 21,
+  "supplementalUiExecutables": 2,
+  "currentUiAssertions": 68,
+  "frozenUiAssertions": 52,
+  "catalogHeldMs": 500,
+  "frozenDispatchMs": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "currentDispatchMs": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "physicalPresenceHelpersUnchanged": true,
+  "currentScannerRevalidationPassed": true,
+  "changedTargetAndMembershipRevalidationPassed": true,
+  "pendingOpenCancelledBeforeExit": true,
+  "newOpenBlockedDuringFolderExit": true,
+  "distinctPendingIntentsQueued": true,
+  "waitingOpenLimit": 64,
+  "frozenDroppedIntentDefectReproduced": false,
+  "currentDistinctHandoffs": 3,
+  "frozenDistinctHandoffs": 3,
+  "orderedDistinctRequestsPassed": true,
+  "queueCapacityAndExitCancellationPassed": true,
+  "filesystemAndWindowsShellWorkMovedOffUi": false,
+  "canonicalHeaderWireRequests": 16,
+  "userAgentWireRequests": 14,
+  "protectedInstalledFilesUnchanged": 9,
+  "buildVolumeReservePassed": true,
+  "workspaceReservePassed": false,
+  "intentionalBuildCancellationRecorded": false,
+  "fullBuildEntrypointExecuted": false,
+  "fullSuiteExecuted": false,
+  "actualExplorerTiming": false,
+  "actualIdmComparison": false,
+  "actualBrowserTest": false,
+  "installed": false,
+  "installerCreated": false,
+  "explicitArtifactDeletion": false,
+  "warmSummary": [
+    {
+      "role": "Original12",
+      "command": "Open",
+      "samples": 300,
+      "medianMs": 0.0887,
+      "p95Ms": 0.1215,
+      "minMs": 0.0823,
+      "maxMs": 0.2641
+    },
+    {
+      "role": "Original12",
+      "command": "Open with",
+      "samples": 300,
+      "medianMs": 0.1264,
+      "p95Ms": 0.168,
+      "minMs": 0.1182,
+      "maxMs": 0.2944
+    },
+    {
+      "role": "Async14",
+      "command": "Open",
+      "samples": 300,
+      "medianMs": 0.60145,
+      "p95Ms": 0.74,
+      "minMs": 0.5087,
+      "maxMs": 1.1815
+    },
+    {
+      "role": "Async14",
+      "command": "Open with",
+      "samples": 300,
+      "medianMs": 0.6333,
+      "p95Ms": 0.8333,
+      "minMs": 0.5448,
+      "maxMs": 1.1341
+    },
+    {
+      "role": "Hybrid15",
+      "command": "Open",
+      "samples": 300,
+      "medianMs": 0.08615,
+      "p95Ms": 0.1256,
+      "minMs": 0.0779,
+      "maxMs": 0.2932
+    },
+    {
+      "role": "Hybrid15",
+      "command": "Open with",
+      "samples": 300,
+      "medianMs": 0.12025,
+      "p95Ms": 0.167,
+      "minMs": 0.1113,
+      "maxMs": 0.5127
+    }
+  ],
+  "measuredWarmSamples": 1800,
+  "excludedWarmupSamples": 180,
+  "ownedBuildsAndFunctionalTestsTerminalBeforeFinalTiming": true,
+  "allOutliersRetained": true,
+  "allSamplesNoSlowerThanOriginalProven": false,
+  "fastSnapshotAndModalDeferralPassed": true,
+  "midflightLockRaceWorkerWakePassed": true
+}

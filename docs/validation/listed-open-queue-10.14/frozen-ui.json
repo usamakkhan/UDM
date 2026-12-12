@@ -1,0 +1,237 @@
+{
+  "actualIdmComparison": false,
+  "checks": [
+    {
+      "name": "Open/Open with command returns while catalog ownership stays held",
+      "passed": true
+    },
+    {
+      "name": "The owned action retires without a main timer",
+      "passed": true
+    },
+    {
+      "name": "One current Unicode file reaches the intended Windows boundary",
+      "passed": true
+    },
+    {
+      "name": "Open/Open with command returns while catalog ownership stays held",
+      "passed": true
+    },
+    {
+      "name": "The owned action retires without a main timer",
+      "passed": true
+    },
+    {
+      "name": "One current Unicode file reaches the intended Windows boundary",
+      "passed": true
+    },
+    {
+      "name": "The owned action retires without a main timer",
+      "passed": true
+    },
+    {
+      "name": "Frozen preparation drops the other file and Open-with intents while one read is pending",
+      "passed": true
+    },
+    {
+      "name": "The owned action retires without a main timer",
+      "passed": true
+    },
+    {
+      "name": "An active scanner still prevents opening the file",
+      "passed": true
+    },
+    {
+      "name": "A pending folder-driven Exit rejects a new Open request",
+      "passed": true
+    },
+    {
+      "name": "The owned action reader publishes its snapshot before dispatch",
+      "passed": true
+    },
+    {
+      "name": "The owned action retires without a main timer",
+      "passed": true
+    },
+    {
+      "name": "A changed destination causes a new read instead of opening the stale snapshot",
+      "passed": true
+    },
+    {
+      "name": "The owned action reader publishes its snapshot before dispatch",
+      "passed": true
+    },
+    {
+      "name": "The owned action retires without a main timer",
+      "passed": true
+    },
+    {
+      "name": "A scanner state change after snapshot admission is revalidated before opening",
+      "passed": true
+    },
+    {
+      "name": "The owned action reader publishes its snapshot before dispatch",
+      "passed": true
+    },
+    {
+      "name": "The owned action retires without a main timer",
+      "passed": true
+    },
+    {
+      "name": "A removed download cannot be opened through its retained selection",
+      "passed": true
+    },
+    {
+      "name": "The final open request is waiting before Exit",
+      "passed": true
+    },
+    {
+      "name": "Exit cancels an unlaunched open without waiting for the held catalog",
+      "passed": true
+    },
+    {
+      "name": "Shutdown completes once and the cancelled file is never launched",
+      "passed": true
+    },
+    {
+      "name": "Open/Open with command returns while catalog ownership stays held",
+      "passed": true
+    },
+    {
+      "name": "The owned action retires without a main timer",
+      "passed": true
+    },
+    {
+      "name": "One current Unicode file reaches the intended Windows boundary",
+      "passed": true
+    },
+    {
+      "name": "Open/Open with command returns while catalog ownership stays held",
+      "passed": true
+    },
+    {
+      "name": "The owned action retires without a main timer",
+      "passed": true
+    },
+    {
+      "name": "One current Unicode file reaches the intended Windows boundary",
+      "passed": true
+    },
+    {
+      "name": "The owned action retires without a main timer",
+      "passed": true
+    },
+    {
+      "name": "Frozen preparation drops the other file and Open-with intents while one read is pending",
+      "passed": true
+    },
+    {
+      "name": "The owned action retires without a main timer",
+      "passed": true
+    },
+    {
+      "name": "An active scanner still prevents opening the file",
+      "passed": true
+    },
+    {
+      "name": "A pending folder-driven Exit rejects a new Open request",
+      "passed": true
+    },
+    {
+      "name": "The owned action reader publishes its snapshot before dispatch",
+      "passed": true
+    },
+    {
+      "name": "The owned action retires without a main timer",
+      "passed": true
+    },
+    {
+      "name": "A changed destination causes a new read instead of opening the stale snapshot",
+      "passed": true
+    },
+    {
+      "name": "The owned action reader publishes its snapshot before dispatch",
+      "passed": true
+    },
+    {
+      "name": "The owned action retires without a main timer",
+      "passed": true
+    },
+    {
+      "name": "A scanner state change after snapshot admission is revalidated before opening",
+      "passed": true
+    },
+    {
+      "name": "The owned action reader publishes its snapshot before dispatch",
+      "passed": true
+    },
+    {
+      "name": "The owned action retires without a main timer",
+      "passed": true
+    },
+    {
+      "name": "A removed download cannot be opened through its retained selection",
+      "passed": true
+    },
+    {
+      "name": "The final open request is waiting before Exit",
+      "passed": true
+    },
+    {
+      "name": "Exit cancels an unlaunched open without waiting for the held catalog",
+      "passed": true
+    },
+    {
+      "name": "Shutdown completes once and the cancelled file is never launched",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "installed": false,
+  "observations": [
+    {
+      "catalogHeldMs": 500,
+      "command": "Open",
+      "dark": false,
+      "dispatchMs": 0,
+      "realShellInvoked": false
+    },
+    {
+      "catalogHeldMs": 500,
+      "command": "Open with",
+      "dark": false,
+      "dispatchMs": 0,
+      "realShellInvoked": false
+    },
+    {
+      "actualHandoffs": 1,
+      "dark": false,
+      "expectedDistinctIntents": 3,
+      "knownDroppedIntentDefect": true,
+      "queuedIntentScenario": true
+    },
+    {
+      "catalogHeldMs": 500,
+      "command": "Open",
+      "dark": true,
+      "dispatchMs": 0,
+      "realShellInvoked": false
+    },
+    {
+      "catalogHeldMs": 500,
+      "command": "Open with",
+      "dark": true,
+      "dispatchMs": 0,
+      "realShellInvoked": false
+    },
+    {
+      "actualHandoffs": 1,
+      "dark": true,
+      "expectedDistinctIntents": 3,
+      "knownDroppedIntentDefect": true,
+      "queuedIntentScenario": true
+    }
+  ],
+  "passed": true,
+  "realShellInvoked": false
+}

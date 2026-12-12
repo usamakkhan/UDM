@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "winhttp-0",
+      "passed": true,
+      "requests": 6,
+      "resources": 5,
+      "resourceConnections": 1,
+      "unsolicitedCookiesReplayed": false,
+      "unsolicitedAuthorization": false,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "winhttp-1",
+      "passed": true,
+      "requests": 6,
+      "resources": 5,
+      "resourceConnections": 1,
+      "unsolicitedCookiesReplayed": false,
+      "unsolicitedAuthorization": false,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-0",
+      "passed": true,
+      "requests": 6,
+      "resources": 5,
+      "resourceConnections": 1,
+      "unsolicitedCookiesReplayed": false,
+      "unsolicitedAuthorization": false,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-1",
+      "passed": true,
+      "requests": 6,
+      "resources": 5,
+      "resourceConnections": 1,
+      "unsolicitedCookiesReplayed": false,
+      "unsolicitedAuthorization": false,
+      "bytesAndHashesExact": true
+    }
+  ],
+  "actorSha256": "8c2e2ed6eca056ad628f23f9b7ea7fcaae01f4884a24937f39285dcf550af3bf",
+  "recipeSha256": "c674bf45b51219a1890424119926ef0a172d7d1abfc3e55e21ff2637363a85cd",
+  "tlsTest": false,
+  "browserTest": false,
+  "actualIdmComparison": false,
+  "installed": false
+}

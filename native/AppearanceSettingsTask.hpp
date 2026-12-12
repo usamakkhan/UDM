@@ -1,14 +1,16 @@
 #pragma once
 #include "ToolbarModel.hpp"
+#include "Localization.hpp"
 #include <future>
 #define UDM_APPEARANCE_COMMAND_AVAILABLE
 namespace udm {
-enum class AppearanceChange {ToggleDark,ToggleCategories,Font,ResetFont,Tray,ToolbarSize,ToolbarStyle,ToolbarLook,ToggleToolbar,ToolbarSkin,ToolbarLayout,ToolbarReload};
+enum class AppearanceChange {ToggleDark,ToggleCategories,Font,ResetFont,Tray,ToolbarSize,ToolbarStyle,ToolbarLook,ToggleToolbar,ToolbarSkin,ToolbarLayout,ToolbarReload,Language};
 struct AppearanceDraft {AppearanceChange change=AppearanceChange::ToggleDark;std::string face;int height=11,weight=400;std::string tray;std::string toolbarValue;std::vector<int> toolbarButtons;};
 struct AppearanceResult {Json settings;AppearanceChange change=AppearanceChange::ToggleDark;bool saved=false,refreshed=false;std::string error;std::shared_ptr<const ToolbarSkin> toolbarSkin;std::string toolbarSkinError;std::optional<std::vector<int>> toolbarRollback;};
 inline void validateAppearanceDraft(const AppearanceDraft& draft){
  switch(draft.change){
   case AppearanceChange::ToggleDark:case AppearanceChange::ToggleCategories:case AppearanceChange::ResetFont:case AppearanceChange::ToggleToolbar:case AppearanceChange::ToolbarReload:return;
+  case AppearanceChange::Language:if(supportedUiLocale(draft.toolbarValue))return;break;
   case AppearanceChange::Font:if(!draft.face.empty()&&draft.face.size()<=31&&draft.face.find_first_of("\r\n")==std::string::npos&&draft.height>=8&&draft.height<=24&&draft.weight>=0&&draft.weight<=1000)return;break;
   case AppearanceChange::ToolbarSize:validateToolbarSettings(Json{{"ToolbarSize",draft.toolbarValue}});return;
   case AppearanceChange::ToolbarStyle:validateToolbarSettings(Json{{"ToolbarStyle",draft.toolbarValue}});return;
@@ -34,6 +36,7 @@ public:
    try{if(draft.change==AppearanceChange::ToolbarSkin&&!draft.toolbarValue.empty()){if(observe)observe("before-skin-read");result.toolbarSkin=std::make_shared<const ToolbarSkin>(loadToolbarSkin(fs::path(wide(draft.toolbarValue))));}
     if(observe)observe("waiting-save");{Lock lock(manager.mutex);auto next=manager.state["Settings"];if(draft.change==AppearanceChange::ToolbarLayout)result.toolbarRollback=toolbarLayout(next);if(observe)observe("before-save");
     switch(draft.change){
+     case AppearanceChange::Language:next["UiLanguage"]=draft.toolbarValue;break;
      case AppearanceChange::ToggleDark:next["DarkMode"]=!yes(next,"DarkMode");break;
      case AppearanceChange::ToggleCategories:next["HideCategories"]=!yes(next,"HideCategories");break;
      case AppearanceChange::Font:next["FontName"]=draft.face;next["FontHeight"]=draft.height;next["FontWeight"]=draft.weight;break;
@@ -49,7 +52,7 @@ public:
     }
     result.settings=next;if(draft.change!=AppearanceChange::ToolbarReload&&num(next,"LimitKbps")>0)result.settings["GlobalLimitRememberedKbps"]=num(next,"LimitKbps");if(draft.change==AppearanceChange::ToolbarReload)result.refreshed=true;else{manager.setSettings(next);result.saved=true;}
    }
-    if(draft.change!=AppearanceChange::Tray&&!str(result.settings,"ToolbarSkin").empty()&&!result.toolbarSkin)try{if(observe)observe("before-skin-read");result.toolbarSkin=std::make_shared<const ToolbarSkin>(loadToolbarSkin(fs::path(wide(str(result.settings,"ToolbarSkin")))));}catch(const std::exception& error){result.toolbarSkinError=error.what();}
+    if(draft.change!=AppearanceChange::Tray&&draft.change!=AppearanceChange::Language&&!str(result.settings,"ToolbarSkin").empty()&&!result.toolbarSkin)try{if(observe)observe("before-skin-read");result.toolbarSkin=std::make_shared<const ToolbarSkin>(loadToolbarSkin(fs::path(wide(str(result.settings,"ToolbarSkin")))));}catch(const std::exception& error){result.toolbarSkinError=error.what();}
     if(observe)try{observe("captured");}catch(...){}}
    catch(const std::exception& error){result.error=error.what();}catch(...){result.error="Appearance settings could not be saved.";}
    promise.set_value(std::move(result));if(notify)try{notify();}catch(...){}

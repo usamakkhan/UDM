@@ -1,0 +1,100 @@
+{
+  "version": "10.70",
+  "extensionSourceVersion": "0.74.34",
+  "passed": true,
+  "sourceInputsVerified": 317,
+  "nativeProgramsBuilt": 5,
+  "coreObjectsVerified": 42,
+  "frozenControlAssertions": 4,
+  "currentAssertions": 91,
+  "cases": [
+    {
+      "case": "frozen-results",
+      "assertions": 4,
+      "observations": null,
+      "passed": true
+    },
+    {
+      "case": "current-results",
+      "assertions": 9,
+      "observations": null,
+      "passed": true
+    },
+    {
+      "case": "signal-results",
+      "assertions": 21,
+      "observations": null,
+      "passed": true
+    },
+    {
+      "case": "display-task-results",
+      "assertions": 35,
+      "observations": null,
+      "passed": true
+    },
+    {
+      "case": "ui-light",
+      "assertions": 13,
+      "observations": {
+        "darkMode": false,
+        "finalFileSize": 4096,
+        "headRequests": 0,
+        "headerReleaseToRenderedSizeMs": 15,
+        "shownSizeBeforeStart": 4096,
+        "wireRequests": 1
+      },
+      "passed": true
+    },
+    {
+      "case": "ui-dark",
+      "assertions": 13,
+      "observations": {
+        "darkMode": true,
+        "finalFileSize": 4096,
+        "headRequests": 0,
+        "headerReleaseToRenderedSizeMs": 0,
+        "shownSizeBeforeStart": 4096,
+        "wireRequests": 1
+      },
+      "passed": true
+    }
+  ],
+  "installed": false,
+  "installerCreated": false,
+  "idmCompared": false,
+  "finishingDelaySolved": false,
+  "nativeProductVersions": [
+    {
+      "name": "Udm.Automation.exe",
+      "version": "10.70"
+    },
+    {
+      "name": "UDM.exe",
+      "version": "10.70"
+    },
+    {
+      "name": "Udm.Monitor.exe",
+      "version": "10.70"
+    },
+    {
+      "name": "Udm.NativeHost.exe",
+      "version": "10.70"
+    },
+    {
+      "name": "Udm.SetupHelper.exe",
+      "version": "10.70"
+    }
+  ],
+  "artifactHashes": {
+    "UDM.exe": "F16C3AB572C0027E6409527656267EE16B45E6C8EFD5F7777CF57AF0DFDE19B5",
+    "Udm.NativeHost.exe": "5A560B264557DB69BBF74C3BF78BB1F39299468850FEA79266B215FF9A3D5524",
+    "Udm.Monitor.exe": "1A58756DC10A8B73D4639468D30C1FEEAA8D5246E6B66581BB542138FE9E2EDF",
+    "Udm.SetupHelper.exe": "9E6EDDE71EA91E25DF0B0B644C53C6991557313A8E160ED1A15A7FDE3865FD25",
+    "Udm.Automation.exe": "00596EA3112E21A7D84D320BD118BE2E1F61C8539999281BB7F3DD230AC33093"
+  },
+  "installedFilesUnchanged": 9,
+  "temporaryResponsePayloadBytes": 12288,
+  "payloadFilesDeleted": 0,
+  "earlyFixtureCompilationCorrection": "Added explicit <future>; compilation failed before any test process started",
+  "scope": "One-shot File Info decision notification, cancellation, metadata projection and own 4 KiB event-only dialog workflows; not installed browser or paired IDM qualification"
+}

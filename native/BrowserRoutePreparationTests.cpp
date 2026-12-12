@@ -1,0 +1,50 @@
+#include "BrowserRoutePreparationTask.hpp"
+#include "ExistingCaptureTarget.hpp"
+#include "MediaAdmission.hpp"
+#include <iostream>
+using namespace udm;
+namespace udm {struct CatalogCheckpointTestAccess {static void observe(Manager& manager,std::function<void(const char*)> value){Lock lock(manager.mutex);manager.catalogCheckpoint=std::move(value);}};}
+static Json checks=Json::array();
+static void check(bool value,const char* name){checks.push_back({{"name",name},{"passed",value}});if(!value)throw std::runtime_error(name);}
+template<class T>static bool ready(T& task){const auto end=GetTickCount64()+8000;while(!task.ready()&&GetTickCount64()<end)Sleep(1);return task.ready();}
+static Json offerFor(Manager& manager,const JobPtr& job,const std::string& token,const std::string& kind="existing"){
+ if(manager.state.contains("BrowserCaptures"))for(auto& row:manager.state["BrowserCaptures"])if(row.contains("presentation")&&str(row["presentation"],"id")==job->id())row.erase("presentation");
+ manager.state["BrowserCaptures"][token]={{"protocol",2},{"status","accepted"},{"created",epoch()},{"id",job->id()},{"presentation",{{"id",job->id()},{"kind",kind}}}};
+ if(kind=="existing"){manager.state["BrowserCaptures"][token]["owner"]="existing-reuse";manager.state["BrowserCaptures"][token]["targetBinding"]=protect(mediaAdmissionDigest(existingCaptureTarget(*job)));}
+ return {{"id",job->id()},{"kind",kind},{"tokens",Json::array({token})}};
+}
+int wmain(int argc,wchar_t** argv){if(argc!=2)return 2;const auto root=fs::absolute(argv[1]);if(fs::exists(root))return 3;fs::create_directories(root);std::string error;
+ try{
+  Manager manager(root/L"state");auto settings=manager.state["Settings"];settings["PrefetchFileInfo"]=false;settings["CategoryFolders"]=false;settings["DownloadFolder"]=utf8((root/L"files").wstring());manager.setSettings(settings);
+  auto job=manager.add("https://example.invalid/route.bin","","route.bin","Main queue",true);job->data["Status"]="Complete";manager.save();auto offer=offerFor(manager,job,"complete");const auto before=job->data;const auto caller=GetCurrentThreadId();std::atomic_bool offThread=true,waiting=false;BrowserRoutePreparationTask task;
+  auto observer=[&](const char* phase){offThread=offThread&&GetCurrentThreadId()!=caller;if(std::string(phase)=="waiting-model")waiting=true;};
+  {
+   Lock lock(manager.mutex);const auto began=GetTickCount64();check(task.start(manager,offer,{},observer)&&GetTickCount64()-began<250,"Starting accepted route preparation never waits for the held catalog");
+   check(manager.fileInfoDecisionPending&&!task.start(manager,offer),"One decision lease protects the accepted route from a second Start");
+   const auto end=GetTickCount64()+2000;while(!waiting&&GetTickCount64()<end)Sleep(1);check(waiting&&!task.ready(),"Initial model contention is owned by the background worker");
+  }
+  check(ready(task)&&manager.fileInfoDecisionPending,"A ready result keeps its decision lease until UI consumption");auto complete=task.take();check(!manager.fileInfoDecisionPending&&offThread&&complete.job==job&&complete.offer==offer&&complete.presentation==OfferPresentation::Complete&&!complete.duplicate,"Completion route and exact identity return without UI model reads");check(job->data==before&&manager.state["BrowserCaptures"]["complete"].contains("presentation"),"Preparing completion does not acknowledge or rewrite its job");
+  job->data["FileName"]="newer-destination.bin";task.start(manager,offer);check(ready(task),"A protected target revalidation finishes off the window thread");bool staleRejected=false;try{task.take();}catch(const std::exception&){staleRejected=true;}check(staleRejected&&!manager.fileInfoDecisionPending&&str(job->data,"FileName")=="newer-destination.bin"&&manager.state["BrowserCaptures"]["complete"].contains("presentation"),"A stale target releases its lease and preserves newer user intent and receipt ownership");job->data=before;
+  {
+   Lock lock(manager.mutex);waiting=false;task.start(manager,offer,{},observer);const auto end=GetTickCount64()+2000;while(!waiting&&GetTickCount64()<end)Sleep(1);task.cancel();check(ready(task),"Cancelling the initial read wakes without releasing the catalog");auto cancelled=task.take();check(cancelled.cancelled&&!cancelled.job&&!manager.fileInfoDecisionPending,"Cancelled preparation consumes no route or decision lease");
+  }
+  // Canonical resume may save/recover. Prove preparation releases its outer
+  // model lease before invoking it, and that it runs once on the worker.
+  job->data["Status"]="Paused";offer=offerFor(manager,job,"resume");manager.save();std::atomic_uint routes=0;std::promise<void> entered,release;auto gate=release.get_future().share();
+  task.start(manager,offer,{},[&](const char* phase){observer(phase);if(std::string(phase)=="before-route"){++routes;entered.set_value();if(gate.wait_for(std::chrono::seconds(8))!=std::future_status::ready)throw std::runtime_error("Route gate expired");}});
+  const bool held=entered.get_future().wait_for(std::chrono::seconds(5))==std::future_status::ready;bool modelFree=false;{std::unique_lock lock(manager.mutex,std::try_to_lock);modelFree=lock.owns_lock();}release.set_value();check(held&&modelFree,"Canonical resume does not inherit the preparation's model lease");check(ready(task),"Canonical paused-job resume finishes on the worker");auto resumed=task.take();check(resumed.presentation==OfferPresentation::Progress&&str(job->data,"Status")=="Queued"&&routes==1&&yes(job->data,"IndividualStart"),"Existing policy queues the original job exactly once");check(!manager.state["BrowserCaptures"]["resume"].contains("presentation")&&manager.jobs.size()==1&&!fs::exists(job->target()),"Canonical Resume consumes presentation metadata without creating another job or body");
+  auto replay=task.start(manager,offer);check(replay&&ready(task)&&!task.take().job,"A consumed resume receipt cannot replay the command");
+  job->data["Status"]="Paused";offer=offerFor(manager,job,"save-failure");manager.save();CatalogCheckpointTestAccess::observe(manager,[](const char* phase){if(std::string(phase)=="temporary-flushed")throw std::runtime_error("Owned resume save failure");});task.start(manager,offer);check(ready(task),"A canonical resume persistence failure returns to the owned result");bool failed=false;try{task.take();}catch(const std::exception&){failed=true;}CatalogCheckpointTestAccess::observe(manager,{});check(failed&&!manager.fileInfoDecisionPending&&str(job->data,"Status")=="Paused"&&manager.state["BrowserCaptures"]["save-failure"].contains("presentation"),"Failed persistence releases its decision lease and preserves the original resumable receipt");task.start(manager,offer);check(ready(task)&&task.take().presentation==OfferPresentation::Progress,"Retry after a failed canonical save resumes the same job");
+  job->data["Status"]="Queued";offer=offerFor(manager,job,"queued");task.start(manager,offer);check(ready(task)&&task.take().presentation==OfferPresentation::Progress,"A queued existing download routes directly to progress");
+  job->data["Status"]="Awaiting confirmation";offer=offerFor(manager,job,"fresh","download");task.start(manager,offer);check(ready(task),"A fresh ordinary download prepares its native route");auto fresh=task.take();check(fresh.presentation==OfferPresentation::Information&&fresh.freshOffer&&!fresh.duplicate,"Fresh File Info receives a prepared no-duplicate result and cancellation policy");
+  offer=offerFor(manager,job,"refresh","refresh");task.start(manager,offer);check(ready(task),"Address refresh preparation completes");auto refresh=task.take();check(refresh.job==job&&!refresh.presentation&&refresh.context.empty(),"Refresh preserves its own recovery workflow and consumes no automatic context");
+  job->data["Status"]="Complete";AutomaticCaptureFinishTask finishing;
+  for(unsigned i=0;i<2;++i){const auto token="cancel-"+std::to_string(i);offer=offerFor(manager,job,token);manager.rememberAutomaticCapture(job,token,"https://example.invalid/route.bin");task.start(manager,offer);check(ready(task),"An automatic capture prepares its route");auto route=task.take();check(str(route.context,"token")==token,"Automatic context ownership moves with its exact route");
+   {Lock lock(manager.mutex);const auto began=GetTickCount64();check(finishing.start(manager,route.context,true)&&GetTickCount64()-began<250,"Cancellation accounting starts without a window-thread model wait");check(!finishing.start(manager,route.context,true),"Capture accounting cannot be submitted twice");Sleep(10);check(!finishing.ready(),"Cancellation accounting stays owned while another thread holds the model");}
+   check(ready(finishing),"Owned capture accounting finishes");const auto exclusion=finishing.take();check((i==0&&exclusion.empty())||(i==1&&str(exclusion,"token")==token),"The existing two-cancellation exclusion policy is preserved");
+  }
+  auto original=job;auto candidate=manager.add("https://example.invalid/duplicate.bin","","duplicate.bin","Main queue",true);candidate->data["DuplicateOf"]=original->id();candidate->data["Status"]="Awaiting duplicate choice";offer=offerFor(manager,candidate,"duplicate","download");task.start(manager,offer);check(ready(task),"Duplicate routing metadata prepares off the window thread");auto duplicate=task.take();check(duplicate.duplicate&&duplicate.duplicate->candidate==candidate&&duplicate.duplicate->original==original&&!duplicate.presentation&&duplicate.freshOffer,"A duplicate remains a choice and does not resume or replace the original");
+  check(!manager.fileInfoDecisionPending&&!fs::exists(original->target())&&!fs::exists(candidate->target()),"Every decision lease is released and no transfer body was created");manager.stop();
+ }catch(const std::exception& failure){error=failure.what();}
+ atomicText(root/L"results.json",Json{{"passed",error.empty()},{"checks",checks},{"error",error}}.dump(2),false);std::cout<<checks.size()<<" checks; "<<(error.empty()?"passed":error)<<"\n";return error.empty()?0:1;
+}

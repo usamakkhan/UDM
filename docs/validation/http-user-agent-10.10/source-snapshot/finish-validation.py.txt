@@ -1,0 +1,8 @@
+from pathlib import Path
+import subprocess,os
+area=Path(__file__).parent;repo=Path('D:/UDM')
+for recipe,folder,actor in [('dash-resource-connections.native-live.py','connections-qualified','Udm.DashParallelAdmissionWorkflow'),('dash-resource-curl-connections.native-live.py','curl-connections-qualified','Udm.DashParallelAdmissionWorkflow'),('dash-resource-cancellation.native-live.py','resource-cancellation-qualified','Udm.DashResourceCancellation')]:
+ with (area/(folder+'.log')).open('w',encoding='utf-8') as log:r=subprocess.run(['python',str(repo/'tests'/recipe),str(area/folder),str(area/'release-native'/(actor+'.exe'))],stdout=log,stderr=subprocess.STDOUT,timeout=120)
+ assert r.returncode==0,folder
+ print(folder+': passed',flush=True)
+subprocess.run(['python',str(area/'media-validation.py')],check=True)

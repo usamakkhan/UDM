@@ -58,7 +58,8 @@ int wmain(int argc,wchar_t** argv){
    {Lock lock(manager.mutex);check(failed&&manager.isActive(job)&&yes(job->data,"ConfirmationPending"),"An acknowledgement failure does not pretend an already admitted transfer was undone");}cancelFileInfoPrefetch(manager,job,task,false);check(!manager.isActive(job)&&!yes(job->data,"ConfirmationPending"),"Cancel observes current state and stops an uncertain admitted transfer without replay");
   }
   {
-   auto job=make("deferred.bin");manager.fileInfoDecisionPending=true;FileInfoPrefetchTask task;task.start(manager,job);check(until([&]{return task.ready();})&&task.take().deferred,"Another accepted decision defers admission rather than reporting unsupported prefetch");manager.fileInfoDecisionPending=false;
+   auto job=make("deferred.bin");manager.fileInfoDecisionPending=true;std::atomic_bool waiting=false;FileInfoPrefetchTask task;task.start(manager,job,{},[&](const char* stage){if(std::string(stage)=="waiting-decision")waiting=true;});check(until([&]{return waiting.load();})&&!task.ready(),"Another accepted decision retains admission on its owned reader");manager.fileInfoDecisionPending=false;
+   check(until([&]{return task.ready();})&&task.take().admission==PrefetchAdmission::Started&&exactPrefetch(job),"Decision release starts the same selected prefetch without a timer retry");cancelFileInfoPrefetch(manager,job,task,false);
    {Lock lock(manager.mutex);manager.jobs.erase(std::remove(manager.jobs.begin(),manager.jobs.end(),job),manager.jobs.end());}task.start(manager,job);check(until([&]{return task.ready();})&&task.take().admission==PrefetchAdmission::Unavailable,"A removed job cannot be admitted or resurrected");
    task.start(manager,{});check(until([&]{return task.ready();})&&task.take().admission==PrefetchAdmission::Unavailable,"A missing job is rejected before dereferencing live state");
   }

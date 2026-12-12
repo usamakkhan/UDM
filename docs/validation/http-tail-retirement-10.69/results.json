@@ -1,0 +1,366 @@
+{
+  "technicalChecksPassed": true,
+  "releaseQualified": false,
+  "nativeVersion": "10.69",
+  "extensionSourceVersion": "0.74.33",
+  "nativeProgramsBuilt": 5,
+  "totalFocusedAssertions": 242,
+  "artifactHashes": {
+    "UDM": "1D7AE30A858D8A13707084D3401CC018745F6BF5E18F8D308366564B7BE1035B",
+    "Udm.NativeHost": "406CD930FAB6018B0C187C7C3701BEEB0B7DB612EB6479B9CE761C03ACCBE965",
+    "Udm.Monitor": "C1691B9971DA004A484079A9B2CE2F22FEC810B24F5CF1E73C7DED87274B50BF",
+    "Udm.SetupHelper": "B5717C89B5241E395E822897E87EBAC564B520D7757292F55C5B010A44F73301",
+    "Udm.Automation": "81906D9A465D21463A5778424BA2FE9F87B926B3E0614624383C0951D6A7983F"
+  },
+  "coreObjectsVerified": 42,
+  "projectSourcesVerified": 317,
+  "trafficControl": {
+    "fullResponseBytes": 2097152,
+    "consumedBytes": 4096,
+    "consumerWorkMilliseconds": 400,
+    "alternatingPairs": [
+      {
+        "trial": 1,
+        "ordinaryBytes": 524288,
+        "earlyBytes": 262144
+      },
+      {
+        "trial": 2,
+        "ordinaryBytes": 524288,
+        "earlyBytes": 262144
+      },
+      {
+        "trial": 3,
+        "ordinaryBytes": 524288,
+        "earlyBytes": 262144
+      },
+      {
+        "trial": 4,
+        "ordinaryBytes": 524288,
+        "earlyBytes": 262144
+      }
+    ],
+    "bodyPayloadFilesCreated": 0,
+    "scope": "Actual response-retirement guard; not a normal full-file throughput or IDM comparison"
+  },
+  "guardAssertions": 88,
+  "ownershipAssertions": 12,
+  "fullTransferAssertions": 36,
+  "fullTransfers": [
+    {
+      "case": "single",
+      "passed": true,
+      "assertions": 5,
+      "complete": true,
+      "size": 4096,
+      "received": 4096,
+      "sha256": "74e76c93e03e1bd5de3a7a86dc032c6c92be815f7f19073caa1841f822e05ffc",
+      "dynamicSplits": 0,
+      "ownershipSegments": 1,
+      "originBodyBytes": 4096,
+      "requests": [
+        {
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "sent": 4096
+        }
+      ],
+      "deliberateRefusals": 0,
+      "refusalAfterDonorClose": null
+    },
+    {
+      "case": "ranged",
+      "passed": true,
+      "assertions": 5,
+      "complete": true,
+      "size": 8388608,
+      "received": 8388608,
+      "sha256": "2741257f89de5a7b22c8303032ada8590e91ab7e200eeed52b29acc4cc7e81aa",
+      "dynamicSplits": 0,
+      "ownershipSegments": 2,
+      "originBodyBytes": 8454181,
+      "requests": [
+        {
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "sent": 4259813
+        },
+        {
+          "method": "GET",
+          "range": "bytes=4194240-8388607",
+          "status": 206,
+          "sent": 4194368
+        }
+      ],
+      "deliberateRefusals": 0,
+      "refusalAfterDonorClose": null
+    },
+    {
+      "case": "initial-denied",
+      "passed": true,
+      "assertions": 5,
+      "complete": true,
+      "size": 8388608,
+      "received": 8388608,
+      "sha256": "2741257f89de5a7b22c8303032ada8590e91ab7e200eeed52b29acc4cc7e81aa",
+      "dynamicSplits": 0,
+      "ownershipSegments": 1,
+      "originBodyBytes": 8388608,
+      "requests": [
+        {
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "sent": 8388608
+        },
+        {
+          "method": "GET",
+          "range": "bytes=4194240-8388607",
+          "status": 403,
+          "sent": 0
+        }
+      ],
+      "deliberateRefusals": 1,
+      "refusalAfterDonorClose": null
+    },
+    {
+      "case": "restore",
+      "passed": true,
+      "assertions": 6,
+      "complete": true,
+      "size": 8388608,
+      "received": 8388608,
+      "sha256": "2741257f89de5a7b22c8303032ada8590e91ab7e200eeed52b29acc4cc7e81aa",
+      "dynamicSplits": 0,
+      "ownershipSegments": 2,
+      "originBodyBytes": 8454181,
+      "requests": [
+        {
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "sent": 4259813
+        },
+        {
+          "method": "GET",
+          "range": "bytes=4194240-8388607",
+          "status": 206,
+          "sent": 4194368
+        },
+        {
+          "method": "GET",
+          "range": "bytes=2394050-4194303",
+          "status": 403,
+          "sent": 0
+        }
+      ],
+      "deliberateRefusals": 1,
+      "refusalAfterDonorClose": false
+    },
+    {
+      "case": "retired",
+      "passed": true,
+      "assertions": 6,
+      "complete": true,
+      "size": 8388608,
+      "received": 8388608,
+      "sha256": "2741257f89de5a7b22c8303032ada8590e91ab7e200eeed52b29acc4cc7e81aa",
+      "dynamicSplits": 2,
+      "ownershipSegments": 4,
+      "originBodyBytes": 8450463,
+      "requests": [
+        {
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "sent": 2424751
+        },
+        {
+          "method": "GET",
+          "range": "bytes=4194240-8388607",
+          "status": 206,
+          "sent": 4194368
+        },
+        {
+          "method": "GET",
+          "range": "bytes=2394492-4194303",
+          "status": 0,
+          "sent": 0
+        },
+        {
+          "method": "GET",
+          "range": "bytes=2394492-4194303",
+          "status": 206,
+          "sent": 947790
+        },
+        {
+          "method": "GET",
+          "range": "bytes=3310750-4194303",
+          "status": 206,
+          "sent": 883554
+        }
+      ],
+      "deliberateRefusals": 1,
+      "refusalAfterDonorClose": true
+    },
+    {
+      "case": "interrupted",
+      "passed": true,
+      "assertions": 5,
+      "complete": true,
+      "size": 8388608,
+      "received": 8388608,
+      "sha256": "2741257f89de5a7b22c8303032ada8590e91ab7e200eeed52b29acc4cc7e81aa",
+      "dynamicSplits": 0,
+      "ownershipSegments": 2,
+      "originBodyBytes": 8454245,
+      "requests": [
+        {
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "sent": 4259813
+        },
+        {
+          "method": "GET",
+          "range": "bytes=4194240-8388607",
+          "status": 206,
+          "sent": 2097152
+        },
+        {
+          "method": "GET",
+          "range": "bytes=6291328-8388607",
+          "status": 206,
+          "sent": 2097280
+        }
+      ],
+      "deliberateRefusals": 0,
+      "refusalAfterDonorClose": null
+    },
+    {
+      "case": "short",
+      "passed": true,
+      "assertions": 2,
+      "complete": false,
+      "size": 4096,
+      "received": 4095,
+      "sha256": "",
+      "dynamicSplits": 0,
+      "ownershipSegments": 1,
+      "originBodyBytes": 4095,
+      "requests": [
+        {
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "sent": 4095
+        }
+      ],
+      "deliberateRefusals": 0,
+      "refusalAfterDonorClose": null
+    },
+    {
+      "case": "excess",
+      "passed": true,
+      "assertions": 2,
+      "complete": false,
+      "size": 8388608,
+      "received": 8159232,
+      "sha256": "",
+      "dynamicSplits": 0,
+      "ownershipSegments": 2,
+      "originBodyBytes": 8454182,
+      "requests": [
+        {
+          "method": "GET",
+          "range": null,
+          "status": 200,
+          "sent": 4259813
+        },
+        {
+          "method": "GET",
+          "range": "bytes=4194240-8388607",
+          "status": 206,
+          "sent": 4194369
+        }
+      ],
+      "deliberateRefusals": 0,
+      "refusalAfterDonorClose": null
+    }
+  ],
+  "httpWireIdentity": {
+    "assertions": 48,
+    "requests": 16,
+    "backends": [
+      "WinHTTP",
+      "curl"
+    ]
+  },
+  "httpUserAgent": {
+    "assertions": 28,
+    "requests": 14,
+    "nativeIdentity": "UDM/10.69"
+  },
+  "downloadUi": {
+    "assertions": 42,
+    "cases": [
+      {
+        "theme": "light",
+        "passed": true,
+        "assertions": 21,
+        "shownSizeBeforeBody": 4096,
+        "shownSizeBeforeStart": 4096,
+        "receivedBeforeStart": 4096,
+        "finalSize": 4096,
+        "getRequests": 1,
+        "headRequests": 0
+      },
+      {
+        "theme": "dark",
+        "passed": true,
+        "assertions": 21,
+        "shownSizeBeforeBody": 4096,
+        "shownSizeBeforeStart": 4096,
+        "receivedBeforeStart": 4096,
+        "finalSize": 4096,
+        "getRequests": 1,
+        "headRequests": 0
+      }
+    ]
+  },
+  "normalExecutableSmoke": {
+    "passed": true,
+    "bytes": 4096,
+    "requests": 1,
+    "normalProcessExit": true,
+    "hashMatches": true,
+    "fileExclusivelyAvailable": true,
+    "catalogComplete": true
+  },
+  "installedFilesUnchanged": 9,
+  "installed": false,
+  "installerCreated": false,
+  "idmSpeedCompared": false,
+  "finishingDelaySolved": false,
+  "retainedHarnessFailures": [
+    {
+      "kind": "Delayed-callback fixture",
+      "cause": "Blocking an inline Windows closing callback prevented its own release thread from being started",
+      "resolution": "Defer only application notification processing; preserve and join its actual context",
+      "affectedOwnedProcessStoppedAfterIdentityCheck": true
+    },
+    {
+      "kind": "Test shell",
+      "cause": "Windows PowerShell could not resolve Get-FileHash",
+      "resolution": "Run the GUI driver with the checked build PowerShell runtime"
+    }
+  ],
+  "limits": [
+    "Source/build/test status does not establish installation or release",
+    "Full-file outcomes cover the eight listed owned cases, not every server or protocol",
+    "Traffic controls include a fixed consumer pause; they do not establish whole-download or IDM speed parity",
+    "Windows final writeback delay remains a separate investigation"
+  ]
+}

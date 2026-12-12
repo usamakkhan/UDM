@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "name": "The captured identity replaces every case variant exactly once",
+      "passed": true
+    },
+    {
+      "name": "Identity normalization preserves scoped cookie replacement",
+      "passed": true
+    },
+    {
+      "name": "A foreign port cannot inherit captured or caller cookies",
+      "passed": true
+    },
+    {
+      "name": "A foreign origin does not acquire this profile's User-Agent",
+      "passed": true
+    },
+    {
+      "name": "An absent captured profile leaves explicit request identity unchanged",
+      "passed": true
+    },
+    {
+      "name": "Logout exclusions remain enforced before request construction",
+      "passed": true
+    },
+    {
+      "name": "Captured browser identity still rejects header injection",
+      "passed": true
+    },
+    {
+      "name": "An empty captured identity cannot silently become the app fallback",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true
+}

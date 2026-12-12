@@ -1,0 +1,12 @@
+{
+  "expectedBehavior": "Resume the unbound pending alias using the already pinned original version, preserving accepted bytes",
+  "initialConflictRejected": true,
+  "acceptedFirstResourcePreserved": true,
+  "restoredRetryPassed": true,
+  "knownRecoveryDefectReproduced": false,
+  "retryError": "",
+  "bodyGetsDuringRetry": 1,
+  "actorSha256": "052971c097a169b6f04213dc6b4ec12ff9c45279d88e2128bdb21840f6562aa1",
+  "recipeSha256": "57e4f91579f41a5d4786963af0d0af547cce2cc40293af18eb228f09d2545aed",
+  "releaseQualified": false
+}

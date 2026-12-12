@@ -1,0 +1,86 @@
+[
+  {
+    "run": "run0",
+    "leaf": "manifest.mpd",
+    "clientPort": 53098,
+    "authorization": null,
+    "cookie": null
+  },
+  {
+    "run": "run0",
+    "leaf": "init.bin",
+    "clientPort": 53099,
+    "authorization": "Bearer owned-curl",
+    "cookie": "owned=curl"
+  },
+  {
+    "run": "run0",
+    "leaf": "s0.bin",
+    "clientPort": 53099,
+    "authorization": "Bearer owned-curl",
+    "cookie": "owned=curl"
+  },
+  {
+    "run": "run0",
+    "leaf": "s1.bin",
+    "clientPort": 53099,
+    "authorization": "Bearer owned-curl",
+    "cookie": "owned=curl"
+  },
+  {
+    "run": "run0",
+    "leaf": "s2.bin",
+    "clientPort": 53099,
+    "authorization": "Bearer owned-curl",
+    "cookie": "owned=curl"
+  },
+  {
+    "run": "run0",
+    "leaf": "s3.bin",
+    "clientPort": 53099,
+    "authorization": "Bearer owned-curl",
+    "cookie": "owned=curl"
+  },
+  {
+    "run": "run1",
+    "leaf": "manifest.mpd",
+    "clientPort": 53100,
+    "authorization": null,
+    "cookie": null
+  },
+  {
+    "run": "run1",
+    "leaf": "init.bin",
+    "clientPort": 53101,
+    "authorization": "Bearer owned-curl",
+    "cookie": "owned=curl"
+  },
+  {
+    "run": "run1",
+    "leaf": "s0.bin",
+    "clientPort": 53101,
+    "authorization": "Bearer owned-curl",
+    "cookie": "owned=curl"
+  },
+  {
+    "run": "run1",
+    "leaf": "s1.bin",
+    "clientPort": 53101,
+    "authorization": "Bearer owned-curl",
+    "cookie": "owned=curl"
+  },
+  {
+    "run": "run1",
+    "leaf": "s2.bin",
+    "clientPort": 53101,
+    "authorization": "Bearer owned-curl",
+    "cookie": "owned=curl"
+  },
+  {
+    "run": "run1",
+    "leaf": "s3.bin",
+    "clientPort": 53101,
+    "authorization": "Bearer owned-curl",
+    "cookie": "owned=curl"
+  }
+]

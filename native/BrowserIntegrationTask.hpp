@@ -1,7 +1,6 @@
 #pragma once
 #include "BrowserSettings.hpp"
 #include <future>
-#include <condition_variable>
 #define UDM_BROWSER_INTEGRATION_TASK_AVAILABLE
 namespace udm {
 inline const Json& browserIntegrationDefaults(){static const Json fields={{"BrowserCaptureEnabled",true},{"CaptureExcludedUrls",""},{"CaptureBypassKey","Alt"},{"CaptureForceKey","Ctrl"},{"CaptureForceClick",true},{"CaptureForceSkipWeb",true},{"CaptureWebPlayers",false},{"VideoPanelShowProtected",true},{"SelectedLinkHosts",""},{"SelectedLinksCompact",false},{"SelectedLinksMode","all"},{"VideoPanelCompact",false},{"VideoPanelEnabled",true},{"VideoPanelHover",false},{"VideoPanelMenuWidth",490},{"VideoPanelPosition","Top right"},{"VideoPanelReset",0},{"VideoPanelExcludedHosts",""},{"VideoPanelMinKb",Json::object()},{"VideoPanelTypes",defaultVideoPanelTypes()},{"BrowserContextMenus",Json::object()}};return fields;}
@@ -28,22 +27,28 @@ inline void mergeBrowserIntegration(Json& settings,const std::vector<BrowserInte
 }
 struct BrowserIntegrationResult {Json settings;bool saved=false,unchanged=false,cancelled=false;std::string error;};
 class BrowserIntegrationTask {
- std::future<BrowserIntegrationResult> future;std::thread worker;Manager* owner=nullptr;std::atomic_bool cancelled=false;std::mutex mutex;std::condition_variable wake;
+ std::future<BrowserIntegrationResult> future;std::thread worker;Manager* owner=nullptr;std::atomic_bool cancelled=false;std::mutex mutex;Manager* wakeOwner=nullptr;
+ void releaseWakeOwner()noexcept{std::lock_guard lock(mutex);wakeOwner=nullptr;}
  void release()noexcept{if(owner){owner->fileInfoDecisionPending=false;owner=nullptr;}}
 public:
  BrowserIntegrationTask()=default;BrowserIntegrationTask(const BrowserIntegrationTask&)=delete;BrowserIntegrationTask& operator=(const BrowserIntegrationTask&)=delete;~BrowserIntegrationTask(){finish();}
  bool valid()const noexcept{return future.valid();}bool ready()const{return valid()&&future.wait_for(std::chrono::seconds(0))==std::future_status::ready;}bool saving()const noexcept{return owner!=nullptr;}
  void start(Manager& manager,std::optional<BrowserIntegrationDraft> draft={},std::function<void()> notify={},std::function<void(const char*)> observe={}){
   if(valid()||worker.joinable())throw std::runtime_error("Browser preferences are already pending.");if(draft){bool expected=false;if(!manager.fileInfoDecisionPending.compare_exchange_strong(expected,true))throw std::runtime_error("Another change is being saved. Try again shortly.");owner=&manager;}cancelled=false;
-  try{std::promise<BrowserIntegrationResult> promise;future=promise.get_future();worker=std::thread([this,&manager,draft=std::move(draft),notify=std::move(notify),observe=std::move(observe),promise=std::move(promise)]()mutable{
+  try{{std::lock_guard lock(mutex);wakeOwner=&manager;}std::promise<BrowserIntegrationResult> promise;future=promise.get_future();worker=std::thread([this,&manager,draft=std::move(draft),notify=std::move(notify),observe=std::move(observe),promise=std::move(promise)]()mutable{
    BrowserIntegrationResult result;try{
     if(draft){const auto changes=browserIntegrationChanges(*draft);if(changes.empty()){result.unchanged=true;}else{if(observe)observe("waiting-save");{Lock lock(manager.mutex);if(observe)observe("before-save");auto next=manager.state["Settings"];mergeBrowserIntegration(next,changes);result.settings=next;if(num(next,"LimitKbps")>0)result.settings["GlobalLimitRememberedKbps"]=num(next,"LimitKbps");manager.setSettings(next);result.saved=true;}if(observe)try{observe("captured");}catch(...){}}}
-    else for(;;){if(cancelled){result.cancelled=true;break;}std::unique_lock lock(manager.mutex,std::try_to_lock);if(lock.owns_lock()&&!manager.fileInfoDecisionPending){if(cancelled){result.cancelled=true;break;}if(observe)observe("before-read");result.settings=browserIntegrationSnapshot(manager.state["Settings"]);lock.unlock();if(observe)try{observe("captured");}catch(...){}break;}if(lock.owns_lock())lock.unlock();if(observe)observe("waiting-read");std::unique_lock wait(mutex);wake.wait_for(wait,std::chrono::milliseconds(10),[&]{return cancelled.load();});}
+    else for(;;){if(cancelled){result.cancelled=true;break;}std::unique_lock lock(manager.mutex,std::try_to_lock);if(!lock.owns_lock()){
+     if(observe)observe("waiting-read");if(!manager.mutex.lockUnless([this]{return cancelled.load();})){result.cancelled=true;break;}
+     lock=std::unique_lock<ModelMutex>(manager.mutex,std::adopt_lock);
+    }
+    if(!manager.fileInfoDecisionPending){if(cancelled){result.cancelled=true;break;}if(observe)observe("before-read");result.settings=browserIntegrationSnapshot(manager.state["Settings"]);lock.unlock();if(observe)try{observe("captured");}catch(...){}break;}lock.unlock();if(observe)observe("waiting-read");const auto ticket=manager.fileInfoDecisionPending.waitTicket();
+    if(manager.fileInfoDecisionPending&&!manager.fileInfoDecisionPending.waitForChange(ticket,[this]{return cancelled.load();})){result.cancelled=true;break;}}
    }catch(const std::exception& error){result.error=error.what();}catch(...){result.error="Browser preferences could not be processed.";}if(!draft&&cancelled)result.cancelled=true;promise.set_value(std::move(result));if(notify)try{notify();}catch(...){}
-  });}catch(...){future={};release();throw;}
+  });}catch(...){future={};releaseWakeOwner();release();throw;}
  }
- void cancelRead()noexcept{cancelled=true;wake.notify_all();}
- BrowserIntegrationResult take(){if(!ready())throw std::runtime_error("Browser preferences are not ready.");auto result=future.get();if(worker.joinable())worker.join();release();return result;}
- BrowserIntegrationResult finish()noexcept{cancelRead();if(worker.joinable())worker.join();BrowserIntegrationResult result;if(future.valid())try{result=future.get();}catch(...){}future={};release();return result;}
+ void cancelRead()noexcept{cancelled=true;std::lock_guard lock(mutex);if(wakeOwner){wakeOwner->mutex.wakeWaiters();wakeOwner->fileInfoDecisionPending.wakeWaiters();}}
+ BrowserIntegrationResult take(){if(!ready())throw std::runtime_error("Browser preferences are not ready.");auto result=future.get();if(worker.joinable())worker.join();releaseWakeOwner();release();return result;}
+ BrowserIntegrationResult finish()noexcept{cancelRead();if(worker.joinable())worker.join();BrowserIntegrationResult result;if(future.valid())try{result=future.get();}catch(...){}future={};releaseWakeOwner();release();return result;}
 };
 }

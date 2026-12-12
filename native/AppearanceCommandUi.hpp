@@ -1,5 +1,5 @@
 // Included inside MainWindow. Persist intent before rendering an acknowledged value.
- static bool appearanceMutation(UINT id){return id==CMD_TOOLBAR||id==CMD_TOOLBAR_DISCOVER||(id>=CMD_TOOLBAR_SMALL&&id<=CMD_TOOLBAR_3D)||(id>=31000&&id<31064)||id==CMD_DARK||id==CMD_HIDE_CATEGORIES||id==CMD_FONT||id==CMD_FONT_RESET||id==CMD_TRAY_COLOR||id==CMD_TRAY_SYSTEM||id==CMD_TRAY_HIDE;}
+ static bool appearanceMutation(UINT id){return id==CMD_LANGUAGE_ENGLISH||id==CMD_LANGUAGE_SPANISH||id==CMD_TOOLBAR||id==CMD_TOOLBAR_DISCOVER||(id>=CMD_TOOLBAR_SMALL&&id<=CMD_TOOLBAR_3D)||(id>=31000&&id<31064)||id==CMD_DARK||id==CMD_HIDE_CATEGORIES||id==CMD_FONT||id==CMD_FONT_RESET||id==CMD_TRAY_COLOR||id==CMD_TRAY_SYSTEM||id==CMD_TRAY_HIDE;}
  void startAppearanceCommand(AppearanceDraft draft){
   std::optional<std::vector<int>> rollback;if(draft.change==AppearanceChange::ToolbarLayout)rollback=toolbarLayout(renderedAppearance);const bool reload=draft.change==AppearanceChange::ToolbarReload;
   std::vector<BOOL> buttons;for(int i=0;i<ToolbarCommandCount;++i)buttons.push_back(toolbar.IsButtonEnabled(toolbarCommand(i)));
@@ -18,7 +18,8 @@
   appearanceToolbarRollback.reset();
   try{
    struct PreparedScope{const AppearanceResult*& slot;const AppearanceResult* previous;~PreparedScope(){slot=previous;}} prepared{toolbarPreparedRead,toolbarPreparedRead};toolbarPreparedRead=&result;if(result.change==AppearanceChange::ToolbarReload)invalidateToolbarImages();
-   if(result.change==AppearanceChange::Tray){struct Restore{const Json*& slot;const Json* previous;~Restore(){slot=previous;}} restore{appearanceReadSnapshot,appearanceReadSnapshot};appearanceReadSnapshot=&result.settings;updateTray();renderedAppearance["TrayIcon"]=result.settings["TrayIcon"];}
+   if(result.change==AppearanceChange::Language){applyUiLanguage(result.settings);refreshShellLanguage();renderedAppearance["UiLanguage"]=str(result.settings,"UiLanguage","en");}
+   else if(result.change==AppearanceChange::Tray){struct Restore{const Json*& slot;const Json* previous;~Restore(){slot=previous;}} restore{appearanceReadSnapshot,appearanceReadSnapshot};appearanceReadSnapshot=&result.settings;updateTray();renderedAppearance["TrayIcon"]=result.settings["TrayIcon"];}
    else{applyAppearanceSnapshot(result.settings);if(result.change==AppearanceChange::ToggleCategories&&yes(result.settings,"HideCategories"))table.SetFocus();}
   }catch(const std::exception& error){quitting=false;recoveryOnClose=false;showStatus(std::string(result.saved?"Appearance settings were saved, but could not be displayed: ":"Could not redraw the toolbar: ")+error.what());return true;}
   showStatus("");if(close){appearanceClosePending=true;try{maintenanceSignal->notifier()();}catch(...){/* Timer retains the accepted close decision. */}}return true;

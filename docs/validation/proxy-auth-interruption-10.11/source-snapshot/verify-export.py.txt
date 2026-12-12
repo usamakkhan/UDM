@@ -1,0 +1,45 @@
+from pathlib import Path
+import json,hashlib,os,shutil
+repo=Path('D:/UDM');area=Path(__file__).parent;prior=area.parent/'proxy-auth-reuse-build-10.11'
+read=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest().upper()
+b=read(prior/'build-result.json');actor=read(area/'actor-build.json');q=read(area/'qualified-final/qualification.json')
+assert b['version']=='10.11' and actor['passed'] and q['passed'] and len(q['cases'])==20
+assert all(sha(repo/e['path'])==e['sha256'] for e in b['sources'])
+assert all(sha(Path(e['path']))==e['sha256'] for e in b['coreObjects']+b['outputs'])
+assert actor['sourceSha256']==sha(repo/'benchmarks/speed/curl_proxy_interruption_workflow.cpp')
+assert q['actorSha256'].upper()==actor['outputs'][0]['sha256']==sha(Path(actor['outputs'][0]['path']))
+assert q['recipeSha256'].upper()==sha(repo/'tests/curl-proxy-interruption.native-live.py')
+native=read(area/'qualified-final/native/results.json');assert native['passed'] and all(e['passed'] for e in native['requests'])
+complete=[e for e in q['cases'] if e['outcome']=='complete'];assert len(complete)==16
+assert all(e['observedBytes']==4096 for e in complete)
+assert sum(e['proxyChallenges'] for e in q['cases'])==10
+protected=read(repo/'docs/validation/completion-claim-9.92/host-protection.json')['files']
+assert all(sha(Path(e['path'].replace('<host-install>',r'C:\Program Files\UDM')))==e['sha256'] for e in protected)
+assert shutil.disk_usage(area).free>1024**3
+public=repo/'docs/validation/proxy-auth-interruption-10.11';public.mkdir(exist_ok=True);snap=public/'source-snapshot';snap.mkdir(exist_ok=True)
+def clean(v):
+ if isinstance(v,str):
+  for x,y in [(str(area),'<candidate>'),(str(repo),'<repository>'),(os.environ['USERPROFILE'],'<profile>')]:v=v.replace(x,y).replace(x.replace('\\','/'),y)
+  return v
+ if isinstance(v,list):return [clean(e) for e in v]
+ if isinstance(v,dict):return {k:clean(e) for k,e in v.items()}
+ return v
+def emit(name,v):
+ target=public/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(json.dumps(clean(v),indent=2)+'\n',encoding='utf-8')
+for source,name in [('actor-build.json','actor-build.json'),('qualified-final/qualification.json','qualification.json'),('qualified-final/requests.json','requests.json'),('qualified-final/native/results.json','native-results.json'),('qualified/qualification.json','pilot/qualification.json'),('qualified/requests.json','pilot/requests.json')]:emit(name,read(area/source))
+for name in ['initial-compile-failure.log','Udm.CurlProxyInterruptionWorkflow.log']:
+ (public/name).write_text(clean((area/name).read_text(encoding='utf-8',errors='replace')),encoding='utf-8')
+sources=[]
+for name in ['benchmarks/speed/curl_proxy_interruption_workflow.cpp','tests/curl-proxy-interruption.native-live.py','native/CurlHttp.hpp','native/CurlRequestReuse.hpp']:
+ target=snap/(name.replace('/','__')+'.txt');target.write_bytes((repo/name).read_bytes());sources.append(dict(path=name,snapshot=target.relative_to(public).as_posix(),sha256=sha(target)))
+for name in ['build.py','verify-export.py']:
+ target=snap/(name+'.txt');target.write_bytes((area/name).read_bytes());sources.append(dict(recipe=name,snapshot=target.relative_to(public).as_posix(),sha256=sha(target)))
+emit('verification.json',dict(technicalChecksPassed=True,productVersion='10.11',extensionVersion='0.73.75',productChanges=False,mainBuildRecordSha256=sha(prior/'build-result.json'),verifiedMainSourceInputs=len(b['sources']),verifiedCoreObjects=42,protectedInstalledFilesUnchanged=len(protected),requestCases=20,completeBodies=16,bytesPerCompleteBody=4096,partialCases=1,cancellationCases=2,truncatedCases=1,wireChallenges=10,buildVolumeReservePassed=True,workspaceReservePassed=shutil.disk_usage(repo).free>1024**3,releaseQualified=False,installed=False,actualBrowserTest=False,actualIdmComparison=False))
+emit('source-provenance.json',dict(sources=sources,productionCoreRecordVersion='10.11',sameSharedCurlSessionAcrossAllRequests=True,initialCompileFailureRetained=True,mediaOrKeysIncluded=False))
+files=[dict(path=p.relative_to(public).as_posix(),sha256=sha(p),bytes=p.stat().st_size) for p in sorted(public.rglob('*')) if p.is_file() and p.name!='manifest.json']
+emit('manifest.json',dict(records=files,technicalChecksPassed=True,releaseQualified=False,binariesIncluded=False,mediaIncluded=False))
+for e in files:assert sha(public/e['path'])==e['sha256']
+for p in public.rglob('*'):
+ if p.is_file() and p.parent!=snap:assert os.environ['USERPROFILE'].encode() not in p.read_bytes(),p
+print('Verified 20 interruption/rotation cases and '+str(len(files))+' sanitized records')

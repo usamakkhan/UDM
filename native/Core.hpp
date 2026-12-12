@@ -25,9 +25,11 @@
 #include "third_party/json.hpp"
 #include "SpeedMeter.hpp"
 #include "PeriodicCheckpoint.hpp"
+#include "ModelMutex.hpp"
 namespace udm {
 class PropertiesHeaderPatch;
 class ManagedModelWork;
+struct PreparedRefreshView;
 using Json=nlohmann::json;
 namespace fs=std::filesystem;
 using i64=long long;
@@ -38,7 +40,6 @@ inline constexpr DWORD BrowserReplyMessageLimit=256*1024;
 inline constexpr size_t MaxStagedPostBytes=64*1024*1024; // bodies above MaxBrowserPostBytes travel in chunks over the pipe and live outside the catalog (PostBodyStore.hpp)
 inline constexpr size_t PostBodyChunkBytes=4*1024*1024; // raw bytes per chunk; base64 keeps the frame under BrowserRequestMessageLimit
 using Headers=std::map<std::string,std::string>;
-using Lock=std::lock_guard<std::recursive_mutex>;
 std::wstring wide(const std::string&);
 std::string utf8(const std::wstring&);
 std::string lower(std::string);
@@ -204,6 +205,7 @@ class Manager {
  // The lease mutex is never held while taking the catalog lock or doing IO.
  struct CallbackState {
   std::mutex mutex;std::condition_variable finished;Manager* owner;size_t active=0;
+  ModelWakeSignal prefetchReadChanged;
   bool modelWorkClosing=false;std::vector<std::shared_ptr<ManagedModelWork>> modelWork;
   explicit CallbackState(Manager* value):owner(value){}
  };
@@ -211,8 +213,11 @@ class Manager {
  void drainModelWork();
  friend struct CapturedResponseTestAccess;
  friend struct RenderedGrabberTestAccess;
+ friend class HistoryRemovalPersistence;
+ friend class PendingHistoryRemovalTask;
  friend struct CatalogCheckpointTestAccess;
  friend void saveRenderedGrabberState(Manager&,const Json&);
+ friend void saveCaptureStore(Manager&,const Json&);
  std::map<std::string,std::shared_ptr<Cancel>> active;
  std::string relocationId;
  fs::path relocationDestination;
@@ -299,7 +304,10 @@ class Manager {
  JobPtr resolveDuplicateChoice(JobPtr,const std::string&,const ReplacementVerification* prepared=nullptr);
  JobPtr restartDuplicate(JobPtr,JobPtr);
 public:
- mutable std::recursive_mutex mutex;
+ mutable ModelMutex mutex;
+ // Catalog publication/rollback and transfer retirement can change a held
+ // prefetch receipt. A notification is advisory; readers revalidate its bytes.
+ ModelWakeSignal& prefetchReadSignal()noexcept{return callbackState->prefetchReadChanged;}
  void retainModelWork(const std::shared_ptr<ManagedModelWork>&);
  void releaseModelWork(const std::shared_ptr<ManagedModelWork>&);
  size_t pendingModelWork()const;
@@ -318,11 +326,13 @@ public:
  std::atomic_bool browserSettingsRequested{false};
  std::atomic_bool browserQualityHelpRequested{false};
  std::atomic_bool browserRecoveryRequested{false};
- std::atomic_bool fileInfoDecisionPending{false};
+ ModelDecisionFlag fileInfoDecisionPending;
  std::function<void(JobPtr,bool)> event;
  std::function<void(JobPtr)> filePublished;
  std::function<void(bool)> queueSound;
  std::function<void(JobPtr)> showCompletedDownload;
+ // Installed before browser workers start; the desktop supplies a weak wake.
+ std::function<void()> pendingRefreshReady;
  enum class StartupRecovery { Immediate, Desktop };
  explicit Manager(fs::path,StartupRecovery=StartupRecovery::Immediate);
  ~Manager();
@@ -349,9 +359,11 @@ public:
  Json processOriginalResponses(Monitor&,const Json& capture,const std::string& browser);
  Json processOriginalResponses(Monitor&,const Json& capture);
  void publishOriginalResponse(JobPtr,const std::function<void(const char*)>& checkpoint={});
- Json commitBrowserCapture(const std::string&,const std::function<void(const char*)>& checkpoint={});
+ Json commitBrowserCapture(const std::string&,const std::function<void(const char*)>& checkpoint={},const std::string& expectedFingerprint={});
  JobPtr receiveBrowserMedia(const Json&,const std::function<void(const char*)>& checkpoint={});
+ JobPtr receiveLegacyBrowserCapture(const Json&,const std::function<void(const char*)>& checkpoint={});
  void cancelBrowserMediaPresentation(const std::string& token,const std::string& fingerprint,const std::function<void(const char*)>& checkpoint={});
+ void cancelPendingBrowserPresentation(const std::string& token,const std::string& fingerprint,int protocol,const std::function<void(const char*)>& checkpoint={});
  Json browserCaptureContext(const Json&)const;
  void scanAgain(JobPtr);
  // The predicate runs under the model lease before and after recovery; it must not perform IO.
@@ -427,6 +439,8 @@ public:
  Json resolveBrowserCaptureReview(const Json&,const std::string&);
  bool hasBrowserPresentation(JobPtr)const;
  JobPtr restoreBrowserPresentation(const Json&);
+ std::optional<std::vector<std::shared_ptr<const PreparedRefreshView>>> tryPendingRefreshViews()const;
+ void cancelPendingRefreshPresentation(const std::string& token,const std::string& fingerprint,const std::string& jobId,bool discardReview=false);
  void finishBrowserPresentation(const Json&);
  bool canRefreshAddress(JobPtr)const;
  void beginAddressRefresh(JobPtr,bool preserveCaptured=false);void cancelAddressRefresh(JobPtr);

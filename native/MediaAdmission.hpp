@@ -12,7 +12,9 @@ inline Json mediaAdmissionStatus(Manager& manager,const std::string& token){
  Lock lock(manager.mutex);auto created=captureTime(token),now=epoch();auto rows=captureStore(manager);
  if(rows.contains(token)){
   const auto& row=rows[token];if(num(row,"protocol")!=3)throw std::runtime_error("This token belongs to another browser operation.");
-  auto status=str(row,"status");if(status=="released")return {{"ok",true},{"status","released"}};
+  auto status=str(row,"status");if(status=="prepared")return {{"ok",true},{"status","uncertain"}};
+  if(status=="review")return {{"ok",true},{"status","review"}};
+  if(status=="released"||status=="discarded")return {{"ok",true},{"status","released"}};
   if(status!="accepted"||str(row,"id").empty())throw std::runtime_error("Invalid media admission receipt.");
   bool present=false;for(auto job:manager.jobs)if(job->id()==str(row,"id"))present=true;
   return {{"ok",true},{"status","accepted"},{"id",str(row,"id")},{"present",present}};

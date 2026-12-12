@@ -1,0 +1,524 @@
+{
+  "nativeVersion": "10.72",
+  "extensionSourceVersion": "0.74.36",
+  "passed": true,
+  "nativeProgramsBuilt": 5,
+  "nativeProductVersions": [
+    {
+      "name": "Udm.Automation.exe",
+      "version": "10.72"
+    },
+    {
+      "name": "UDM.exe",
+      "version": "10.72"
+    },
+    {
+      "name": "Udm.Monitor.exe",
+      "version": "10.72"
+    },
+    {
+      "name": "Udm.NativeHost.exe",
+      "version": "10.72"
+    },
+    {
+      "name": "Udm.SetupHelper.exe",
+      "version": "10.72"
+    }
+  ],
+  "artifactHashes": {
+    "UDM.exe": "399E2276952CF69C7168DF0A585F4171A2B5A5EB5F7AB4354F3E9EA33F7E12B2",
+    "Udm.NativeHost.exe": "11395ABC88357592DE1ED02D9AFAA851E346166309B0CCC2706E2154B2B9C415",
+    "Udm.Monitor.exe": "D50CE36A63DA78B2761E2429D756F29E5AA6547F3051DCF9A25355D2221F7F81",
+    "Udm.SetupHelper.exe": "E3FEFCE0EB93AD227C83265130A95083A62785954D07EC740022FA2624054E04",
+    "Udm.Automation.exe": "3926A441FDC5FA0FB7CF7AF1F782CB82C1F0F715040F1B8ABB34C67B8A3A6792"
+  },
+  "nativeBuildInputsVerified": 317,
+  "coreObjectsVerified": 42,
+  "browserSourceInputs": [
+    {
+      "path": "browser/chromium/background.js",
+      "sha256": "A65A52363786B9F77BE75D60EB6668623E5B827EC8D32791DF85219B73E95869"
+    },
+    {
+      "path": "browser/chromium/browser-controls.js",
+      "sha256": "C6947F547A9580DE4A66344B451CAC5C96A5231664A5C56A794CCA65C44B66D1"
+    },
+    {
+      "path": "browser/chromium/capture-recovery.js",
+      "sha256": "B273563813D8732E46908ABDD8126AB37C252B9C90A1972FF977B7549B5C0E5C"
+    },
+    {
+      "path": "browser/chromium/capture-rules.js",
+      "sha256": "195C327685AA3DBB51717A71E44D38823BD5E884DC8E5E9374B7DE3DE04316A7"
+    },
+    {
+      "path": "browser/chromium/capture.js",
+      "sha256": "05379AB05656FF6B1E7FD7D754281D17E1A929654DCAA7F4571ABC2BDD48CD6E"
+    },
+    {
+      "path": "browser/chromium/chromium-proxy.js",
+      "sha256": "114EFEB08AD70E1EDBA41CDA4352FFC8518194798F4C8BBB35CAB90E53D32A9E"
+    },
+    {
+      "path": "browser/chromium/content.js",
+      "sha256": "65C7E57DDAA3846C5AD66A8EB03435AB4D2CB48D688C3E4921683280B6E1BA13"
+    },
+    {
+      "path": "browser/chromium/diagnostics.js",
+      "sha256": "AF884A6E54F4A2C7F7C9E585E454D6EA6567FFC35AE738C4E81B25B69193B8BE"
+    },
+    {
+      "path": "browser/chromium/download-session.js",
+      "sha256": "329E023154CC11A1CCB8F7D4C41827E4A1A3957A16ECCAB3BEA8EC3644C7028C"
+    },
+    {
+      "path": "browser/chromium/file-recognition.js",
+      "sha256": "E20A5CD237B18EBE2BA1889123CBE8003A2CC8E2267366B2290E85BA74F3C785"
+    },
+    {
+      "path": "browser/chromium/formats.js",
+      "sha256": "1F3764E7F9C01EB36C97B8DB30E094E61E9216D0A13A3C2B35E0D10525923372"
+    },
+    {
+      "path": "browser/chromium/forms.js",
+      "sha256": "CBD99F38B20BC541E6113C23EECE5DBF1C4ABE3910ABA0EE32C77126D12655C1"
+    },
+    {
+      "path": "browser/chromium/grabber-rendered.js",
+      "sha256": "19EA49DE21ED5E1C73049A0D91C0B6AD6FADC43FD1BFD3CA557FFC620E18F162"
+    },
+    {
+      "path": "browser/chromium/grabber-session.js",
+      "sha256": "212D0749873536C14B8C99B3E860BDFDA4C4044CC5C0985626DC00FB80032B8B"
+    },
+    {
+      "path": "browser/chromium/key-capture.js",
+      "sha256": "3982B843D5067FACF1595035DDD76BC066BD16D7DB1933AFE07861AFA1B8500F"
+    },
+    {
+      "path": "browser/chromium/links.js",
+      "sha256": "622EFDEC83416257A8AE808AF7A81C1624D4048549ED129B72C6EBF7CE1A583D"
+    },
+    {
+      "path": "browser/chromium/media-receipts.js",
+      "sha256": "026D71F462DF4F27F06BBAEE9F499DA1DD3D6E2B83716796C3CCCB1792EAB63A"
+    },
+    {
+      "path": "browser/chromium/media-recovery.js",
+      "sha256": "C109A01C01010DECE4A31FA82C4D81EB60746268AF1284DAFE2611D4833387FD"
+    },
+    {
+      "path": "browser/chromium/media.js",
+      "sha256": "B8D4ED5D153B545FA3964525FCC4BB55B56A2B38831B2912EE37CFF87A0D11AA"
+    },
+    {
+      "path": "browser/chromium/multipart.js",
+      "sha256": "FCB46E9833C1945EAA63422553A771DCFEF96CFAE076EA9C4E963A98FE98FEB6"
+    },
+    {
+      "path": "browser/chromium/native-bridge.js",
+      "sha256": "3329F7D756652B533D4D05E95DB83091CB133C21E7E56D83FDF389DDCC926D25"
+    },
+    {
+      "path": "browser/chromium/navigation.js",
+      "sha256": "9E0DC73BDF0B0E97E4E71F813DFF4167F5ADEA54F992CC312F9D1372FA5C8CD2"
+    },
+    {
+      "path": "browser/chromium/page-observer.js",
+      "sha256": "E0B6E8D83A7B20B28AC9E4158172AC319CF6061805FDFC3D697454D8444231B9"
+    },
+    {
+      "path": "browser/chromium/panels-diagnostics.js",
+      "sha256": "A7D668419814944C9B55AD839E04FE73CE75935381E3ED45F4EE4D7858F78C51"
+    },
+    {
+      "path": "browser/chromium/popup.js",
+      "sha256": "4AC8E21060FD3479925EA91C2B46E6689B439B3990425C745F9A40AD1D6B0CD0"
+    },
+    {
+      "path": "browser/chromium/recovery.js",
+      "sha256": "8719F66D4ABB9A3342D48A4CB10672D614056814C59484F0C61DC198321B47A8"
+    },
+    {
+      "path": "browser/chromium/request-context.js",
+      "sha256": "23AEC8AFA5B920C564E19E406A38E0B4E7F05E3C231435797121CA9A61234BF4"
+    },
+    {
+      "path": "browser/chromium/selection.js",
+      "sha256": "EED6E7A5CAD13AD7AB044F52C04AD80F50665BA6E2118194295717FA9016F4B9"
+    },
+    {
+      "path": "browser/chromium/site-access.js",
+      "sha256": "979301D97A87A72810DC80010339070C8E9F2861D2D62B54F61BBE95E075DC56"
+    },
+    {
+      "path": "browser/chromium/sites.js",
+      "sha256": "CED38A139BA383A15F8E7C7AE22514F3D51B4FE62AC2DE065E121D2280A2F2FA"
+    },
+    {
+      "path": "browser/chromium/streaming-capture.js",
+      "sha256": "2AB027B7C09AFAD0E3B2C56B92CEF5B9D0EA3E1E137C2756F50C900D3A3D0EF6"
+    },
+    {
+      "path": "browser/chromium/ump.js",
+      "sha256": "3A37604193F1203864719170C4A3722368230A361242FC6C5D5DE5FFC7807225"
+    },
+    {
+      "path": "browser/firefox/background.js",
+      "sha256": "A65A52363786B9F77BE75D60EB6668623E5B827EC8D32791DF85219B73E95869"
+    },
+    {
+      "path": "browser/firefox/browser-controls.js",
+      "sha256": "C6947F547A9580DE4A66344B451CAC5C96A5231664A5C56A794CCA65C44B66D1"
+    },
+    {
+      "path": "browser/firefox/capture-recovery.js",
+      "sha256": "B273563813D8732E46908ABDD8126AB37C252B9C90A1972FF977B7549B5C0E5C"
+    },
+    {
+      "path": "browser/firefox/capture-rules.js",
+      "sha256": "195C327685AA3DBB51717A71E44D38823BD5E884DC8E5E9374B7DE3DE04316A7"
+    },
+    {
+      "path": "browser/firefox/capture.js",
+      "sha256": "05379AB05656FF6B1E7FD7D754281D17E1A929654DCAA7F4571ABC2BDD48CD6E"
+    },
+    {
+      "path": "browser/firefox/chromium-proxy.js",
+      "sha256": "114EFEB08AD70E1EDBA41CDA4352FFC8518194798F4C8BBB35CAB90E53D32A9E"
+    },
+    {
+      "path": "browser/firefox/content.js",
+      "sha256": "65C7E57DDAA3846C5AD66A8EB03435AB4D2CB48D688C3E4921683280B6E1BA13"
+    },
+    {
+      "path": "browser/firefox/diagnostics.js",
+      "sha256": "AF884A6E54F4A2C7F7C9E585E454D6EA6567FFC35AE738C4E81B25B69193B8BE"
+    },
+    {
+      "path": "browser/firefox/download-session.js",
+      "sha256": "329E023154CC11A1CCB8F7D4C41827E4A1A3957A16ECCAB3BEA8EC3644C7028C"
+    },
+    {
+      "path": "browser/firefox/file-recognition.js",
+      "sha256": "E20A5CD237B18EBE2BA1889123CBE8003A2CC8E2267366B2290E85BA74F3C785"
+    },
+    {
+      "path": "browser/firefox/formats.js",
+      "sha256": "1F3764E7F9C01EB36C97B8DB30E094E61E9216D0A13A3C2B35E0D10525923372"
+    },
+    {
+      "path": "browser/firefox/forms.js",
+      "sha256": "CBD99F38B20BC541E6113C23EECE5DBF1C4ABE3910ABA0EE32C77126D12655C1"
+    },
+    {
+      "path": "browser/firefox/grabber-rendered.js",
+      "sha256": "19EA49DE21ED5E1C73049A0D91C0B6AD6FADC43FD1BFD3CA557FFC620E18F162"
+    },
+    {
+      "path": "browser/firefox/grabber-session.js",
+      "sha256": "212D0749873536C14B8C99B3E860BDFDA4C4044CC5C0985626DC00FB80032B8B"
+    },
+    {
+      "path": "browser/firefox/key-capture.js",
+      "sha256": "3982B843D5067FACF1595035DDD76BC066BD16D7DB1933AFE07861AFA1B8500F"
+    },
+    {
+      "path": "browser/firefox/links.js",
+      "sha256": "622EFDEC83416257A8AE808AF7A81C1624D4048549ED129B72C6EBF7CE1A583D"
+    },
+    {
+      "path": "browser/firefox/media-receipts.js",
+      "sha256": "026D71F462DF4F27F06BBAEE9F499DA1DD3D6E2B83716796C3CCCB1792EAB63A"
+    },
+    {
+      "path": "browser/firefox/media-recovery.js",
+      "sha256": "C109A01C01010DECE4A31FA82C4D81EB60746268AF1284DAFE2611D4833387FD"
+    },
+    {
+      "path": "browser/firefox/media.js",
+      "sha256": "B8D4ED5D153B545FA3964525FCC4BB55B56A2B38831B2912EE37CFF87A0D11AA"
+    },
+    {
+      "path": "browser/firefox/multipart.js",
+      "sha256": "FCB46E9833C1945EAA63422553A771DCFEF96CFAE076EA9C4E963A98FE98FEB6"
+    },
+    {
+      "path": "browser/firefox/native-bridge.js",
+      "sha256": "3329F7D756652B533D4D05E95DB83091CB133C21E7E56D83FDF389DDCC926D25"
+    },
+    {
+      "path": "browser/firefox/navigation.js",
+      "sha256": "9E0DC73BDF0B0E97E4E71F813DFF4167F5ADEA54F992CC312F9D1372FA5C8CD2"
+    },
+    {
+      "path": "browser/firefox/page-observer.js",
+      "sha256": "E0B6E8D83A7B20B28AC9E4158172AC319CF6061805FDFC3D697454D8444231B9"
+    },
+    {
+      "path": "browser/firefox/panels-diagnostics.js",
+      "sha256": "A7D668419814944C9B55AD839E04FE73CE75935381E3ED45F4EE4D7858F78C51"
+    },
+    {
+      "path": "browser/firefox/popup.js",
+      "sha256": "4AC8E21060FD3479925EA91C2B46E6689B439B3990425C745F9A40AD1D6B0CD0"
+    },
+    {
+      "path": "browser/firefox/recovery.js",
+      "sha256": "8719F66D4ABB9A3342D48A4CB10672D614056814C59484F0C61DC198321B47A8"
+    },
+    {
+      "path": "browser/firefox/request-context.js",
+      "sha256": "23AEC8AFA5B920C564E19E406A38E0B4E7F05E3C231435797121CA9A61234BF4"
+    },
+    {
+      "path": "browser/firefox/selection.js",
+      "sha256": "EED6E7A5CAD13AD7AB044F52C04AD80F50665BA6E2118194295717FA9016F4B9"
+    },
+    {
+      "path": "browser/firefox/site-access.js",
+      "sha256": "979301D97A87A72810DC80010339070C8E9F2861D2D62B54F61BBE95E075DC56"
+    },
+    {
+      "path": "browser/firefox/sites.js",
+      "sha256": "CED38A139BA383A15F8E7C7AE22514F3D51B4FE62AC2DE065E121D2280A2F2FA"
+    },
+    {
+      "path": "browser/firefox/streaming-capture.js",
+      "sha256": "2AB027B7C09AFAD0E3B2C56B92CEF5B9D0EA3E1E137C2756F50C900D3A3D0EF6"
+    },
+    {
+      "path": "browser/firefox/ump.js",
+      "sha256": "3A37604193F1203864719170C4A3722368230A361242FC6C5D5DE5FFC7807225"
+    }
+  ],
+  "currentBrowserWorkflowChecks": 68,
+  "frozenBrowserWorkflowChecks": 12,
+  "currentCases": [
+    {
+      "name": "final-current-chromium-youtube-open",
+      "checks": 6,
+      "passed": true,
+      "frozen": false,
+      "bundle": "chromium",
+      "site": "youtube",
+      "inflight": false
+    },
+    {
+      "name": "final-current-chromium-youtube-inflight",
+      "checks": 3,
+      "passed": true,
+      "frozen": false,
+      "bundle": "chromium",
+      "site": "youtube",
+      "inflight": true
+    },
+    {
+      "name": "final-current-chromium-generic-open",
+      "checks": 6,
+      "passed": true,
+      "frozen": false,
+      "bundle": "chromium",
+      "site": "generic",
+      "inflight": false
+    },
+    {
+      "name": "final-current-chromium-generic-inflight",
+      "checks": 3,
+      "passed": true,
+      "frozen": false,
+      "bundle": "chromium",
+      "site": "generic",
+      "inflight": true
+    },
+    {
+      "name": "final-current-firefox-youtube-open",
+      "checks": 6,
+      "passed": true,
+      "frozen": false,
+      "bundle": "firefox",
+      "site": "youtube",
+      "inflight": false
+    },
+    {
+      "name": "final-current-firefox-youtube-inflight",
+      "checks": 3,
+      "passed": true,
+      "frozen": false,
+      "bundle": "firefox",
+      "site": "youtube",
+      "inflight": true
+    },
+    {
+      "name": "final-current-firefox-generic-open",
+      "checks": 6,
+      "passed": true,
+      "frozen": false,
+      "bundle": "firefox",
+      "site": "generic",
+      "inflight": false
+    },
+    {
+      "name": "final-current-firefox-generic-inflight",
+      "checks": 3,
+      "passed": true,
+      "frozen": false,
+      "bundle": "firefox",
+      "site": "generic",
+      "inflight": true
+    },
+    {
+      "name": "final-chromium-panel-ad-ready",
+      "checks": 6,
+      "passed": true,
+      "frozen": false,
+      "bundle": "chromium",
+      "regression": true
+    },
+    {
+      "name": "final-chromium-video-menu",
+      "checks": 10,
+      "passed": true,
+      "frozen": false,
+      "bundle": "chromium",
+      "regression": true
+    },
+    {
+      "name": "final-firefox-panel-ad-ready",
+      "checks": 6,
+      "passed": true,
+      "frozen": false,
+      "bundle": "firefox",
+      "regression": true
+    },
+    {
+      "name": "final-firefox-video-menu",
+      "checks": 10,
+      "passed": true,
+      "frozen": false,
+      "bundle": "firefox",
+      "regression": true
+    }
+  ],
+  "frozenCases": [
+    {
+      "name": "final-frozen-chromium-youtube-open",
+      "checks": 2,
+      "passed": true,
+      "frozen": true,
+      "bundle": "chromium",
+      "site": "youtube",
+      "inflight": false
+    },
+    {
+      "name": "final-frozen-chromium-youtube-inflight",
+      "checks": 1,
+      "passed": true,
+      "frozen": true,
+      "bundle": "chromium",
+      "site": "youtube",
+      "inflight": true
+    },
+    {
+      "name": "final-frozen-chromium-generic-open",
+      "checks": 2,
+      "passed": true,
+      "frozen": true,
+      "bundle": "chromium",
+      "site": "generic",
+      "inflight": false
+    },
+    {
+      "name": "final-frozen-chromium-generic-inflight",
+      "checks": 1,
+      "passed": true,
+      "frozen": true,
+      "bundle": "chromium",
+      "site": "generic",
+      "inflight": true
+    },
+    {
+      "name": "final-frozen-firefox-youtube-open",
+      "checks": 2,
+      "passed": true,
+      "frozen": true,
+      "bundle": "firefox",
+      "site": "youtube",
+      "inflight": false
+    },
+    {
+      "name": "final-frozen-firefox-youtube-inflight",
+      "checks": 1,
+      "passed": true,
+      "frozen": true,
+      "bundle": "firefox",
+      "site": "youtube",
+      "inflight": true
+    },
+    {
+      "name": "final-frozen-firefox-generic-open",
+      "checks": 2,
+      "passed": true,
+      "frozen": true,
+      "bundle": "firefox",
+      "site": "generic",
+      "inflight": false
+    },
+    {
+      "name": "final-frozen-firefox-generic-inflight",
+      "checks": 1,
+      "passed": true,
+      "frozen": true,
+      "bundle": "firefox",
+      "site": "generic",
+      "inflight": true
+    }
+  ],
+  "javascriptSuites": [
+    {
+      "bundle": "chromium",
+      "suite": "video-readiness",
+      "checks": 17,
+      "passed": true
+    },
+    {
+      "bundle": "chromium",
+      "suite": "format-context",
+      "checks": 14,
+      "passed": true
+    },
+    {
+      "bundle": "firefox",
+      "suite": "video-readiness",
+      "checks": 17,
+      "passed": true
+    },
+    {
+      "bundle": "firefox",
+      "suite": "format-context",
+      "checks": 14,
+      "passed": true
+    }
+  ],
+  "nativeIdentityAssertions": 28,
+  "nativeIdentityWireRequests": 14,
+  "nativeIdentityCorrect": true,
+  "installedFilesUnchanged": 9,
+  "installed": false,
+  "installerCreated": false,
+  "personalBrowserProfileUsed": false,
+  "realBrowserEngine": "Chrome headless; both extension JavaScript bundles with mock extension API on own routed pages",
+  "liveVideoDownloaded": false,
+  "idmCompared": false,
+  "finishingDelaySolved": false,
+  "retainedHarnessCorrections": [
+    "Frozen and current source both hide Download all in panel options; navigate to the format menu before checking it",
+    "Metadata refresh does not erase partial or uncertain handoff warnings",
+    "Independent mocked catalogs require explicit refresh rather than relying on cache expiry"
+  ],
+  "limits": [
+    "Both source bundles were tested in Chrome headless; actual installed Firefox activation is unverified",
+    "Captured qualities and handoff keys are controlled; no public media file was downloaded in this increment",
+    "Single ready-cache and held-refresh controls do not establish whole-app speed or IDM parity"
+  ]
+}

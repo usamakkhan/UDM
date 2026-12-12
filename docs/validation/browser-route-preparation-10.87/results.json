@@ -1,0 +1,1168 @@
+{
+  "version": "10.87",
+  "extensionSourceVersion": "0.74.51",
+  "passed": true,
+  "totalAssertions": 251,
+  "assertionCounts": {
+    "routeTask": 40,
+    "duplicateTask": 31,
+    "preparedRouteUi": 7,
+    "appUi": 77,
+    "preparedGetUi": 96
+  },
+  "reports": {
+    "routeTask": {
+      "checks": [
+        {
+          "name": "Starting accepted route preparation never waits for the held catalog",
+          "passed": true
+        },
+        {
+          "name": "One decision lease protects the accepted route from a second Start",
+          "passed": true
+        },
+        {
+          "name": "Initial model contention is owned by the background worker",
+          "passed": true
+        },
+        {
+          "name": "A ready result keeps its decision lease until UI consumption",
+          "passed": true
+        },
+        {
+          "name": "Completion route and exact identity return without UI model reads",
+          "passed": true
+        },
+        {
+          "name": "Preparing completion does not acknowledge or rewrite its job",
+          "passed": true
+        },
+        {
+          "name": "A protected target revalidation finishes off the window thread",
+          "passed": true
+        },
+        {
+          "name": "A stale target releases its lease and preserves newer user intent and receipt ownership",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the initial read wakes without releasing the catalog",
+          "passed": true
+        },
+        {
+          "name": "Cancelled preparation consumes no route or decision lease",
+          "passed": true
+        },
+        {
+          "name": "Canonical resume does not inherit the preparation's model lease",
+          "passed": true
+        },
+        {
+          "name": "Canonical paused-job resume finishes on the worker",
+          "passed": true
+        },
+        {
+          "name": "Existing policy queues the original job exactly once",
+          "passed": true
+        },
+        {
+          "name": "Canonical Resume consumes presentation metadata without creating another job or body",
+          "passed": true
+        },
+        {
+          "name": "A consumed resume receipt cannot replay the command",
+          "passed": true
+        },
+        {
+          "name": "A canonical resume persistence failure returns to the owned result",
+          "passed": true
+        },
+        {
+          "name": "Failed persistence releases its decision lease and preserves the original resumable receipt",
+          "passed": true
+        },
+        {
+          "name": "Retry after a failed canonical save resumes the same job",
+          "passed": true
+        },
+        {
+          "name": "A queued existing download routes directly to progress",
+          "passed": true
+        },
+        {
+          "name": "A fresh ordinary download prepares its native route",
+          "passed": true
+        },
+        {
+          "name": "Fresh File Info receives a prepared no-duplicate result and cancellation policy",
+          "passed": true
+        },
+        {
+          "name": "Address refresh preparation completes",
+          "passed": true
+        },
+        {
+          "name": "Refresh preserves its own recovery workflow and consumes no automatic context",
+          "passed": true
+        },
+        {
+          "name": "An automatic capture prepares its route",
+          "passed": true
+        },
+        {
+          "name": "Automatic context ownership moves with its exact route",
+          "passed": true
+        },
+        {
+          "name": "Cancellation accounting starts without a window-thread model wait",
+          "passed": true
+        },
+        {
+          "name": "Capture accounting cannot be submitted twice",
+          "passed": true
+        },
+        {
+          "name": "Cancellation accounting stays owned while another thread holds the model",
+          "passed": true
+        },
+        {
+          "name": "Owned capture accounting finishes",
+          "passed": true
+        },
+        {
+          "name": "The existing two-cancellation exclusion policy is preserved",
+          "passed": true
+        },
+        {
+          "name": "An automatic capture prepares its route",
+          "passed": true
+        },
+        {
+          "name": "Automatic context ownership moves with its exact route",
+          "passed": true
+        },
+        {
+          "name": "Cancellation accounting starts without a window-thread model wait",
+          "passed": true
+        },
+        {
+          "name": "Capture accounting cannot be submitted twice",
+          "passed": true
+        },
+        {
+          "name": "Cancellation accounting stays owned while another thread holds the model",
+          "passed": true
+        },
+        {
+          "name": "Owned capture accounting finishes",
+          "passed": true
+        },
+        {
+          "name": "The existing two-cancellation exclusion policy is preserved",
+          "passed": true
+        },
+        {
+          "name": "Duplicate routing metadata prepares off the window thread",
+          "passed": true
+        },
+        {
+          "name": "A duplicate remains a choice and does not resume or replace the original",
+          "passed": true
+        },
+        {
+          "name": "Every decision lease is released and no transfer body was created",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "duplicateTask": {
+      "checks": [
+        {
+          "name": "The real duplicate offer produces a complete immutable replacement view",
+          "passed": true
+        },
+        {
+          "name": "A current duplicate view is ready for presentation",
+          "passed": true
+        },
+        {
+          "name": "The actual replacement decision returns while its worker owns Manager before hashing and saving",
+          "passed": true
+        },
+        {
+          "name": "Advisory duplicate observation does not wait for the held decision",
+          "passed": true
+        },
+        {
+          "name": "Repeated duplicate submission cannot replace the command or release its guard",
+          "passed": true
+        },
+        {
+          "name": "An early result read cannot abandon replacement work",
+          "passed": true
+        },
+        {
+          "name": "Completed duplicate work retains the guard until UI acknowledgement",
+          "passed": true
+        },
+        {
+          "name": "The replacement result joins and acknowledges exactly once with its actual presentation and remembered policy",
+          "passed": true
+        },
+        {
+          "name": "Replacement preparation verifies the actual file while preserving its original bytes",
+          "passed": true
+        },
+        {
+          "name": "The chosen replacement publishes the complete new file and preserves the exact previous file",
+          "passed": true
+        },
+        {
+          "name": "Pin the real catalog to fail duplicate-choice persistence",
+          "passed": true
+        },
+        {
+          "name": "Duplicate persistence failure settles asynchronously",
+          "passed": true
+        },
+        {
+          "name": "A failed choice save rolls back candidate and remembered policy and preserves the existing file",
+          "passed": true
+        },
+        {
+          "name": "The unchanged displayed choice can be retried after storage recovery",
+          "passed": true
+        },
+        {
+          "name": "Numbered recovery saves the real choice without modifying the original file",
+          "passed": true
+        },
+        {
+          "name": "Cancel uses the same owned durable command",
+          "passed": true
+        },
+        {
+          "name": "Cancel removes only its unchanged candidate and cannot remember a Cancel policy",
+          "passed": true
+        },
+        {
+          "name": "A changed displayed candidate settles on its decision worker",
+          "passed": true
+        },
+        {
+          "name": "A stale duplicate cannot replace a different request",
+          "passed": true
+        },
+        {
+          "name": "Cancel can dismiss an obsolete view without deleting the changed download",
+          "passed": true
+        },
+        {
+          "name": "Use-existing handles current progress state on the worker",
+          "passed": true
+        },
+        {
+          "name": "A benign existing-status change does not prevent the selected existing retry",
+          "passed": true
+        },
+        {
+          "name": "Use-existing resumes and publishes the complete exact owned file",
+          "passed": true
+        },
+        {
+          "name": "A retargeted existing request returns an asynchronous result",
+          "passed": true
+        },
+        {
+          "name": "Use-existing cannot remove a candidate in favor of a different destination identity",
+          "passed": true
+        },
+        {
+          "name": "Numbered remains available when the original was independently removed",
+          "passed": true
+        },
+        {
+          "name": "A post-commit presentation failure settles without replaying the duplicate choice",
+          "passed": true
+        },
+        {
+          "name": "The result distinguishes committed candidate removal from a failed next action",
+          "passed": true
+        },
+        {
+          "name": "Joined teardown starts with an actual held Cancel command",
+          "passed": true
+        },
+        {
+          "name": "Duplicate owner teardown joins accepted work before releasing its decision guard",
+          "passed": true
+        },
+        {
+          "name": "Joined teardown settles the durable Cancel and cannot expose a discarded result",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "preparedRouteUi": {
+      "checks": [
+        {
+          "name": "Prepared completion dispatches the original job on its window thread",
+          "passed": true
+        },
+        {
+          "name": "Prepared presentation bypasses duplicate/model/context reads during a real 450 ms catalog hold",
+          "passed": true
+        },
+        {
+          "name": "Native dispatch creates no output and acknowledges no unseen tokens",
+          "passed": true
+        },
+        {
+          "name": "Prepared progress dispatches the original job on its window thread",
+          "passed": true
+        },
+        {
+          "name": "Prepared presentation bypasses duplicate/model/context reads during a real 450 ms catalog hold",
+          "passed": true
+        },
+        {
+          "name": "Native dispatch creates no output and acknowledges no unseen tokens",
+          "passed": true
+        },
+        {
+          "name": "Prepared completion and progress dispatch exactly once",
+          "passed": true
+        }
+      ],
+      "controlledModelHoldMilliseconds": 450,
+      "error": "",
+      "pairedIdmAcceptance": false,
+      "passed": true
+    },
+    "appUi": {
+      "checks": [
+        {
+          "name": "Repeated UI requests coalesce without waiting for the held model",
+          "passed": true
+        },
+        {
+          "name": "Real catalog contention leaves the owner available",
+          "passed": true
+        },
+        {
+          "name": "The main window handles input while validation waits",
+          "passed": true
+        },
+        {
+          "name": "Presentation returns to its owner with exact identity and tokens",
+          "passed": true
+        },
+        {
+          "name": "Nested presentation cannot duplicate the active route",
+          "passed": true
+        },
+        {
+          "name": "Completion drains without the main refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Each current route is shown once off-thread; obsolete tokens remain unseen",
+          "passed": true
+        },
+        {
+          "name": "Only successfully presented exact tokens are acknowledged after capture accounting",
+          "passed": true
+        },
+        {
+          "name": "Route preparation creates no duplicate job or transfer body",
+          "passed": true
+        },
+        {
+          "name": "Normal Exit joins owned restore work",
+          "passed": true
+        },
+        {
+          "name": "Repeated UI requests coalesce without waiting for the held model",
+          "passed": true
+        },
+        {
+          "name": "Real catalog contention leaves the owner available",
+          "passed": true
+        },
+        {
+          "name": "The main window handles input while validation waits",
+          "passed": true
+        },
+        {
+          "name": "Presentation returns to its owner with exact identity and tokens",
+          "passed": true
+        },
+        {
+          "name": "Nested presentation cannot duplicate the active route",
+          "passed": true
+        },
+        {
+          "name": "Completion drains without the main refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Each current route is shown once off-thread; obsolete tokens remain unseen",
+          "passed": true
+        },
+        {
+          "name": "Only successfully presented exact tokens are acknowledged after capture accounting",
+          "passed": true
+        },
+        {
+          "name": "Route preparation creates no duplicate job or transfer body",
+          "passed": true
+        },
+        {
+          "name": "Normal Exit joins owned restore work",
+          "passed": true
+        },
+        {
+          "name": "Repeated UI requests coalesce without waiting for the held model",
+          "passed": true
+        },
+        {
+          "name": "Real catalog contention leaves the owner available",
+          "passed": true
+        },
+        {
+          "name": "The main window handles input while validation waits",
+          "passed": true
+        },
+        {
+          "name": "The actual modal owns presentation before releasing validation",
+          "passed": true
+        },
+        {
+          "name": "A ready result survives a real modal without stealing presentation",
+          "passed": true
+        },
+        {
+          "name": "Presentation returns to its owner with exact identity and tokens",
+          "passed": true
+        },
+        {
+          "name": "Nested presentation cannot duplicate the active route",
+          "passed": true
+        },
+        {
+          "name": "Completion drains without the main refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Each current route is shown once off-thread; obsolete tokens remain unseen",
+          "passed": true
+        },
+        {
+          "name": "A modal does not replay an already accepted route command",
+          "passed": true
+        },
+        {
+          "name": "Only successfully presented exact tokens are acknowledged after capture accounting",
+          "passed": true
+        },
+        {
+          "name": "Route preparation creates no duplicate job or transfer body",
+          "passed": true
+        },
+        {
+          "name": "Normal Exit joins owned restore work",
+          "passed": true
+        },
+        {
+          "name": "Repeated UI requests coalesce without waiting for the held model",
+          "passed": true
+        },
+        {
+          "name": "Real catalog contention leaves the owner available",
+          "passed": true
+        },
+        {
+          "name": "The main window handles input while validation waits",
+          "passed": true
+        },
+        {
+          "name": "Owned errors are surfaced before presentation",
+          "passed": true
+        },
+        {
+          "name": "Presentation returns to its owner with exact identity and tokens",
+          "passed": true
+        },
+        {
+          "name": "Nested presentation cannot duplicate the active route",
+          "passed": true
+        },
+        {
+          "name": "Completion drains without the main refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Each current route is shown once off-thread; obsolete tokens remain unseen",
+          "passed": true
+        },
+        {
+          "name": "Only successfully presented exact tokens are acknowledged after capture accounting",
+          "passed": true
+        },
+        {
+          "name": "Route preparation creates no duplicate job or transfer body",
+          "passed": true
+        },
+        {
+          "name": "Normal Exit joins owned restore work",
+          "passed": true
+        },
+        {
+          "name": "Repeated UI requests coalesce without waiting for the held model",
+          "passed": true
+        },
+        {
+          "name": "Real catalog contention leaves the owner available",
+          "passed": true
+        },
+        {
+          "name": "The main window handles input while validation waits",
+          "passed": true
+        },
+        {
+          "name": "Completion drains without the main refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Each current route is shown once off-thread; obsolete tokens remain unseen",
+          "passed": true
+        },
+        {
+          "name": "Only successfully presented exact tokens are acknowledged after capture accounting",
+          "passed": true
+        },
+        {
+          "name": "Route preparation creates no duplicate job or transfer body",
+          "passed": true
+        },
+        {
+          "name": "Normal Exit joins owned restore work",
+          "passed": true
+        },
+        {
+          "name": "Repeated UI requests coalesce without waiting for the held model",
+          "passed": true
+        },
+        {
+          "name": "Real catalog contention leaves the owner available",
+          "passed": true
+        },
+        {
+          "name": "The main window handles input while validation waits",
+          "passed": true
+        },
+        {
+          "name": "Actual Exit is accepted without waiting for the model, including other owned close stages",
+          "passed": true
+        },
+        {
+          "name": "Completion notification finishes actual Exit without the refresh timer",
+          "passed": true
+        },
+        {
+          "name": "Exit before restoration shows no dialog and leaves the original download intact",
+          "passed": true
+        },
+        {
+          "name": "Repeated UI requests coalesce without waiting for the held model",
+          "passed": true
+        },
+        {
+          "name": "Real catalog contention leaves the owner available",
+          "passed": true
+        },
+        {
+          "name": "The main window handles input while validation waits",
+          "passed": true
+        },
+        {
+          "name": "Presentation returns to its owner with exact identity and tokens",
+          "passed": true
+        },
+        {
+          "name": "Nested presentation cannot duplicate the active route",
+          "passed": true
+        },
+        {
+          "name": "Completion drains without the main refresh timer",
+          "passed": true
+        },
+        {
+          "name": "The window handles input while automatic capture accounting waits behind a real writer",
+          "passed": true
+        },
+        {
+          "name": "Each current route is shown once off-thread; obsolete tokens remain unseen",
+          "passed": true
+        },
+        {
+          "name": "Only successfully presented exact tokens are acknowledged after capture accounting",
+          "passed": true
+        },
+        {
+          "name": "Route preparation creates no duplicate job or transfer body",
+          "passed": true
+        },
+        {
+          "name": "Normal Exit joins owned restore work",
+          "passed": true
+        },
+        {
+          "name": "Repeated UI requests coalesce without waiting for the held model",
+          "passed": true
+        },
+        {
+          "name": "Real catalog contention leaves the owner available",
+          "passed": true
+        },
+        {
+          "name": "The main window handles input while validation waits",
+          "passed": true
+        },
+        {
+          "name": "Presentation returns to its owner with exact identity and tokens",
+          "passed": true
+        },
+        {
+          "name": "Nested presentation cannot duplicate the active route",
+          "passed": true
+        },
+        {
+          "name": "Exit from presentation defers until owned capture accounting drains",
+          "passed": true
+        },
+        {
+          "name": "Owned capture accounting drives actual Exit after the catalog writer finishes",
+          "passed": true
+        },
+        {
+          "name": "Exit after presentation preserves the original job and joins background work",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "externalAppsControlled": false,
+      "passed": true
+    },
+    "preparedGetUi": {
+      "checks": [
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Queued GET Start freezes the draft and retains Cancel",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the provisional GET dialog does not wait for persistence",
+          "passed": true
+        },
+        {
+          "name": "Closed provisional GET persists cancellation after acceptance resolves",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Rejected GET admission preserves the destination draft in the same window",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Explicit GET retry binds its new accepted generation without replacing the dialog",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "The pending basic-login panel retains its expanded Less caption",
+          "passed": true
+        },
+        {
+          "name": "Prepared basic-login details keep job-dependent Links disabled",
+          "passed": true
+        },
+        {
+          "name": "Captured ordinary login fields are prepared and locally editable without a live job",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Accepted basic-login GET enables job-dependent controls without collapsing the panel",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Queued GET Start freezes the draft and retains Cancel",
+          "passed": true
+        },
+        {
+          "name": "Cancelling the provisional GET dialog does not wait for persistence",
+          "passed": true
+        },
+        {
+          "name": "Closed provisional GET persists cancellation after acceptance resolves",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "Rejected GET admission preserves the destination draft in the same window",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Explicit GET retry binds its new accepted generation without replacing the dialog",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        },
+        {
+          "name": "GET admission reaches its controlled write",
+          "passed": true
+        },
+        {
+          "name": "The GET producer delivers a prepared identity before its held commit",
+          "passed": true
+        },
+        {
+          "name": "Create hidden GET owner",
+          "passed": true
+        },
+        {
+          "name": "The real GET File Info window paints before its admission write is released",
+          "passed": true
+        },
+        {
+          "name": "The pending GET dialog uses ordinary GET semantics rather than media-track controls",
+          "passed": true
+        },
+        {
+          "name": "The direct-GET destination is editable before acceptance",
+          "passed": true
+        },
+        {
+          "name": "The pending basic-login panel retains its expanded Less caption",
+          "passed": true
+        },
+        {
+          "name": "Prepared basic-login details keep job-dependent Links disabled",
+          "passed": true
+        },
+        {
+          "name": "Captured ordinary login fields are prepared and locally editable without a live job",
+          "passed": true
+        },
+        {
+          "name": "Accepted GET binding preserves the existing window and edited destination",
+          "passed": true
+        },
+        {
+          "name": "Accepted basic-login GET enables job-dependent controls without collapsing the panel",
+          "passed": true
+        },
+        {
+          "name": "GET review/retry/cancellation completes without creating a network preview",
+          "passed": true
+        },
+        {
+          "name": "GET cancellation leaves no unexpected accepted job or transfer",
+          "passed": true
+        },
+        {
+          "name": "The main native owner stays hidden throughout the GET workflow",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    }
+  },
+  "productionInputCount": 382,
+  "coreObjectCount": 42,
+  "recompiledCoreNames": [
+    "Transfer",
+    "DashManifest",
+    "Bridge"
+  ],
+  "outputs": [
+    {
+      "name": "UDM.exe",
+      "sha256": "AFEA5BB637C31F31F4933BC9DC5E3E666D84C13087895031AAB506E450C851A0",
+      "version": [
+        10,
+        87,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Udm.NativeHost.exe",
+      "sha256": "BDE232677F113C1B58310CE0BF83E7F06F203589C593FC222CF17E3C8F4D1583",
+      "version": [
+        10,
+        87,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Udm.Monitor.exe",
+      "sha256": "9E4DC94811D9BEB065448510F73C9AD01699FDAD18551DA1992187DD7619D83C",
+      "version": [
+        10,
+        87,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Udm.SetupHelper.exe",
+      "sha256": "358F269694E6FE54F4EDFC38A6B3F5E2C4D5A68E9B36B2D6B031E3AC154AABF7",
+      "version": [
+        10,
+        87,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Udm.Automation.exe",
+      "sha256": "09468BCE416A9D0361B4E17941FEFBD60EC6B44BB48BE42D3F9187137CFD8EAA",
+      "version": [
+        10,
+        87,
+        0,
+        0
+      ]
+    }
+  ],
+  "actors": [
+    {
+      "source": "native/DuplicateDecisionTaskTests.cpp",
+      "sha256": "8F36EB7472EB130023B66BFC57FD1D2EA3E23ECF2669D8EFD16FE2DDDA1477E1",
+      "quotedClosureCount": 14,
+      "quotedClosureVerified": true,
+      "fixtureOptimization": "O2",
+      "unreferencedDeclaredCohortDrift": [
+        "native/App.cpp"
+      ]
+    },
+    {
+      "source": "native/BrowserPreparedRouteUiTests.cpp",
+      "sha256": "61E7CAD7FCE809B3C509EC192FFBE139330471951FB191BB5DEE7DAB2F1FE747",
+      "quotedClosureCount": 108,
+      "quotedClosureVerified": true,
+      "fixtureOptimization": "O2",
+      "unreferencedDeclaredCohortDrift": [
+        "native/App.cpp"
+      ]
+    },
+    {
+      "source": "native/BrowserRoutePreparationTests.cpp",
+      "sha256": "0D13B003BC40367208ADDF7D1B68AE22BDDB2FA04C969B49C29DC8324455FD88",
+      "quotedClosureCount": 13,
+      "quotedClosureVerified": true,
+      "fixtureOptimization": "O2",
+      "unreferencedDeclaredCohortDrift": []
+    },
+    {
+      "source": "native/PreparedCaptureAdmissionUiTests.cpp",
+      "sha256": "9E1C419BEF04001B1041D357C7C72BD7C8577401F612370A0B3B213766413FEE",
+      "quotedClosureCount": 114,
+      "quotedClosureVerified": true,
+      "fixtureOptimization": "Od",
+      "unreferencedDeclaredCohortDrift": []
+    },
+    {
+      "source": "native/BrowserPresentationRestoreUiTests.cpp",
+      "sha256": "15C50E32E3BBE6271BFC4841A4AD9472EDCC8ADE513C91B98FACCD28E18BF7F4",
+      "quotedClosureCount": 233,
+      "quotedClosureVerified": true,
+      "fixtureOptimization": "Od",
+      "unreferencedDeclaredCohortDrift": []
+    }
+  ],
+  "installedFilesUnchanged": 9,
+  "browserJavaScriptUnchanged": true,
+  "installed": false,
+  "installerCreated": false,
+  "pairedIdmAcceptance": false,
+  "remaining": [
+    "Conditional refresh proposals, special targets and protocol 1",
+    "Conditional refresh proposals and early typed routing",
+    "Classify stale members of mixed newer receipt groups",
+    "Installed browser and paired IDM timing, including background writeback"
+  ]
+}

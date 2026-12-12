@@ -10,6 +10,12 @@ int wmain(int argc,wchar_t** argv){using Json=nlohmann::json;namespace fs=std::f
  HWND main=nullptr,child=nullptr,nested=nullptr,foreign=nullptr;
  try{main=window(nullptr);child=window(main);nested=window(child);foreign=window(nullptr);unsigned wakes=0;
   udm::CompletionModalFence fence;check(!fence.blocked(),"An unattached fence allows work");fence.attach(main,[&]{++wakes;});check(fence.wakeAvailable(),"Own-thread notification hook starts");check(!fence.blocked(),"Enabled owned windows allow work");
+  const auto attachedRevision=fence.revision();check(attachedRevision!=0,"Attaching a root starts an ownership revision");check(!fence.modalActive()&&fence.revision()==attachedRevision,"Read-only admission queries preserve the ownership revision");
+  {udm::CompletionModalFence::ModalScope otherRoot(foreign);check(fence.revision()==attachedRevision,"An unrelated root reservation does not invalidate this frame's prepared views");}
+  check(fence.revision()==attachedRevision,"Returning from an unrelated reservation leaves this root unchanged");
+  {const auto before=fence.revision();udm::CompletionModalFence::ModalScope reserved(child);check(fence.revision()!=before,"An owned invocation invalidates earlier views before creating a window");}
+  check(fence.revision()!=attachedRevision,"Returning from an owned invocation retains its changed revision without a prior blocked query");
+  {const auto before=fence.revision();EnableWindow(child,FALSE);check(fence.revision()!=before,"Native owner disable is observed even when no work queried the fence");const auto disabled=fence.revision();EnableWindow(child,TRUE);check(fence.revision()!=disabled,"Native owner re-enable invalidates views even when its ready message was not dispatched");}
   const auto reservedBefore=wakes;
   {udm::CompletionModalFence::ModalScope outer(child);check(fence.modalActive()&&fence.blocked(),"A reserved modal blocks before its HWND is created");{udm::CompletionModalFence::ModalScope inner(child);check(fence.modalActive(),"Nested modal reservations retain the same owner");}check(fence.modalActive(),"Inner teardown cannot release an outer modal reservation");}
   check(wakes>reservedBefore&&!fence.modalActive(),"Final modal return notifies pending work and releases the reservation");
@@ -21,6 +27,12 @@ int wmain(int argc,wchar_t** argv){using Json=nlohmann::json;namespace fs=std::f
   EnableWindow(nested,FALSE);check(fence.blocked(),"A disabled nested owner is included");EnableWindow(child,FALSE);EnableWindow(nested,TRUE);check(fence.blocked(),"Releasing inner ownership cannot bypass a disabled outer owner");EnableWindow(child,TRUE);check(!fence.blocked(),"All modal ownership must be released");
   EnableWindow(child,FALSE);check(fence.blocked(),"Destroy case starts blocked");const auto before=wakes;DestroyWindow(child);child=nullptr;nested=nullptr;check(wakes>before&&!fence.blocked(),"Destroying a disabled owned window wakes pending work");
   EnableWindow(main,FALSE);check(fence.blocked(),"A disabled main owner retains its original guard");check(!fence.modalActive(),"Secondary-only admission allows Exit's intentional main-frame disable");
+  const auto beforeRootRelease=wakes;EnableWindow(main,TRUE);
+  check(wakes>beforeRootRelease,"A modal-only query cannot cancel a full-owner re-enable notification");
+  check(!fence.blocked()&&!fence.modalActive(),"Both admission modes release after the main owner enables");
+  const auto settled=wakes;EnableWindow(main,FALSE);EnableWindow(main,TRUE);
+  check(wakes==settled,"Settled admission modes do not retain unnecessary enable notifications");
+  EnableWindow(main,FALSE);check(!fence.modalActive(),"Exit can still ignore its own disabled main frame after an earlier full-owner wait");
   child=window(main);EnableWindow(child,FALSE);nested=window(child);check(fence.modalActive(),"A disabled secondary owner still blocks while the main frame is disabled");DestroyWindow(nested);nested=nullptr;check(!fence.modalActive(),"A disabled modeless window without a live modal does not strand Exit");EnableWindow(child,TRUE);DestroyWindow(child);child=nullptr;
   EnableWindow(main,TRUE);check(!fence.blocked(),"Main owner release restores admission");
   {udm::CompletionModalFence other;unsigned otherWakes=0;other.attach(foreign,[&]{++otherWakes;});check(other.blocked(),"A second frame has an independent ownership fence");check(!fence.blocked(),"Another frame's disabled state does not block this frame");EnableWindow(foreign,TRUE);check(otherWakes==1&&!other.blocked(),"Shared thread notification routes to the matching owner");}

@@ -1,0 +1,77 @@
+ProgressValueLanguageUiTests.cpp
+<repository>\native\PublicationCatalogProof.hpp(261): warning C4457: declaration of 'queue' hides function parameter
+<repository>\native\PublicationCatalogProof.hpp(254): note: see declaration of 'queue'
+<repository>\native\PostBodyStore.hpp(133): warning C4456: declaration of 'attributes' hides previous local declaration
+<repository>\native\PostBodyStore.hpp(129): note: see declaration of 'attributes'
+<repository>\native\ProgressValueText.hpp(40): error C3861: 'scannerSummary': identifier not found
+<repository>\native\ProgressValueText.hpp(40): error C2676: binary '+': 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>' does not define this operator or a conversion to a type acceptable to the predefined operator
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\xutility(1984): note: could be 'std::reverse_iterator<_BidIt> std::operator +(reverse_iterator<_BidIt>::difference_type,const std::reverse_iterator<_BidIt> &) noexcept(<expr>)'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::reverse_iterator<_BidIt> std::operator +(reverse_iterator<_BidIt>::difference_type,const std::reverse_iterator<_BidIt> &) noexcept(<expr>)': could not deduce template argument for 'const std::reverse_iterator<_BidIt> &' from '<error type>'
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\xutility(4535): note: or       'std::move_iterator<_Iter> std::operator +(move_iterator<_Iter>::difference_type,const std::move_iterator<_Iter> &) noexcept(<expr>)'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::move_iterator<_Iter> std::operator +(move_iterator<_Iter>::difference_type,const std::move_iterator<_Iter> &) noexcept(<expr>)': could not deduce template argument for 'const std::move_iterator<_Iter> &' from '<error type>'
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\xstring(3147): note: or       'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const std::basic_string<_Elem,_Traits,_Alloc> &,const std::basic_string<_Elem,_Traits,_Alloc> &)'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const std::basic_string<_Elem,_Traits,_Alloc> &,const std::basic_string<_Elem,_Traits,_Alloc> &)': could not deduce template argument for 'const std::basic_string<_Elem,_Traits,_Alloc> &' from '<error type>'
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\xstring(3159): note: or       'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const _Elem *const ,const std::basic_string<_Elem,_Traits,_Alloc> &)'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const _Elem *const ,const std::basic_string<_Elem,_Traits,_Alloc> &)': could not deduce template argument for 'const _Elem *const ' from 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>'
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\xstring(3172): note: or       'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const _Elem,const std::basic_string<_Elem,_Traits,_Alloc> &)'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const _Elem,const std::basic_string<_Elem,_Traits,_Alloc> &)': could not deduce template argument for 'const std::basic_string<_Elem,_Traits,_Alloc> &' from '<error type>'
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\xstring(3183): note: or       'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const std::basic_string<_Elem,_Traits,_Alloc> &,const _Elem *const )'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const std::basic_string<_Elem,_Traits,_Alloc> &,const _Elem *const )': could not deduce template argument for 'const _Elem *const ' from '<error type>'
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\xstring(3196): note: or       'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const std::basic_string<_Elem,_Traits,_Alloc> &,const _Elem)'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const std::basic_string<_Elem,_Traits,_Alloc> &,const _Elem)': template parameter '_Elem' is ambiguous
+<repository>\native\ProgressValueText.hpp(40): note: could be '<error type>'
+<repository>\native\ProgressValueText.hpp(40): note: or       'char'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const std::basic_string<_Elem,_Traits,_Alloc> &,const _Elem)': could not deduce template argument for 'const _Elem' from '<error type>'
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\xstring(3207): note: or       'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const std::basic_string<_Elem,_Traits,_Alloc> &,std::basic_string<_Elem,_Traits,_Alloc> &&)'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const std::basic_string<_Elem,_Traits,_Alloc> &,std::basic_string<_Elem,_Traits,_Alloc> &&)': could not deduce template argument for 'std::basic_string<_Elem,_Traits,_Alloc> &&' from '<error type>'
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\xstring(3213): note: or       'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(std::basic_string<_Elem,_Traits,_Alloc> &&,const std::basic_string<_Elem,_Traits,_Alloc> &)'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(std::basic_string<_Elem,_Traits,_Alloc> &&,const std::basic_string<_Elem,_Traits,_Alloc> &)': could not deduce template argument for 'const std::basic_string<_Elem,_Traits,_Alloc> &' from '<error type>'
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\xstring(3219): note: or       'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(std::basic_string<_Elem,_Traits,_Alloc> &&,std::basic_string<_Elem,_Traits,_Alloc> &&)'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(std::basic_string<_Elem,_Traits,_Alloc> &&,std::basic_string<_Elem,_Traits,_Alloc> &&)': could not deduce template argument for 'std::basic_string<_Elem,_Traits,_Alloc> &&' from '<error type>'
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\xstring(3232): note: or       'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const _Elem *const ,std::basic_string<_Elem,_Traits,_Alloc> &&)'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const _Elem *const ,std::basic_string<_Elem,_Traits,_Alloc> &&)': could not deduce template argument for 'const _Elem *const ' from 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>'
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\xstring(3238): note: or       'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const _Elem,std::basic_string<_Elem,_Traits,_Alloc> &&)'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(const _Elem,std::basic_string<_Elem,_Traits,_Alloc> &&)': could not deduce template argument for 'std::basic_string<_Elem,_Traits,_Alloc> &&' from '<error type>'
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\xstring(3244): note: or       'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(std::basic_string<_Elem,_Traits,_Alloc> &&,const _Elem *const )'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(std::basic_string<_Elem,_Traits,_Alloc> &&,const _Elem *const )': could not deduce template argument for 'const _Elem *const ' from '<error type>'
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\xstring(3250): note: or       'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(std::basic_string<_Elem,_Traits,_Alloc> &&,const _Elem)'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(std::basic_string<_Elem,_Traits,_Alloc> &&,const _Elem)': template parameter '_Elem' is ambiguous
+<repository>\native\ProgressValueText.hpp(40): note: could be '<error type>'
+<repository>\native\ProgressValueText.hpp(40): note: or       'char'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::basic_string<_Elem,_Traits,_Alloc> std::operator +(std::basic_string<_Elem,_Traits,_Alloc> &&,const _Elem)': could not deduce template argument for 'const _Elem' from '<error type>'
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\valarray(696): note: or       'std::valarray<_Ty> std::operator +(const std::valarray<_Ty> &,const valarray<_Ty>::value_type &)'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::valarray<_Ty> std::operator +(const std::valarray<_Ty> &,const valarray<_Ty>::value_type &)': could not deduce template argument for 'const std::valarray<_Ty> &' from 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>'
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\valarray(706): note: or       'std::valarray<_Ty> std::operator +(const valarray<_Ty>::value_type &,const std::valarray<_Ty> &)'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::valarray<_Ty> std::operator +(const valarray<_Ty>::value_type &,const std::valarray<_Ty> &)': could not deduce template argument for 'const std::valarray<_Ty> &' from '<error type>'
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\valarray(915): note: or       'std::valarray<_Ty> std::operator +(const std::valarray<_Ty> &,const std::valarray<_Ty> &)'
+<repository>\native\ProgressValueText.hpp(40): note: 'std::valarray<_Ty> std::operator +(const std::valarray<_Ty> &,const std::valarray<_Ty> &)': could not deduce template argument for 'const std::valarray<_Ty> &' from 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>'
+<repository>\native\DownloadRefreshTask.hpp(41): warning C4458: declaration of 'stopping' hides class member
+<repository>\native\DownloadRefreshTask.hpp(37): note: see declaration of 'udm::DownloadRefreshTask::stopping'
+<repository>\native\PendingFileInfoInbox.hpp(60): warning C4458: declaration of 'result' hides class member
+<repository>\native\PendingFileInfoInbox.hpp(38): note: see declaration of 'udm::PendingFileInfoInbox::Operation::result'
+<repository>\native\PendingFileInfoInbox.hpp(62): warning C4458: declaration of 'decision' hides class member
+<repository>\native\PendingFileInfoInbox.hpp(39): note: see declaration of 'udm::PendingFileInfoInbox::Operation::decision'
+<repository>\native\PendingFileInfoInbox.hpp(205): warning C4458: declaration of 'state' hides class member
+<repository>\native\PendingFileInfoInbox.hpp(89): note: see declaration of 'udm::PendingFileInfoInbox::state'
+<repository>\native\PendingFileInfoInbox.hpp(206): warning C4458: declaration of 'state' hides class member
+<repository>\native\PendingFileInfoInbox.hpp(89): note: see declaration of 'udm::PendingFileInfoInbox::state'
+<repository>\native\PendingFileInfoInbox.hpp(207): warning C4458: declaration of 'state' hides class member
+<repository>\native\PendingFileInfoInbox.hpp(89): note: see declaration of 'udm::PendingFileInfoInbox::state'
+<repository>\native\Ui.hpp(188): warning C4458: declaration of 'height' hides class member
+<repository>\native\Ui.hpp(186): note: see declaration of 'udm::Form::height'
+<repository>\native\PropertiesUi.hpp(244): warning C4389: '!=': signed/unsigned mismatch
+<repository>\native\DownloadInfoUi.hpp(634): warning C4458: declaration of 'pending' hides class member
+<repository>\native\DownloadInfoUi.hpp(782): note: see declaration of 'udm::downloadInfo::<lambda_14>::()::<lambda_33>::pending'
+<repository>\native\BatchVirtualList.hpp(9): warning C4245: 'argument': conversion from 'int' to 'WPARAM', signed/unsigned mismatch
+<repository>\native\SelectionUi.hpp(158): warning C4456: declaration of 'source' hides previous local declaration
+<repository>\native\SelectionUi.hpp(154): note: see declaration of 'source'
+<repository>\native\ProgressUi.hpp(171): warning C4456: declaration of 'names' hides previous local declaration
+<repository>\native\ProgressUi.hpp(169): note: see declaration of 'names'
+<repository>\native\ProgressUi.hpp(217): warning C4458: declaration of 'caption' hides class member
+<repository>\native\Ui.hpp(186): note: see declaration of 'udm::Form::caption'
+<repository>\native\ProgressUi.hpp(382): warning C4456: declaration of 'tracks' hides previous local declaration
+<repository>\native\ProgressUi.hpp(265): note: see declaration of 'tracks'
+<repository>\native\ProgressUi.hpp(662): warning C4458: declaration of 'controls' hides class member
+<repository>\native\Ui.hpp(255): note: see declaration of 'udm::Form::controls'
+<repository>\native\ProgressUi.hpp(767): warning C4458: declaration of 'caption' hides class member
+<repository>\native\Ui.hpp(186): note: see declaration of 'udm::Form::caption'

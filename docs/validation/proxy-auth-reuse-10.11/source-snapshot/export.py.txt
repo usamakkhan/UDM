@@ -1,0 +1,49 @@
+from pathlib import Path
+import json, hashlib, os
+repo=Path('D:/UDM');area=Path(__file__).parent;runtime=area/'final-validation'
+public=repo/'docs/validation/proxy-auth-reuse-10.11';public.mkdir(exist_ok=True)
+snap=public/'source-snapshot';snap.mkdir(exist_ok=True)
+read=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest().upper()
+def clean(value):
+ if isinstance(value,str):
+  for a,b in [(str(area),'<candidate>'),(str(repo),'<repository>'),(os.environ['USERPROFILE'],'<profile>'),('C:/Program Files/UDM','<host-install>'),('C:\\Program Files\\UDM','<host-install>')]:value=value.replace(a,b).replace(a.replace('\\','/'),b)
+  return value
+ if isinstance(value,list):return [clean(v) for v in value]
+ if isinstance(value,dict):return {k:clean(v) for k,v in value.items()}
+ return value
+def emit(name,value):
+ target=public/name;target.parent.mkdir(parents=True,exist_ok=True)
+ target.write_text(json.dumps(clean(value),indent=2)+'\n',encoding='utf-8')
+for name in ['verification.json','build-result.json','dependency-audit.json','early-core-record.json','alias-build.json','http-unit-build.json','cancellation-build.json','browser-identity-build.json','curl-reuse-build.json','initial-build-result.json']:
+ emit(name,read(area/name))
+for directory in [d for d in runtime.iterdir() if d.is_dir() and not d.is_junction()]:
+ for name in ['qualification.json','requests.json','results.json','passed.json','diagnosis.json','candidate-terminal.json','actor/results.json','native/results.json']:
+  source=directory/name
+  if source.is_file():emit('current/'+directory.name+'/'+name,read(source))
+for name in ['raw-runtime-source-pins.json','media-runtime-source-pins.json','metadata-runtime-source-pins.json']:
+ emit('current/'+name,read(runtime/name))
+for directory in ['frozen-proxy','frozen-proxy-final','frozen-proxy-expanded','frozen-proxy-three-workers','proxy-qualified','proxy-qualified-expanded','user-agent-qualified']:
+ source=area/directory
+ for name in ['qualification.json','requests.json']:
+  if (source/name).is_file():emit('pilots/'+directory+'/'+name,read(source/name))
+ for child in source.iterdir():
+  if child.is_dir() and (child/'capture-results.json').is_file():emit('pilots/'+directory+'/'+child.name+'/capture-results.json',read(child/'capture-results.json'))
+for name in ['user-agent-qualified.log','compile-Transfer.log','compile-Streaming.log','compile-Adaptive.log','compile-Bridge.log']:
+ (public/name).write_text(clean((area/name).read_text(encoding='utf-8',errors='replace')),encoding='utf-8')
+sources=[]
+for name in ['native/CurlHttp.hpp','native/CurlRequestReuse.hpp','native/Transfer.cpp','native/Version.hpp','browser/chromium/manifest.json','browser/firefox/manifest.json','benchmarks/speed/curl_request_reuse_checks.cpp','tests/dash-resource-proxy.native-live.py','tests/dash-resource-anonymous.native-live.py','tests/dash-resource-untrusted-tls.native-live.py']:
+ target=snap/(name.replace('/','__')+'.txt');target.write_bytes((repo/name).read_bytes());sources.append(dict(path=name,snapshot=target.relative_to(public).as_posix(),sha256=sha(target)))
+for name,label in [('before-CurlHttp.hpp','frozen-10.10-CurlHttp.hpp'),('initial-CurlHttp.hpp','initial-10.11-CurlHttp.hpp')]:
+ target=snap/(label+'.txt');target.write_bytes((area/name).read_bytes());sources.append(dict(path='native/CurlHttp.hpp',stage=label,snapshot=target.relative_to(public).as_posix(),sha256=sha(target)))
+for name in ['build.py','build-final.py','build-extra.py','build-alias.py','build-http-units.py','build-cancellation.py','build-browser-identity.py','build-curl-reuse.py','verify.py','export.py']:
+ target=snap/(name+'.txt');target.write_bytes((area/name).read_bytes());sources.append(dict(recipe=name,snapshot=target.relative_to(public).as_posix(),sha256=sha(target)))
+for name in ['raw-validation.py','media-validation.py','metadata-validation.py','metadata-validation-final.py','finish-validation.py','additional-validation.py']:
+ target=snap/('final-'+name+'.txt');target.write_bytes((runtime/name).read_bytes());sources.append(dict(recipe='final-validation/'+name,snapshot=target.relative_to(public).as_posix(),sha256=sha(target)))
+emit('source-provenance.json',dict(sources=sources,rebuiltCoreNames=['Adaptive','Bridge','Streaming','Transfer'],reusedCoreObjects=38,initialCandidatePreserved=True,initialExpectedVersionInvocationErrorRetained=True,initialDigestFixtureErrorRetained=True,initialSingleTrackConcurrencyCheckSuperseded=True,technicalChecksPassed=True,releaseQualified=False,installed=False))
+files=[dict(path=p.relative_to(public).as_posix(),sha256=sha(p),bytes=p.stat().st_size) for p in sorted(public.rglob('*')) if p.is_file() and p.name!='manifest.json']
+emit('manifest.json',dict(records=files,binariesIncluded=False,mediaIncluded=False,privateKeysIncluded=False,technicalChecksPassed=True,releaseQualified=False))
+for entry in files:assert sha(public/entry['path'])==entry['sha256']
+for p in public.rglob('*'):
+ if p.is_file() and p.parent!=snap:assert os.environ['USERPROFILE'].encode() not in p.read_bytes(),p
+print('Verified '+str(len(files))+' sanitized evidence/source records')

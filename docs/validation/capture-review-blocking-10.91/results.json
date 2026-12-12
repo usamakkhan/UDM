@@ -1,0 +1,95 @@
+{
+  "version": "10.91",
+  "passed": true,
+  "diagnosticOnly": true,
+  "productAcceptance": false,
+  "report": {
+    "checks": [
+      {
+        "name": "The probe uses a canonical retained captured-link review",
+        "passed": true
+      },
+      {
+        "name": "Create a hidden owner for this fixture only",
+        "passed": true
+      },
+      {
+        "name": "Another worker owns the real download model before review construction",
+        "passed": true
+      },
+      {
+        "name": "The real review form eventually appears and its own Later button closes it",
+        "passed": true
+      },
+      {
+        "name": "Current review construction cannot show the native form while another worker holds the model",
+        "passed": true
+      },
+      {
+        "name": "The diagnostic leaves its hidden owner and retained request intact",
+        "passed": true
+      },
+      {
+        "name": "The probe uses a canonical retained captured-link review",
+        "passed": true
+      },
+      {
+        "name": "Create a hidden owner for this fixture only",
+        "passed": true
+      },
+      {
+        "name": "Another worker owns the real download model before review construction",
+        "passed": true
+      },
+      {
+        "name": "The real review form eventually appears and its own Later button closes it",
+        "passed": true
+      },
+      {
+        "name": "Current review construction cannot show the native form while another worker holds the model",
+        "passed": true
+      },
+      {
+        "name": "The diagnostic leaves its hidden owner and retained request intact",
+        "passed": true
+      }
+    ],
+    "diagnosticOnly": true,
+    "error": "",
+    "externalAppsControlled": false,
+    "observations": [
+      {
+        "blockingObserved": true,
+        "controlledModelHoldMilliseconds": 500,
+        "requestToVisibleControlMilliseconds": 562,
+        "theme": "light",
+        "visibleBeforeModelRelease": false
+      },
+      {
+        "blockingObserved": true,
+        "controlledModelHoldMilliseconds": 500,
+        "requestToVisibleControlMilliseconds": 563,
+        "theme": "dark",
+        "visibleBeforeModelRelease": false
+      }
+    ],
+    "pairedIdmAcceptance": false,
+    "passed": true,
+    "productAcceptance": false
+  },
+  "actor": {
+    "source": "native/CaptureReviewBlockingUiProbe.cpp",
+    "sourceSha256": "57A9A4316FDE0C2FC6B43586BE2D593AA5E58A85F07DFC2CB6BDDF4D6E3B7D61",
+    "sha256": "03C768B9928D7E8E2E33308F2D55A714D4A494B4B3BD6BC193F3C43557B1753B",
+    "quotedClosureCount": 118,
+    "quotedClosureVerified": true,
+    "fixtureOptimization": "Od"
+  },
+  "productionInputCount": 389,
+  "coreObjectCount": 42,
+  "productsUnchanged": 5,
+  "installedFilesUnchanged": 9,
+  "runtimeCodeChanged": false,
+  "installed": false,
+  "pairedIdmAcceptance": false
+}

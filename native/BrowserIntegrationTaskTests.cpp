@@ -18,6 +18,19 @@ int wmain(int argc,wchar_t** argv){if(argc!=2)return 2;const auto root=fs::absol
   edited=base;edited["BrowserCaptureEnabled"]=!yes(base,"BrowserCaptureEnabled",true);CatalogCheckpointTestAccess::checkpoint(manager)=[](const char* stage){if(std::string(stage)=="temporary-flushed")throw std::runtime_error("Owned browser persistence failure");};result=run(BrowserIntegrationDraft{base,edited});CatalogCheckpointTestAccess::checkpoint(manager)={};check(!result.saved&&!result.error.empty()&&manager.snapshot()==stable&&readText(manager.root/L"state.json")==disk,"An actual catalog checkpoint failure preserves memory and disk");check(run(BrowserIntegrationDraft{base,edited}).saved,"A failed browser save supports explicit retry");
   std::promise<void> release;auto gate=release.get_future().share();std::atomic_bool held=false;std::thread writer([&]{Lock lock(manager.mutex);held=true;gate.wait();});until([&]{return held.load();});task.start(manager);Sleep(30);task.cancelRead();const bool ready=until([&]{return task.ready();});auto cancelled=ready?task.take():BrowserIntegrationResult{};release.set_value();writer.join();check(ready&&cancelled.cancelled&&!cancelled.saved,"Cancelling a read does not wait for a held model lock");
   manager.fileInfoDecisionPending=true;task.start(manager);Sleep(30);task.cancelRead();const bool foreignReady=until([&]{return task.ready();});auto foreign=foreignReady?task.take():BrowserIntegrationResult{};check(foreignReady&&foreign.cancelled&&manager.fileInfoDecisionPending,"Cancelling a preparation waiting on foreign acceptance leaves that guard intact");bool rejected=false;try{task.start(manager,BrowserIntegrationDraft{base,base});}catch(...){rejected=true;}check(rejected&&!task.valid()&&manager.fileInfoDecisionPending,"A foreign accepted operation retains its guard when Save is refused");manager.fileInfoDecisionPending=false;
+  for(unsigned iteration=0;iteration<20;++iteration){
+   manager.fileInfoDecisionPending=true;unsigned waits=0;
+   task.start(manager,{}, {},[&](const char* stage){if(std::string(stage)=="waiting-read"){++waits;manager.fileInfoDecisionPending=false;}});
+   check(until([&]{return task.ready();}),"A browser preference decision release before registration still settles");auto released=task.take();
+   check(released.error.empty()&&!released.cancelled&&!released.saved&&released.settings.contains("BrowserContextMenus")&&waits==1,"Released browser preparation publishes its valid effective preferences once");
+   manager.fileInfoDecisionPending=true;task.start(manager,{}, {},[&](const char* stage){if(std::string(stage)=="waiting-read")task.cancelRead();});
+   check(until([&]{return task.ready();})&&task.take().cancelled&&manager.fileInfoDecisionPending,"Pre-wait browser preparation cancellation retains another accepted guard");manager.fileInfoDecisionPending=false;
+  }
+  {
+   BrowserIntegrationTask reusable;auto retired=std::make_unique<Manager>(root/L"retired-browser-owner");reusable.start(*retired);
+   check(until([&]{return reusable.ready();})&&reusable.take().error.empty(),"A separate browser preference owner settles before manager retirement");retired.reset();reusable.cancelRead();reusable.finish();
+   reusable.start(manager);check(until([&]{return reusable.ready();})&&reusable.take().error.empty(),"Consumed browser preparation releases its borrowed manager and can safely restart");
+  }
   {BrowserIntegrationTask joined;joined.start(manager,BrowserIntegrationDraft{base,base});auto end=joined.finish();check(end.unchanged&&!manager.fileInfoDecisionPending,"Destruction-style finish joins an accepted no-op and releases its guard");}
   manager.stop();
  }catch(const std::exception& error){failure=error.what();}atomicText(root/L"results.json",Json{{"passed",failure.empty()},{"checks",checks},{"error",failure}}.dump(2),false);std::cout<<checks.size()<<" checks; "<<(failure.empty()?"passed":failure)<<"\n";return failure.empty()?0:1;}

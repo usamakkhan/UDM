@@ -13,6 +13,25 @@ public:
  enum class Outcome {Pending,Accepted,Rejected,Uncertain};
  enum class Decision {None,Attached,Cancel,Retry};
  class Ticket;
+ class Operation;
+ // A model waiter needs cancellation notifications as well as lock releases.
+ // Disconnect joins any notification already using the borrowed model pointer;
+ // no model ownership is acquired while holding a session or slot lock.
+ class CancellationWatch {
+  friend class Operation;
+  struct Slot {
+   std::mutex mutex;ModelMutex* model;ModelDecisionFlag* decision;
+   Slot(ModelMutex& value,ModelDecisionFlag* pending):model(&value),decision(pending){}
+   void signal()noexcept{std::lock_guard<std::mutex> lock(mutex);if(model)model->wakeWaiters();if(decision)decision->wakeWaiters();}
+   void disconnect()noexcept{std::lock_guard<std::mutex> lock(mutex);model=nullptr;decision=nullptr;}
+  };
+  std::shared_ptr<Slot> slot;
+  explicit CancellationWatch(std::shared_ptr<Slot> value):slot(std::move(value)){}
+ public:
+  CancellationWatch(const CancellationWatch&)=delete;CancellationWatch& operator=(const CancellationWatch&)=delete;
+  CancellationWatch(CancellationWatch&&)=default;CancellationWatch& operator=(CancellationWatch&&)=delete;
+  ~CancellationWatch(){if(slot)slot->disconnect();}
+ };
  class Operation:public std::enable_shared_from_this<Operation> {
   friend class PendingFileInfoInbox;
   friend class Ticket;
@@ -20,7 +39,7 @@ public:
   mutable std::atomic<Decision> decision{Decision::None};
   std::weak_ptr<State> owner;
   std::shared_ptr<const RetryHandler> retryHandler;
-  struct Session {std::mutex mutex;std::weak_ptr<const Operation> current;bool advanced=false;const std::string fingerprint;std::string cancelError;uint64_t cancelAttempt=0;std::atomic_bool retryQueued{false},cancelled{false},cancelFinished{false},cancelFailed{false};explicit Session(std::string binding):fingerprint(std::move(binding)){};};
+  struct Session {std::mutex mutex;ModelWakeSignal changed;std::weak_ptr<const Operation> current;std::vector<std::weak_ptr<CancellationWatch::Slot>> cancellationWatches;bool advanced=false;const std::string fingerprint;std::string cancelError;uint64_t cancelAttempt=0;std::atomic_bool retryQueued{false},cancelled{false},cancelFinished{false},cancelFailed{false};explicit Session(std::string binding):fingerprint(std::move(binding)){};};
   std::shared_ptr<Session> session;
   std::atomic_bool& retryQueued;
   std::atomic_bool workerFinished{false};
@@ -39,7 +58,15 @@ public:
   bool canRetry()const;
   bool requestRetry()const;
   bool attach()const noexcept{auto expected=Decision::None;const bool result=decision.compare_exchange_strong(expected,Decision::Attached,std::memory_order_acq_rel);wake();return result||expected==Decision::Attached;}
-  bool requestCancel()const noexcept{std::shared_ptr<const Operation> current;bool cancelled=false;{std::lock_guard<std::mutex> lock(session->mutex);current=session->current.lock();if(!current){if(session->advanced)return false;current=shared_from_this();}auto expected=current->decision.load();while(expected==Decision::None||expected==Decision::Retry){if(current->decision.compare_exchange_weak(expected,Decision::Cancel,std::memory_order_acq_rel))break;}cancelled=current->decision.load()==Decision::Cancel;if(cancelled)session->cancelled=true;}current->wake();return cancelled;}
+  bool requestCancel()const noexcept{std::shared_ptr<const Operation> current;bool cancelled=false;{std::lock_guard<std::mutex> lock(session->mutex);current=session->current.lock();if(!current){if(session->advanced)return false;current=shared_from_this();}auto expected=current->decision.load();while(expected==Decision::None||expected==Decision::Retry){if(current->decision.compare_exchange_weak(expected,Decision::Cancel,std::memory_order_acq_rel))break;}cancelled=current->decision.load()==Decision::Cancel;if(cancelled){session->cancelled=true;for(const auto& watch:session->cancellationWatches)if(auto slot=watch.lock())slot->signal();}}current->wake();return cancelled;}
+  CancellationWatch watchCancellation(ModelMutex& model,ModelDecisionFlag* decision=nullptr)const{
+   auto slot=std::make_shared<CancellationWatch::Slot>(model,decision);std::lock_guard<std::mutex> lock(session->mutex);
+   auto& watches=session->cancellationWatches;watches.erase(std::remove_if(watches.begin(),watches.end(),[](const auto& watch){return watch.expired();}),watches.end());watches.push_back(slot);
+   if(session->cancelled)slot->signal();return CancellationWatch(std::move(slot));
+  }
+  LONG64 changeTicket()const noexcept{return session->changed.waitTicket();}
+  template<class Cancelled>bool waitForChange(LONG64 ticket,const Cancelled& cancelled)const{return session->changed.waitForChange(ticket,cancelled);}
+  void wakeReadWaiters()const noexcept{session->changed.wakeWaiters();}
   bool cancelRequested()const noexcept{return session->cancelled.load(std::memory_order_acquire);}
   const std::string& fingerprint()const noexcept{return session->fingerprint;}
  };
@@ -175,11 +202,11 @@ public:
  bool ownsRetryPresentation(const std::string& id){std::lock_guard<std::mutex> lock(state->mutex);for(const auto& entry:state->retryPresentations)if(entry.second->view->jobId==id)return true;for(const auto& entry:state->active)if(entry.second->view->jobId==id&&entry.second->cancelRequested())return true;for(const auto& entry:state->failedCancellations)if(entry.second->view->jobId==id)return true;return false;}
  void close(){std::lock_guard<std::mutex> lock(state->mutex);state->stopped=true;state->entries.clear();}
 };
-inline void PendingFileInfoInbox::Operation::wake()const noexcept{if(auto state=owner.lock()){std::lock_guard<std::mutex> lock(state->mutex);state->changed.notify_all();}}
+inline void PendingFileInfoInbox::Operation::wake()const noexcept{wakeReadWaiters();if(auto state=owner.lock()){std::lock_guard<std::mutex> lock(state->mutex);state->changed.notify_all();}}
 inline bool PendingFileInfoInbox::Operation::canRetry()const{if(!retryHandler||!finished()||outcome()!=Outcome::Rejected||retrying()||decision.load()!=Decision::None)return false;auto state=owner.lock();if(!state)return false;std::lock_guard<std::mutex> lock(state->mutex);auto active=state->active.find(key);return !state->stopped&&!state->workerStopping&&!state->retryStopping&&active!=state->active.end()&&active->second.get()==this&&latest().get()==this;}
 inline bool PendingFileInfoInbox::Operation::requestRetry()const{if(!canRetry())return false;auto state=owner.lock();if(!state)return false;std::lock_guard<std::mutex> lock(state->mutex);auto active=state->active.find(key);if(state->stopped||state->workerStopping||state->retryStopping||state->retries.size()>=64||retrying()||active==state->active.end()||active->second.get()!=this||latest().get()!=this)return false;auto expected=Decision::None;if(!decision.compare_exchange_strong(expected,Decision::Retry))return false;retryQueued=true;try{state->retries.push_back(shared_from_this());}catch(...){auto retry=Decision::Retry;decision.compare_exchange_strong(retry,Decision::None);retryQueued=false;state->changed.notify_all();throw;}state->changed.notify_all();return true;}
 inline void cancelPendingFileInfoOffer(Manager& manager,const PendingFileInfoInbox::Operation& operation){
- if(!operation.token.empty()&&!operation.fingerprint().empty()){manager.cancelBrowserMediaPresentation(operation.token,operation.fingerprint());return;}
+ if(!operation.token.empty()&&!operation.fingerprint().empty()){manager.cancelPendingBrowserPresentation(operation.token,operation.fingerprint(),operation.view->admissionProtocol);return;}
  JobPtr job;
  {Lock lock(manager.mutex);for(const auto& candidate:manager.jobs)if(candidate->id()==operation.view->jobId)job=candidate;
   if(!job||str(job->data,"Status")!="Awaiting confirmation"||yes(job->data,"IndividualStart"))return;}

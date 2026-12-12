@@ -89,6 +89,19 @@ int wmain(int argc,wchar_t** argv){
   {Registry retained;auto owner=retained.acquire("orphan","binding","digest");auto observer=retained.observe("orphan","digest");owner.prepare(reservation("orphan","job-orphan","orphan.mp4","binding"));auto view=catalog();auto write=retained.overlay(view);write.published(18);owner.release();write={};check(observer.wait(),"A terminal durable-but-uninstalled owner remains a publication proof, never permission to resubmit");}
   {BrowserAdmissionContext joined(true,nullptr,nullptr,true);check(joinBrowserAdmissionAllowed,"Only explicit joined contexts enable ownership waiting");{BrowserAdmissionContext ordinary;check(!joinBrowserAdmissionAllowed,"Nested ordinary contexts keep the non-waiting contract");}check(joinBrowserAdmissionAllowed,"Nested contexts restore the outer join policy");}
   check(!joinBrowserAdmissionAllowed,"Joined context lifetime restores the thread's original policy");
+  {
+   Registry decisions;const Json expected={{"created",1},{"protocol",2},{"status","review"},{"request","protected retained fixture"}};
+   const auto make=[&](const std::string& token){return std::make_shared<const CatalogAdmissionReservation>(token,Json(),Json{{"created",1},{"protocol",2},{"status","discarded"},{"fingerprint",token}},Json::object(),expected,CatalogAdmissionDisposition::ReviewDiscard);};
+   auto a=decisions.acquire("discard-a","discard-a"),b=decisions.acquire("discard-b","discard-b");a.prepare(make("discard-a"));b.prepare(make("discard-b"));
+   auto snapshot=catalog();snapshot["BrowserCaptures"]={{"discard-a",expected},{"discard-b",expected},{"unrelated",{{"status","released"}}}};auto write=decisions.overlay(snapshot);
+   check(snapshot["Downloads"].empty()&&snapshot["BrowserCaptures"].size()==3&&str(snapshot["BrowserCaptures"]["discard-a"],"status")=="discarded"&&str(snapshot["BrowserCaptures"]["discard-b"],"status")=="discarded","Independent receipt-only discards coexist without reserving an empty job identity");
+   check(!decisions.reserves(root/L"anything.bin")&&!decisions.reservesDirectory(root),"Receipt-only discards reserve no destination or directory");
+   write.published(1);check(a.resolve()&&b.resolve(),"One containing publication proves both independent exact Discard decisions");a.installed();b.installed();write={};a.release();b.release();
+   auto immutable=make("discard-a");auto conflict=catalog();conflict["BrowserCaptures"]={{"discard-a",expected}};conflict["BrowserCaptures"]["discard-a"]["request"]="newer retained request";const auto before=conflict;
+   rejects([&]{immutable->overlay(conflict);},"An obsolete Discard cannot retire a newer retained request");check(conflict==before,"Rejected Discard leaves the complete containing snapshot unchanged");
+   conflict=catalog();rejects([&]{immutable->overlay(conflict);},"An absent capture cannot be recreated as a discarded receipt");
+   auto invalid=expected;invalid["status"]="accepted";rejects([&]{CatalogAdmissionReservation bad("bad",Json(),Json{{"created",1},{"protocol",2},{"status","discarded"},{"fingerprint","bad"}},Json::object(),invalid,CatalogAdmissionDisposition::ReviewDiscard);},"Discard reservations require a retained review or inactive protocol-three preparation");
+  }
  }catch(const std::exception& e){error=e.what();}
  atomicText(root/L"results.json",Json{{"passed",error.empty()},{"error",error},{"checks",checks}}.dump(2),false);
  std::cout<<checks.size()<<" checks; "<<(error.empty()?"passed":error)<<"\n";return error.empty()?0:1;

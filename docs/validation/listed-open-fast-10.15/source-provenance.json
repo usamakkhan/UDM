@@ -1,0 +1,108 @@
+{
+  "sources": [
+    {
+      "path": "native/App.cpp",
+      "snapshot": "source-snapshot/native__App.cpp.txt",
+      "sha256": "74B1AA5811E19BA1D84C5CAFC785434E96B055FCD533C541118509C0D49C1F9C"
+    },
+    {
+      "path": "native/Ui.hpp",
+      "snapshot": "source-snapshot/native__Ui.hpp.txt",
+      "sha256": "8569B26B6E8815D77EEB74BBD6C738F43C5AAC02E7A19CC87BB9598BE84BB684"
+    },
+    {
+      "path": "native/DownloadMenuTask.hpp",
+      "snapshot": "source-snapshot/native__DownloadMenuTask.hpp.txt",
+      "sha256": "EB2F886848B958D388733E508BF7B03B3D9DC94C6A181EAEF1A517606CC74EA0"
+    },
+    {
+      "path": "native/Version.hpp",
+      "snapshot": "source-snapshot/native__Version.hpp.txt",
+      "sha256": "0FA6B189F465C71CA83FB901712AAA4F9DAE445839AF50ECC40336A9570B2D13"
+    },
+    {
+      "path": "browser/chromium/manifest.json",
+      "snapshot": "source-snapshot/browser__chromium__manifest.json.txt",
+      "sha256": "0E6D1F9A8BF4D94F12E9730B3B7B027D3204ADFB149EF906654752D448B7A15B"
+    },
+    {
+      "path": "browser/firefox/manifest.json",
+      "snapshot": "source-snapshot/browser__firefox__manifest.json.txt",
+      "sha256": "0EBBC8E28EF2808DCBAB43C0CE6A519F691070B525BFD54CAFD133C2F3B4B815"
+    },
+    {
+      "path": "benchmarks/speed/listed_open_ui_workflow.cpp",
+      "snapshot": "source-snapshot/benchmarks__speed__listed_open_ui_workflow.cpp.txt",
+      "sha256": "3A6587BCD01390A039DCCF1B9FC3456415C6F25F069711D994AC054DB408392E"
+    },
+    {
+      "path": "benchmarks/speed/listed_open_warm_workflow.cpp",
+      "snapshot": "source-snapshot/benchmarks__speed__listed_open_warm_workflow.cpp.txt",
+      "sha256": "AACA5DC41EE7D377A96DFF61CBB046EB39D61709FFB6F95E508D9AE0A26E2C3F"
+    },
+    {
+      "recipeOrFrozenSource": "before-App.cpp",
+      "snapshot": "source-snapshot/before-App.cpp.txt",
+      "sha256": "A14F7669091AFF63FEAF719026ABD7F53FBE32B6D5047EE49D905D3359C2A1E1"
+    },
+    {
+      "recipeOrFrozenSource": "build.py",
+      "snapshot": "source-snapshot/build.py.txt",
+      "sha256": "74093FDFEF7F078925444F8EA88DD54FE49AD88CC2A3DB248C502B9A0747114B"
+    },
+    {
+      "recipeOrFrozenSource": "build-frozen-ui.py",
+      "snapshot": "source-snapshot/build-frozen-ui.py.txt",
+      "sha256": "DCA4C0B4960FAD4730B7D80268E73E29F9CE45ACFB42C6A304C7B9F998CFC2D6"
+    },
+    {
+      "recipeOrFrozenSource": "build-current-ui.py",
+      "snapshot": "source-snapshot/build-current-ui.py.txt",
+      "sha256": "FDBA1070A3D154868D9D586CDE29BEDD8B25FD1EA3CBAD954E6AE3FAD2F0C548"
+    },
+    {
+      "recipeOrFrozenSource": "build-warm.py",
+      "snapshot": "source-snapshot/build-warm.py.txt",
+      "sha256": "55F533CB24F9DD5B1550C9E6B991786863A91C117B8FFE81647B246CE7CBBFCC"
+    },
+    {
+      "recipeOrFrozenSource": "compare-warm.py",
+      "snapshot": "source-snapshot/compare-warm.py.txt",
+      "sha256": "9E6821AC752CE69E48ACE6C984702937AB34C98C030A4942DCC1046A098C1141"
+    },
+    {
+      "recipeOrFrozenSource": "compare-warm-final.py",
+      "snapshot": "source-snapshot/compare-warm-final.py.txt",
+      "sha256": "3CEBA1BD53EAAE8F9F911A3DA0774EC3946D8F7CF8E9F376037243329AFB5EC9"
+    },
+    {
+      "recipeOrFrozenSource": "verify-export.py",
+      "snapshot": "source-snapshot/verify-export.py.txt",
+      "sha256": "A6D191F050381B234EC474ED59A6D448AEEC20813DE648FC12183D85F6D07BC2"
+    },
+    {
+      "frozenSourceOrRecipe": "original-12-App.cpp",
+      "snapshot": "source-snapshot/original-12-App.cpp.txt",
+      "sha256": "1059D5A816C17169308D60104BC42EE9FE41FE811E0E5D04B67781F655D19F44"
+    },
+    {
+      "frozenSourceOrRecipe": "historical-build-Current.py",
+      "snapshot": "source-snapshot/historical-build-Current.py.txt",
+      "sha256": "6C14325EC721E0D726FF28C8CCDB39C2A3BE31DEB98E3767E2A94F96E323F50B"
+    },
+    {
+      "frozenSourceOrRecipe": "historical-build-Frozen12.py",
+      "snapshot": "source-snapshot/historical-build-Frozen12.py.txt",
+      "sha256": "18733B7F9C2D779EEFC37604F2C9B27E80769FE88EB59300D41F72A0E17F367D"
+    },
+    {
+      "frozenSourceOrRecipe": "historical-compare.py",
+      "snapshot": "source-snapshot/historical-compare.py.txt",
+      "sha256": "458B546CB0108F26CB61754CA6AD36BCB22EFD1F8016F72E5F803106B55B3182"
+    }
+  ],
+  "frozenSourceVersion": "10.14",
+  "sameDriverSourceForFrozenAndCurrent": true,
+  "coreCacheVerified": true,
+  "installedFilesPreserved": true
+}

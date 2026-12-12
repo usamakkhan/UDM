@@ -1,46 +1,25 @@
 #pragma once
 #include "PublicationRecovery.hpp"
 #include "ScopedPublicationSource.hpp"
+#include "RetainedMediaPath.hpp"
+#include "HistoryFileProtection.hpp"
+#include "FileIdentity.hpp"
 
 namespace udm {
 std::string retainedYouTubeOutputBinding(const Job& job);
 
-inline fs::path retainedMediaOutputPath(const Json& data){
- const auto receipt=data.find("RetainedMediaOutput");
- if(receipt==data.end()||num(*receipt,"Version")!=1)return {};
- const auto id=str(data,"Id");
- if(id.empty()||id.find_first_not_of("0123456789abcdefABCDEF-")!=std::string::npos)return {};
- auto path=fs::path(wide(str(*receipt,"Path")));
- const auto container=str(*receipt,"Container");
- if(!container.empty()&&container!="mp4"&&container!="m4a"&&container!="ts")return {};
- const auto kind=str(*receipt,"Kind");
- if(kind=="LiveDash"){
-  const auto mediaFolder=fs::path(wide(str(data,"MediaFolder")));
-  const auto folder=(mediaFolder/L"live-dash").lexically_normal();
-  static const std::wregex filename(LR"(assembled-[0-9a-f]{32}\.(mp4|m4a))");
-  if(!yes(data,"LiveRecording")||!yes(data,"LiveCaptureSealed")||!mediaFolder.is_absolute()||
-     (container!="mp4"&&container!="m4a")||path.parent_path()!=folder||
-     path.extension()!=L"."+wide(container)||!std::regex_match(path.filename().wstring(),filename))return {};
-  for(auto parent=folder;!parent.empty();parent=parent.parent_path()){
-   const auto flags=GetFileAttributesW(parent.c_str());
-   if(flags==INVALID_FILE_ATTRIBUTES||!(flags&FILE_ATTRIBUTE_DIRECTORY)||(flags&FILE_ATTRIBUTE_REPARSE_POINT))return {};
-   if(parent==parent.root_path())break;
-  }
-  return path;
- }
- if(!kind.empty()&&(kind!="LiveHls"||container.empty()||!yes(data,"LiveRecording")))return {};
- const auto suffix=container.empty()?(str(data,"MediaOutput")=="audio"?L".muxing.m4a":L".muxing.mp4"):
-                   (kind=="LiveHls"?L".live.":L".adaptive.")+wide(container);
- const auto filename=L".udm-"+wide(id)+suffix;
- if(!path.is_absolute()||path.filename()!=filename)return {};
- return path;
-}
-inline void discardRetainedMediaOutput(const Json& data)noexcept{try{
+inline void discardRetainedMediaOutput(Manager& manager,const Json& data)noexcept{try{
+ Lock lock(manager.mutex);
  const auto path=retainedMediaOutputPath(data);
  if(path.empty())return;
+ Json identity;{
+  Handle observed(CreateFileW(path.c_str(),FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));FILE_BASIC_INFO basic{};if(!observed||!GetFileInformationByHandleEx(observed.h,FileBasicInfo,&basic,sizeof(basic)))return;identity=stableFileIdentity(observed.h);if(identity.is_null())return;identity["Changed"]=basic.ChangeTime.QuadPart;
+ }
+ const auto folder=fs::path(wide(str(data,"Folder")));const auto name=str(data,"FileName");if(!folder.is_absolute()||name.empty()||safeName(name)!=name)return;std::vector<fs::path> saved{folder/wide(name)};auto previous=str(data,"PreviousPath");if(!previous.empty())saved.emplace_back(wide(previous));for(const auto& target:saved){if(!target.is_absolute())return;std::error_code error;const bool equivalent=fs::equivalent(path,target,error);if(windowsPath::equal(windowsPath::key(path),windowsPath::key(target))||equivalent||(error&&error!=std::errc::no_such_file_or_directory))return;}
+ if(historyProtectsPath(manager,path))return;
  const auto attributes=GetFileAttributesW(path.c_str());
  if(attributes==INVALID_FILE_ATTRIBUTES||(attributes&(FILE_ATTRIBUTE_REPARSE_POINT|FILE_ATTRIBUTE_DIRECTORY)))return;
- std::error_code ignored;fs::remove(path,ignored);
+ Handle file(CreateFileW(path.c_str(),DELETE|FILE_READ_ATTRIBUTES,0,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));FILE_STANDARD_INFO standard{};FILE_ATTRIBUTE_TAG_INFO tag{};FILE_BASIC_INFO basic{};if(!file||!GetFileInformationByHandleEx(file.h,FileStandardInfo,&standard,sizeof(standard))||standard.NumberOfLinks!=1||!GetFileInformationByHandleEx(file.h,FileAttributeTagInfo,&tag,sizeof(tag))||(tag.FileAttributes&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT))||!GetFileInformationByHandleEx(file.h,FileBasicInfo,&basic,sizeof(basic)))return;auto current=stableFileIdentity(file.h);if(current.is_null())return;current["Changed"]=basic.ChangeTime.QuadPart;if(current!=identity)return;FILE_DISPOSITION_INFO disposition{TRUE};SetFileInformationByHandle(file.h,FileDispositionInfo,&disposition,sizeof(disposition));
 }catch(...) {}}
 // Keep the measured file open without write or delete sharing across
 // confirmation, then transfer protection to an identity-matched reader.
@@ -80,6 +59,7 @@ public:
   if(size>0&&yes(job.data,"ConfirmationPending")){
    job.assembledPrefetchSize=size;
    announced=true;
+   manager.prefetchReadSignal().wakeWaiters();
   }
  }
  ScopedAssembledPrefetchSize(const ScopedAssembledPrefetchSize&)=delete;
@@ -88,6 +68,7 @@ public:
   if(!announced)return;
   Lock lock(manager.mutex);
   job.assembledPrefetchSize=-1;
+  manager.prefetchReadSignal().wakeWaiters();
  }
 };
 // Keep the verified source until publication commits. A sibling on the selected
@@ -190,7 +171,7 @@ inline bool publishRetainedMediaOutput(Manager& manager,const JobPtr& job,const 
  }
  cancel->check();
  // DASH has its own sealed assembly cache and can recover it independently.
- if(kind!="LiveDash")discardRetainedMediaOutput(data);
+ if(kind!="LiveDash")discardRetainedMediaOutput(manager,data);
  {Lock lock(manager.mutex);job->data.erase("RetainedMediaOutput");}
  return false;
 }

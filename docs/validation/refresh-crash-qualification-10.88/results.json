@@ -1,0 +1,577 @@
+{
+  "version": "10.88",
+  "extensionSourceVersion": "0.74.52",
+  "passed": true,
+  "additionalAssertions": 115,
+  "retainedQualificationAssertions": 702,
+  "report": {
+    "cases": [
+      {
+        "boundary": "temporary-opened",
+        "forcedExitCode": 197,
+        "primaryBytes": 4382,
+        "primaryStatusBeforeRestart": "prepared"
+      },
+      {
+        "boundary": "bytes-written",
+        "forcedExitCode": 197,
+        "primaryBytes": 4376,
+        "primaryStatusBeforeRestart": "prepared"
+      },
+      {
+        "boundary": "temporary-flushed",
+        "forcedExitCode": 197,
+        "primaryBytes": 4384,
+        "primaryStatusBeforeRestart": "prepared"
+      },
+      {
+        "boundary": "containing-accepted",
+        "forcedExitCode": 197,
+        "primaryBytes": 5615,
+        "primaryStatusBeforeRestart": "accepted"
+      },
+      {
+        "boundary": "containing-review",
+        "forcedExitCode": 197,
+        "primaryBytes": 4506,
+        "primaryStatusBeforeRestart": "review"
+      },
+      {
+        "boundary": "containing-remove",
+        "forcedExitCode": 197,
+        "primaryBytes": 3789,
+        "primaryStatusBeforeRestart": "review"
+      },
+      {
+        "boundary": "containing-proposal",
+        "forcedExitCode": 197,
+        "primaryBytes": 4911,
+        "primaryStatusBeforeRestart": "review"
+      },
+      {
+        "boundary": "containing-supersede",
+        "forcedExitCode": 197,
+        "primaryBytes": 7053,
+        "primaryStatusBeforeRestart": "accepted"
+      },
+      {
+        "boundary": "committed",
+        "forcedExitCode": 197,
+        "primaryBytes": 5595,
+        "primaryStatusBeforeRestart": "accepted"
+      }
+    ],
+    "checks": [
+      {
+        "name": "The owned crash process exits within its bound",
+        "passed": true
+      },
+      {
+        "name": "The process died abruptly without normal Manager shutdown",
+        "passed": true
+      },
+      {
+        "name": "Primary receipt state agrees with the exact interruption boundary before restart",
+        "passed": true
+      },
+      {
+        "name": "Forced death cannot duplicate or resurrect the original job",
+        "passed": true
+      },
+      {
+        "name": "An unaccepted capture retains its exact protected preparation across process death",
+        "passed": true
+      },
+      {
+        "name": "Unpublished temporary bytes cannot change the original request or proposal",
+        "passed": true
+      },
+      {
+        "name": "The original partial file is unchanged by every forced-death case",
+        "passed": true
+      },
+      {
+        "name": "Startup reads the primary ownership result without trusting abandoned temporaries",
+        "passed": true
+      },
+      {
+        "name": "Retry/replay after process death accepts only the original identity",
+        "passed": true
+      },
+      {
+        "name": "Recovered target/proposal binding routes the correct captured address",
+        "passed": true
+      },
+      {
+        "name": "Repeated recovery cannot replay a proposal mutation or create another job",
+        "passed": true
+      },
+      {
+        "name": "The owned crash process exits within its bound",
+        "passed": true
+      },
+      {
+        "name": "The process died abruptly without normal Manager shutdown",
+        "passed": true
+      },
+      {
+        "name": "Primary receipt state agrees with the exact interruption boundary before restart",
+        "passed": true
+      },
+      {
+        "name": "Forced death cannot duplicate or resurrect the original job",
+        "passed": true
+      },
+      {
+        "name": "An unaccepted capture retains its exact protected preparation across process death",
+        "passed": true
+      },
+      {
+        "name": "Unpublished temporary bytes cannot change the original request or proposal",
+        "passed": true
+      },
+      {
+        "name": "The original partial file is unchanged by every forced-death case",
+        "passed": true
+      },
+      {
+        "name": "Startup reads the primary ownership result without trusting abandoned temporaries",
+        "passed": true
+      },
+      {
+        "name": "Retry/replay after process death accepts only the original identity",
+        "passed": true
+      },
+      {
+        "name": "Recovered target/proposal binding routes the correct captured address",
+        "passed": true
+      },
+      {
+        "name": "Repeated recovery cannot replay a proposal mutation or create another job",
+        "passed": true
+      },
+      {
+        "name": "The owned crash process exits within its bound",
+        "passed": true
+      },
+      {
+        "name": "The process died abruptly without normal Manager shutdown",
+        "passed": true
+      },
+      {
+        "name": "Primary receipt state agrees with the exact interruption boundary before restart",
+        "passed": true
+      },
+      {
+        "name": "Forced death cannot duplicate or resurrect the original job",
+        "passed": true
+      },
+      {
+        "name": "An unaccepted capture retains its exact protected preparation across process death",
+        "passed": true
+      },
+      {
+        "name": "Unpublished temporary bytes cannot change the original request or proposal",
+        "passed": true
+      },
+      {
+        "name": "The original partial file is unchanged by every forced-death case",
+        "passed": true
+      },
+      {
+        "name": "Startup reads the primary ownership result without trusting abandoned temporaries",
+        "passed": true
+      },
+      {
+        "name": "Retry/replay after process death accepts only the original identity",
+        "passed": true
+      },
+      {
+        "name": "Recovered target/proposal binding routes the correct captured address",
+        "passed": true
+      },
+      {
+        "name": "Repeated recovery cannot replay a proposal mutation or create another job",
+        "passed": true
+      },
+      {
+        "name": "The containing writer reaches its marker in the live owned process",
+        "passed": true
+      },
+      {
+        "name": "A containing publication is observed before the owner can install acceptance",
+        "passed": true
+      },
+      {
+        "name": "Published primary bytes prove acceptance or review before forced process death",
+        "passed": true
+      },
+      {
+        "name": "The containing snapshot did not prematurely install its proposal in live state",
+        "passed": true
+      },
+      {
+        "name": "Terminate only the explicitly created crash process handle",
+        "passed": true
+      },
+      {
+        "name": "The owned crash process exits within its bound",
+        "passed": true
+      },
+      {
+        "name": "The process died abruptly without normal Manager shutdown",
+        "passed": true
+      },
+      {
+        "name": "Primary receipt state agrees with the exact interruption boundary before restart",
+        "passed": true
+      },
+      {
+        "name": "Forced death cannot duplicate or resurrect the original job",
+        "passed": true
+      },
+      {
+        "name": "Accepted primary bytes contain the exact proposal and unchanged original request",
+        "passed": true
+      },
+      {
+        "name": "The original partial file is unchanged by every forced-death case",
+        "passed": true
+      },
+      {
+        "name": "Startup reads the primary ownership result without trusting abandoned temporaries",
+        "passed": true
+      },
+      {
+        "name": "Retry/replay after process death accepts only the original identity",
+        "passed": true
+      },
+      {
+        "name": "Recovered target/proposal binding routes the correct captured address",
+        "passed": true
+      },
+      {
+        "name": "Repeated recovery cannot replay a proposal mutation or create another job",
+        "passed": true
+      },
+      {
+        "name": "The containing writer reaches its marker in the live owned process",
+        "passed": true
+      },
+      {
+        "name": "A containing publication is observed before the owner can install acceptance",
+        "passed": true
+      },
+      {
+        "name": "Published primary bytes prove acceptance or review before forced process death",
+        "passed": true
+      },
+      {
+        "name": "Terminate only the explicitly created crash process handle",
+        "passed": true
+      },
+      {
+        "name": "The owned crash process exits within its bound",
+        "passed": true
+      },
+      {
+        "name": "The process died abruptly without normal Manager shutdown",
+        "passed": true
+      },
+      {
+        "name": "Primary receipt state agrees with the exact interruption boundary before restart",
+        "passed": true
+      },
+      {
+        "name": "Forced death cannot duplicate or resurrect the original job",
+        "passed": true
+      },
+      {
+        "name": "An unaccepted capture retains its exact protected preparation across process death",
+        "passed": true
+      },
+      {
+        "name": "A crash preserves the containing writer's newer canonical state",
+        "passed": true
+      },
+      {
+        "name": "The original partial file is unchanged by every forced-death case",
+        "passed": true
+      },
+      {
+        "name": "Startup reads the primary ownership result without trusting abandoned temporaries",
+        "passed": true
+      },
+      {
+        "name": "A retained review remains actionable and replay cannot reapply its stale proposal",
+        "passed": true
+      },
+      {
+        "name": "The containing writer reaches its marker in the live owned process",
+        "passed": true
+      },
+      {
+        "name": "A containing publication is observed before the owner can install acceptance",
+        "passed": true
+      },
+      {
+        "name": "Published primary bytes prove acceptance or review before forced process death",
+        "passed": true
+      },
+      {
+        "name": "Terminate only the explicitly created crash process handle",
+        "passed": true
+      },
+      {
+        "name": "The owned crash process exits within its bound",
+        "passed": true
+      },
+      {
+        "name": "The process died abruptly without normal Manager shutdown",
+        "passed": true
+      },
+      {
+        "name": "Primary receipt state agrees with the exact interruption boundary before restart",
+        "passed": true
+      },
+      {
+        "name": "Forced death cannot duplicate or resurrect the original job",
+        "passed": true
+      },
+      {
+        "name": "An unaccepted capture retains its exact protected preparation across process death",
+        "passed": true
+      },
+      {
+        "name": "A crash preserves the containing writer's newer canonical state",
+        "passed": true
+      },
+      {
+        "name": "The original partial file is unchanged by every forced-death case",
+        "passed": true
+      },
+      {
+        "name": "Startup reads the primary ownership result without trusting abandoned temporaries",
+        "passed": true
+      },
+      {
+        "name": "A retained review remains actionable and replay cannot reapply its stale proposal",
+        "passed": true
+      },
+      {
+        "name": "The containing writer reaches its marker in the live owned process",
+        "passed": true
+      },
+      {
+        "name": "A containing publication is observed before the owner can install acceptance",
+        "passed": true
+      },
+      {
+        "name": "Published primary bytes prove acceptance or review before forced process death",
+        "passed": true
+      },
+      {
+        "name": "Terminate only the explicitly created crash process handle",
+        "passed": true
+      },
+      {
+        "name": "The owned crash process exits within its bound",
+        "passed": true
+      },
+      {
+        "name": "The process died abruptly without normal Manager shutdown",
+        "passed": true
+      },
+      {
+        "name": "Primary receipt state agrees with the exact interruption boundary before restart",
+        "passed": true
+      },
+      {
+        "name": "Forced death cannot duplicate or resurrect the original job",
+        "passed": true
+      },
+      {
+        "name": "An unaccepted capture retains its exact protected preparation across process death",
+        "passed": true
+      },
+      {
+        "name": "A crash preserves the containing writer's newer canonical state",
+        "passed": true
+      },
+      {
+        "name": "The original partial file is unchanged by every forced-death case",
+        "passed": true
+      },
+      {
+        "name": "Startup reads the primary ownership result without trusting abandoned temporaries",
+        "passed": true
+      },
+      {
+        "name": "A retained review remains actionable and replay cannot reapply its stale proposal",
+        "passed": true
+      },
+      {
+        "name": "The containing writer reaches its marker in the live owned process",
+        "passed": true
+      },
+      {
+        "name": "A containing publication is observed before the owner can install acceptance",
+        "passed": true
+      },
+      {
+        "name": "Published primary bytes prove acceptance or review before forced process death",
+        "passed": true
+      },
+      {
+        "name": "The containing snapshot did not prematurely install its proposal in live state",
+        "passed": true
+      },
+      {
+        "name": "Superseded presentation retirement is still detached from the owner's live state",
+        "passed": true
+      },
+      {
+        "name": "Terminate only the explicitly created crash process handle",
+        "passed": true
+      },
+      {
+        "name": "The owned crash process exits within its bound",
+        "passed": true
+      },
+      {
+        "name": "The process died abruptly without normal Manager shutdown",
+        "passed": true
+      },
+      {
+        "name": "Primary receipt state agrees with the exact interruption boundary before restart",
+        "passed": true
+      },
+      {
+        "name": "Forced death cannot duplicate or resurrect the original job",
+        "passed": true
+      },
+      {
+        "name": "Accepted primary bytes contain the exact proposal and unchanged original request",
+        "passed": true
+      },
+      {
+        "name": "The original partial file is unchanged by every forced-death case",
+        "passed": true
+      },
+      {
+        "name": "Durable supersession retains old acceptance while removing only its prior presentation",
+        "passed": true
+      },
+      {
+        "name": "Startup reads the primary ownership result without trusting abandoned temporaries",
+        "passed": true
+      },
+      {
+        "name": "Retry/replay after process death accepts only the original identity",
+        "passed": true
+      },
+      {
+        "name": "Recovered target/proposal binding routes the correct captured address",
+        "passed": true
+      },
+      {
+        "name": "Repeated recovery cannot replay a proposal mutation or create another job",
+        "passed": true
+      },
+      {
+        "name": "An older cancellation after crash preserves the newer proposal and its pending token",
+        "passed": true
+      },
+      {
+        "name": "The owned crash process exits within its bound",
+        "passed": true
+      },
+      {
+        "name": "The process died abruptly without normal Manager shutdown",
+        "passed": true
+      },
+      {
+        "name": "Primary receipt state agrees with the exact interruption boundary before restart",
+        "passed": true
+      },
+      {
+        "name": "Forced death cannot duplicate or resurrect the original job",
+        "passed": true
+      },
+      {
+        "name": "Accepted primary bytes contain the exact proposal and unchanged original request",
+        "passed": true
+      },
+      {
+        "name": "The original partial file is unchanged by every forced-death case",
+        "passed": true
+      },
+      {
+        "name": "Startup reads the primary ownership result without trusting abandoned temporaries",
+        "passed": true
+      },
+      {
+        "name": "Retry/replay after process death accepts only the original identity",
+        "passed": true
+      },
+      {
+        "name": "Recovered target/proposal binding routes the correct captured address",
+        "passed": true
+      },
+      {
+        "name": "Repeated recovery cannot replay a proposal mutation or create another job",
+        "passed": true
+      }
+    ],
+    "error": "",
+    "installedAppChanged": false,
+    "passed": true,
+    "powerLossSimulated": false
+  },
+  "productionInputCount": 382,
+  "coreObjectCount": 42,
+  "outputs": [
+    {
+      "name": "UDM.exe",
+      "sha256": "5981B832DFC4C33E78F3550492174DB34F12EA41F0B87D8B8542C92D0F93DCF2"
+    },
+    {
+      "name": "Udm.NativeHost.exe",
+      "sha256": "9009423445CD05F37043DF310E0A9135F0235EBA63E71DB56BC5C390B2AEE9DD"
+    },
+    {
+      "name": "Udm.Monitor.exe",
+      "sha256": "207C45A85AA780EBE578B82D1458EC158368BF4E21EBF02E00AEC4465F022119"
+    },
+    {
+      "name": "Udm.SetupHelper.exe",
+      "sha256": "64E95664BA9B7CB2A6DC8B2C72D214BFA50F7FF6D681C46A08A2EC74F861CA73"
+    },
+    {
+      "name": "Udm.Automation.exe",
+      "sha256": "5AC724C0046142F1F1E59B2DB5C6475CBE4C669A4132DFA9C5428B10B4B2AF29"
+    }
+  ],
+  "buildEntryPoint": {
+    "passed": true,
+    "source": "native/build.ps1",
+    "sha256": "731F9FC78D63A9E6F01077D9F511EF90F14C2F29192DC0B48D6CD90EFB97CF8E",
+    "explicitBackendTarget": "RefreshProposalCrashTests",
+    "syntaxChecked": true,
+    "fullBuildRerun": false
+  },
+  "actor": {
+    "source": "native/RefreshProposalCrashTests.cpp",
+    "sourceSha256": "92678E06C257D53BB39AAB34135DC1FE862C77DA2D8FB82B9838F7DA0B51CEDE",
+    "sha256": "7CA09631994FC460AF92D2BCA2B45D749E630D674584B879A21F6EDDC9ADDC4E",
+    "quotedClosureCount": 24,
+    "declaredInputsCurrent": true,
+    "quotedClosureVerified": true
+  },
+  "installedFilesUnchanged": 9,
+  "browserJavaScriptUnchanged": true,
+  "powerLossAcceptance": false,
+  "installed": false,
+  "runtimeCodeChanged": false,
+  "pairedIdmAcceptance": false
+}

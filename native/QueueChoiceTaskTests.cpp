@@ -20,6 +20,20 @@ int wmain(int argc,wchar_t** argv){
    bool duplicate=false;try{task.start(manager);}catch(...){duplicate=true;}check(duplicate,"One selector cannot start duplicate queue readers");task.cancelRead();check(until([&]{return task.ready();})&&task.take().cancelled&&held,"Cancellation joins without waiting for the catalog writer");release.set_value();writer.join();
   }
   manager.fileInfoDecisionPending=true;task.start(manager);Sleep(25);check(!task.ready(),"Another accepted command defers the advisory reader");task.finish();check(!task.valid()&&manager.fileInfoDecisionPending,"Teardown cancels acquisition without clearing another command guard");manager.fileInfoDecisionPending=false;
+  for(unsigned iteration=0;iteration<20;++iteration){
+   manager.fileInfoDecisionPending=true;unsigned waits=0;
+   {auto observer=[&](const char* stage){if(std::string(stage)=="waiting-model"){++waits;manager.fileInfoDecisionPending=false;}};task.start(manager,{},observer);}
+   check(until([&]{return task.ready();}),"A decision released immediately before registration cannot strand preparation");auto value=task.take();
+   check(!value.cancelled&&value.error.empty()&&!value.view.names.empty()&&waits==1,"Released preparation publishes its valid current cohort once");
+   manager.fileInfoDecisionPending=true;
+   {auto observer=[&](const char* stage){if(std::string(stage)=="waiting-model")task.cancelRead();};task.start(manager,{},observer);}
+   check(until([&]{return task.ready();})&&task.take().cancelled&&manager.fileInfoDecisionPending,"Pre-wait cancellation settles without clearing another command's ownership");manager.fileInfoDecisionPending=false;
+  }
+  {
+   QueueChoiceTask reusable;auto retired=std::make_unique<Manager>(root/L"retired-preparation-owner");reusable.start(*retired);
+   check(until([&]{return reusable.ready();})&&reusable.take().error.empty(),"A separate preparation owner publishes its options before retirement");retired.reset();reusable.cancelRead();reusable.finish();reusable.finish();
+   reusable.start(manager);check(until([&]{return reusable.ready();})&&reusable.take().error.empty(),"A consumed preparation releases its manager reference and can safely be reused");
+  }
   auto failed=read([](const char* stage){if(std::string(stage)=="before-read")throw std::runtime_error("Owned queue read failure");});check(failed.error=="Owned queue read failure"&&!task.valid(),"Read failure is reported and its worker is consumed");check(read().error.empty(),"The same selector owner can retry after a read failure");
   std::atomic_bool notified=false;task.start(manager,[&]{notified=true;throw std::runtime_error("Owned wake failure");});check(until([&]{return notified.load();})&&task.ready()&&task.take().error.empty(),"A throwing notification cannot invalidate the published queue cohort");
   manager.state["Queues"]=Json::array();auto empty=read();check(empty.error.empty()&&empty.view.names.empty()&&empty.view.labels.empty(),"An empty catalog produces an empty selectable cohort without fabrication");task.finish();task.finish();check(!task.valid()&&!manager.fileInfoDecisionPending,"Repeated cleanup leaves no reader or accepted-command ownership");manager.stop();

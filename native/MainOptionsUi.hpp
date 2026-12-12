@@ -17,7 +17,7 @@
   std::vector<JobPtr> chosen;for(int i=-1;(i=table.GetNextItem(i,LVNI_SELECTED))>=0;)if(i<(int)visible.size())chosen.push_back(visible[i]);
   std::vector<UINT> commands;for(int i=0;i<ToolbarCommandCount;++i)commands.push_back(i==3?CMD_STOP_CLOSE_ALL:toolbarCommand(i));commands.push_back(CMD_ZIP);commands.push_back(CMD_RECYCLE);
   Json settings;std::map<UINT,bool> availability;
-  {std::unique_lock<std::recursive_mutex> lock(manager.mutex,std::try_to_lock);if(!lock.owns_lock())return false;
+  {std::unique_lock<ModelMutex> lock(manager.mutex,std::try_to_lock);if(!lock.owns_lock())return false;
    chosen.erase(std::remove_if(chosen.begin(),chosen.end(),[&](const JobPtr& job){return std::find(manager.jobs.begin(),manager.jobs.end(),job)==manager.jobs.end();}),chosen.end());settings=manager.state["Settings"];availability=commandStates(commands,&chosen);
   }
   optionsAppearanceSnapshot=std::move(settings);optionsAppearanceCommands=std::move(availability);optionsRefreshPending=false;

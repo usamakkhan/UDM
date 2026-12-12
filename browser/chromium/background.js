@@ -727,7 +727,7 @@ async function reviewYouTubeVideoBatch(message,sender){
         check();
         if(!sameMediaDocument(initial,snapshot))throw Error('The video changed. Reopen the video panel.');
         return prepareYouTubeVideo(selection,sender,check,value=>{context=value;},undefined,snapshot);
-      },expired,Math.max(0,deadline-Date.now())).catch(error=>{throw Error(row.linkText+' — '+error.message);});
+      },expired,Math.max(0,deadline-Date.now())).catch(error=>{throw Error(row.linkText+' â€” '+error.message);});
       check();
       if(!sameMediaDocument(initial,context))throw Error('The video changed. Reopen the video panel.');
       selections.set(row.mediaKey,{selection,request,context});
@@ -1103,7 +1103,7 @@ api.runtime.onMessage.addListener((message, sender, respond) => {
   }
   if(['media-receipt-list','media-receipt-check','media-receipt-dismiss','media-receipt-show'].includes(message.action)){
     if(!mediaHandoffs||sender.url!==api.runtime.getURL('media-recovery.html')){respond({ok:false,error:'Open media recovery from the UDM extension.'});return false;}
-    const operation=message.action==='media-receipt-list'?()=>mediaHandoffs.list():message.action==='media-receipt-check'?()=>mediaHandoffs.check(message.token):message.action==='media-receipt-show'?()=>nativeRequest({action:'show'}):()=>mediaHandoffs.ack(message.token,message.confirmed===true);
+    const operation=message.action==='media-receipt-list'?()=>mediaHandoffs.list():message.action==='media-receipt-check'?()=>mediaHandoffs.check(message.token):message.action==='media-receipt-show'?async()=>{await nativeRequest({action:'capture-review-open'});return nativeRequest({action:'show'});}:()=>mediaHandoffs.ack(message.token,message.confirmed===true);
     Promise.resolve().then(operation).then(respond,error=>respond({ok:false,error:error.message}));return true;
   }
   if(['capture-keys','capture-player'].includes(message.action)){if(!keyCapture)return false;const operation=message.action==='capture-keys'?keyCapture.update:keyCapture.player;operation(message,sender).then(respond,e=>respond({ok:false,error:e.message}));return true;}
@@ -1128,7 +1128,7 @@ api.runtime.onMessage.addListener((message, sender, respond) => {
     })().then(respond,e=>respond({ok:false,error:e.message}));return true;
   }
   if(['capture-legacy-list','capture-legacy-resolve','capture-legacy-show'].includes(message.action)){
-    if(sender.id!==api.runtime.id||sender.url!==api.runtime.getURL('recovery.html')){respond({ok:false,error:'Open interrupted-download review from UDM’s extension.'});return false;}
+    if(sender.id!==api.runtime.id||sender.url!==api.runtime.getURL('recovery.html')){respond({ok:false,error:'Open interrupted-download review from UDMâ€™s extension.'});return false;}
     const operation=message.action==='capture-legacy-list'?()=>captureRecovery.reviews():message.action==='capture-legacy-show'?()=>captureRecovery.openNative():()=>captureRecovery.resolve(message.token,message.decision,message.confirmed);
     Promise.resolve().then(operation).then(respond,error=>respond({ok:false,error:error.message}));return true;
   }

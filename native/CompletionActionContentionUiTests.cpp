@@ -5,6 +5,7 @@
 namespace udm {
 static fs::path output;static Json checks=Json::array(),observations=Json::array();static std::string failure;static bool baseline=false;
 static void check(bool ok,const char* name){checks.push_back({{"name",name},{"passed",ok}});if(!ok)throw std::runtime_error(name);}
+template<class F>static bool until(F test){const auto end=GetTickCount64()+10000;while(!test()&&GetTickCount64()<end){MSG m{};while(PeekMessageW(&m,nullptr,0,0,PM_REMOVE)){if(m.message==WM_QUIT)continue;TranslateMessage(&m);DispatchMessageW(&m);}Sleep(1);}return test();}
 static std::wstring text(HWND w){wchar_t b[2048]{};GetWindowTextW(w,b,2048);return b;}
 static HWND child(HWND w,const wchar_t* label){for(auto c=GetWindow(w,GW_CHILD);c;c=GetWindow(c,GW_HWNDNEXT))if(text(c)==label)return c;throw std::runtime_error("Missing owned completion control");}
 struct HeldModel {
@@ -47,6 +48,7 @@ public:static void run(MainWindow& frame){
    SendMessageW(window,WM_COMMAND,MAKEWPARAM(GetDlgCtrlID(button),BN_CLICKED),(LPARAM)button);form->SendMessage(WM_TIMER,Form::pulseTimer,0);
    check(writer.held&&!writer.expired&&warnings.count==0&&dispatched==0,"Queued duplicate notifications and timer paint do not wait for the writer");
    writer.open();form->SendMessage(WM_TIMER,Form::pulseTimer,0);
+   check(until([&]{return warnings.count>0;}),"The owned physical inspection returns its missing-file receipt");
    check(warnings.count>0&&warnings.message.find(missing.wstring())!=std::wstring::npos,"The queued command resolves the latest Unicode destination after release");
    check(dispatched==1&&dispatchedPath==missing&&IsWindow(window),"Exactly one canonical file action runs and its missing-file dialog remains usable");
    form->SendMessage(WM_TIMER,Form::pulseTimer,0);check(dispatched==1&&IsWindowEnabled(button),"A later pulse cannot replay the completed command");

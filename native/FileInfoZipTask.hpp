@@ -5,7 +5,6 @@
 #include "ZipPreview.hpp"
 #include "PrefetchedZipReadTask.hpp"
 #include <future>
-#include <condition_variable>
 namespace udm {
 struct FileInfoZipRequest {JobPtr job;std::string expectedUrl,mime,user,password;bool draftLogin=false,loginEnabled=false;};
 struct FileInfoZipOutcome {bool resumePrefetch=false;Json selection=Json::object();};
@@ -16,10 +15,21 @@ struct FileInfoZipResult {
 using FileInfoZipObserver=std::function<void(const char*)>;
 class FileInfoZipTask {
  Manager& manager;FileInfoZipRequest request;std::atomic_bool stopping=false;
- std::mutex mutex;std::condition_variable wake;std::thread worker;std::future<FileInfoZipResult> future;
+ std::mutex mutex;Manager* wakeOwner=nullptr;std::thread worker;std::future<FileInfoZipResult> future;
  std::shared_ptr<ZipPreviewTask> created;std::shared_ptr<PrefetchedZipReadTask> createdReader;
- std::unique_lock<std::recursive_mutex> acquire(const FileInfoZipObserver& observe){
-  while(!stopping){std::unique_lock lock(manager.mutex,std::try_to_lock);if(lock.owns_lock()&&!manager.fileInfoDecisionPending)return lock;if(lock.owns_lock())lock.unlock();if(observe)observe("waiting-model");std::unique_lock waiting(mutex);wake.wait_for(waiting,std::chrono::milliseconds(10),[&]{return stopping.load();});}return {};
+ std::unique_lock<ModelMutex> acquire(const FileInfoZipObserver& observe){
+  const auto cancelled=[this]{return stopping.load();};
+  while(!stopping){
+   std::unique_lock lock(manager.mutex,std::try_to_lock);
+   if(!lock.owns_lock()){
+    if(observe)observe("waiting-model");if(!manager.mutex.lockUnless(cancelled))return {};
+    lock=std::unique_lock<ModelMutex>(manager.mutex,std::adopt_lock);
+   }
+   if(stopping)return {};
+   if(!manager.fileInfoDecisionPending)return lock;
+   lock.unlock();if(observe)observe("waiting-model");const auto ticket=manager.fileInfoDecisionPending.waitTicket();
+   if(manager.fileInfoDecisionPending&&!manager.fileInfoDecisionPending.waitForChange(ticket,cancelled))return {};
+  }return {};
  }
  FileInfoZipResult prepare(const FileInfoZipObserver& observe,const std::function<void()>& notify){
   FileInfoZipResult result;
@@ -66,12 +76,12 @@ public:
  bool valid()const noexcept{return future.valid();}
  bool ready()const{return future.valid()&&future.wait_for(std::chrono::seconds(0))==std::future_status::ready;}
  void start(std::function<void()> notify={},FileInfoZipObserver observe={}){
-  if(valid())throw std::runtime_error("ZIP preparation is already running.");stopping=false;std::promise<FileInfoZipResult> result;future=result.get_future();
-  try{worker=std::thread([this,result=std::move(result),notify=std::move(notify),observe=std::move(observe)]()mutable{try{result.set_value(prepare(observe,notify));}catch(...){result.set_exception(std::current_exception());}if(notify)try{notify();}catch(...) {}});}catch(...){future={};throw;}
+  if(valid())throw std::runtime_error("ZIP preparation is already running.");stopping=false;std::promise<FileInfoZipResult> result;future=result.get_future();{std::lock_guard guard(mutex);wakeOwner=&manager;}
+  try{worker=std::thread([this,result=std::move(result),notify=std::move(notify),observe=std::move(observe)]()mutable{try{result.set_value(prepare(observe,notify));}catch(...){result.set_exception(std::current_exception());}if(notify)try{notify();}catch(...) {}});}catch(...){future={};std::lock_guard guard(mutex);wakeOwner=nullptr;throw;}
  }
- void cancel()noexcept{stopping=true;wake.notify_all();std::shared_ptr<ZipPreviewTask> value;{std::lock_guard guard(mutex);value=created;}if(value)value->stop();std::shared_ptr<PrefetchedZipReadTask> reader;{std::lock_guard guard(mutex);reader=createdReader;}if(reader)reader->cancel();}
- FileInfoZipResult take(){if(!ready())throw std::runtime_error("ZIP preparation is still running.");if(worker.joinable())worker.join();struct Clear{FileInfoZipTask& owner;~Clear(){std::lock_guard guard(owner.mutex);owner.created.reset();owner.createdReader.reset();}} clear{*this};return future.get();}
- void finish()noexcept{cancel();if(worker.joinable())worker.join();future={};std::lock_guard guard(mutex);created.reset();createdReader.reset();}
+ void cancel()noexcept{stopping=true;std::shared_ptr<ZipPreviewTask> value;{std::lock_guard guard(mutex);if(wakeOwner){wakeOwner->mutex.wakeWaiters();wakeOwner->fileInfoDecisionPending.wakeWaiters();}value=created;}if(value)value->stop();std::shared_ptr<PrefetchedZipReadTask> reader;{std::lock_guard guard(mutex);reader=createdReader;}if(reader)reader->cancel();}
+ FileInfoZipResult take(){if(!ready())throw std::runtime_error("ZIP preparation is still running.");if(worker.joinable())worker.join();struct Clear{FileInfoZipTask& owner;~Clear(){std::lock_guard guard(owner.mutex);owner.created.reset();owner.createdReader.reset();owner.wakeOwner=nullptr;}} clear{*this};return future.get();}
+ void finish()noexcept{cancel();if(worker.joinable())worker.join();future={};std::lock_guard guard(mutex);created.reset();createdReader.reset();wakeOwner=nullptr;}
 };
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
 inline FileInfoZipObserver fileInfoZipTestObserver;

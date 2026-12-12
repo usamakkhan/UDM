@@ -1,3 +1,4 @@
+#include "ControlCatalogSave.hpp"
 #include "OfflineSite.hpp"
 #include "ScriptModules.hpp"
 #include "OfflineArchive.hpp"
@@ -251,7 +252,7 @@ JobPtr Manager::addOfflineProject(const Json& project,const std::string& queue,b
   if(!rendered.empty()&&rendered["snapshot"].contains("html")){job->data["ProtectedRenderedPage"]=protect(rendered["snapshot"].dump());job->data["OfflineProject"]["RenderedTicket"]=str(rendered,"ticket");}
   if(yes(project,"BrowserLogin"))job->data["ProtectedBrowserSession"]=protect(grabberBrowserSession(project).dump());
   job->data["Description"]="Offline website. Extract the ZIP, then open index.html.";job->data["Connections"]=1;job->data["Status"]=paused?"Paused":"Queued";
-  catalogTransaction=outerTransaction;save();return job;
+  catalogTransaction=outerTransaction;if(outerTransaction)save();else{const Json identity={{"Id",job->id()}};const auto record=job->snapshot();saveControlCatalog(*this,{{identity,record,true}});}return job;
  }catch(...){catalogTransaction=outerTransaction;jobs.swap(previousJobs);throw;}
 }
 void offlineTransfer(Manager& manager,JobPtr job,const std::shared_ptr<Cancel>& cancel){requirePublicationRecovered(manager,job);

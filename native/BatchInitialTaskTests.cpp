@@ -12,6 +12,20 @@ int wmain(int argc,wchar_t** argv){
    std::promise<void> release;auto gate=release.get_future().share();std::atomic_bool held=false,waiting=false;std::thread writer([&]{Lock lock(manager.mutex);held=true;gate.wait();});struct Join{std::promise<void>& release;std::thread& worker;~Join(){try{release.set_value();}catch(...){}if(worker.joinable())worker.join();}}joined{release,writer};check(until([&]{return held.load();}),"A real writer holds Manager before the initial batch read");task.start(manager,{},[&](const char* point){if(std::string(point)=="waiting-model")waiting=true;});check(until([&]{return waiting.load();})&&!task.ready()&&held,"The initial reader returns without waiting for the catalog writer");bool duplicate=false;try{task.start(manager);}catch(...){duplicate=true;}check(duplicate,"An initial batch owner cannot start duplicate readers");task.cancelRead();check(until([&]{return task.ready();})&&task.take().cancelled&&held,"Cancellation joins acquisition before the external writer releases");release.set_value();writer.join();
   }
   manager.fileInfoDecisionPending=true;task.start(manager);Sleep(25);check(!task.ready(),"Another accepted command defers initial batch reading");task.finish();check(!task.valid()&&manager.fileInfoDecisionPending,"Cancelling the initial read never clears another command's guard");manager.fileInfoDecisionPending=false;
+  for(unsigned iteration=0;iteration<20;++iteration){
+   manager.fileInfoDecisionPending=true;unsigned waits=0;
+   {auto observer=[&](const char* stage){if(std::string(stage)=="waiting-model"){++waits;manager.fileInfoDecisionPending=false;}};task.start(manager,{},observer);}
+   check(until([&]{return task.ready();}),"A batch decision release before wait registration still settles");auto result=task.take();
+   check(!result.cancelled&&result.error.empty()&&!result.settings.empty()&&waits==1,"The released batch read publishes its current options exactly once");
+   manager.fileInfoDecisionPending=true;
+   {auto observer=[&](const char* stage){if(std::string(stage)=="waiting-model")task.cancelRead();};task.start(manager,{},observer);}
+   check(until([&]{return task.ready();})&&task.take().cancelled&&manager.fileInfoDecisionPending,"Pre-wait batch cancellation preserves foreign accepted ownership");manager.fileInfoDecisionPending=false;
+  }
+  {
+   BatchInitialTask reusable; auto retired=std::make_unique<Manager>(root/L"retired-batch-owner");reusable.start(*retired);
+   check(until([&]{return reusable.ready();}),"A separate batch manager publishes its owned read");auto value=reusable.take();check(value.error.empty()&&!value.settings.empty(),"The retired-manager probe publishes valid options");
+   retired.reset();reusable.cancelRead();reusable.finish();reusable.finish();
+  }
   auto failed=read(BatchInitialKind::Initial,[](const char* point){if(std::string(point)=="before-read")throw std::runtime_error("Owned initial batch failure");});check(failed.error=="Owned initial batch failure"&&!task.valid(),"Read errors are returned with their worker consumed");check(read().error.empty(),"The same owner can retry initial preparation after a read failure");std::atomic_bool notified=false;task.start(manager,[&]{notified=true;throw std::runtime_error("Owned initial notification failure");});check(until([&]{return notified.load();})&&task.ready()&&task.take().error.empty(),"Notification failure cannot undo the published cohort");task.finish();task.finish();check(!task.valid()&&!manager.fileInfoDecisionPending,"Repeated cleanup leaves no reader or accepted ownership behind");manager.stop();
  }catch(const std::exception& failure){error=failure.what();}
  atomicText(root/L"results.json",Json{{"passed",error.empty()},{"checks",checks},{"error",error}}.dump(2),false);std::cout<<checks.size()<<" checks; "<<(error.empty()?"passed":error)<<"\n";return error.empty()?0:1;

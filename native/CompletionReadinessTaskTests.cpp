@@ -10,5 +10,19 @@ int wmain(int argc,wchar_t** argv){if(argc!=2)return 2;auto root=fs::absolute(ar
   std::atomic_bool notified=false;bool unlocked=false;task.start(manager,[&]{notified=true;throw std::runtime_error("Ignored wake failure");},[&](const char* stage){if(std::string(stage)=="available"){std::thread probe([&]{std::unique_lock lock(manager.mutex,std::try_to_lock);unlocked=lock.owns_lock();});probe.join();}});check(until([&]{return notified.load();})&&task.ready(),"A wake-up failure cannot discard an available result");auto result=task.take();check(!result.cancelled&&result.error.empty()&&unlocked&&!task.valid(),"Available result is published after model unlock and joined on acknowledgement");
   task.start(manager,{},[](const char* stage){if(std::string(stage)=="available")throw std::runtime_error("Owned availability failure");});check(until([&]{return task.ready();}),"An availability exception reaches a terminal result");result=task.take();check(result.error=="Owned availability failure"&&!task.valid(),"An availability failure is reported and consumed for retry");task.start(manager);check(until([&]{return task.ready();})&&task.take().error.empty(),"A failed preparation permits a fresh readiness request");
   {ReadinessWriter writer(manager);task.start(manager);writer.open();check(until([&]{return task.ready();})&&!task.take().cancelled,"Releasing the actual model writer produces readiness without a UI timer wait");}
+  {
+   manager.fileInfoDecisionPending=true;std::atomic_bool blocked=false;task.start(manager,{},[&](const char* stage){if(std::string(stage)=="waiting-model")blocked=true;});
+   struct Decision{Manager& manager;~Decision(){manager.fileInfoDecisionPending=false;}} decision{manager};
+   check(until([&]{return blocked.load();})&&!task.ready(),"A pending decision retains the existing readiness operation");manager.fileInfoDecisionPending=false;check(until([&]{return task.ready();})&&!task.take().cancelled,"Decision release notifies readiness without another start or timer tick");
+  }
+  for(int attempt=0;attempt<30;++attempt){
+   CompletionReadinessTask race;std::atomic_bool blocked=false;std::promise<void> release;auto gate=release.get_future().share();manager.fileInfoDecisionPending=true;
+   struct Decision{Manager& manager;std::promise<void>& release;~Decision(){manager.fileInfoDecisionPending=false;try{release.set_value();}catch(...){}}} decision{manager,release};
+   race.start(manager,{},[&](const char* stage){if(std::string(stage)=="waiting-model"){blocked=true;gate.wait();}});const bool reached=until([&]{return blocked.load();});race.cancelRead();release.set_value();check(reached&&until([&]{return race.ready();})&&race.take().cancelled&&manager.fileInfoDecisionPending,"Cancellation immediately before the decision wait cannot strand readiness or release another decision");
+  }
+  {
+   CompletionReadinessTask reusable;{Manager other(root/L"retired-owner");reusable.start(other);check(until([&]{return reusable.ready();})&&!reusable.take().cancelled,"Consuming readiness releases its temporary Manager wake owner");other.stop();}
+   reusable.cancelRead();reusable.finish();reusable.start(manager);check(until([&]{return reusable.ready();})&&!reusable.take().cancelled,"An idle readiness owner survives its previous Manager and can be reused");
+  }
   task.finish();task.finish();check(!task.valid()&&!manager.fileInfoDecisionPending,"Repeated readiness cleanup is safe and owns no decision guard");check(manager.snapshot()==before&&readText(manager.root/L"state.json")==disk,"Readiness neither consumes completion actions nor changes the model or catalog");manager.stop();
  }catch(const std::exception& problem){error=problem.what();}atomicText(root/L"results.json",Json{{"passed",error.empty()},{"checks",checks},{"error",error}}.dump(2),false);std::cout<<checks.size()<<" checks; "<<(error.empty()?"passed":error)<<"\n";return error.empty()?0:1;}

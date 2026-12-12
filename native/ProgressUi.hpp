@@ -1,12 +1,4 @@
 // Included inside udm after RangeMap. Values use binary units, matching the main list.
-inline std::string progressBytes(double value){if(value<0)return "Unknown";const char* units[]={"Bytes","KB","MB","GB","TB"};int i=0;while(value>=1024&&i<4){value/=1024;++i;}std::ostringstream out;out<<std::fixed<<std::setprecision(i?3:0)<<value<<" "<<units[i];return out.str();}
-inline std::string connectionDownloadedText(i64 received){
- if(received<1024)return progressBytes((double)received);
- auto kilobytes=std::to_string(received/1024);
- for(size_t position=kilobytes.size();position>3;){position-=3;kilobytes.insert(position,1,',');}
- return kilobytes+" KB";
-}
-inline std::string progressTime(i64 seconds){if(seconds<0)return "--";return (seconds>=3600?std::to_string(seconds/3600)+" hr ":"")+(seconds>=60?std::to_string((seconds/60)%60)+" min ":"")+std::to_string(seconds%60)+" sec";}
 inline std::string progressPercent(const Json& record){
  if(str(record,"Status")=="Complete")return "100.00";
  if(yes(record,"LiveRecording"))return {};
@@ -18,12 +10,7 @@ inline std::string progressPercent(const Json& record){
  auto percent=std::clamp(100.0*static_cast<double>(done)/static_cast<double>(total),0.0,media?99.99:100.0);
  std::ostringstream out;out<<std::fixed<<std::setprecision(2)<<percent;return out.str();
 }
-inline bool liveSavePending(const Json& record){
- if(!yes(record,"LiveRecording")||str(record,"Status")=="Complete")return false;
- if(yes(record,"LiveStopRequested")||yes(record,"LiveCaptureSealed")||str(record,"Status")=="Merging")return true;
- const auto receipt=record.find("RetainedMediaOutput");
- return receipt!=record.end()&&str(*receipt,"Kind")=="LiveHls";
-}
+inline bool liveSavePending(const Json& record){return progressLiveSavePending(record);}
 inline bool canStopAndSaveLive(const Json& record){
  return yes(record,"LiveRecording")&&str(record,"Status")!="Complete"&&yes(record,"LiveSaveReady")&&!liveSavePending(record);
 }
@@ -49,10 +36,6 @@ inline ProgressAction progressPrimaryAction(const Json& record,bool active){
  if(active)return ProgressAction::Pause;
  return yes(record,"SabrSessionRefreshRequired")?ProgressAction::Refresh:ProgressAction::Resume;
 }
-inline bool progressOpeningPrefetch(const Job& job,std::chrono::steady_clock::time_point now){
- if(job.prefetchPeakDisplayUntil)return now<*job.prefetchPeakDisplayUntil;
- return job.prefetchConfirmedAt&&now-*job.prefetchConfirmedAt<std::chrono::seconds(10);
-}
 #include "ProgressMenuUi.hpp"
 struct ProgressCompletionEdit {
  enum Kind {Visibility,Power} kind=Visibility;
@@ -75,6 +58,7 @@ struct ProgressCommandRequest {
  uint64_t limitGeneration=0;
  std::optional<ProgressCompletionEdit> completionEdit;
  std::optional<ProgressMenuAction> menuAction;
+ std::optional<int> hidePage;
 };
 inline std::pair<i64,bool> progressLimitState(const Job& job){return {job.sessionLimit.value_or(num(job.data,"LimitKbps")),!job.sessionLimit.has_value()&&num(job.data,"LimitKbps")>0};}
 struct ProgressCommandResult {
@@ -84,9 +68,15 @@ struct ProgressCommandResult {
  RequestedAuthenticationViewPtr login;
  std::optional<std::pair<i64,bool>> limit;
  std::optional<ProgressCompletionState> completion;
+ std::optional<int> hiddenPage;
 };
 inline ProgressCommandResult applyProgressCommand(Manager& manager,const JobPtr& job,const ProgressCommandRequest& request){
- std::unique_lock<std::recursive_mutex> lock(manager.mutex);ProgressCommandResult result;
+ std::unique_lock<ModelMutex> lock(manager.mutex);ProgressCommandResult result;
+ if(request.hidePage){
+  const auto page=*request.hidePage;if(page<1||page>3)throw std::invalid_argument("Choose an optional progress tab.");
+  auto prefs=manager.state["Settings"];prefs[page==1?"ProgressSpeedTab":page==2?"ProgressCompletionTab":"ProgressInformationTab"]=false;
+  manager.setSettings(prefs);result.hiddenPage=page;return result;
+ }
  if(request.completionEdit){
   if(std::find(manager.jobs.begin(),manager.jobs.end(),job)==manager.jobs.end())throw std::runtime_error("Unknown download.");
   const auto& edit=*request.completionEdit;const bool global=yes(manager.state["Settings"],"SuppressCompletionDialog");const auto& current=job->data;
@@ -168,8 +158,43 @@ inline ProgressCommandResult applyProgressCommand(Manager& manager,const JobPtr&
 #include "ProgressGraphUi.hpp"
 class Progress:public Form {
  DECLARE_MESSAGE_MAP()
+ struct CaptionBinding {CWnd* control;std::string id;std::wstring english;};std::vector<CaptionBinding> captionBindings;
+ CComboBox* completionPowerChoice=nullptr;UiLocale captionLocale=UiLocale::English;bool captionsReady=false;std::string primaryCaptionCommand="Pause",dismissCaptionCommand="Cancel";
+ CWnd* bindProgressCaption(CWnd* control,std::string id,const char* english){captionBindings.push_back({control,std::move(id),wide(english)});return control;}
+ std::string selectedPowerValue(CComboBox* control){return progressPowerCommand(control->GetCurSel());}
+ void refreshProgressCaptions(){
+  const auto locale=activeUiLocale();if(captionsReady&&captionLocale==locale)return;
+  if(completionPowerChoice&&completionPowerChoice->GetDroppedState())return;
+  for(const auto& binding:captionBindings)if(binding.control->GetSafeHwnd()){const auto localizedCaption=uiText(binding.id,binding.english.c_str(),locale);if(auto glyph=dynamic_cast<GlyphCheckBox*>(binding.control))glyph->setAccessibleCaption(localizedCaption);else binding.control->SetWindowText(localizedCaption);}
+  const wchar_t* names[]={L"Download status",L"Speed Limiter",L"Options on completion",L"Information"};
+  if(tabs)for(size_t i=0;i<tabPages.size();++i){TCITEMW item{};item.mask=TCIF_TEXT;item.pszText=const_cast<wchar_t*>(uiText("progress.caption.tab."+std::to_string(tabPages[i]),names[tabPages[i]],locale));tabs->SetItem((int)i,&item);}
+  if(workers)for(int i=0;i<3;++i){const wchar_t* names[]={L"N.",L"Downloaded",L"Info"};LVCOLUMNW column{};column.mask=LVCF_TEXT;column.pszText=const_cast<wchar_t*>(uiText("progress.caption.worker."+std::to_string(i),names[i],locale));workers->SetColumn(i,&column);}
+  if(limitHint&&(text(limitHint)=="KBytes/sec"||text(limitHint)=="KBytes/seg"))limitHint->SetWindowText(uiText("progress.caption.kbytes",L"KBytes/sec",locale));
+  if(completionPowerChoice){const auto selected=completionPowerChoice->GetCurSel();std::array<DWORD_PTR,4> data{};for(int i=0;i<4;++i)data[i]=completionPowerChoice->GetItemData(i);completionPowerChoice->ResetContent();for(int i=0;i<4;++i){auto row=completionPowerChoice->AddString(cs(progressPowerCaption(i,locale)));completionPowerChoice->SetItemData(row,data[i]);}completionPowerChoice->SetCurSel(selected);}
+  if(detailsButton)detailsButton->SetWindowText(expanded?uiText("progress.caption.details.hide",L"<< Hide details",locale):uiText("progress.caption.details.show",L"Show details >>",locale));
+  if(graphToggle)graphToggle->SetWindowText(showRateGraph?uiText("progress.caption.graph.connections",L"Show connections",locale):uiText("progress.caption.graph.show",L"Show speed graph",locale));
+  if(pauseButton)updateText(pauseButton,progressPrimaryCaption(primaryCaptionCommand,locale));if(cancelButton)updateText(cancelButton,progressPrimaryCaption(dismissCaptionCommand,locale));
+  captionLocale=locale;captionsReady=true;
+ }
  Manager& manager;JobPtr job;
+ ProgressCloseTask completionCloseTask;
  FileInfoDecisionTask commandTask;
+ ShellFolderTask folderTask;std::optional<ShellFolderResult> folderResult;
+ ListedFileTask fileTask;std::optional<ListedFileResult> fileResult;
+ std::shared_ptr<fs::path> fileRetryTarget=std::make_shared<fs::path>();
+ bool fileOpenWith=false,fileDeferred=false;
+ bool handoffDispatching=false,handoffDismissPending=false;
+ bool handoffBusy()const{return folderTask.valid()||folderResult.has_value()||fileTask.valid()||fileResult.has_value()||handoffDispatching;}
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+ ShellFolderTask::Launcher folderLauncher;
+ std::function<void(const ShellFolderResult&)> folderErrorPresenter;
+ friend struct ProgressFolderTestAccess;
+ ListedFileTask::Probe fileProbe;ListedFileTask::Launcher fileLauncher;
+ std::function<void(const ListedFileResult&)> fileErrorPresenter;
+ std::function<void(const fs::path&)> fileChooser;
+ friend struct ProgressFileTestAccess;
+ friend struct ProgressCloseTestAccess;
+#endif
  std::shared_ptr<ProgressCommandResult> commandResult;
  RequestedAuthenticationViewPtr pendingLogin;
  bool handlingCommand=false,contextMenuOpen=false;
@@ -197,7 +222,7 @@ class Progress:public Form {
  }
  void removeTray(){if(trayVisible){Shell_NotifyIconW(NIM_DELETE,&trayIcon);trayVisible=false;}}
  afx_msg LRESULT OnProgressTray(WPARAM,LPARAM event){if(event==WM_LBUTTONUP||event==WM_LBUTTONDBLCLK||event==NIN_SELECT||event==NIN_KEYSELECT)showNormally();return 0;}
- afx_msg void OnDestroy(){commandTask.release();commandResult.reset();pendingLogin.reset();queuedLimit.reset();queuedCompletion.reset();removeTray();Form::OnDestroy();}
+ afx_msg void OnDestroy(){completionCloseTask.finish();fileTask.finish();fileResult.reset();folderTask.finish();folderResult.reset();commandTask.release();commandResult.reset();pendingLogin.reset();queuedLimit.reset();queuedCompletion.reset();removeTray();Form::OnDestroy();}
  LRESULT WindowProc(UINT message,WPARAM w,LPARAM l)override{
   if(message==WM_CLOSE){OnCancel();return 0;}
   static const UINT recreated=RegisterWindowMessageW(L"TaskbarCreated");
@@ -224,7 +249,13 @@ class Progress:public Form {
  CProgressCtrl* bar=nullptr;RangeMap* rangeMap=nullptr;ProgressRateGraph* rateGraph=nullptr;CWnd* graphToggle=nullptr;
  ThemeList* workers=nullptr;ThemeTabs* tabs=nullptr;std::vector<CWnd*> pages[4];std::vector<int> tabPages;
  void update(){
-  if(manager.fileInfoDecisionPending||queuedLimit||queuedCompletion||commandTask.valid()||pendingLogin||handlingCommand)return;
+  if(completionCloseTask.valid()){
+   if(!completionCloseTask.ready())return;
+   try{auto result=completionCloseTask.take();if(!result.cancelled)closeAfter=result.closeAfter;}
+   catch(...){/* An optional rate-display deadline cannot block completion. */}
+  }
+  if(handoffBusy()||manager.fileInfoDecisionPending||queuedLimit||queuedCompletion||commandTask.valid()||pendingLogin||handlingCommand)return;
+  refreshProgressCaptions();
   const auto now=std::chrono::steady_clock::now();
   const bool showConnections=expanded&&!showRateGraph;
   if(closeRequested&&!contextMenuOpen&&IsWindowEnabled()&&(!closeAfter||now>=*closeAfter||!IsWindowVisible()||IsIconic())){
@@ -280,7 +311,7 @@ class Progress:public Form {
   syncCompletionControls(j,suppressCompletion);displayedProgressPreferences=std::move(progressPrefs);
   if(addressChanged)syncAddress(std::move(address));
   const auto destination=utf8((fs::path(wide(str(j,"Folder")))/wide(str(j,"FileName"))).wstring());
-  updateText(saveTo,"Save To: "+destination);
+  updateText(saveTo,progressStatusFormat("progress.format.save-to",L"Save To: {path}",{{L"path",wide(destination)}}));
   auto total=num(j,"Size",-1),done=num(j,"Received");int progress=downloadPermille(j);auto state=str(j,"Status");bool scanning=str(j.value("ScanResult",Json::object()),"Status")=="Running";
   const bool live=yes(j,"LiveRecording")&&state!="Complete",saving=liveSavePending(j);
   const bool capturedSave=capturedResponseSavePending(j);
@@ -288,23 +319,23 @@ class Progress:public Form {
   if(capturedSave){
    total=responseSave?responseSave->total:done;
    progress=-1;
-   if(state=="Pausing")captureStatus="Pausing save";
+   if(state=="Pausing")captureStatus=progressStatusText("progress.status.pausing-save","Pausing save");
    else if(active&&responseSave){
     switch(responseSave->phase){
-     case ResponseSaveProgress::Phase::VerifyingResponse:captureStatus="Verifying received response";break;
+     case ResponseSaveProgress::Phase::VerifyingResponse:captureStatus=progressStatusText("progress.status.verify-response","Verifying received response");break;
      case ResponseSaveProgress::Phase::Copying:
-      captureStatus="Copying to destination";
+      captureStatus=progressStatusText("progress.status.copying","Copying to destination");
       if(total>0){
        progress=static_cast<int>(std::clamp(1000.0*static_cast<double>(responseSave->copied)/static_cast<double>(total),0.0,1000.0));
-       captureStatus+=" ("+std::to_string(progress/10)+"%)";
+       captureStatus=progressStatusFormat("progress.format.copying",L"Copying to destination ({percent}%)",{{L"percent",std::to_wstring(progress/10)}});
       }
       break;
-     case ResponseSaveProgress::Phase::VerifyingCopy:captureStatus="Verifying saved copy";progress=1000;break;
-     case ResponseSaveProgress::Phase::Publishing:captureStatus="Saving file";progress=1000;break;
+     case ResponseSaveProgress::Phase::VerifyingCopy:captureStatus=progressStatusText("progress.status.verify-copy","Verifying saved copy");progress=1000;break;
+     case ResponseSaveProgress::Phase::Publishing:captureStatus=progressStatusText("progress.status.saving","Saving file");progress=1000;break;
     }
-   }else if(active)captureStatus="Preparing to save";
-   else if(state=="Failed")captureStatus="Save failed";
-   else captureStatus=yes(j,"ResponseSaveDeferred")?"Save paused":"Ready to save";
+   }else if(active)captureStatus=progressStatusText("progress.status.preparing","Preparing to save");
+   else if(state=="Failed")captureStatus=progressStatusText("progress.status.save-failed","Save failed");
+   else captureStatus=yes(j,"ResponseSaveDeferred")?progressStatusText("progress.status.save-paused","Save paused"):progressStatusText("progress.status.save-ready","Ready to save");
   }
   const auto resumeCapability=progressResumeCapability(j,&requestState);
   // A saved checkpoint can be offered for resume before the server has proved range support.
@@ -333,44 +364,44 @@ class Progress:public Form {
   if(state=="Pausing")action="Pausing...";
   const bool primaryEnabled=!relocating&&primaryAction!=ProgressAction::Wait&&progressPrimaryEnabled(j,active);
   displayedPrimaryAction=primaryEnabled?std::optional{primaryAction}:std::nullopt;
-  updateText(pauseButton,action);
+  primaryCaptionCommand=action;updateText(pauseButton,progressPrimaryCaption(primaryCaptionCommand));
   if((pauseButton->IsWindowEnabled()!=FALSE)!=primaryEnabled)pauseButton->EnableWindow(primaryEnabled);
   displayedDismissStops=!relocating&&progressDismissStops(state,active);
-  updateText(cancelButton,displayedDismissStops?"Cancel":"Close");
+  dismissCaptionCommand=displayedDismissStops?"Cancel":"Close";updateText(cancelButton,progressPrimaryCaption(dismissCaptionCommand));
   const bool showPercent=progress>=0&&(!capturedSave||(responseSave&&responseSave->phase==ResponseSaveProgress::Phase::Copying));
   updateText(this,(showPercent?std::to_string(progress/10)+"% ":"")+str(j,"FileName"));
   refreshTrayCaption();
   const bool checkingSavedData=active&&savedDataCheck.total>0;
-  auto connectionStatus=str(j,"ConnectionStatus",state);
+  auto connectionStatus=progressConnectionText(j,state);
   if(checkingSavedData&&state!="Pausing"){
    const auto percent=(int)(100.0*savedDataCheck.checked/savedDataCheck.total);
-   connectionStatus="Checking saved download data ("+std::to_string(percent)+"%)";
+   connectionStatus=progressStatusFormat("progress.format.checking-data",L"Checking saved download data ({percent}%)",{{L"percent",std::to_wstring(percent)}});
   }
-  auto detail=capturedSave&&active?std::string{}:str(j,"Error");if(detail.empty()&&progressNeedsFormRestart(j,&requestState))detail="Restart resubmits this form.";auto message=(capturedSave?captureStatus:yes(quota,"Waiting")?quotaWaitText(quota):scanning?std::string("Scanning file"):connectionStatus)+(detail.empty()?"":" - "+detail);
+  auto detail=capturedSave&&active?std::string{}:str(j,"Error");if(detail.empty()&&progressNeedsFormRestart(j,&requestState))detail=progressStatusText("progress.status.resubmit","Restart resubmits this form.");auto message=(capturedSave?captureStatus:yes(quota,"Waiting")?progressQuotaText(quota):scanning?progressStatusText("progress.status.scanning","Scanning file"):connectionStatus)+(detail.empty()?"":" - "+detail);
   auto sizeText=progressBytes((double)total);
-  if(total<0){if(auto tracks=std::max(adaptiveSourceBytes(j),reportedMediaSize(j));tracks>0)sizeText=progressBytes((double)tracks)+" (tracks; final size pending)";else if(auto estimate=mediaSizeHint(j);estimate>0)sizeText="~ "+progressBytes((double)estimate)+" (estimated)";}
+  if(total<0){if(auto tracks=std::max(adaptiveSourceBytes(j),reportedMediaSize(j));tracks>0)sizeText=progressStatusFormat("progress.format.tracks",L"{size} (tracks; final size pending)",{{L"size",wide(progressBytes((double)tracks))}});else if(auto estimate=mediaSizeHint(j);estimate>0)sizeText=progressStatusFormat("progress.format.estimated",L"~ {size} (estimated)",{{L"size",wide(progressBytes((double)estimate))}});}
   const auto publishingSize=state=="Merging"&&str(j,"MediaPhase")=="Publishing prepared file"?num(j,"PrefetchedFinalSize",-1):-1;
   const auto savedSize=savedMediaOutputSize(j);
-  if(publishingSize>=0){sizeText=std::to_string(publishingSize)+" bytes (verified output)";message="Publishing prepared file";}
-  else if(savedSize>=0)sizeText=std::to_string(savedSize)+" bytes (saved output)";
+  if(publishingSize>=0){sizeText=progressStatusFormat("progress.format.verified",L"{bytes} bytes (verified output)",{{L"bytes",std::to_wstring(publishingSize)}});message=progressStatusText("progress.status.publishing","Publishing prepared file");}
+  else if(savedSize>=0)sizeText=progressStatusFormat("progress.format.saved",L"{bytes} bytes (saved output)",{{L"bytes",std::to_wstring(savedSize)}});
   updateText(status,message);
   const auto prefetched=num(j,"PrefetchedBytesAtStart");
-  const auto prefetchText=prefetched>0?" ("+progressBytes((double)prefetched)+" before Start)":yes(j,"ContinuedMediaPrefetch")&&done>0?" (includes prefetch)":"";
+  const auto prefetchText=prefetched>0?progressStatusFormat("progress.format.prefetch-size",L" ({size} before Start)",{{L"size",wide(progressBytes((double)prefetched))}}):yes(j,"ContinuedMediaPrefetch")&&done>0?progressStatusText("progress.status.prefetch-included"," (includes prefetch)"):"";
   const auto percent=progressPercent(j);
   updateText(size,sizeText);
-  updateText(received,progressBytes((double)done)+(percent.empty()?"":"  ( "+percent+" % )")+streamProgressText(j)+prefetchText);
-  const auto rateText=capturedSave||checkingSavedData?"--":progressBytes(speed)+"/sec";
+  updateText(received,progressBytes((double)done)+(percent.empty()?"":"  ( "+percent+" % )")+progressStreamText(j)+prefetchText);
+  const auto rateText=capturedSave||checkingSavedData?"--":progressStatusFormat("progress.format.rate",L"{rate}/sec",{{L"rate",wide(progressBytes(speed))}});
   const auto prefetchPeak=num(j,"PrefetchPeakRate");
-  const auto peakText=prefetched>0&&prefetchPeak>0?"Prefetch peak "+progressBytes((double)prefetchPeak)+"/sec":std::string{};
+  const auto peakText=prefetched>0&&prefetchPeak>0?progressStatusFormat("progress.format.prefetch-peak",L"Prefetch peak {rate}/sec",{{L"rate",wide(progressBytes((double)prefetchPeak))}}):std::string{};
   const auto showPeak=!capturedSave&&!checkingSavedData&&!peakText.empty();
   if(showPeak&&openingPrefetch&&(state=="Downloading"||state=="Merging"||state=="Complete"))
-   updateText(rate,progressBytes((double)prefetchPeak)+"/sec (before Start)");
+   updateText(rate,progressStatusFormat("progress.format.prefetch-opening-rate",L"{rate}/sec (before Start)",{{L"rate",wide(progressBytes((double)prefetchPeak))}}));
   else updateText(rate,showPeak?rateText+" ("+peakText+")":rateText);
   updateText(limitRate,rateText);
   const bool receiving=active&&state=="Downloading"&&!capturedSave&&!checkingSavedData&&!saving;
   rateGraph->record(now,receiving?std::optional{speed}:std::nullopt);
-  updateText(remaining,capturedSave||checkingSavedData?"--":live?(saving?"--":"Until stopped"):progressTime(downloadSecondsLeft(j,speed)));
-  updateText(resume,resumeCapability);
+  updateText(remaining,capturedSave||checkingSavedData?"--":live?(saving?"--":progressStatusText("progress.status.until-stopped","Until stopped")):progressTime(downloadSecondsLeft(j,speed)));
+  updateText(resume,progressResumeText(resumeCapability));
   const int position=std::max(0,progress);if(bar->GetPos()!=position)bar->SetPos(position);
   if(showConnections){
    std::vector<RangeMap::Span> coverage;
@@ -418,18 +449,18 @@ class Progress:public Form {
     if((complete||state=="Verifying")&&yes(j,"ReusedCompletedPrefetch")){
      const auto receipt=j.find("CompletedPrefetch");
      const auto reused=receipt==j.end()?done:num(*receipt,"Size",done);
-     details.push_back({"",reused,"Verified saved prefetch"});
+     details.push_back({"",reused,progressStatusText("progress.worker-note.prefetch","Verified saved prefetch")});
     }else if((complete||publishingSize>=0)&&yes(j,"ReusedPrefetchedOutput")){
-     details.push_back({"",complete?total:publishingSize,"Verified saved output"});
+     details.push_back({"",complete?total:publishingSize,progressStatusText("progress.worker-note.output","Verified saved output")});
     }else if(complete&&prefetched>0){
-     details.push_back({"",prefetched,"Received before Start"});
+     details.push_back({"",prefetched,progressStatusText("progress.worker-note.before","Received before Start")});
     }
    }
    if(details.empty())for(size_t i=0;i<rows.size();++i){
     const auto& worker=rows[i];
     if(complete&&worker.received<=0)continue;
     const bool inProgress=worker.state=="Receiving data"||worker.state=="Connecting";
-    details.push_back({std::to_string(i),worker.received,inProgress?worker.state+"...":worker.state});
+    details.push_back({std::to_string(i),worker.received,inProgress?progressWorkerText(worker.state)+"...":progressWorkerText(worker.state)});
    }
    while(workers->GetItemCount()>(int)details.size())workers->DeleteItem(workers->GetItemCount()-1);
    for(int i=0;i<(int)details.size();++i){
@@ -440,22 +471,26 @@ class Progress:public Form {
      if(utf8((LPCWSTR)workers->GetItemText(i,column))!=values[column])workers->SetItemText(i,column,cs(values[column]));
    }
   }
-  const auto captionSummary=subtitleCaptureSummary(j);
-  updateText(information,"Status: "+message+"\r\nSaved as: "+destination+"\r\n\r\nSHA-256: "+str(j,"Sha256")+"\r\n"+str(j,"FormatDescription")+(captionSummary.empty()?std::string{}:"\r\n"+captionSummary)+"\r\nTransferred: "+progressBytes((double)num(j,"TransferredBytes"))+(peakText.empty()?std::string{}:"\r\n"+peakText)+"\r\nRetained media: "+progressBytes((double)num(j,"SabrRetainedBytes"))+"\r\nReused this attempt: "+progressBytes((double)num(j,"SabrReusedBytes"))+"\r\nMedia phase: "+str(j,"MediaPhase")+"\r\nNetwork time: "+std::to_string(real(j,"TransferSeconds"))+" s\r\nMerge time: "+std::to_string(real(j,"MergeSeconds"))+" s\r\nVirus check: "+scannerSummary(j));
+  updateText(information,progressInformationText(j,message,destination,peakText));
  }
  void page(){int index=tabs->GetCurSel(),selected=index>=0&&index<(int)tabPages.size()?tabPages[index]:0;for(int i=0;i<4;++i)for(auto w:pages[i])w->ShowWindow(i==selected?SW_SHOW:SW_HIDE);}
  void detailView(){
   for(CWnd* w:{static_cast<CWnd*>(workers),static_cast<CWnd*>(rangeMap),pieces})w->ShowWindow(expanded&&!showRateGraph?SW_SHOW:SW_HIDE);
   rateGraph->ShowWindow(expanded&&showRateGraph?SW_SHOW:SW_HIDE);
   graphToggle->ShowWindow(expanded?SW_SHOW:SW_HIDE);
-  graphToggle->SetWindowText(showRateGraph?L"Show connections":L"Show speed graph");
+  graphToggle->SetWindowText(showRateGraph?uiText("progress.caption.graph.connections",L"Show connections"):uiText("progress.caption.graph.show",L"Show speed graph"));
  }
- void details(){detailView();detailsButton->SetWindowText(expanded?L"<< Hide details":L"Show details >>");resizeClient(353,expanded?250:148);}
+ void details(){detailView();detailsButton->SetWindowText(expanded?uiText("progress.caption.details.hide",L"<< Hide details"):uiText("progress.caption.details.show",L"Show details >>"));resizeClient(353,expanded?250:148);}
 
- void hidePage(int selected){
+ void removeSavedPage(int selected){
   auto found=std::find(tabPages.begin(),tabPages.end(),selected);if(found==tabPages.end()||selected==0)return;
-  const auto index=(int)std::distance(tabPages.begin(),found);{Lock lock(manager.mutex);auto prefs=manager.state["Settings"];prefs[selected==1?"ProgressSpeedTab":selected==2?"ProgressCompletionTab":"ProgressInformationTab"]=false;manager.setSettings(prefs);}
+  displayedProgressPreferences[selected==1?"ProgressSpeedTab":selected==2?"ProgressCompletionTab":"ProgressInformationTab"]=false;
+  const auto index=(int)std::distance(tabPages.begin(),found);
   tabs->DeleteItem(index);tabPages.erase(found);tabs->SetCurSel(0);page();tabs->SetFocus();
+ }
+ void hidePage(int selected){
+  if(selected<1||selected>3||std::find(tabPages.begin(),tabPages.end(),selected)==tabPages.end()||menuOwnWorkPending()||manager.fileInfoDecisionPending)return;
+  ProgressCommandRequest request;request.hidePage=selected;startCommand(std::move(request));
  }
  void enableLimitFields(bool enabled){
   for(auto field:{limit,limitCaption,limitHint})field->EnableWindow(enabled);
@@ -463,35 +498,32 @@ class Progress:public Form {
  void syncLimitControls(i64 kb,bool persistent){
   appliedLimit={kb,persistent};
   syncingLimit=true;limitEnabled->SendMessage(BM_SETCHECK,kb>0?BST_CHECKED:BST_UNCHECKED);remember->SendMessage(BM_SETCHECK,persistent?BST_CHECKED:BST_UNCHECKED);
-  limit->SetWindowText(cs(std::to_string(kb>0?kb:1000)));enableLimitFields(kb>0);limitHint->SetWindowText(L"KBytes/sec");syncingLimit=false;
- }
- void syncLimitControls(){
-  i64 kb;bool persistent;{Lock lock(manager.mutex);kb=job->sessionLimit.value_or(num(job->data,"LimitKbps"));persistent=!job->sessionLimit.has_value()&&num(job->data,"LimitKbps")>0;}
-  syncLimitControls(kb,persistent);
+  limit->SetWindowText(cs(std::to_string(kb>0?kb:1000)));enableLimitFields(kb>0);limitHint->SetWindowText(uiText("progress.caption.kbytes",L"KBytes/sec"));syncingLimit=false;
  }
  void applyLimit(){
-  if(syncingLimit||queuedCompletion||(commandTask.valid()&&!commandChangesLimit)||pendingLogin||handlingCommand)return;
+  if(handoffBusy()||syncingLimit||queuedCompletion||(commandTask.valid()&&!commandChangesLimit)||pendingLogin||handlingCommand)return;
   ++limitGeneration;
   const bool enabled=checked(limitEnabled);enableLimitFields(enabled);i64 kb=0;
   if(enabled){const auto value=trim(text(limit));if(!std::regex_match(value,std::regex("[0-9]{1,7}"))||std::stoll(value)<1||std::stoll(value)>1000000){limitHint->SetWindowText(L"1..1000000");return;}kb=std::stoll(value);}
   queuedLimit=std::pair{std::pair{kb,checked(remember)},limitGeneration};
-  limitHint->SetWindowText(L"KBytes/sec");freezeCommandControls(true);launchQueuedLimit();
+  limitHint->SetWindowText(uiText("progress.caption.kbytes",L"KBytes/sec"));freezeCommandControls(true);launchQueuedLimit();
  }
  afx_msg void OnContextMenu(CWnd*,CPoint point){try{actions(point);}catch(const std::exception& e){error(this,e);}}
  void completionAction(){
-  if(commandTask.valid()||queuedLimit||queuedCompletion||pendingLogin||handlingCommand||manager.fileInfoDecisionPending)return;
+  if(handoffBusy()||commandTask.valid()||queuedLimit||queuedCompletion||pendingLogin||handlingCommand||manager.fileInfoDecisionPending)return;
   progressCompletionOptions(this,manager,job,displayedCompletion.data);
  }
  void dismiss(){
+  if(handoffBusy()){handoffDismissPending=true;fileTask.cancel();wakeHandoffOwner();return;}
   if(pendingLogin&&!handlingCommand){pendingLogin.reset();restoreCommandControls();DestroyWindow();return;}
-  if(commandTask.valid()||queuedLimit||queuedCompletion||pendingLogin||handlingCommand)return;
+  if(handoffBusy()||commandTask.valid()||queuedLimit||queuedCompletion||pendingLogin||handlingCommand)return;
   // A displayed Close is presentation-only, even if the job changed since its
   // last refresh. It must never turn into a request to stop the new transfer.
   if(!displayedDismissStops){DestroyWindow();return;}
   startCommand({true,{}});
  }
  void primary(){
-  if(commandTask.valid()||queuedLimit||queuedCompletion||pendingLogin||handlingCommand||!displayedPrimaryAction)return;
+  if(handoffBusy()||commandTask.valid()||queuedLimit||queuedCompletion||pendingLogin||handlingCommand||!displayedPrimaryAction)return;
   startCommand({false,displayedPrimaryAction});
  }
  void freezeCommandControls(bool editingLimit){
@@ -514,17 +546,17 @@ class Progress:public Form {
   commandEnablement.clear();commandControlsFrozen=false;
  }
  void launchQueuedLimit(){
-  if(!queuedLimit||commandTask.valid()||pendingLogin||handlingCommand||manager.fileInfoDecisionPending)return;
+  if(handoffBusy()||!queuedLimit||commandTask.valid()||pendingLogin||handlingCommand||manager.fileInfoDecisionPending)return;
   const auto next=*queuedLimit;ProgressCommandRequest request;request.limitChange=next.first;request.limitGeneration=next.second;
   try{startCommand(request);queuedLimit.reset();}
   catch(...){queuedLimit.reset();restoreCommandControls();if(limitGeneration==next.second)syncLimitControls(appliedLimit.first,appliedLimit.second);throw;}
  }
  void queueCompletionEdit(ProgressCompletionEdit edit){
-  if(commandTask.valid()||queuedLimit||queuedCompletion||pendingLogin||handlingCommand)return;
+  if(handoffBusy()||commandTask.valid()||queuedLimit||queuedCompletion||pendingLogin||handlingCommand)return;
   queuedCompletion=std::move(edit);freezeCommandControls(false);launchQueuedCompletion();
  }
  void launchQueuedCompletion(){
-  if(!queuedCompletion||commandTask.valid()||pendingLogin||handlingCommand||manager.fileInfoDecisionPending)return;
+  if(handoffBusy()||!queuedCompletion||commandTask.valid()||pendingLogin||handlingCommand||manager.fileInfoDecisionPending)return;
   ProgressCommandRequest request;request.completionEdit=*queuedCompletion;
   try{startCommand(std::move(request));queuedCompletion.reset();}
   catch(...){queuedCompletion.reset();restoreCommandControls();syncCompletionControls(displayedCompletion.data,displayedCompletion.globallySuppressed);throw;}
@@ -547,6 +579,11 @@ class Progress:public Form {
   catch(const std::exception& failure){failed=true;if(changedLimit&&ownedResult->limit)appliedLimit=*ownedResult->limit;error(this,failure);}
   catch(...){failed=true;if(changedLimit&&ownedResult->limit)appliedLimit=*ownedResult->limit;error(this,std::runtime_error("The download action could not finish. You can try again."));}
   commandTask.release();commandResult.reset();
+  // Restoring controls sends synchronous window messages. Reserve the file/folder
+  // followup before those messages can reenter main Exit and destroy this frame.
+  const bool preparingHandoff=result&&(result->followup==ProgressCommandResult::Folder||result->followup==ProgressCommandResult::Open||result->followup==ProgressCommandResult::OpenWith);
+  if(preparingHandoff)handoffDispatching=true;
+  struct HandoffPreparation {Progress* owner;bool reserved;~HandoffPreparation(){if(reserved){owner->handoffDispatching=false;owner->wakeHandoffOwner();}}}preparation{this,preparingHandoff};
   if(!queuedLimit&&!queuedCompletion)restoreCommandControls();
   if(changedLimit){
    if(result&&result->limit)appliedLimit=*result->limit;
@@ -555,34 +592,120 @@ class Progress:public Form {
   try{
    if(ownedResult->completion)syncCompletionControls(ownedResult->completion->data,ownedResult->completion->globallySuppressed);
    if(result){
+    if(result->hiddenPage)removeSavedPage(*result->hiddenPage);
     if(result->followup==ProgressCommandResult::Close){handlingCommand=false;DestroyWindow();return;}
     if(result->limit&&!changedLimit)syncLimitControls(result->limit->first,result->limit->second);
     if(result->followup==ProgressCommandResult::CopyAddress){
      const auto value=wide(result->clipboard);
      if(OpenClipboard()){EmptyClipboard();auto memory=GlobalAlloc(GMEM_MOVEABLE,(value.size()+1)*sizeof(wchar_t));if(memory){auto target=GlobalLock(memory);if(target){memcpy(target,value.c_str(),(value.size()+1)*sizeof(wchar_t));GlobalUnlock(memory);if(!SetClipboardData(CF_UNICODETEXT,memory))GlobalFree(memory);}else GlobalFree(memory);}CloseClipboard();}
     }
-    else if(result->followup==ProgressCommandResult::Folder)openFile(this,result->target);
-    else if(result->followup==ProgressCommandResult::OpenWith){if(confirmDownloadedFilePresent(this,result->target))openWith(this,result->target);}
-    else if(result->followup==ProgressCommandResult::Open)openDownloadedFile(this,result->target);
+    else if(result->followup==ProgressCommandResult::Folder){
+     freezeCommandControls(false);
+     if(closeRequested||handoffDismissPending){restoreCommandControls();taskNotifier()();}
+     else{
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+     try{folderTask.start(result->target,taskNotifier(),folderLauncher);}catch(...){restoreCommandControls();throw;}
+#else
+     try{folderTask.start(result->target,taskNotifier());}catch(...){restoreCommandControls();throw;}
+#endif
+     }
+    }
+    else if(result->followup==ProgressCommandResult::OpenWith||result->followup==ProgressCommandResult::Open){fileOpenWith=result->followup==ProgressCommandResult::OpenWith;fileDeferred=false;startFileHandoff(result->target);}
     else if(result->followup==ProgressCommandResult::Refresh)refreshDownloadAddress(this,manager,job);
-    else if(result->followup==ProgressCommandResult::Login){pendingLogin=result->login;if(pendingLogin)freezeCommandControls(false);syncLimitControls();}
+    // Resume already supplied result.limit above. Retain the prepared login
+    // without reacquiring the catalog on this UI thread; its own admission
+    // below still revalidates the challenge before presenting any controls.
+    else if(result->followup==ProgressCommandResult::Login){pendingLogin=result->login;if(pendingLogin)freezeCommandControls(false);}
    }
   }catch(const std::exception& failure){error(this,failure);}
   handlingCommand=false;
   if(auto frame=AfxGetMainWnd();frame&&frame->GetSafeHwnd())frame->PostMessage(WM_TIMER,1,0);
  }
+ void wakeHandoffOwner()noexcept{
+  try{if(GetSafeHwnd())taskNotifier()();}catch(...){}
+  if(auto frame=AfxGetMainWnd();frame&&frame->GetSafeHwnd())frame->PostMessage(WM_TIMER,1,0);
+ }
+ void startFileHandoff(const fs::path& path){
+  freezeCommandControls(false);
+  if(closeRequested||handoffDismissPending){restoreCommandControls();wakeHandoffOwner();return;}
+  *fileRetryTarget=path;
+  try{
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+   startDownloadedFileTask(fileTask,manager,job,path,!fileOpenWith,taskNotifier(),fileProbe,fileLauncher,fileRetryTarget);
+#else
+   startDownloadedFileTask(fileTask,manager,job,path,!fileOpenWith,taskNotifier(),{},{},fileRetryTarget);
+#endif
+  }catch(...){restoreCommandControls();throw;}
+ }
+ void finishFileHandoff(){
+  if(handlingCommand||handoffDispatching)return;
+  if(fileTask.ready())fileResult=fileTask.take();
+  if(!fileResult)return;
+  if(!IsWindowEnabled()||contextMenuOpen||authenticationDialogShowing()){fileDeferred=true;return;}
+  handoffDispatching=true;
+  struct Dispatch{Progress& owner;~Dispatch(){owner.handoffDispatching=false;owner.wakeHandoffOwner();}}dispatch{*this};
+  auto result=std::move(*fileResult);fileResult.reset();
+  if(!result.launchCommitted&&(result.cancelled||result.obsolete||closeRequested||handoffDismissPending)){restoreCommandControls();return;}
+  if(!result.launchCommitted&&(result.retry||fileDeferred)){
+   fileDeferred=false;startFileHandoff(result.retry?*fileRetryTarget:result.path);return;
+  }
+  if(fileOpenWith&&!result.launchCommitted){
+   std::unique_lock lock(manager.mutex,std::try_to_lock);
+   if(!lock.owns_lock()||manager.fileInfoDecisionPending){if(lock.owns_lock())lock.unlock();startFileHandoff(result.path);return;}
+   if(std::find(manager.jobs.begin(),manager.jobs.end(),job)==manager.jobs.end()||!completedFileOpenReady(job->data,manager.isActive(job)||manager.isRelocating(job))){lock.unlock();restoreCommandControls();return;}
+   const auto path=job->target();lock.unlock();
+   if(path!=result.path){startFileHandoff(path);return;}
+  }
+  // Keep controls frozen through the owned error/chooser callback. Restoring
+  // them can synchronously reenter Exit; the outer dispatch lease still owns
+  // that final restoration after the accepted UI handoff returns.
+  struct Controls {Progress& owner;~Controls(){owner.restoreCommandControls();}}controls{*this};
+  if(!result.launchCommitted&&(closeRequested||handoffDismissPending))return;
+  const auto present=[&](const ListedFileResult& value){
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+   if(fileErrorPresenter){fileErrorPresenter(value);return;}
+#endif
+   if(!value.error.empty())error(this,std::runtime_error(value.error));
+   else themedMessage(this,cs("The\r\n"+utf8(value.path.wstring())+" file has been moved."),L"Opening downloaded file",MB_OK|MB_ICONWARNING);
+  };
+  if(!result.error.empty()||!result.regular){present(result);return;}
+  if(fileOpenWith)try{
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+   if(fileChooser)fileChooser(result.path);else
+#endif
+   openInspectedFileWith(this,result.path);
+  }catch(const std::exception& failure){result.error=failure.what();present(result);}
+ }
+ void finishFolder(){
+  if(handlingCommand||handoffDispatching)return;
+  if(folderTask.ready())folderResult=folderTask.take();
+  // Retain the receipt while an owned modal or menu is active. The worker
+  // captures only a path and a lifetime-safe wake signal, never this window.
+  if(!folderResult||!IsWindowEnabled()||contextMenuOpen||authenticationDialogShowing())return;
+  handoffDispatching=true;
+  struct Dispatch {bool& flag;~Dispatch(){flag=false;}}dispatch{handoffDispatching};
+  auto result=std::move(*folderResult);folderResult.reset();restoreCommandControls();
+  if(!result.error.empty())try{
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+   if(folderErrorPresenter)folderErrorPresenter(result);else
+#endif
+   error(this,std::runtime_error(result.error));
+  }catch(...){if(GetSafeHwnd())taskNotifier()();throw;}
+  if(GetSafeHwnd())taskNotifier()();
+  if(auto frame=AfxGetMainWnd();frame&&frame->GetSafeHwnd())frame->PostMessage(WM_TIMER,1,0);
+ }
  void pollRequestedLogin(){
-  if(!pendingLogin||commandTask.valid()||handlingCommand||authenticationDialogShowing()||contextMenuOpen)return;
+  if(handoffBusy()||!pendingLogin||commandTask.valid()||handlingCommand||authenticationDialogShowing()||contextMenuOpen)return;
   const auto current=tryRequestedAuthenticationCurrent(manager,*pendingLogin);if(current==AutomaticPromptReadiness::Busy)return;
   const auto view=std::move(pendingLogin);restoreCommandControls();if(current==AutomaticPromptReadiness::Obsolete)return;
   handlingCommand=true;struct HandlingGuard{bool& value;~HandlingGuard(){value=false;}} handling{handlingCommand};
   CaptureDialogOwner owner(this,true);requestDownloadLogin(owner.get(this),manager,view->prompt.job,&view->prompt);
  }
  void startMenuCommand(ProgressMenuAction action){
-  if(commandTask.valid()||queuedLimit||queuedCompletion||pendingLogin||handlingCommand)return;
+  if(handoffBusy()||commandTask.valid()||queuedLimit||queuedCompletion||pendingLogin||handlingCommand)return;
   ProgressCommandRequest request;request.menuAction=action;startCommand(std::move(request));
  }
- bool menuOwnWorkPending()const{return commandTask.valid()||queuedLimit||queuedCompletion||pendingLogin||handlingCommand;}
+ bool menuOwnWorkPending()const{return handoffBusy()||commandTask.valid()||queuedLimit||queuedCompletion||pendingLogin||handlingCommand;}
  void dispatchMenuChoice(UINT choice,const ProgressMenuState& shown){
   const bool ownPending=menuOwnWorkPending();
   if(!progressMenuChoiceAllowed(choice,ownPending||manager.fileInfoDecisionPending,ownPending))return;
@@ -609,11 +732,18 @@ class Progress:public Form {
  afx_msg void OnTimer(UINT_PTR id){if(GetSafeHwnd())Form::OnTimer(id);}
  BOOL OnNotify(WPARAM w,LPARAM l,LRESULT* result)override{auto hdr=(NMHDR*)l;if(hdr->hwndFrom==tabs->m_hWnd&&hdr->code==TCN_SELCHANGE){page();*result=0;return TRUE;}return Form::OnNotify(w,l,result);}
 public:
+ bool handoffPending()const{return handoffBusy();}
+ void wakeHandoff(){if(GetSafeHwnd()&&(folderTask.ready()||folderResult||fileTask.ready()||fileResult||handoffDismissPending))taskNotifier()();}
  ~Progress()override{removeTray();}
  // App shutdown drains accepted backend work before Manager::stop takes its
  // final snapshot. UI followups (Open/Login/Refresh) are superseded by exit.
  void finishPendingCommandForShutdown(){
+  completionCloseTask.finish();
   pendingLogin.reset();
+  auto file=fileTask.finish();if(fileResult)file=std::move(*fileResult);fileResult.reset();
+  if(file.launchCommitted&&!file.error.empty())throw std::runtime_error(file.error);
+  auto folder=folderTask.finish();if(folderResult)folder=std::move(*folderResult);folderResult.reset();handoffDismissPending=false;
+  if(!folder.error.empty())throw std::runtime_error(folder.error);
   if(!commandTask.valid())return;
   std::exception_ptr failure;const bool changedLimit=commandChangesLimit;const auto generation=activeLimitGeneration;
   commandTask.release();
@@ -639,55 +769,64 @@ public:
   trayVisible=true;ShowWindow(SW_HIDE);return true;
  }
  void requestCompletionClose(bool preserveOpeningRate=false){
-  closeRequested=true;closeAfter.reset();
-  if(commandTask.valid()||queuedLimit||queuedCompletion||pendingLogin||handlingCommand)return;
+  if(completionCloseTask.valid()){if(preserveOpeningRate)return;completionCloseTask.finish();}
+  closeRequested=true;closeAfter.reset();fileTask.cancel();
+  if(handoffBusy()||commandTask.valid()||queuedLimit||queuedCompletion||pendingLogin||handlingCommand)return;
   if(preserveOpeningRate&&IsWindowVisible()&&!IsIconic()&&rate->IsWindowVisible()){
-   Lock lock(manager.mutex);
-   const auto now=std::chrono::steady_clock::now();
-   if(progressOpeningPrefetch(*job,now)){
-    if(!job->prefetchPeakDisplayUntil)job->prefetchPeakDisplayUntil=now+std::chrono::seconds(2);
-    closeAfter=job->prefetchPeakDisplayUntil;
+   std::unique_lock lock(manager.mutex,std::try_to_lock);
+   if(lock.owns_lock())closeAfter=captureProgressClose(*job,std::chrono::steady_clock::now()).closeAfter;
+   else{
+    // Do not hold up the following completion dialog behind catalog I/O.
+    // An owned native wake resumes this same close request after the snapshot.
+    try{completionCloseTask.start(manager,job,taskNotifier());return;}
+    catch(...){/* Closing without the optional display interval is safe. */}
    }
   }
   if(!closeAfter&&IsWindowEnabled()&&!contextMenuOpen)DestroyWindow();
  }
  std::string downloadId()const{return job->id();}
- Progress(Manager& m,JobPtr j,CWnd* owner):Form("Download progress",353,250,owner),manager(m),job(j){dialogUnits=true;modeless=true;cancel=[this]{dismiss();};init=[this]{
+ Progress(Manager& m,JobPtr j,CWnd* owner,std::shared_ptr<const ProgressOpeningView> prepared={}):Form("Download progress",353,250,owner),manager(m),job(j){
+ if(prepared&&prepared->job!=job)throw std::invalid_argument("Progress settings belong to another download.");
+ dialogUnits=true;modeless=true;cancel=[this]{dismiss();};init=[this,prepared=std::move(prepared)]()mutable{
   ModifyStyle(0,WS_MINIMIZEBOX);Json prefs;fs::path initialTarget;i64 actualLimit;bool persistentLimit;
-  {Lock lock(manager.mutex);prefs=manager.state["Settings"];displayedProgressPreferences=progressPreferenceValues(prefs);initialTarget=job->target();displayedMenu=menuCache.capture(manager,job);const auto savedLimit=num(job->data,"LimitKbps");actualLimit=job->sessionLimit.value_or(savedLimit);persistentLimit=!job->sessionLimit.has_value()&&savedLimit>0;appliedLimit={actualLimit,persistentLimit};}
+  if(prepared){prefs=prepared->preferences;initialTarget=prepared->target;actualLimit=prepared->limit;persistentLimit=prepared->persistentLimit;menuCache=prepared->menuCache;displayedMenu=prepared->menu;}
+  else{Lock lock(manager.mutex);prefs=manager.state["Settings"];initialTarget=job->target();const auto savedLimit=num(job->data,"LimitKbps");actualLimit=job->sessionLimit.value_or(savedLimit);persistentLimit=!job->sessionLimit.has_value()&&savedLimit>0;displayedMenu=menuCache.capture(manager,job);}
+  displayedProgressPreferences=progressPreferenceValues(prefs);appliedLimit={actualLimit,persistentLimit};
+  prepared.reset();
+  // The prepared cache avoids decoding the same menu inputs again on first paint.
   expanded=str(prefs,"ProgressStartMode","Normal size")!="Small size";
   tabs=make<ThemeTabs>(WS_TABSTOP,0,0,353,106);tabs->InsertItem(0,L"Download status");tabPages.push_back(0);if(yes(prefs,"ProgressSpeedTab",true)){tabs->InsertItem((int)tabPages.size(),L"Speed Limiter");tabPages.push_back(1);}if(yes(prefs,"ProgressCompletionTab",true)){tabs->InsertItem((int)tabPages.size(),L"Options on completion");tabPages.push_back(2);}if(yes(prefs,"ProgressInformationTab",false)){tabs->InsertItem((int)tabPages.size(),L"Information");tabPages.push_back(3);}
   const int ox=4,oy=20;
   addressField=control(L"STATIC","",SS_LEFTNOWORDWRAP|SS_NOPREFIX,ox+7,oy+4,329,9);pages[0].push_back(addressField);
   const char* captions[]={"Status","File size","Downloaded","Transfer rate","Time left","Resume capability"};const int y[]={15,28,38,48,58,68},left[]={53,75,75,75,75,127},width[]={281,261,261,261,261,111};CWnd** values[]={&status,&size,&received,&rate,&remaining,&resume};
-  for(int i=0;i<6;++i){pages[0].push_back(label(captions[i],ox+7,oy+y[i],i==0?40:i==2?60:i==5?108:63));*values[i]=control(L"STATIC","",SS_ENDELLIPSIS,ox+left[i],oy+y[i],width[i],9);pages[0].push_back(*values[i]);}
+  for(int i=0;i<6;++i){pages[0].push_back(bindProgressCaption(label(captions[i],ox+7,oy+y[i],i==0?40:i==2?60:i==5?108:63),"progress.caption.field."+std::to_string(i),captions[i]));*values[i]=control(L"STATIC","",SS_ENDELLIPSIS|SS_NOPREFIX,ox+left[i],oy+y[i],width[i],9);pages[0].push_back(*values[i]);}
   bar=make<CProgressCtrl>(PBS_SMOOTH,7,111,338,10);bar->SetRange32(0,1000);if(uiDark){SetWindowTheme(bar->GetSafeHwnd(),L"",L"");bar->SetBkColor(RGB(48,51,56));bar->SetBarColor(RGB(35,139,63));}
-  detailsButton=button("<< Hide details",15,126,93,[this]{expanded=!expanded;details();if(expanded)update();},15);pauseButton=button("Pause",203,126,56,[this]{primary();},15);cancelButton=button("Cancel",277,126,50,cancel,15);
-  pieces=control(L"STATIC","Start positions and download progress by connections",SS_ENDELLIPSIS,7,144,242,9);
+  detailsButton=button("<< Hide details",15,126,93,[this]{expanded=!expanded;details();if(expanded)update();},15);pauseButton=button(progressPrimaryCaption("Pause"),203,126,56,[this]{primary();},15);cancelButton=button(progressPrimaryCaption("Cancel"),277,126,50,cancel,15);
+  pieces=bindProgressCaption(control(L"STATIC","Start positions and download progress by connections",SS_ENDELLIPSIS,7,144,242,9),"progress.caption.pieces","Start positions and download progress by connections");
   graphToggle=button("Show speed graph",253,142,92,[this]{showRateGraph=!showRateGraph;detailView();update();},13);
   rateGraph=make<ProgressRateGraph>(0,7,158,338,89);
   rangeMap=make<RangeMap>(0,7,158,338,10);workers=make<ThemeList>(WS_TABSTOP|WS_BORDER|LVS_SHOWSELALWAYS|LVS_REPORT|LVS_SINGLESEL|LVS_NOSORTHEADER,7,173,338,74);workers->SetExtendedStyle(LVS_EX_FULLROWSELECT|LVS_EX_DOUBLEBUFFER);workers->theme();workers->InsertColumn(0,L"N.",LVCFMT_LEFT,pixelsX(20));workers->InsertColumn(1,L"Downloaded",LVCFMT_LEFT,pixelsX(68));workers->InsertColumn(2,L"Info",LVCFMT_LEFT,pixelsX(230));
-  auto limitRateTitle=label("Transfer rate",ox+7,oy+7,63);limitRate=label("",ox+75,oy+7,202);
-  limitEnabled=check("Use Speed Limiter",actualLimit>0,ox+7,oy+20,154);
-  limitCaption=label("Maximum download speed:",ox+7,oy+32,170);
+  auto limitRateTitle=bindProgressCaption(label("Transfer rate",ox+7,oy+7,63),"progress.caption.field.3","Transfer rate");limitRate=label("",ox+75,oy+7,202);
+  limitEnabled=bindProgressCaption(check("Use Speed Limiter",actualLimit>0,ox+7,oy+20,154),"progress.caption.limiter.use","Use Speed Limiter");
+  limitCaption=bindProgressCaption(label("Maximum download speed:",ox+7,oy+32,170),"progress.caption.limiter.maximum","Maximum download speed:");
   limit=control(L"EDIT",std::to_string(actualLimit>0?actualLimit:1000),WS_TABSTOP|WS_BORDER|ES_NUMBER|ES_RIGHT|ES_AUTOHSCROLL,ox+7,oy+43,51,14);
   limit->SendMessage(EM_SETLIMITTEXT,7);limitHint=label("KBytes/sec",ox+64,oy+45,65);
-  remember=check("Remember Speed Limiter settings for this file\r\non download stop/resume",persistentLimit,ox+7,oy+59,226,18);enableLimitFields(actualLimit>0);bind(limitEnabled,[this]{applyLimit();});bind(remember,[this]{applyLimit();});bindChange(limit,[this]{applyLimit();});pages[1]={limitRateTitle,limitRate,limitEnabled,limitCaption,limit,limitHint,remember};
-  saveTo=control(L"STATIC","Save To: "+utf8(initialTarget.wstring()),SS_ENDELLIPSIS,ox+7,oy+3,316,9);
-  auto show=check("Show download complete dialog",false,ox+7,oy+15,169);
+  remember=bindProgressCaption(check("Remember Speed Limiter settings for this file\r\non download stop/resume",persistentLimit,ox+7,oy+59,226,18),"progress.caption.limiter.remember","Remember Speed Limiter settings for this file\r\non download stop/resume");enableLimitFields(actualLimit>0);bind(limitEnabled,[this]{applyLimit();});bind(remember,[this]{applyLimit();});bindChange(limit,[this]{applyLimit();});pages[1]={limitRateTitle,limitRate,limitEnabled,limitCaption,limit,limitHint,remember};
+  saveTo=control(L"STATIC",progressStatusFormat("progress.format.save-to",L"Save To: {path}",{{L"path",initialTarget.wstring()}}),SS_ENDELLIPSIS|SS_NOPREFIX,ox+7,oy+3,316,9);
+  auto show=bindProgressCaption(check("Show download complete dialog",false,ox+7,oy+15,169),"progress.caption.completion.show","Show download complete dialog");
   bind(show,[this,show]{
    ProgressCompletionEdit edit;edit.showDialog=checked(show);queueCompletionEdit(std::move(edit));
   });
-  auto separator=control(L"STATIC","",SS_ETCHEDHORZ,ox+7,oy+27,316,1);auto powerTitle=label("Power options",ox+7,oy+30,316);
-  auto disconnect=glyphCheck("Hang up modem when done",false,ox+7,oy+40,9);
-  auto exit=glyphCheck("Exit UDM when done",false,ox+7,oy+51,9);
-  auto power=glyphCheck("Turn off computer when done",false,ox+7,oy+62,9);
-  auto powerChoice=combo({"Shut down","Restart","Sleep","Hibernate"},"Shut down",ox+163,oy+64,79);
-  auto force=glyphCheck("Force processes to terminate",false,ox+20,oy+72,9);
-  auto disconnectLabel=control(L"STATIC","Hang up modem when done",SS_NOTIFY,ox+18,oy+41,225,9);
-  auto exitLabel=control(L"STATIC","Exit UDM when done",SS_NOTIFY,ox+18,oy+52,225,9);
-  auto powerLabel=control(L"STATIC","Turn off computer when done",SS_NOTIFY,ox+18,oy+63,141,9);
-  auto forceLabel=control(L"STATIC","Force processes to terminate",SS_NOTIFY,ox+31,oy+73,127,9);
+  auto separator=control(L"STATIC","",SS_ETCHEDHORZ,ox+7,oy+27,316,1);auto powerTitle=bindProgressCaption(label("Power options",ox+7,oy+30,316),"progress.caption.power.title","Power options");
+  auto disconnect=bindProgressCaption(glyphCheck("Hang up modem when done",false,ox+7,oy+40,9),"progress.caption.power.disconnect","Hang up modem when done");
+  auto exit=bindProgressCaption(glyphCheck("Exit UDM when done",false,ox+7,oy+51,9),"progress.caption.power.exit","Exit UDM when done");
+  auto power=bindProgressCaption(glyphCheck("Turn off computer when done",false,ox+7,oy+62,9),"progress.caption.power.action","Turn off computer when done");
+  auto powerChoice=combo({"Shut down","Restart","Sleep","Hibernate"},"Shut down",ox+163,oy+64,79);completionPowerChoice=powerChoice;
+  auto force=bindProgressCaption(glyphCheck("Force processes to terminate",false,ox+20,oy+72,9),"progress.caption.power.force","Force processes to terminate");
+  auto disconnectLabel=bindProgressCaption(control(L"STATIC","Hang up modem when done",SS_NOTIFY,ox+18,oy+41,225,9),"progress.caption.power.disconnect","Hang up modem when done");
+  auto exitLabel=bindProgressCaption(control(L"STATIC","Exit UDM when done",SS_NOTIFY,ox+18,oy+52,225,9),"progress.caption.power.exit","Exit UDM when done");
+  auto powerLabel=bindProgressCaption(control(L"STATIC","Turn off computer when done",SS_NOTIFY,ox+18,oy+63,141,9),"progress.caption.power.action","Turn off computer when done");
+  auto forceLabel=bindProgressCaption(control(L"STATIC","Force processes to terminate",SS_NOTIFY,ox+31,oy+73,127,9),"progress.caption.power.force","Force processes to terminate");
   syncCompletionControls=[this,show,disconnect,exit,power,powerChoice,force,disconnectLabel,exitLabel,powerLabel,forceLabel](const Json& current,bool global){
    displayedCompletion={progressCompletionData(current),global};
    const bool editable=str(current,"Status")!="Complete";
@@ -702,25 +841,25 @@ public:
    check(disconnect,has("Disconnect dial-up / VPN"));check(exit,has("Exit UDM"));
    auto selected=std::find_if(steps.begin(),steps.end(),completionPower);const bool hasPower=selected!=steps.end();
    check(power,hasPower);enable(powerChoice,powerEnabled&&hasPower);
-   if(hasPower){const auto index=powerChoice->FindStringExact(-1,cs(*selected));if(powerChoice->GetCurSel()!=index)powerChoice->SetCurSel(index);}
+   if(hasPower){int index=0;while(index<4&&*selected!=progressPowerCommand(index))++index;if(index==4)throw std::runtime_error("Unsupported completion action.");if(powerChoice->GetCurSel()!=index)powerChoice->SetCurSel(index);}
    const bool canForce=hasPower&&completionCanForce(steps);
    check(force,canForce&&yes(current,"CompletionForce"));enable(force,powerEnabled&&canForce);enable(forceLabel,powerEnabled&&canForce);
   };
   auto savePower=[this,disconnect,exit,power,powerChoice,force]{
-   if(commandTask.valid()||queuedLimit||queuedCompletion||pendingLogin||handlingCommand)return;
+   if(handoffBusy()||commandTask.valid()||queuedLimit||queuedCompletion||pendingLogin||handlingCommand)return;
    ProgressCompletionEdit edit;edit.kind=ProgressCompletionEdit::Power;
    if(checked(disconnect))edit.powerSteps.push_back("Disconnect dial-up / VPN");
    if(checked(exit))edit.powerSteps.push_back("Exit UDM");
-   if(checked(power))edit.powerSteps.push_back(text(powerChoice));
+   if(checked(power))edit.powerSteps.push_back(selectedPowerValue(powerChoice));
    edit.force=checked(force)&&completionCanForce(edit.powerSteps);queueCompletionEdit(std::move(edit));
   };
   for(auto control:{disconnect,exit,power})bind(control,savePower);bindChange(powerChoice,savePower);
   bind(force,[this,force,powerChoice,savePower]{
    if(!force->IsWindowEnabled())return;
    if(checked(force)){
-    const auto choice=text(powerChoice);
-    const bool confirmed=MessageBox(L"Force termination can discard unsaved work in other applications. Enable it for this download?",L"Force processes to terminate",MB_YESNO|MB_ICONWARNING|MB_DEFBUTTON2)==IDYES;
-    if(!force->IsWindowEnabled()||text(powerChoice)!=choice)return;
+    const auto choice=selectedPowerValue(powerChoice);
+    const bool confirmed=MessageBox(uiText("progress.caption.force-warning",L"Force termination can discard unsaved work in other applications. Enable it for this download?"),uiText("progress.caption.power.force",L"Force processes to terminate"),MB_YESNO|MB_ICONWARNING|MB_DEFBUTTON2)==IDYES;
+    if(!force->IsWindowEnabled()||selectedPowerValue(powerChoice)!=choice)return;
     force->SendMessage(BM_SETCHECK,confirmed?BST_CHECKED:BST_UNCHECKED);
     if(!confirmed)return;
    }
@@ -729,8 +868,8 @@ public:
   for(auto pair:std::vector<std::pair<CWnd*,CWnd*>>{{disconnectLabel,disconnect},{exitLabel,exit},{powerLabel,power},{forceLabel,force}})bind(pair.first,[pair]{if(pair.second->IsWindowEnabled())pair.second->SendMessage(BM_CLICK);});
   pages[2]={saveTo,show,separator,powerTitle,disconnect,exit,power,powerChoice,force,disconnectLabel,exitLabel,powerLabel,forceLabel};
   information=edit("",ox+7,oy+4,316,58,true,true);pages[3]={information};
-  if(yes(prefs,"ProgressHideTabButtons",true))for(int pageId=1;pageId<=3;++pageId)pages[pageId].push_back(button("Hide tab",ox+252,oy+64,65,[this,pageId]{hidePage(pageId);}));
-  accept=[this]{primary();};pulse=[this]{finishCommand();if(!GetSafeHwnd())return;try{pollRequestedLogin();}catch(const std::exception& failure){error(this,failure);}if(!GetSafeHwnd())return;try{launchQueuedLimit();launchQueuedCompletion();}catch(const std::exception& failure){error(this,failure);}try{update();}catch(const std::exception& failure){status->SetWindowText(cs(failure.what()));}};pulsePeriod=500;page();details();update();
+  if(yes(prefs,"ProgressHideTabButtons",true))for(int pageId=1;pageId<=3;++pageId)pages[pageId].push_back(bindProgressCaption(button("Hide tab",ox+252,oy+64,65,[this,pageId]{hidePage(pageId);}),"progress.caption.hide-tab","Hide tab"));
+  accept=[this]{primary();};pulse=[this]{finishFolder();finishFileHandoff();if(!GetSafeHwnd())return;if(handoffDismissPending&&!handoffBusy()){handoffDismissPending=false;dismiss();if(!GetSafeHwnd())return;}finishCommand();if(!GetSafeHwnd())return;try{pollRequestedLogin();}catch(const std::exception& failure){error(this,failure);}if(!GetSafeHwnd())return;try{launchQueuedLimit();launchQueuedCompletion();}catch(const std::exception& failure){error(this,failure);}try{update();}catch(const std::exception& failure){status->SetWindowText(cs(failure.what()));}};pulsePeriod=500;refreshProgressCaptions();page();details();update();
  };}
 
 };

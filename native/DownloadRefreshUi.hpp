@@ -1,10 +1,11 @@
-﻿// Included inside udm after Form, openRefreshPage and DownloadRefreshMode.
-inline bool refreshDownloadAddress(CWnd* owner,Manager& manager,JobPtr job,bool reopenPage=true,DownloadRefreshMode mode=DownloadRefreshMode::AllowResume,Json* acceptedSelection=nullptr){
- FileInfoDialogOwner lifetime;
- DownloadRefreshTask task(manager,job,!reopenPage,mode==DownloadRefreshMode::FileInfo);
+// Included inside udm after Form and DownloadRefreshMode.
+inline bool refreshDownloadAddress(CWnd* owner,Manager& manager,JobPtr job,bool reopenPage=true,DownloadRefreshMode mode=DownloadRefreshMode::AllowResume,Json* acceptedSelection=nullptr,PreparedRefreshViewPtr prepared={}){
+ FileInfoDialogOwner lifetime;ShellAddressTask pageTask;bool pageFailurePending=false;
+ DownloadRefreshTask task(manager,job,!reopenPage,mode==DownloadRefreshMode::FileInfo,prepared);
  Form dialog("Refresh download address",610,150,owner);
  DownloadRefreshViewPtr shown;std::optional<DownloadRefreshCommand> pending;Json savedSelection=Json::object();
  bool built=false,transition=false,closing=false,closeFailed=false,saved=false,mutating=false,failed=false,pauseRead=false;
+ bool admissionBound=!prepared,admissionRejected=false,admissionReview=false;PreparedRefreshViewPtr displayedPending;std::string addressBeforePending,pageBeforePending;
  CWnd *status=nullptr,*address=nullptr,*page=nullptr,*save=nullptr,*resume=nullptr,*open=nullptr,*cancel=nullptr,*retry=nullptr;
  std::vector<CWnd*> inputs;std::string launchError;std::exception_ptr constructionFailure;
  const bool allowResume=mode==DownloadRefreshMode::AllowResume;
@@ -12,11 +13,13 @@ inline bool refreshDownloadAddress(CWnd* owner,Manager& manager,JobPtr job,bool 
  std::function<void(bool)> requestApply;
  std::function<void(DownloadRefreshViewPtr,bool)> display;
  const auto controls=[&]{
-  const bool editable=built&&!mutating&&!closing&&!failed&&!saved;
+  const bool editable=built&&admissionBound&&!(shown&&shown->pendingCapture)&&!mutating&&!closing&&!failed&&!saved;
   for(auto control:inputs)if(control)control->EnableWindow(editable);
   if(save){const auto kind=shown?str(shown->offer(),"kind"):std::string{};const bool ready=shown&&(!shown->media||kind=="sabr"||kind=="adaptive"||kind=="direct-media");save->EnableWindow(editable&&ready);if(resume)resume->EnableWindow(editable&&ready);}
-  if(cancel){cancel->SetWindowText(closing?(closeFailed?L"Retry close":L"Closing..."):saved?L"Close":L"Cancel");cancel->EnableWindow(!closing||closeFailed);}
-  if(retry){retry->ShowWindow(pauseRead&&!closing&&!saved?SW_SHOW:SW_HIDE);retry->EnableWindow(!task.valid()&&!closing);}
+  if(open)open->EnableWindow(editable&&!pageTask.valid());
+  if(cancel){cancel->SetWindowText(closing?(pageFailurePending?L"Close":closeFailed?L"Retry close":L"Closing..."):admissionReview?L"Close to review":saved?L"Close":L"Cancel");cancel->EnableWindow(!closing||closeFailed||pageFailurePending);}
+  if(retry){retry->SetWindowText(admissionRejected?L"Retry save":L"Retry details");retry->ShowWindow(pauseRead&&!closing&&!saved&&!admissionReview?SW_SHOW:SW_HIDE);retry->EnableWindow(!task.valid()&&!closing);}
+  if(pageFailurePending&&status)status->SetWindowText(cs(launchError));
  };
  const auto send=[&](DownloadRefreshCommand command){
   if(!task.start(std::move(command),dialog.taskNotifier()
@@ -28,31 +31,43 @@ inline bool refreshDownloadAddress(CWnd* owner,Manager& manager,JobPtr job,bool 
  dispatch=[&]{
   if(task.valid()||transition)return;
   if(pending){auto command=std::move(*pending);pending.reset();send(std::move(command));return;}
-  if(closing&&!closeFailed){DownloadRefreshCommand command;command.action=DownloadRefreshAction::Close;command.shown=shown;send(std::move(command));}
+  if(closing&&!closeFailed&&!pageTask.valid()&&!pageFailurePending){DownloadRefreshCommand command;command.action=DownloadRefreshAction::Close;command.shown=shown;send(std::move(command));}
  };
  requestClose=[&]{
-  if(closing&&!closeFailed)return;
-  closing=true;closeFailed=false;mutating=true;
+  if(closing&&!closeFailed&&!pageFailurePending)return;
+  closing=true;closeFailed=false;pageFailurePending=false;mutating=true;
   // A queued Save remains accepted. Advisory page/read work may be discarded.
-  if(pending&&pending->action!=DownloadRefreshAction::Apply)pending.reset();
+  if(pending&&pending->action!=DownloadRefreshAction::Apply&&pending->action!=DownloadRefreshAction::RetryCapture)pending.reset();
   task.cancelRead();if(status)status->SetWindowText(L"Finishing recovery and displayed browser receipts...");controls();dispatch();
  };
  retryRead=[&]{
-  if(task.valid()||closing||saved)return;failed=pauseRead=false;launchError.clear();DownloadRefreshCommand command;command.action=built?DownloadRefreshAction::Read:DownloadRefreshAction::Begin;pending=std::move(command);controls();dispatch();
+  if(task.valid()||closing||saved||admissionReview)return;failed=pauseRead=false;launchError.clear();DownloadRefreshCommand command;command.action=admissionRejected?DownloadRefreshAction::RetryCapture:admissionBound&&built?DownloadRefreshAction::Read:DownloadRefreshAction::Begin;command.shown=shown;pending=std::move(command);controls();dispatch();
+ };
+ const auto launchPage=[&](const std::string& value){
+  startRefreshPageHandoff(dialog,pageTask,value);
+  launchError.clear();controls();
  };
  requestPage=[&]{
-  if(!shown||closing||mutating||saved)return;
-  if(!shown->media){try{openRefreshPage(dialog.GetSafeHwnd(),text(page));launchError.clear();}catch(const std::exception& failure){launchError=failure.what();status->SetWindowText(cs(launchError));}return;}
+  if(!shown||!admissionBound||shown->pendingCapture||closing||mutating||saved||pageTask.valid())return;
+  if(!shown->media){try{launchPage(text(page));}catch(const std::exception& failure){launchError=failure.what();status->SetWindowText(cs(launchError));}return;}
   DownloadRefreshCommand command;command.action=DownloadRefreshAction::Page;pending=std::move(command);task.cancelRead();dispatch();
  };
  requestApply=[&](bool start){
-  if(!built||!shown||mutating||closing||saved||failed||(start&&!allowResume))return;
+  if(!built||!shown||!admissionBound||shown->pendingCapture||mutating||closing||saved||failed||(start&&!allowResume))return;
   DownloadRefreshCommand command;command.action=DownloadRefreshAction::Apply;command.shown=shown;command.resume=start;command.address=address?text(address):std::string{};command.page=page?text(page):std::string{};
   pending=std::move(command);mutating=true;pauseRead=false;task.cancelRead();status->SetWindowText(L"Saving the reviewed download address...");controls();dispatch();
  };
  display=[&](DownloadRefreshViewPtr view,bool stale){
   if(!view)return;const auto previous=shown;shown=std::move(view);failed=false;
+  if(shown->pendingCapture){
+   if(!displayedPending){addressBeforePending=address?text(address):std::string{};pageBeforePending=page?text(page):std::string{};}
+   displayedPending=shown->pendingCapture;if(address)address->SetWindowText(cs(displayedPending->address));if(page&&!displayedPending->page.empty())page->SetWindowText(cs(displayedPending->page));
+   admissionRejected=shown->pendingFailed;pauseRead=shown->pendingFailed;status->SetWindowText(shown->media?(admissionRejected?L"The captured session has not been saved. Retry saving or Cancel.":L"Preparing captured session..."):(admissionRejected?L"The captured address has not been saved. Retry saving or Cancel.":L"Preparing captured address..."));controls();return;
+  }
+  if(displayedPending){if(address)address->SetWindowText(cs(addressBeforePending));if(page)page->SetWindowText(cs(pageBeforePending));displayedPending.reset();status->SetWindowText(L"Review the current address before continuing.");}
+  admissionRejected=false;
   if(shown->media){
+   if(shown->newReview){admissionReview=true;failed=pauseRead=true;status->SetWindowText(L"The original download changed. Close this dialog to review the retained session.");controls();return;}
    const auto kind=str(shown->offer(),"kind");const bool ready=kind=="sabr"||kind=="adaptive"||kind=="direct-media";
    status->SetWindowText(cs(stale?"The captured session changed or expired. Review the selection and try again.":ready?(allowResume?"Matching streams received. Review the selection above, then save or resume.":"Matching streams received. Save the session to return to Download File Info."):launchError.empty()?"Waiting for the same video, quality and audio track from the browser (10 minutes).":launchError));
   }else{
@@ -87,8 +102,15 @@ inline bool refreshDownloadAddress(CWnd* owner,Manager& manager,JobPtr job,bool 
  dialog.cancel=requestClose;dialog.accept=[&]{if(saved||closing)requestClose();else requestApply(allowResume);};
  dialog.pulse=[&]{
   if(transition)return;
+  if(pageTask.ready()){
+   auto result=pageTask.take();
+   if(!result.error.empty()){launchError=std::move(result.error);pageFailurePending=closing;status->SetWindowText(cs(launchError));}
+   controls();
+  }
   if(task.valid()&&task.ready()){
    auto result=task.take();
+   if(result.bound)admissionBound=true;
+   if(result.pendingAdmission||result.rejectedAdmission||result.reviewAdmission){admissionRejected=result.rejectedAdmission;admissionReview=result.reviewAdmission;}
    if(result.action==DownloadRefreshAction::Close){
     if(result.closed){dialog.close(saved?IDOK:IDCANCEL);return;}closeFailed=pauseRead=true;status->SetWindowText(cs(result.error+" Retry close to finish recovery."));controls();return;
    }
@@ -98,13 +120,13 @@ inline bool refreshDownloadAddress(CWnd* owner,Manager& manager,JobPtr job,bool 
     else if(result.view){mutating=false;pauseRead=false;
      if(!built){transition=true;dialog.afterCurrentPulse([&,view=std::move(result.view)]{transition=false;try{if(!closing)build(view);dispatch();}catch(...){constructionFailure=std::current_exception();task.finish();dialog.close(IDCANCEL);}});return;}
      display(std::move(result.view),result.stale);
-    }else if(result.action==DownloadRefreshAction::Page&&!result.cancelled){try{openRefreshPage(dialog.GetSafeHwnd(),result.page);launchError.clear();}catch(const std::exception& failure){launchError=failure.what();status->SetWindowText(cs(launchError));}}
+    }else if(result.action==DownloadRefreshAction::Page&&!result.cancelled){try{launchPage(result.page);}catch(const std::exception& failure){launchError=failure.what();status->SetWindowText(cs(launchError));}}
    }
   }
   dispatch();
-  if(!task.valid()&&!pending&&!closing&&built&&!saved&&!pauseRead&&!dialog.taskPulseActive()){DownloadRefreshCommand command;command.action=DownloadRefreshAction::Read;send(std::move(command));}
+  if(!task.valid()&&!pending&&!closing&&built&&!saved&&!pauseRead&&!dialog.taskPulseActive()){DownloadRefreshCommand command;command.action=admissionBound?DownloadRefreshAction::Read:DownloadRefreshAction::Begin;send(std::move(command));}
  };
- dialog.init=[&]{dialog.label("Preparing download recovery...",14,12,580,24);status=dialog.label("Reading the saved download and preparing recovery.",14,43,580,36);cancel=dialog.button("Cancel",490,108,104,requestClose);retry=dialog.button("Retry",374,108,104,retryRead);retry->ShowWindow(SW_HIDE);DownloadRefreshCommand command;command.action=DownloadRefreshAction::Begin;send(std::move(command));};
+ dialog.init=[&]{if(prepared){auto view=std::make_shared<DownloadRefreshView>();view->record={{"FileName",prepared->fileName},{"Received",prepared->received}};view->page=prepared->page;view->pendingCapture=prepared;if(prepared->media){const auto& media=*prepared->media;view->media=true;view->sabr=media.sabr;view->record["SourceUrl"]=prepared->page;view->record["MediaOutput"]=media.output;view->record["FormatDescription"]=media.format;view->record["SabrRetainedBytes"]=media.retained;view->record["StreamCompletedMs"]=media.completed;}build(std::move(view));}else{dialog.label("Preparing download recovery...",14,12,580,24);status=dialog.label("Reading the saved download and preparing recovery.",14,43,580,36);cancel=dialog.button("Cancel",490,108,104,requestClose);retry=dialog.button("Retry",374,108,104,retryRead);retry->ShowWindow(SW_HIDE);}DownloadRefreshCommand command;command.action=DownloadRefreshAction::Begin;send(std::move(command));};
  dialog.afterInit=[&]{showBrowserOwnedDialog(dialog,owner);};
- const auto result=dialog.DoModal();task.finish();if(constructionFailure)std::rethrow_exception(constructionFailure);if(result==-1)throw std::runtime_error("Cannot open the download refresh dialog.");if(result==IDOK&&acceptedSelection)*acceptedSelection=std::move(savedSelection);return result==IDOK;
+ const auto result=dialog.DoModal();pageTask.finish();task.finish();if(constructionFailure)std::rethrow_exception(constructionFailure);if(result==-1)throw std::runtime_error("Cannot open the download refresh dialog.");if(result==IDOK&&acceptedSelection)*acceptedSelection=std::move(savedSelection);return result==IDOK;
 }

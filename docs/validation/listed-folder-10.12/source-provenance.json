@@ -1,0 +1,93 @@
+{
+  "sources": [
+    {
+      "path": "native/App.cpp",
+      "snapshot": "source-snapshot/native__App.cpp.txt",
+      "sha256": "1059D5A816C17169308D60104BC42EE9FE41FE811E0E5D04B67781F655D19F44"
+    },
+    {
+      "path": "native/ShellFolderReadTask.hpp",
+      "snapshot": "source-snapshot/native__ShellFolderReadTask.hpp.txt",
+      "sha256": "563F72F7543D3DD8DFE1FFA5C79F13069C23C728A968A3FB4850A449DEC91C92"
+    },
+    {
+      "path": "native/ShellFolderReadTaskTests.cpp",
+      "snapshot": "source-snapshot/native__ShellFolderReadTaskTests.cpp.txt",
+      "sha256": "155613A1ABFC5EB008A881F617BE175AB03185F125B671413C7F7CD3D6CB7E4F"
+    },
+    {
+      "path": "native/ShellFolderUiTests.cpp",
+      "snapshot": "source-snapshot/native__ShellFolderUiTests.cpp.txt",
+      "sha256": "C17F5F4AF34B58187236F03985F3970087E852861D852FDF60B8ADDF773F3A83"
+    },
+    {
+      "path": "native/backend-tests.json",
+      "snapshot": "source-snapshot/native__backend-tests.json.txt",
+      "sha256": "44712E4AB69D78478FA0BA4F922473F62B3539222CA63139BC2A305391E9F80B"
+    },
+    {
+      "path": "native/Version.hpp",
+      "snapshot": "source-snapshot/native__Version.hpp.txt",
+      "sha256": "3A23F6CD84AD278425B158C49450E0F781FCDFE0062FFB4F32165FAF86B18B19"
+    },
+    {
+      "path": "browser/chromium/manifest.json",
+      "snapshot": "source-snapshot/browser__chromium__manifest.json.txt",
+      "sha256": "A98A509E7741667C1B185AA74FFC0FEEFA3D197FF1C0517970E3B2CB233D7845"
+    },
+    {
+      "path": "browser/firefox/manifest.json",
+      "snapshot": "source-snapshot/browser__firefox__manifest.json.txt",
+      "sha256": "CC10D1EDD29F40BEAA601D71120A4E74E702DB9EE5A80B0D544541315B4A1B85"
+    },
+    {
+      "recipeOrFrozenSource": "before-App.cpp",
+      "snapshot": "source-snapshot/before-App.cpp.txt",
+      "sha256": "9B152CE9CE9C7A480623C9C66A4D4AA5F7004EA6009F0BB5B80C25F86CFDBE3D"
+    },
+    {
+      "recipeOrFrozenSource": "initial-ShellFolderReadTaskTests.cpp",
+      "snapshot": "source-snapshot/initial-ShellFolderReadTaskTests.cpp.txt",
+      "sha256": "B9C5AF3695F377A9BB4B9555CFC892F5E2A92145AAA1C66290C8939C32C2978A"
+    },
+    {
+      "recipeOrFrozenSource": "invalid-fixture-ShellFolderReadTaskTests.cpp",
+      "snapshot": "source-snapshot/invalid-fixture-ShellFolderReadTaskTests.cpp.txt",
+      "sha256": "39369BDCDDBC8296D558A0F65785D3703638D05795B7E9DFA286997107B5265A"
+    },
+    {
+      "recipeOrFrozenSource": "build.py",
+      "snapshot": "source-snapshot/build.py.txt",
+      "sha256": "59E79555D26CA2B1E48957684B5D8F8721934AD990A67A4FD55451DB24C3FE43"
+    },
+    {
+      "recipeOrFrozenSource": "resume-build.py",
+      "snapshot": "source-snapshot/resume-build.py.txt",
+      "sha256": "BDBD7E20315D3EB8EBFD31464C164F75201152BB0F60FCE08703C5065AFD1D44"
+    },
+    {
+      "recipeOrFrozenSource": "build-frozen-ui.py",
+      "snapshot": "source-snapshot/build-frozen-ui.py.txt",
+      "sha256": "46B5329C96AF04A1202E6A1F443644E0351F8774C5BA5E04788A6F5E841197BB"
+    },
+    {
+      "recipeOrFrozenSource": "build-current-ui.py",
+      "snapshot": "source-snapshot/build-current-ui.py.txt",
+      "sha256": "A0981F58881DF618B244302632A324075BC50C9B07C90E160FD26141CDDE6C8D"
+    },
+    {
+      "recipeOrFrozenSource": "build-read-task.py",
+      "snapshot": "source-snapshot/build-read-task.py.txt",
+      "sha256": "1288F3156E514524DD5FC60BE6EC4071AFE7CB9257A140995F63DF5D64E8753E"
+    },
+    {
+      "recipeOrFrozenSource": "verify-export.py",
+      "snapshot": "source-snapshot/verify-export.py.txt",
+      "sha256": "15F1154A099AA505792B40ACC37254760F55EBAA79194060458BB9CD64360FD0"
+    }
+  ],
+  "compiledProductInputsUnchangedDuringBuild": true,
+  "onlyUncompiledTestChangedDuringInitialBuild": true,
+  "coreObjectReuseChecked": true,
+  "installedFilesPreserved": true
+}

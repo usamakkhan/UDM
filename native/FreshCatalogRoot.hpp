@@ -1,0 +1,74 @@
+#pragma once
+#include "CatalogRootOrigin.hpp"
+namespace udm {
+// Opt-in creation only. Never adopt, upgrade or repair an existing destination.
+// Protects against ordinary file IO, not owner/admin security-policy tampering.
+class FreshCatalogRoot {
+ using Origin=CatalogRootOrigin;
+ struct Parent {
+  fs::path path;std::vector<Handle> ancestry;HANDLE handle()const{return ancestry.front().h;}
+  explicit Parent(const fs::path& value):path(value){
+   for(auto current=path;;current=current.parent_path()){
+    Handle h(CreateFileW(current.c_str(),FILE_LIST_DIRECTORY|FILE_READ_ATTRIBUTES|READ_CONTROL|(current==path?FILE_ADD_SUBDIRECTORY:0),FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,nullptr));
+    FILE_BASIC_INFO info{};if(!h||!GetFileInformationByHandleEx(h.h,FileBasicInfo,&info,sizeof(info))||!(info.FileAttributes&FILE_ATTRIBUTE_DIRECTORY)||(info.FileAttributes&FILE_ATTRIBUTE_REPARSE_POINT))throw std::runtime_error("Fresh root requires existing, unlinked local ancestry. Nothing was replaced.");
+    ancestry.push_back(std::move(h));if(current==current.root_path())break;if(ancestry.size()>128)throw std::runtime_error("Fresh-root ancestry exceeds its supported bound.");
+   }
+   Origin::physicalIdentity(handle());Handle named(CreateFileW(path.c_str(),FILE_LIST_DIRECTORY|FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,nullptr));if(!named||!Origin::same(id(handle()),id(named.h)))throw std::runtime_error("Fresh-root parent changed while pinning ancestry. Nothing was created.");wchar_t system[64]{};if(!GetVolumeInformationByHandleW(handle(),nullptr,0,nullptr,nullptr,nullptr,system,64)||_wcsicmp(system,L"NTFS")!=0)throw std::runtime_error("Fresh-root creation currently requires local NTFS.");
+  }
+ };
+ struct Child {std::wstring name;Handle file;FILE_ID_INFO id{};std::string bytes;};
+ static void name(const std::wstring& text){
+  if(text.empty()||text.size()>120||text==L"."||text==L".."||text.back()==L'.'||text.back()==L' '||text.find_first_of(L"<>:\"/\\|?*")!=std::wstring::npos||std::any_of(text.begin(),text.end(),[](wchar_t c){return c<32;}))throw std::runtime_error("Use an ordinary new folder name.");
+  auto base=text.substr(0,text.find(L'.'));for(auto& c:base)c=static_cast<wchar_t>(towupper(c));
+  if(base==L"CON"||base==L"PRN"||base==L"AUX"||base==L"NUL"||base==L"CLOCK$"||base==L"CONIN$"||base==L"CONOUT$"||(base.size()==4&&(base.rfind(L"COM",0)==0||base.rfind(L"LPT",0)==0)&&((base[3]>=L'0'&&base[3]<=L'9')||base[3]==0xb9||base[3]==0xb2||base[3]==0xb3)))throw std::runtime_error("Reserved Windows folder name.");
+ }
+ static fs::path targetPath(const fs::path& input){
+  const auto text=input.wstring();if(text.size()<4||text.size()>240||!((text[0]>=L'A'&&text[0]<=L'Z')||(text[0]>=L'a'&&text[0]<=L'z'))||text[1]!=L':'||text[2]!=L'\\'||text.find(L'/')!=std::wstring::npos||!input.is_absolute()||input==input.root_path())throw std::runtime_error("Use a new absolute local drive path without aliases or device syntax.");
+  for(const auto& part:input.relative_path())name(part.wstring());return input;
+ }
+ static FILE_ID_INFO id(HANDLE h){FILE_ID_INFO result{};if(!GetFileInformationByHandleEx(h,FileIdInfo,&result,sizeof(result)))throw std::runtime_error("Cannot bind the newly created root object.");return result;}
+ static Handle createDirectory(HANDLE parent,const std::wstring& leaf,const std::string& owner){
+  using Create=NTSTATUS(NTAPI*)(PHANDLE,ACCESS_MASK,POBJECT_ATTRIBUTES,PIO_STATUS_BLOCK,PLARGE_INTEGER,ULONG,ULONG,ULONG,ULONG,PVOID,ULONG);
+  auto api=reinterpret_cast<Create>(GetProcAddress(GetModuleHandleW(L"ntdll.dll"),"NtCreateFile"));if(!api)throw std::runtime_error("Native directory creation is unavailable.");
+  Origin::LocalMemory sd{reinterpret_cast<HLOCAL>(Origin::descriptor("O:"+owner+Origin::securityPolicy(owner,true)))};
+  UNICODE_STRING text{};text.Buffer=const_cast<wchar_t*>(leaf.data());text.Length=static_cast<USHORT>(leaf.size()*sizeof(wchar_t));text.MaximumLength=text.Length;OBJECT_ATTRIBUTES attributes{};attributes.Length=sizeof(attributes);attributes.RootDirectory=parent;attributes.ObjectName=&text;attributes.Attributes=0x40;attributes.SecurityDescriptor=sd.value;IO_STATUS_BLOCK io{};HANDLE raw=INVALID_HANDLE_VALUE;
+  const auto status=api(&raw,GENERIC_READ|GENERIC_WRITE|DELETE|WRITE_DAC|SYNCHRONIZE,&attributes,&io,nullptr,FILE_ATTRIBUTE_DIRECTORY,FILE_SHARE_READ|FILE_SHARE_WRITE,2,1|0x20|0x200000,nullptr,0);Handle result(raw);if(status<0||io.Information!=2)throw std::runtime_error("Cannot create a private new root stage. Existing objects were preserved.");return result;
+ }
+ static Child child(HANDLE directory,const std::wstring& leaf,const std::string& bytes,const std::string& owner){
+  Child result;result.name=leaf;result.bytes=bytes;auto file=Origin::nativeOpen(directory,leaf,GENERIC_READ|GENERIC_WRITE|WRITE_DAC,false,2);std::swap(result.file.h,file.h);result.id=id(result.file.h);DWORD count=0;
+  if(bytes.size()>1024*1024||!WriteFile(result.file.h,bytes.data(),static_cast<DWORD>(bytes.size()),&count,nullptr)||count!=bytes.size()||!FlushFileBuffers(result.file.h))throw std::runtime_error("Fresh root bytes did not flush. Private stage preserved.");Origin::setAcl(result.file.h,Origin::filePolicy(owner));return result;
+ }
+ static void exactChildren(HANDLE directory,const std::vector<Child>& children){
+  std::map<std::wstring,FILE_ID_128> found;std::vector<BYTE> buffer(65536);bool first=true;
+  for(;;){if(!GetFileInformationByHandleEx(directory,first?FileIdExtdDirectoryRestartInfo:FileIdExtdDirectoryInfo,buffer.data(),static_cast<DWORD>(buffer.size()))){if(GetLastError()==ERROR_NO_MORE_FILES)break;throw std::runtime_error("Cannot enumerate sealed root contents.");}first=false;size_t offset=0;
+   for(;;){if(offset+offsetof(FILE_ID_EXTD_DIR_INFO,FileName)>buffer.size())throw std::runtime_error("Invalid root directory inventory.");auto* e=reinterpret_cast<FILE_ID_EXTD_DIR_INFO*>(buffer.data()+offset);if(e->FileNameLength%2||offset+offsetof(FILE_ID_EXTD_DIR_INFO,FileName)+e->FileNameLength>buffer.size())throw std::runtime_error("Invalid root child name.");std::wstring leaf(e->FileName,e->FileNameLength/sizeof(wchar_t));if(leaf!=L"."&&leaf!=L".."){if(e->FileAttributes&(FILE_ATTRIBUTE_REPARSE_POINT|FILE_ATTRIBUTE_DIRECTORY)||!found.emplace(leaf,e->FileId).second)throw std::runtime_error("Unexpected or linked root child. Private stage preserved.");}if(!e->NextEntryOffset)break;if(e->NextEntryOffset<offsetof(FILE_ID_EXTD_DIR_INFO,FileName)||e->NextEntryOffset>buffer.size()-offset)throw std::runtime_error("Invalid root inventory offset.");offset+=e->NextEntryOffset;}
+  }
+  if(found.size()!=children.size())throw std::runtime_error("Unexpected root contents. Private stage preserved.");for(const auto& c:children){auto it=found.find(c.name);if(it==found.end()||memcmp(it->second.Identifier,c.id.FileId.Identifier,16))throw std::runtime_error("Root child identity changed before publication.");}
+ }
+ static void publish(HANDLE directory,HANDLE parent,const std::wstring& leaf){
+  std::vector<BYTE> buffer(offsetof(FILE_RENAME_INFO,FileName)+leaf.size()*sizeof(wchar_t));auto* info=reinterpret_cast<FILE_RENAME_INFO*>(buffer.data());info->ReplaceIfExists=FALSE;info->RootDirectory=parent;info->FileNameLength=static_cast<DWORD>(leaf.size()*sizeof(wchar_t));memcpy(info->FileName,leaf.data(),info->FileNameLength);
+  using Set=NTSTATUS(NTAPI*)(HANDLE,PIO_STATUS_BLOCK,PVOID,ULONG,FILE_INFORMATION_CLASS);auto api=reinterpret_cast<Set>(GetProcAddress(GetModuleHandleW(L"ntdll.dll"),"NtSetInformationFile"));IO_STATUS_BLOCK io{};if(!api||api(directory,&io,info,static_cast<ULONG>(buffer.size()),static_cast<FILE_INFORMATION_CLASS>(10))<0)throw std::runtime_error("Fresh-root publication refused an occupied or unavailable destination. Nothing was replaced.");
+ }
+public:
+ // Returns a fully published, pending-initialization root. Manager performs the
+ // existing origin-bound initialization. A retry never adopts an existing root.
+ static Json create(const fs::path& input,const std::function<void(const char*,const fs::path&)>& observe={}){
+  const auto target=targetPath(input);Parent parent(target.parent_path());const auto owner=Origin::currentOwner();const auto stage=parent.path/(L".udm-new-root-"+wide(guid())+L".stage");auto directory=createDirectory(parent.handle(),stage.filename().wstring(),owner);const auto identity=Origin::physicalIdentity(directory.h);if(str(identity,"OwnerSid")!=owner)throw std::runtime_error("The created stage has a different owner. Stage preserved.");
+  auto notify=[&](const char* phase,const fs::path& location){if(observe)observe(phase,location);};notify("fresh-stage-created",stage);
+  const auto nonce=guid();auto settings=defaultSettings();settings["IdmCategoryDefaults"]=true;settings["Parallel"]=4;
+  Json state={{"Schema",4},{"RootProtocol",1},{"RootOrigin",nonce},{"Settings",settings},{"Downloads",Json::array()},{"Queues",Json::array({defaultQueue()})},{"Projects",Json::array()},{"QuotaStart",date()},{"QuotaBytes",0}};
+  std::vector<Child> children;children.push_back(child(directory.h,L"state.json",state.dump(),owner));notify("fresh-catalog-flushed",stage);
+  Json origin=identity;origin["Schema"]=1;origin["Kind"]="UDM origin-bound root";origin["Nonce"]=nonce;origin["SecurityPolicy"]=1;origin["InitialCatalogSha256"]=fileHash(children.front().file.h);
+  children.push_back(child(directory.h,L".udm-root-origin.json",origin.dump(),owner));notify("fresh-origin-flushed",stage);
+  children.push_back(child(directory.h,L".udm-catalog-compatibility.json",Json{{"Schema",1},{"MinimumCatalogSchema",4},{"RequiredFeatures",Json::array({"origin-bound-root-v1"})}}.dump(),owner));notify("fresh-compatibility-flushed",stage);
+  Origin::setAcl(directory.h,Origin::securityPolicy(owner,false));notify("fresh-stage-sealed",stage);exactChildren(directory.h,children);
+  for(auto& c:children){if(!CloseHandle(c.file.h))throw std::runtime_error("Cannot retire a fresh-root writer. Stage preserved.");c.file.h=INVALID_HANDLE_VALUE;}notify("fresh-writers-retired",stage);exactChildren(directory.h,children);
+  publish(directory.h,parent.handle(),target.filename().wstring());notify("fresh-root-published",target);
+  // Original directory handle still excludes namespace retirement. Reopen each
+  // child via that capability, then validate both object identity and raw bytes.
+  std::vector<Handle> pins;for(const auto& c:children){auto pin=Origin::nativeOpen(directory.h,c.name,GENERIC_READ,false,1);if(!Origin::same(id(pin.h),c.id)||readPinnedCatalogText(pin.h,1024*1024)!=c.bytes)throw std::runtime_error("Published root contents changed. Root preserved for inspection.");pins.push_back(std::move(pin));}
+  if(Origin::physicalIdentity(directory.h)!=identity)throw std::runtime_error("Published physical root identity changed.");notify("fresh-root-verified",target);
+  return {{"path",utf8(target.wstring())},{"RootOrigin",nonce},{"DirectoryId",str(identity,"DirectoryId")},{"published",true},{"initialized",false}};
+ }
+};
+}

@@ -1,21 +1,24 @@
 #pragma once
 #include "Core.hpp"
+#include "RecoveryFingerprint.hpp"
+#include <winternl.h>
 namespace udm {
 // A discovery snapshot denies byte writers but permits namespace replacement.
 // Retirement requires a same-object exclusive claim, never a pathname guess.
 class RecoveryJournal {
- enum class Access {Owned,Snapshot,Claim};
- Handle file;std::string contents;LONGLONG rawLength=0;size_t bound;bool retirementAllowed=false,claimAllowed=false;
- RecoveryJournal(const fs::path& path,size_t limit,Access access,const std::function<void(const char*)>& observation):file(CreateFileW(path.c_str(),GENERIC_READ|(access==Access::Snapshot?0:DELETE),FILE_SHARE_READ|(access==Access::Snapshot?FILE_SHARE_DELETE:0),nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr)),bound(limit),retirementAllowed(access!=Access::Snapshot),claimAllowed(access==Access::Snapshot){
+ enum class Access {Owned,Snapshot,Claim,ReadPin};
+ Handle file;std::string contents;LONGLONG rawLength=0;FILE_ID_INFO identity{};size_t bound;bool retirementAllowed=false,claimAllowed=false,payloadAvailable=false,utf8Bom=false;std::optional<RecoveryFingerprint> capturedFingerprint;
+ explicit RecoveryJournal(size_t limit):bound(limit){}
+ RecoveryJournal(const fs::path& path,size_t limit,Access access,const std::function<void(const char*)>& observation):file(CreateFileW(path.c_str(),GENERIC_READ|((access==Access::Snapshot||access==Access::ReadPin)?0:DELETE),FILE_SHARE_READ|(access==Access::Snapshot?FILE_SHARE_DELETE:0),nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr)),bound(limit),retirementAllowed(access==Access::Owned||access==Access::Claim),claimAllowed(access==Access::Snapshot){
   if(!file){const auto failure=GetLastError();if(access==Access::Snapshot)throw std::system_error(static_cast<int>(failure),std::system_category(),"Cannot read the recovery journal snapshot. Its files were preserved.");throw std::runtime_error("Cannot own the recovery journal. Close programs holding it and retry; its files were preserved.");}
-  BY_HANDLE_FILE_INFORMATION information{};LARGE_INTEGER size{};
+  BY_HANDLE_FILE_INFORMATION information{};
   if(!path.is_absolute()||GetFileType(file.h)!=FILE_TYPE_DISK||!GetFileInformationByHandle(file.h,&information)||
      (information.dwFileAttributes&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT))||
-     !GetFileSizeEx(file.h,&size)||size.QuadPart<0||static_cast<unsigned long long>(size.QuadPart)>limit)
+     !GetFileInformationByHandleEx(file.h,FileIdInfo,&identity,sizeof(identity))||std::none_of(std::begin(identity.FileId.Identifier),std::end(identity.FileId.Identifier),[](BYTE b){return b!=0;}))
    throw std::runtime_error("The recovery journal is not a supported regular file. Keep its files and recovery record.");
-  rawLength=size.QuadPart;
-  if(observation)observation(access==Access::Snapshot?"recovery-journal-snapshot-opened":access==Access::Claim?"recovery-journal-claim-opened":"recovery-journal-owned-opened");
-  if(access==Access::Claim)return;
+  const auto length=(static_cast<unsigned long long>(information.nFileSizeHigh)<<32)|information.nFileSizeLow;if(length>limit||length>static_cast<unsigned long long>(std::numeric_limits<i64>::max()))throw std::runtime_error("The recovery journal exceeds its supported size. Its files were preserved.");rawLength=static_cast<i64>(length);
+  if(observation)observation(access==Access::Snapshot?"recovery-journal-snapshot-opened":access==Access::Claim?"recovery-journal-claim-opened":access==Access::ReadPin?"recovery-journal-read-pin-opened":"recovery-journal-owned-opened");
+  if(access==Access::Claim||access==Access::ReadPin)return;
   contents.resize(static_cast<size_t>(rawLength));
   for(size_t offset=0;offset<contents.size();){
    if(observation)observation(access==Access::Snapshot?"recovery-journal-snapshot-read":"recovery-journal-owned-read");
@@ -24,26 +27,69 @@ class RecoveryJournal {
     throw std::runtime_error("Cannot read the held recovery journal. Its files were preserved.");
    offset+=count;
   }
-  if(contents.rfind("\xEF\xBB\xBF",0)==0)contents.erase(0,3);
+  payloadAvailable=true;utf8Bom=contents.rfind("\xEF\xBB\xBF",0)==0;if(utf8Bom)contents.erase(0,3);
  }
  bool sameObject(const RecoveryJournal& other)const{
-  BY_HANDLE_FILE_INFORMATION a{},b{};
-  return file&&other.file&&GetFileInformationByHandle(file.h,&a)&&GetFileInformationByHandle(other.file.h,&b)&&
-   (a.nFileIndexHigh||a.nFileIndexLow)&&a.dwVolumeSerialNumber==b.dwVolumeSerialNumber&&a.nFileIndexHigh==b.nFileIndexHigh&&a.nFileIndexLow==b.nFileIndexLow&&rawLength==other.rawLength;
+  return file&&other.file&&identity.VolumeSerialNumber==other.identity.VolumeSerialNumber&&memcmp(identity.FileId.Identifier,other.identity.FileId.Identifier,16)==0&&rawLength==other.rawLength;
  }
 public:
+ // Publish only our newly created object. This is a creation receipt, not
+ // evidence that any containing catalog transaction accepted its contents.
+ static std::unique_ptr<RecoveryJournal> createNew(const fs::path& path,std::string bytes,const std::function<void(const char*)>& observe={}){
+  if(!path.is_absolute()||path.filename().empty()||path.filename()==L"."||path.filename()==L".."||path.filename().wstring().find(L':')!=std::wstring::npos||bytes.size()>RecoveryFingerprint::maximumBytes)throw std::runtime_error("Unsupported new recovery record path or size.");
+  Handle parent(CreateFileW(path.parent_path().c_str(),FILE_LIST_DIRECTORY|FILE_ADD_FILE|FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,nullptr));FILE_ATTRIBUTE_TAG_INFO attributes{};
+  if(!parent||!GetFileInformationByHandleEx(parent.h,FileAttributeTagInfo,&attributes,sizeof(attributes))||!(attributes.FileAttributes&FILE_ATTRIBUTE_DIRECTORY)||(attributes.FileAttributes&FILE_ATTRIBUTE_REPARSE_POINT))throw std::runtime_error("Cannot pin the recovery directory. Its records were preserved.");
+  using Create=NTSTATUS(NTAPI*)(PHANDLE,ACCESS_MASK,POBJECT_ATTRIBUTES,PIO_STATUS_BLOCK,PLARGE_INTEGER,ULONG,ULONG,ULONG,ULONG,PVOID,ULONG);auto create=reinterpret_cast<Create>(GetProcAddress(GetModuleHandleW(L"ntdll.dll"),"NtCreateFile"));
+  auto name=L".udm-restart-"+wide(guid())+L".stage";UNICODE_STRING text{};text.Buffer=name.data();text.Length=static_cast<USHORT>(name.size()*sizeof(wchar_t));text.MaximumLength=text.Length;OBJECT_ATTRIBUTES object{};object.Length=sizeof(object);object.RootDirectory=parent.h;object.ObjectName=&text;object.Attributes=0x40;IO_STATUS_BLOCK io{};HANDLE raw=INVALID_HANDLE_VALUE;
+  const auto status=create?create(&raw,GENERIC_READ|GENERIC_WRITE|DELETE|SYNCHRONIZE,&object,&io,nullptr,FILE_ATTRIBUTE_NORMAL,FILE_SHARE_READ,2,0x40|0x20|0x200000,nullptr,0):static_cast<NTSTATUS>(-1);Handle writer(raw);
+  if(status<0||!writer||io.Information!=2)throw std::runtime_error("Cannot create a new recovery stage. Existing records were preserved.");
+  auto result=std::unique_ptr<RecoveryJournal>(new RecoveryJournal(RecoveryFingerprint::maximumBytes));
+  if(!GetFileInformationByHandleEx(writer.h,FileIdInfo,&result->identity,sizeof(result->identity)))throw std::runtime_error("Cannot identify the new recovery stage.");
+  if(observe)observe("restart-draft-created");
+  for(size_t offset=0;offset<bytes.size();){DWORD written=0;const auto count=static_cast<DWORD>(std::min<size_t>(bytes.size()-offset,1048576));if(!WriteFile(writer.h,bytes.data()+offset,count,&written,nullptr)||!written||written>count)throw std::runtime_error("Cannot write the new recovery stage. It was preserved.");offset+=written;}
+  if(!FlushFileBuffers(writer.h))throw std::runtime_error("Cannot flush the new recovery stage. It was preserved.");if(observe)observe("restart-draft-flushed");
+  const auto final=path.filename().wstring();std::vector<BYTE> buffer(offsetof(FILE_RENAME_INFO,FileName)+final.size()*sizeof(wchar_t));auto* rename=reinterpret_cast<FILE_RENAME_INFO*>(buffer.data());rename->ReplaceIfExists=FALSE;rename->RootDirectory=parent.h;rename->FileNameLength=static_cast<DWORD>(final.size()*sizeof(wchar_t));memcpy(rename->FileName,final.data(),rename->FileNameLength);
+  using Set=NTSTATUS(NTAPI*)(HANDLE,PIO_STATUS_BLOCK,PVOID,ULONG,FILE_INFORMATION_CLASS);auto set=reinterpret_cast<Set>(GetProcAddress(GetModuleHandleW(L"ntdll.dll"),"NtSetInformationFile"));
+  if(!set||set(writer.h,&io,rename,static_cast<ULONG>(buffer.size()),static_cast<FILE_INFORMATION_CLASS>(10))<0)throw std::runtime_error("A competing recovery record prevented publication. Both records were preserved.");if(observe)observe("restart-draft-published");
+  // Reopen the actual writer object, never select a successor by pathname.
+  Handle bridge(ReOpenFile(writer.h,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,0));if(!bridge)throw std::runtime_error("Cannot retain the created recovery object.");if(!CloseHandle(writer.h))throw std::runtime_error("Cannot close the recovery writer.");writer.h=INVALID_HANDLE_VALUE;
+  if(observe)observe("restart-draft-writer-closed");
+  Handle pin(ReOpenFile(bridge.h,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_DELETE,0));FILE_ID_INFO held{};if(!pin||!GetFileInformationByHandleEx(pin.h,FileIdInfo,&held,sizeof(held))||held.VolumeSerialNumber!=result->identity.VolumeSerialNumber||memcmp(held.FileId.Identifier,result->identity.FileId.Identifier,16))throw std::runtime_error("Cannot bind the new recovery reader to its writer.");
+  // Windows sharing requires a bridge that briefly permits byte writers.
+  // Verify the original bytes after the final reader excludes those writers;
+  // matching object identity alone would miss a same-object modification.
+  LARGE_INTEGER length{};if(!GetFileSizeEx(pin.h,&length)||length.QuadPart!=static_cast<LONGLONG>(bytes.size()))throw std::runtime_error("The created recovery record changed during rebinding.");
+  std::vector<char> chunk(std::min<size_t>(bytes.size(),1048576));for(size_t offset=0;offset<bytes.size();){DWORD count=0;const auto amount=static_cast<DWORD>(std::min<size_t>(bytes.size()-offset,chunk.size()));if(!ReadFile(pin.h,chunk.data(),amount,&count,nullptr)||!count||count>amount||memcmp(chunk.data(),bytes.data()+offset,count))throw std::runtime_error("The created recovery bytes changed during rebinding. They were preserved.");offset+=count;}
+  std::swap(result->file.h,pin.h);result->rawLength=static_cast<i64>(bytes.size());result->utf8Bom=bytes.rfind("\xEF\xBB\xBF",0)==0;if(result->utf8Bom)bytes.erase(0,3);result->contents=std::move(bytes);result->payloadAvailable=true;result->claimAllowed=true;result->fingerprint();if(observe)observe("restart-draft-bound");return result;
+ }
  explicit RecoveryJournal(const fs::path& path,size_t limit=32*1024*1024,const std::function<void(const char*)>& observation={}):RecoveryJournal(path,limit,Access::Owned,observation){}
  static std::unique_ptr<RecoveryJournal> snapshot(const fs::path& path,size_t limit=32*1024*1024,const std::function<void(const char*)>& observation={}){return std::unique_ptr<RecoveryJournal>(new RecoveryJournal(path,limit,Access::Snapshot,observation));}
+ // Deny namespace/byte writers without requesting DELETE. Ordinary readers
+ // may coexist. This grants no retirement right and consumes no original body.
+ static std::unique_ptr<RecoveryJournal> pinRead(const fs::path& path,RecoveryJournal& snapshot,const std::function<void(const char*)>& observation={}){
+  if(!snapshot.claimAllowed||snapshot.retirementAllowed||!snapshot.file)throw std::runtime_error("A stable read pin needs its unconsumed original snapshot.");const auto fingerprint=snapshot.fingerprint();
+  auto pin=std::unique_ptr<RecoveryJournal>(new RecoveryJournal(path,snapshot.bound,Access::ReadPin,observation));if(!pin->sameObject(snapshot))throw std::runtime_error("The recovery source changed before its stable read pin. Both objects were preserved.");pin->capturedFingerprint=fingerprint;return pin;
+ }
  static std::unique_ptr<RecoveryJournal> claim(const fs::path& path,RecoveryJournal& snapshot,const std::function<void(const char*)>& observation={}){
   if(!snapshot.claimAllowed||snapshot.retirementAllowed||!snapshot.file)throw std::runtime_error("The recovery journal snapshot cannot be claimed again.");
   auto owned=std::unique_ptr<RecoveryJournal>(new RecoveryJournal(path,snapshot.bound,Access::Claim,observation));
   if(!owned->sameObject(snapshot))throw std::runtime_error("The recovery journal changed during discovery. Its bytes and successor record were preserved.");
   // The live snapshot denies writes to this file object. Identity, raw length
   // and exclusive claim prove these exact held bytes without a second read.
-  owned->contents=std::move(snapshot.contents);snapshot.claimAllowed=false;
+  // Copy the small optional proof before consuming the original body, so an
+  // allocation failure leaves the read snapshot retryable and intact.
+  owned->capturedFingerprint=snapshot.capturedFingerprint;owned->payloadAvailable=snapshot.payloadAvailable;owned->utf8Bom=snapshot.utf8Bom;owned->contents=std::move(snapshot.contents);snapshot.payloadAvailable=false;snapshot.claimAllowed=false;
   if(observation)observation("recovery-journal-claimed");return owned;
  }
+ // After parsing, callers that need identity/retirement only can release the
+ // raw body without closing the snapshot or weakening byte-write exclusion.
+ // A later claim keeps the original identity/length, but intentionally no text.
+ void discardSnapshotText(){if(!claimAllowed||retirementAllowed||!file)throw std::logic_error("Only an unconsumed read-only snapshot can discard its text.");std::string{}.swap(contents);payloadAvailable=false;}
+ const RecoveryFingerprint& fingerprint(const std::function<void()>& checkpoint={}){
+  if(checkpoint)checkpoint();if(!file)throw std::logic_error("A recovery fingerprint requires its live held object.");if(capturedFingerprint)return *capturedFingerprint;if(!payloadAvailable)throw std::logic_error("Capture the recovery fingerprint before discarding its text.");capturedFingerprint=RecoveryFingerprint::captured(identity,rawLength,contents,utf8Bom,checkpoint);return *capturedFingerprint;
+ }
  bool isOpen()const noexcept{return static_cast<bool>(file);}
+ bool hasText()const noexcept{return payloadAvailable;}
  const std::string& text()const noexcept{return contents;}
  void retire(const std::function<void(const char*)>& observation={}){
   if(!file||!retirementAllowed)throw std::runtime_error("The recovery journal is not owned for retirement.");

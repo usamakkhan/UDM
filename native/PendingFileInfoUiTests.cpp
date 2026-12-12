@@ -94,6 +94,7 @@ struct PendingUiCase {
     SendMessageW(action.rfind("start",0)==0?start:childNamed(current,L"Download &Later"),BM_CLICK,0,0);
     check(IsWindow(current)&&!IsWindowEnabled(start)&&!IsWindowEnabled(destination),"A pending decision freezes one draft and keeps the same dialog alive");
    }
+   if(action=="review"||action=="retry"||action=="rejected"||action=="uncertain"){SendMessageW(current,WM_TIMER,Form::pulseTimer,0);::KillTimer(current,Form::pulseTimer);}
    unblock();return;
   }
   if(action=="start-held"||action=="later-held"){
@@ -109,6 +110,7 @@ struct PendingUiCase {
    if(!retryPressed){auto retry=childNamed(current,L"&Retry");if(!retry||!IsWindowEnabled(retry))return;
     if(beforeRetry&&!beforeRetry())return;
     check(operation->finished()&&operation->outcome()==PendingFileInfoInbox::Outcome::Rejected,"Retry becomes actionable only after the rejected producer has finished");
+    if(action=="retry")check(acted,"Retry becomes actionable with native File Info timer delivery suppressed");
     retryPressed=true;SendMessageW(retry,BM_CLICK,0,0);return;}
    if(afterRetry&&!afterRetry())return;
    auto accepted=operation->latest();if(accepted==operation||accepted->outcome()!=PendingFileInfoInbox::Outcome::Accepted||!IsWindowEnabled(childNamed(current,L"More >>")))return;
@@ -140,7 +142,7 @@ struct PendingUiCase {
   }
   if((action=="review"||action=="review-metadata")&&operation->outcome()==PendingFileInfoInbox::Outcome::Accepted){
    if(!IsWindowEnabled(childNamed(current,L"More >>")))return;
-   check(current==dialog,"Acceptance binds the same File Info window without replacement");if(action=="review-metadata"){Lock lock(manager.mutex);bool refreshed=false;for(const auto& job:manager.jobs)if(job->id()==operation->view->jobId)refreshed=num(job->data,"Size")==654321;check(refreshed,"The rendered dialog binds after real accepted size and preference refreshes");}
+   check(current==dialog,"Acceptance binds the same File Info window without replacement");if(action=="review")check(acted,"Admission notification binds with native File Info timer delivery suppressed");if(action=="review-metadata"){Lock lock(manager.mutex);bool refreshed=false;for(const auto& job:manager.jobs)if(job->id()==operation->view->jobId)refreshed=num(job->data,"Size")==654321;check(refreshed,"The rendered dialog binds after real accepted size and preference refreshes");}
    bool path=false,description=false;
    for(auto w=GetWindow(current,GW_CHILD);w;w=GetWindow(w,GW_HWNDNEXT)){path|=caption(w)==(operation->view->target.parent_path()/L"pending-draft.mp4").native();description|=caption(w)==L"Pending edit survives";}
    check(path&&description,"Acceptance preserves the destination and description edited while pending");
@@ -152,6 +154,10 @@ static PendingUiCase* activeCase=nullptr;
 static void CALLBACK pendingTimer(HWND,UINT,UINT_PTR,DWORD){if(!activeCase)return;try{activeCase->tick();}catch(const std::exception& e){activeCase->error=e.what();activeCase->done=true;activeCase->unblock();if(activeCase->releaseDecision)activeCase->releaseDecision();if(auto w=findInfo()){::SetTimer(w,Form::pulseTimer,40,nullptr);PostMessageW(w,WM_CLOSE,0,0);}}}
 class PendingFileInfoApplication:public CWinApp {
  int result=1;
+ BOOL PreTranslateMessage(MSG* message)override{
+  if(activeCase&&activeCase->acted&&(activeCase->action=="review"||activeCase->action=="retry"||activeCase->action=="rejected"||activeCase->action=="uncertain")&&message->message==WM_TIMER&&message->wParam==Form::pulseTimer&&message->hwnd==findInfo())return TRUE;
+  return CWinApp::PreTranslateMessage(message);
+ }
 public:BOOL InitInstance()override{
  CWinApp::InitInstance();INITCOMMONCONTROLSEX common{sizeof(common),ICC_WIN95_CLASSES};InitCommonControlsEx(&common);AfxOleInit();
  int argc=0;auto argv=CommandLineToArgvW(GetCommandLineW(),&argc);fs::path output;std::string error;

@@ -1,5 +1,485 @@
 # Building the native desktop
 
+For the complete unpublished-to-pushed source delta, see [10.9 to 11.92](../docs/changelog-10.9-to-11.92.md).
+
+## 11.92 / browser 0.75.56 - top-level positions in catalog acknowledgements
+
+Require explicitly selected exact positive download rows to remain at the top level of the saved Downloads forest. Enroll surviving direct duplicate rows and enclosing admission/restart rows; refuse identical generations relocated beneath another parent. Preserve generic any-position controls, whole-forest uniqueness, exact typed values, rollback and lost-reply semantics. No new disk IO or second forest traversal.
+
+All five programs build at 11.92.0.0. **1,643 targeted checks pass**: 1,595 across seventeen native suites and 48 host. The new suite passes 33, with a frozen missing-gate baseline and two retained fixture corrections; thirteen prior assertion sequences match. Verify 446 source pins, 42 Core objects, input/artifact hashes and 91 unchanged installed files. Reclaim 196.2 MiB by lossless compression of 24 older generated files. No installer, installation, full backend/UI rerun or paired IDM timing claim. [Details and evidence](../docs/root-position-11.92.md).
+
+## 11.91 / browser 0.75.55 - native-created saved-generation/routing binding
+
+Require a live native restart creator to derive a small observation from its exact top-level saved download tree and complete saved queue/capture representation. Reject duplicate/aliased identities, misplaced rows, malformed input and changed recorded fingerprints/hashes. Keep saved-byte binding separate from containing-writer acknowledgement, trusted root, retention and cleanup authority. Normal recovery and format-five refusal remain unchanged.
+
+All five programs build at 11.91.0.0. **693 targeted checks pass** (645 across eleven native suites plus 48 host). New snapshot suite: 79. All ten prior assertion sequences/outcomes are unchanged. Current input/artifact hashes, previous products and 91 installed files were verified. No installer, installation, UI rerun or paired IDM timing. [Details and remaining protocol work](../docs/restart-decision-11.91.md).
+
+## 11.90 / browser 0.75.54 - captured current restart-anchor observation
+
+Add a read-only protocol classifier that can match a retained preparation after the historical catalog object is replaced. Check exact typed descriptor content, caller origin, original acceptance/source fingerprints, ordered chain and strict payload; distinguish unavailable, missing, conflicting and foreign inputs. Keep observation separate from accepted-generation, root trust, retention and cleanup authority. Normal application recovery and format-five refusal remain unchanged.
+
+All five programs build at 11.90.0.0. **614 targeted checks pass** (566 native across ten suites plus 48 host); the new anchor suite passes 65 and existing descriptor suite 77. Source/input/artifact hashes, previous products and 91 unchanged installed files were verified. No installer, installation, UI rerun or live IDM comparison. [Details and remaining protocol work](../docs/restart-anchor-11.90.md).
+
+## 11.89 / browser 0.75.53 - localized scanner results and media phases
+
+Translate seven canonical scanner results, fourteen fixed media phases and the no-scan description at the Information display boundary. Preserve English compatibility, literal engine and dynamic retry messages, stored evidence and raw completion decisions.
+
+All five programs build at 11.89.0.0. **2,497 targeted assertions pass** (1,273 native, 1,176 actual UI, 48 host). The new helper/UI suites pass 94/69 checks; existing UI names/outcomes match 11.88. Current source and artifact hashes, previous products and 91 unchanged installed files were verified. Desktop-control initialization still fails before any windows are returned. No installer, installation or live IDM speed claim. [Details and evidence](../docs/progress-diagnostics-11.89.md).
+
+## 11.88 / browser 0.75.52 - localized progress values and Information text
+
+Separate progress value presentation from canonical resume/transfer decisions. Localize unknown/resume wording, unit symbols, flat connection states, media/quota notes, subtitle count forms and Information labels. Preserve exact English output, counters and literal diagnostics, including long fields. Keep the existing paused ETA suppression and test an eligible ETA separately.
+
+All five programs build at 11.88.0.0. **2,290 targeted assertions pass**: 1,135 across seven native suites, 1,107 across five actual native UI fixtures and 48 native-host checks. The new value fixtures pass 76/111; existing UI fixtures remain 469/88/26/413. Source/test/artifact hashes, previous outputs and 91 unchanged installed files were verified. The full backend registry was not rerun. No installation, installer or paired IDM timing comparison. [Details, diagnostics and renders](../docs/progress-values-11.88.md).
+
+## 11.87 / browser 0.75.51 - localized progress captions and canonical power choices
+
+Localize progress tabs, fixed labels, actions, worker headers and menus with explicit owned bindings. Refresh captions without reading the model; update compact checkbox accessible names separately from painted labels. Save completion actions by canonical identity, preserve an open combo selection, and defer relabeling until it closes. Shorten the Spanish Retry save caption after reproducing a fit failure.
+
+All five programs build at 11.87.0.0. **2,009 targeted assertions pass**: 965 across six native suites, 996 across four actual native UI fixtures and 48 native-host checks. The new caption fixture passes 469, existing menu/literal-value/reference fixtures 88/26/413. Source/test/artifact hashes, previous outputs and 91 unchanged installed files were verified. Wider localization and physical acceptance remain open. The full backend registry was not rerun. No installation, installer or paired IDM timing comparison. [Details and renders](../docs/progress-captions-11.87.md).
+
+## 11.86 / browser 0.75.50 - literal-safe localized progress messages
+
+Format progress phases, size provenance, destinations and measured prefetch notes through bounded named-value resources. Keep filenames, paths and server/connection overrides literal, including ampersands and placeholder-like text. Preserve exact byte/rate values, transfer logic and native geometry. Static progress captions and broader localization remain open.
+
+All five programs build at 11.86.0.0. **1,281 targeted assertions pass**: 794 across five native suites, 439 across two actual native UI fixtures and 48 native-host checks. Formatter/message fixtures pass 50/27 checks, real progress values 26, and the reference progress suite all 413. Source/test/artifact hashes, previous outputs and 91 unchanged installed files were verified. The full backend registry was not rerun. No installation, installer or paired IDM timing comparison. [Details and inspected renders](../docs/progress-status-language-11.86.md).
+
+## 11.85 / browser 0.75.49 - localized download-list and Scheduler status captions
+
+Translate recognized status captions and synchronization labels at the UI boundary. Refresh cached status cells when the persisted language choice is acknowledged, including while the model lock is held elsewhere. Preserve serialized states, sorting, exact English presentation, percentages, blank cells and unknown/imported text. Retain previous captions during pending or refused language saves.
+
+All five programs build at 11.85.0.0. **1,213 targeted assertions pass**: 667 across three native suites, 498 across two actual native UI fixtures and 48 native-host checks. The new native/UI fixtures pass 194/18 checks; the complete menu fixture passes the same 480 checks as 11.84. Source/test/artifact hashes, previous outputs and 91 unchanged installed files were verified. The full backend registry was not rerun. No installation, installer or paired IDM timing comparison. [Details](../docs/download-status-language-11.85.md).
+
+## 11.84 / browser 0.75.48 - saved toolbar images outside main-window opening
+
+Read saved skin files on an owned worker, show usable built-in icons while pending, and reuse decoded pixels across repaint/layout. Bind late results to the current selected skin, honor explicit Reload, and raster at current DPI. Refuse cancelled completed replies, including selection A-to-B-to-A, and keep Exit responsive while pending filesystem work finishes.
+
+All five programs build at 11.84.0.0. **358 targeted assertions pass**: 98 across four native suites, 212 across two actual native UI fixtures and 48 native-host checks. The new startup UI fixture passes 55 checks; existing toolbar settings UI passes 157. Source/test/artifact hashes, previous outputs and 91 unchanged installed files were verified. The full backend registry was not rerun. No installation, installer or paired IDM timing comparison. [Details](../docs/toolbar-skin-read-11.84.md).
+
+Follow-up on unchanged 11.84: **903 menu/language assertions pass**, including the complete 480-check menu workflow and acknowledged Spanish/English switching. Correct only the stale one-language fixture; production code, versions and installed files remain unchanged. [Scope and remaining localization work](../docs/menu-language-audit-11.84.md).
+
+## 11.83 / browser 0.75.47 - provisional File Info details outside opening
+
+Decode a provisional browser offer's private address and login details on the initial-read worker. Show its loading window before those details or admission persistence finish, then build full controls in the same window. Keep Start disabled until details are prepared, allow cancellation without admission's model lock, and retry only the advisory read. Preserve receipt identity, actual accepted-job binding and POST replay rules. Keep loading Cancel inside compact media windows.
+
+All five programs build at 11.83.0.0. **568 targeted assertions pass**: 186 across four native suites, 334 across three actual native UI fixtures and 48 native-host checks. The new light/dark GET/media fixture passes 134 checks under held metadata and native admission; existing prepared GET/POST UI suites pass 96/104. Source/test/artifact hashes and 91 unchanged installed files were verified. The full backend registry was not rerun. No installation, installer or paired IDM timing comparison. [Details](../docs/pending-file-info-details-11.83.md).
+
+## 11.82 / browser 0.75.46 - completion opens before protected address decoding
+
+Move protected completion-address resolution out of the UI opening path. Show saved-file details and local actions while the bounded background reader resolves its owned snapshot. Update the same read-only field on its owned wake; preserve unavailable-source semantics, immediate plain URLs and hidden-main-window behavior. Closing cancels its ticket without joining the Windows read.
+
+All five programs build at 11.82.0.0. **394 targeted assertions pass**: 235 across five native suites, 111 across two actual native UI fixtures and 48 native-host checks. A held-read UI fixture proves visible, enabled, paintable and closable completion before release, plus same-window delivery without a timer tick. Source/test/artifact hashes, exact prior App reconstruction and 91 unchanged installed files were verified. The full backend registry and comprehensive completion UI suite were not rerun. No installation, installer or paired IDM timing. [Details](../docs/completion-address-read-11.82.md).
+
+## 11.81 / browser 0.75.45 - refuse unowned restart transactions
+
+Reject a containing restart transaction when no active same-Manager scope retains the actual source guard. Restore original and candidate rows and use same-object rollback for the refused draft. This prevents recovery from retiring previous partial bytes based on an unpublished replacement.
+
+A frozen 11.80 native actor reproduces the loss with missing, foreign and closed owners; its unchanged scenario now passes 18 checks. All five programs build at 11.81.0.0. **1,548 assertions pass** across 13 affected native suites and the actual native host, including 40 process-loss/reopen cases. Production/test/artifact hashes and 91 unchanged installed files were verified. The full backend registry was not rerun. No installation, installer or live IDM timing comparison. [Details and caller audit](../docs/restart-owner-refusal-11.81.md).
+
+## 11.80 / browser 0.75.44 - synchronization restart publication guards
+
+Retain synchronization restart source pins until the complete replacement catalog is accepted, or until rejected state is restored. Bind exact final rows and removed-candidate absence. This prevents reentrant recovery from deleting previous partial bytes before an outer save succeeds.
+
+The unchanged frozen-11.79 failure scenario now passes; new process-exit coverage checks both sides of durable publication. Correct two older synchronization fixtures to destroy the previous root owner before reopening, preserving their original assertions. All five programs build at 11.80.0.0. **6,014 assertions pass** across 32 focused native suites and the actual native host, including 45 process-loss/reopen cases. Production/test/artifact hashes and 91 unchanged installed files were verified. No installation, installer or new performance/live IDM comparison. [Details](../docs/synchronization-restart-guards-11.80.md).
+
+## 11.79 / browser 0.75.43 - actual snapshot capture control witnesses
+
+Keep a newer canonical removal accepted when an older failed browser capture resolves before the newer catalog snapshot. Receipt control registration retains its exact canonical row; actual native publication tickets witness only the requested before/after transformations produced by their own enrolled overlays. Bind the Manager lifetime, token, complete input and complete output. Keep receipt absence strict and retain actual publication requirements.
+
+The unchanged frozen-11.78 race scenario now passes against current Core. Sixteen witness checks refuse missing, foreign, default, altered and uncaptured projection evidence. All five programs build at 11.79.0.0; 5,804 assertions pass across 28 focused native suites and the actual native host, including 43 process-loss/reopen cases. The preceding 26 sequences remain unchanged. Source, test, binary and version pins, the frozen failure baseline, previous artifacts and 91 unchanged installed files were verified. No installation, installer or new performance/live IDM comparison. [Details](../docs/capture-control-resolution-11.79.md).
+
+## 11.78 / browser 0.75.42 - idle capture preview cost
+
+Avoid copying the complete download history for a capture-receipt control when no eligible native reservation can change its outcome. Share the same prepared/resolving/installed selection between preview and actual publication; retain full projection for active reservations and actual save validation. Preview never grants acceptance.
+
+Frozen 11.77 measurements show a 28.7 ms median API cost at 4,096 synthetic jobs with 64 capture rows. The new selection suite passes 12 checks; containing outcomes, reuse, refresh and registry checks still pass. All five programs build at 11.78.0.0. The 26 focused native suites and actual native host pass 5,787 assertions, including 43 process-loss/reopen cases. Paired native preview medians at 4,096 synthetic jobs improve from 28.7255 ms to 0.06295 ms, with exact receipt output retained. All production/test/artifact pins and 91 unchanged installed files were verified. No installation, installer or live app/IDM timing claim. [Details](../docs/capture-preview-cost-11.78.md).
+
+## 11.77 / browser 0.75.41 - exact pending-capture control outcomes
+
+Fix concurrent history removal while a captured-link reuse or refresh is waiting for its catalog write. Canonical receipt controls now validate the unchanged live input, then bind the complete native-projected accepted/review outcome instead of the temporary preparation. Preview grants no acceptance; actual publication witnesses and exact job absence remain required. Reject attempts to remove a receipt that an active reservation would reintroduce.
+
+The previously failing reuse and refresh suites pass 62 and 130 checks. A new 40-check suite covers rejected writes, success, lost replies, unchanged partial bytes, rollback and preview-without-acceptance. All five programs build at 11.77.0.0. The 25 focused native suites and actual native host pass 5,775 assertions, including 43 process-loss/reopen cases. All 437 production pins, test/build inputs, both manifests, prior artifacts and 91 unchanged installed files were verified. No installation, installer or paired IDM timing. [Details](../docs/capture-control-outcomes-11.77.md).
+
+## 11.76 / browser 0.75.40 - enclosing restart publication guards
+
+Keep native-created restart source pins through enrolled batch, canonical and synchronous browser decisions. Validate selected source chains and final complete generations, and include discarded candidate absence in the actual containing proof. Release only after accepted publication or rejected-model restoration. Free cached raw source bodies after their fingerprint is captured.
+
+A frozen 11.75 native baseline reproduced premature deletion of previous partial bytes during reentrant recovery before a rejected batch save. The new integration suite passes 50 checks, including ordinary captures and protocol-three audio; ownership tests pass 31. All five programs build at 11.76.0.0; 5,292 assertions pass across twenty native suites and native-host checks. Two expanded browser suites fail identically against frozen 11.75 and the new build, so broader qualification remains failed. Source/artifact integrity and 91 unchanged installed files are verified; no installation or IDM timing comparison. [Implementation](../docs/enclosing-restart-guards-11.76.md).
+
+## 11.75 / browser 0.75.39 - created restart generation guards
+
+Pair native-created restart records with a bounded digest of the complete expected job generation. Before a direct save, verify that generation and retain a same-object read-only namespace pin through publication. Ordinary readers can coexist; rollback needs a separate exclusive claim and preserves foreign, missing or reader-blocked records.
+
+**4,336 assertions pass**: 4,288 across fourteen focused native suites and 48 native-host checks, including 37 process-loss/reopen cases. All five programs build at 11.75.0.0. The 436 production source pins, test closures, 42 Core objects, prior 11.74 artifacts and 91 installed files were verified. No installation, installer, release or paired IDM timing. No persisted original-source reference, containing-transaction retention or immutable acceptance is enabled. [Implementation](../docs/created-restart-generations-11.75.md).
+
+## 11.74 / browser 0.75.38 - exact duplicate and batch generations
+
+Bind complete typed serialized job rows for canonical duplicate decisions and batch admissions, including unchanged fields, nested tracks and graph identity uniqueness. Own descendant identities while those exact controls await publication. Existing selective delta controls keep their previous semantics.
+
+**1,405 assertions pass**: 1,357 across eleven focused native suites and 48 native-host checks, including 37 process-loss/reopen cases. All five programs build at 11.74.0.0. The 435 production source pins, test closures, 42 Core objects, prior build artifacts and 91 installed files were verified. No installation, installer, release or paired IDM timing. This strengthens actual accepted-generation witnesses; it does not persist original draft fingerprints or activate immutable restart acceptance. [Implementation](../docs/exact-control-rows-11.74.md).
+
+## 11.73 / browser 0.75.37 - original restart draft publication
+
+Create restart drafts as new stages, flush their bytes and publish without replacing competing names. Retain the actual writer object through a verified reader handoff; refuse changed bytes or overlapping writers. Rollback claims the original object and preserves a foreign named successor instead of removing it by name.
+
+**1,091 assertions pass**: 1,043 across seven focused native suites and 48 native-host checks, including 21 process-loss/reopen cases. All five programs build at 11.73.0.0. All 435 production source pins, test closures, 42 Core objects, previous outputs and 91 installed files were verified. Not installed; no installer, release or paired IDM timing. Durable accepted-row binding and immutable acceptance remain open. [Implementation](../docs/restart-draft-creation-11.73.md).
+
+## 11.72 / browser 0.75.36 - raw recovery fingerprints and acceptance descriptions
+
+Compare complete 128-bit journal identities and expose on-demand fingerprints of the original captured bytes, including BOM/length. Retain small fingerprints after body discard and same-object claims without automatically hashing legacy cleanup. Add bounded prototype acceptance/source-summary types and captured-input tuple checks; these grant no catalog acceptance, creation, namespace or cleanup authority.
+
+**4,715 assertions pass**: 4,622 across twenty-six focused native suites, 48 native-host checks and 45 fresh-root controls; existing process-loss/reopen coverage remains **69**. The new suite passes 77 assertions, and all twenty-five prior sequences remain unchanged. All five programs build at 11.72.0.0; 435 production source pins, the prototype/test closures, previous artifacts and 91 installed files were verified. No format-five activation, acceptance writer, retention floor, installer, installation or IDM timing claim. [Contract, evidence and space recovery](../docs/restart-descriptors-11.72.md).
+
+
+## 11.71 / browser 0.75.35 - exact Scheduler startup publication
+
+Keep every selected Scheduler startup queue, job delta and completion epoch accepted when its actual catalog publication succeeds but the reply fails. Unpublished startup still rolls back and retries as one group, including empty queues. Add typed present/null/absent root outcomes, grouped queue bindings and overlapping root-owner exclusion to the exact publication proof; ordinary queue controls explicitly own their epoch.
+
+**4,638 assertions pass**: 4,545 across twenty-five focused native suites, 48 native-host checks and 45 fresh-root controls, including **69 process-loss/reopen cases**. New suites supply 53 root-proof and 22 startup checks; the existing control suite passes 135. Frozen 11.70 Core/resource with its byte-identical proof header reproduces the accepted-startup live/disk rollback. All five programs build at 11.71.0.0; 434 production source pins, prior artifacts and 91 installed files were verified. This supplies a catalog outcome witness, not an immutable acceptance ledger or lifetime retention floor. No installer, installation or paired IDM timing result. [Implementation/evidence](../docs/root-control-publication-11.71.md).
+
+
+## 11.70 / browser 0.75.34 - unambiguous restart recovery
+
+Reject duplicate decoded fields and ill-typed or unknown restart envelopes/inventories before acceptance or deletion. Preserve refused bytes and named predecessors; normalize Windows receipt extensions/ancestry indexes without relaxing original generation checks. Explicit repair permits normal cleanup; known legacy inventories without Identity remain supported.
+
+**4,428 assertions pass**: 4,335 across twenty-two focused native suites, 48 actual native-host checks and 45 fresh-root controls, including **61 process-loss/reopen cases**. Frozen 11.69 Core reproduces the first duplicate-schema inventory deletion counterexample; that expected failed reference is excluded from passing totals. All five programs build at 11.70.0.0; 434 production source pins, prior artifacts and 91 installed files were verified. Both source manifests advance with runtime extension JS/permissions unchanged. No installer, installation or IDM speed result. [Implementation/evidence](../docs/restart-records-11.70.md); [next acceptance protocol](../docs/restart-acceptance-catalog-binding-plan-11.70.md).
+
+
+## 11.69 / browser 0.75.33 - safe opt-in fresh-folder creation
+
+Add an explicit new-folder creator that writes and flushes the format-four catalog, physical origin and compatibility records in a private stage. Seal ordinary writes and namespace changes, verify exact child identities, and publish through the original directory handle without replacing an existing destination. The real Manager completes the recoverable initialization. The command never adopts or converts an existing root.
+
+**4,329 assertions pass**: 4,236 across twenty-one focused native suites, 48 actual native-host checks and 45 reproducible admission/publication/namespace controls, including **61 process-loss/reopen cases**. The 45 controls include live publication overlap with frozen Managers, both admission orders, pending-root refusal and junction preservation. All five programs build at 11.69.0.0; 433 production source pins, prior artifacts and 91 installed files were verified. Both source manifests advance; extension runtime code and permissions are unchanged. Default roots remain classic format one. Existing-root migration, the immutable restart acceptance ledger and installed IDM timing remain open. No installer or installation. [Creation contract and evidence](../docs/fresh-catalog-root-11.69.md).
+
+
+## 11.68 / browser 0.75.32 - origin-bound startup recovery
+
+Bind format-four startup to the actual catalog directory, account owner and immutable origin records. Recover interrupted initialization only from recognized permissions and exact initial catalog bytes; publish readiness without replacing competing names and reject equal-byte object substitution. Preserve the format floor through saves and private history removal. Direct media-host reads validate this contract without initializing folders, and generic recovery images refuse unsupported physical-origin restoration.
+
+**4,236 assertions pass**: 4,184 across twenty focused native suites, 48 actual native-host checks and four frozen older-reader checks, including **53 process-loss/reopen cases**. All five native programs build at 11.68.0.0; 432 source pins, prior artifacts and 91 installed files were verified. This is reader/initialization support on isolated fresh fixtures: no production root creator, existing-root migration, cached older-writer fence or new restart acceptance ledger is enabled. Default roots remain format one. No installer, installation or paired IDM speed result. [Contract, evidence and remaining gates](../docs/catalog-origin-11.68.md).
+
+
+## Root-protocol research on unchanged 11.67
+
+The [fresh-root publication investigation](../docs/fresh-root-publication-research-11.67.md) supplies diagnostic source, a bounded driver, 26 assertions and two actual process-loss controls. It does not add a shipping root initializer or format. Production stays 11.67 / browser sources 0.75.31; no native product rebuild or installation was required.
+
+## 11.67 / browser 0.75.31 - unambiguous recovery and import boundaries
+
+Reject conflicting catalog fields before accepted cleanup, recovery verification/restore, serialized import preparation and direct media-host preference reads. Preserve refused catalogs and inventories, permit repaired cleanup and ordinary paused imports, and reject unsupported preference/import formats before further work. **4,111 assertions** (4,085 in nineteen focused native suites plus 26 actual native-host assertions), including **46 process-loss/reopen cases** pass. The frozen 11.66 reference fails twenty of 28 matching boundary assertions. All five programs build at 11.67.0.0; previous artifacts and 91 installed files are unchanged. No installer or installation. [Implementation and evidence](../docs/catalog-boundaries-11.67.md).
+
+## 11.66 / browser 0.75.30 - unambiguous catalog adoption
+
+Reject repeated decoded member names before catalog backup, job adoption or recovery, including nested, escaped and equal-value duplicates. Preserve all inventoried catalog/receipt/foreign files on refusal and permit explicitly repaired reopen. **3,832 assertions in sixteen focused native suites** pass, including **18 process-loss/reopen cases**; the frozen 11.65 Core reference fails sixteen of the same 27 new assertions. All five programs build at 11.66.0.0. This protects startup adoption; proof/backup/import readers remain follow-up work. No installer or installation. [Implementation and evidence](../docs/catalog-unambiguous-11.66.md).
+
+## 11.65 / browser 0.75.29 - announced catalog compatibility
+
+Check optional announced compatibility before catalog adoption and publication, then recheck after the temporary flush. Refuse unsupported minima/features, malformed or ambiguous records and lower-schema snapshots; keep refusal sticky for that writer while allowing transient IO retries. **3805 assertions in fifteen focused native suites** pass, with **18 process-loss/reopen cases**. A frozen 11.64 reference has thirty failures in 52 separate assertions. All five programs build at 11.65.0.0; prior artifacts and 91 installed files remain unchanged. [Implementation and evidence](../docs/catalog-compatibility-11.65.md). No producer, migration, installer or installation is enabled.
+
+## 11.64 / browser 0.75.28 - cooperating catalog-root ownership
+
+Prevent cooperating updated Managers from adopting and writing the same physical local catalog root concurrently. Bind ownership to volume/directory identity across casing, lexical and junction aliases, retain it through destruction, and release it after crashes or cross-thread destruction. **3736 assertions in fourteen focused native suites** pass, with **18 process-loss/reopen cases**. The frozen 11.63 reference has 22 failures in 42 separate assertions and reproduces cached catalog overwrite. All five programs build at 11.64.0.0; prior artifacts and 91 installed files remain unchanged. [Implementation and evidence](../docs/catalog-root-owner-11.64.md). Older-writer deployment fencing remains open; no installer or installation.
+
+## 11.63 / browser 0.75.27 - unavailable predecessor protection
+
+Distinguish present unavailable predecessor records from genuinely absent ones. Malformed, unsupported, non-file or unreadable GUID-named receipts block dependent restart ancestry and preserve descendant inventory; unrelated chains and actually missing predecessors remain compatible. **3637 assertions in twelve focused native suites** pass, with **17 process-loss/reopen cases**. A frozen 11.62 reference reproduces four inventory-loss cases with twelve failures in 36 separate assertions. All five programs build at 11.63.0.0; previous artifacts and 91 installed files remain unchanged. [Implementation and evidence](../docs/restart-unavailable-11.63.md). No installer or installation; installed IDM timing remains unverified.
+
+## 11.62 / browser 0.75.26 - committed restart inventory binding
+
+Require a same-object exclusive journal claim before inventory cleanup for receipts already committed when opened. Missing, replaced or busy receipts defer before inventory deletion; successful cleanup retires the claimed receipt through its handle. **3597 assertions in eleven focused native suites** pass, with **17 process-loss/reopen cases**. A frozen 11.61 reference reproduces four inventory-loss cases with eight failures in 36 separate assertions. All five programs build at 11.62.0.0; previous artifacts and 91 installed files remain unchanged. [Implementation and evidence](../docs/restart-committed-11.62.md). No installer or installation; installed IDM timing remains unverified.
+
+## 11.61 / browser 0.75.25 - identity-bound rejected restart receipts
+
+Bind rejected restart receipt retirement to the file object that was inspected. Retain read-only snapshots through classification, discard parsed raw text, and require a same-object exclusive claim before handle-based retirement. Preserve foreign and identical-content replacements, blocked receipts and interrupted claims. **3561 assertions in ten focused native suites** pass, with **17 process-loss/reopen cases**. The frozen 11.60 reference has eight failures in 36 separate assertions. All five programs build at 11.61.0.0; previous artifacts and 91 installed files remain unchanged. [Implementation and evidence](../docs/restart-rejected-11.61.md). No installer or installation; installed IDM timing remains unverified.
+
+## 11.60 / browser 0.75.24 - committed restart ancestry protection
+
+Prevent existing Committed markers from bypassing cyclic, cross-job or invalid-generation ancestry that is still present on disk. Preserve the affected files and receipt bytes through retries and reopen; repairing the ancestry permits cleanup. **634 assertions in seven focused native suites** pass, with **17 process-loss/reopen cases**. A frozen 11.59 reference reproduces three destructive cases with 12 failures in 15 separate assertions. All five programs build at 11.60.0.0; previous artifacts and 91 installed files remain unchanged. [Implementation and evidence](../docs/restart-ancestry-11.60.md). No installer or installation; installed IDM timing remains unverified.
+
+## 11.59 / browser 0.75.23 - bounded restart previews and cancellation
+
+Limit read-only restart discovery previews to 64 KiB; larger receipts go directly to unchanged canonical recovery without a duplicate preview body read or parse. Poll cancellation during ancestor inspections and JSON events. **504 assertions in five focused native suites** pass, with **17 process-loss/reopen cases**. All five programs build at 11.59.0.0; prior artifacts and 91 installed files remain unchanged. [Implementation and evidence](../docs/restart-preview-11.59.md). No installer or installation; installed IDM speed remains unverified.
+
+## 11.58 / browser 0.75.22 - detached maintenance receipt discovery
+
+Move bounded restart receipt enumeration, snapshot reads and parsing outside the managed maintenance caller's model lock. Complete negative hints skip canonical scanning; known or uncertain hints require a fresh locked canonical reread. Revalidate caller/root/publication state and preserve current consumers, replacements, late arrivals, cancellation and shutdown. **3,130 assertions** pass (3,112 native across 32 focused suites plus 18 hidden MainWindow), with **132 process-loss/reopen cases**. All five programs build at 11.58.0.0; previous artifacts and 91 installed files remain unchanged. [Implementation and evidence](../docs/restart-discovery-11.58.md). This releases only the read-only maintenance phase; positive canonical writes/deletion still hold the model lock. Installed UI/IDM timing remains unverified. No installer or installation.
+
+## 11.57 / browser 0.75.21 - immutable restart input image
+
+Capture normalized restart file inputs once on demand and reuse their stored paths throughout canonical inventory checking. Retain Job identity and graph roles without copying unrelated request caches; reject relative and embedded-NUL paths during pure capture. **1,005 assertions in twelve focused native suites** pass, with **22 process-loss/reopen cases**. Twelve separate frozen protection-header comparisons agree on path decisions and observe ten per-file JobPtr traversal allocations reduced to zero in a controlled 127-owner/ten-file probe. All five programs build at 11.57.0.0; previous artifacts and 91 installed files remain unchanged. [Implementation and evidence](../docs/restart-input-image-11.57.md). This is a scoped API/allocation result; restart IO still holds the model lock and installed IDM timing remains unverified. No installer or installation.
+
+## 11.56 / browser 0.75.20 - restart journal and recovery lifetimes
+
+Register the actual duplicate-restart journal producer and canonical restart recovery with runtime discovery ownership. Keep the lifetime through journal creation, marker publication, cleanup and exception unwinding, and invalidate overlapping negative proofs even when the model and files remain unchanged. **963 assertions in eleven focused native suites** pass, with **22 process-loss/reopen cases**. Forty-seven separate frozen 11.55 assertions demonstrate the prior missing recovery lifetime and transient epoch. All five programs build at 11.56.0.0; previous artifacts and 91 installed files remain unchanged. [Implementation and evidence](../docs/restart-lifetime-11.56.md). R1a call-lifetime component only; restart IO remains locked and installed IDM timing remains unverified. No installer or installation.
+
+## 11.55 / browser 0.75.19 - restart cleanup live-input protection
+
+Protect restart-cleanup inventory against current live job file and cache references, including MediaFolder, containing directories, PreviousPath, default media storage and nested jobs. Preserve direct file identity and hard-link aliases as well as directory ancestry, and permit ordinary pruning after those references end. **882 assertions in ten focused native suites** pass, with **21 surrounding process-loss/reopen cases**. A frozen 11.54 reference reproduces premature retirement in 18 isolated tiny-file cases through 96 separate assertions. All five programs build at 11.55.0.0; previous artifacts and 91 installed files remain unchanged. [Implementation and evidence](../docs/restart-live-protection-11.55.md). This is focused native validation; the prior entire suite/UI set and installed IDM timing did not rerun. Restart IO remains locked. No installer or installation.
+
+## 11.54 / browser 0.75.18 - Move/Rename journal ownership
+
+Register actual Move/Rename work with publication ownership before any recovery journal can appear. Retain its job, source, destination and journal through verification, publication, cancellation and rollback. **2,831 current assertions** pass (2,813 focused native and 18 hidden MainWindow), including **131 surrounding process-loss/reopen cases**. Sixty separate frozen 11.53 assertions reproduce the missing registration in six move scenarios. All five programs build at 11.54.0.0; prior artifacts and 91 installed files remain unchanged. [Implementation and evidence](../docs/move-journal-owner-11.54.md). Final locked journal/prune-save IO and installed IDM acceptance remain open. No installer or installation.
+
+## 11.53 / browser 0.75.17 - saved-file cache-folder alias protection
+
+Restore direct saved-file identity protection before directory ancestry checks for PartsFolder/MediaFolder inputs. Preserve guards for file-valued cache-folder aliases, hard links, previous saved targets and nested jobs; allow pruning after the conflicting reference ends. **2,539 current assertions** pass (2,521 focused native plus 18 hidden MainWindow), with **131 surrounding process-loss/reopen cases** rerun. A frozen 11.52 reference reproduces 16 lost-provenance cases in 64 separate assertions. All five programs build at 11.53.0.0; prior binaries and 91 installed files remain unchanged. [Regression, evidence and next steps](../docs/guard-folder-alias-11.53.md). Uninstalled 11.51/11.52 guard-inspection candidates are superseded; saved-file deletion was not attempted or observed in the reproduction. Canonical prune-save/journal/recovery IO and installed IDM acceptance remain open. No installer or installation.
+
+## 11.52 / browser 0.75.16 - scoped guard ownership snapshots
+
+Replace both whole-catalog guard-inspection copies with detached ownership-only snapshots. Borrow browser-capture identities during duplicate normalization without copying unrelated stored requests/settings/caches, while preserving exact graph/receipt checks and legacy malformed-shape behavior. **2,459 current assertions** pass (2,441 focused native plus 18 hidden MainWindow), with **131 surrounding process-loss/reopen cases** rerun. Seventeen normalized ownership views match frozen 11.51 behavior; three prior-reference assertions are separate. All five programs build at 11.52.0.0; previous artifacts and 91 installed files remain unchanged. [Implementation, allocation evidence and next steps](../docs/guard-ownership-snapshot-11.52.md). Canonical prune-save/journal/recovery IO, owned-data batching, special protocols and installed IDM acceptance remain open. No installer or installation.
+
+## 11.51 / browser 0.75.15 - detached history-guard inspection
+
+Inspect acknowledged history guards outside the model lock: recover sealed inventories/reports and check saved-file identities and ancestry on detached data. Revalidate exact current ownership plus an uncontested discovery token before canonical pruning; preserve new aliases and newer settings. **2,421 current assertions** pass (2,403 focused native plus 18 hidden MainWindow), including **131 process-loss/reopen cases**; three frozen 11.50 reference assertions are separate. All five programs build at 11.51.0.0; previous artifacts and 91 installed files remain unchanged. [Implementation, evidence and next steps](../docs/history-guard-inspection-11.51.md). Canonical prune-save/final journal IO, recovery, batching, special protocols and installed IDM acceptance remain open. No installer or installation.
+
+## 11.50 / browser 0.75.14 - private removal confirmation preferences
+
+Publish the two requested Remove/Clean confirmation flags outside the model lock using a private settings delta. Preserve live preferences until exact acceptance, merge with current unrelated settings, recover interrupted installation and skip writes for already-saved flags. **2,346 current assertions** pass (2,328 focused native plus 18 hidden MainWindow), including **119 process-loss/reopen cases**; three actual 11.49 reference assertions are separate. All five programs build at 11.50.0.0; previous artifacts and 91 installed files remain unchanged. [Implementation, evidence and next steps](../docs/removal-preferences-11.50.md). General settings/canonical alternate UI, guard pruning/recovery IO, large caches, special protocols and installed IDM acceptance remain open. No installer or installation.
+
+## 11.49 / browser 0.75.13 - private initial history-removal save
+
+Move ordinary confirmed history-removal serialization and durable publication outside the model lock. Keep live rows/presentations until exact acceptance, reserve selected graphs and paths, protect saved-file aliases, and recover accepted interrupted installation without stale rollback. **2,281 current assertions** pass (2,263 focused native plus 18 hidden MainWindow), including **107 process-loss/reopen cases**; three actual 11.48 reference assertions are separate. All five programs build at 11.49.0.0; previous artifacts and 91 installed files remain unchanged. [Implementation, evidence and next steps](../docs/history-removal-save-11.49.md). Preferences/pruning/recovery IO, large caches, special protocols and installed IDM acceptance remain open. No installer or installation.
+
+## 11.48 / browser 0.75.12: private acknowledgement save
+
+Save retained history-maintenance acknowledgement outside the model lock using a private serialized-snapshot delta and atomic writer-ticket enrollment. Keep live pending/input ownership until exact acceptance, recover interrupted live installation, forget inactive owners on teardown and preserve newer writer errors until an actual successful current save. **2,194 current assertions** pass (2,176 focused native plus 18 hidden MainWindow), including **95 process-loss/reopen cases**; four actual-prior and five pre-review prototype assertions are separate. Five programs build at 11.48.0.0; prior artifacts and 91 installed files remain unchanged. [Implementation, evidence and next steps](../docs/history-acknowledgement-11.48.md). Initial removal publication, pruning/recovery IO, large caches, special protocols and installed IDM acceptance remain open. No installer or installation.
+
+## 11.47 / browser 0.75.11: asynchronous Remove/Clean
+
+Run confirmed main-window Remove/Clean in an owned background command, capture ordinary temporary-file inventories outside the model lock, revalidate exact selection before canonical publication, and defer retirement to durable maintenance. Preserve partial results, saved files, current preferences and joined Exit; prioritize completion before quitting gates. **1,704 current assertions** pass (1,686 focused native plus 18 actual hidden MainWindow), including **67 process-loss/reopen cases**; three prior-Core and seven pre-review prototype assertions are separate. Five programs build at 11.47.0.0; prior artifacts and 91 installed files remain unchanged. [Implementation, evidence and next steps](../docs/history-selection-11.47.md). Remaining canonical save/recovery IO, large caches, special protocols and installed IDM acceptance stay open. No installer or installation.
+
+## 11.46 / browser 0.75.10: history maintenance disk work
+
+Move retained history-maintenance inventory recovery, accepted catalog reading and identity-checked file retirement outside the model lock. Keep declared paths reserved and revalidate exact pending ownership before acknowledgement, preserving newer unrelated settings and cancellation recovery. Fourteen focused suites pass **1,623 current assertions**, including **57 surrounding process-loss/reopen cases**; the actual prior 11.45 implementation has 12 separate comparison assertions. All five programs build at 11.46.0.0; prior artifacts and 91 installed files remain unchanged. [Implementation, evidence and next steps](../docs/history-retirement-detached-11.46.md). Initial removal capture, immediate canonical cleanup, acknowledgement/pruning IO, large caches and installed IDM acceptance remain open. No installer or installation.
+
+## 11.45 / browser 0.75.9: recoverable history cleanup
+
+Activate ordinary bounded history cleanup with exact accepted version-2 receipts, identity-checked retirement, acknowledgement and managed restart retry. Protect saved-file provenance across legacy cleanup and inactive temporary aliases. Thirteen focused suites plus the current-reader comparison pass **1,583 current assertions**, with **58 actual process-loss/reopen cases**; two prior-reader and two pre-review prototype assertions are separate. All five programs build at 11.45.0.0; prior artifacts and 91 installed files remain unchanged. [Implementation, evidence and next steps](../docs/history-retirement-11.45.md). Canonical model-lock IO, large-cache batching, special/containing owners, migration and installed IDM acceptance remain open. No installer or installation.
+
+## 11.44 / browser 0.75.8: history cleanup format guard
+
+Prepare a distinct format-3 history cleanup contract, preserve the monotonic manager floor and supported duplicate protocol, and retain declared backup/sealed-input/shared-file ownership. Five suites pass 540 current assertions, including 9 surrounding process-exit/reopen cases; four prior-reader assertions are separate. All five programs build at 11.44.0.0. [Details, evidence and activation plan](../docs/history-cleanup-format-11.44.md). Normal inventory generation and automatic generic cleanup remain disabled. No installer or installation.
+
+## 11.43 / browser 0.75.7: legacy history removal
+
+Allow read-only discovery of legacy history with unusable destinations and prove exact history absence without granting file authority. Keep normal publication/recovery destination validation, graph exclusion and affected-journal refusal. Eight suites pass 4,082 current assertions, including 26 process-exit/reopen cases; all five programs build at 11.43.0.0. [Details and evidence](../docs/history-absence-binding-11.43.md). Generic orphan cleanup and installed IDM acceptance remain open. No installer or installation.
+
+## 11.42 / browser 0.75.6: history removal publication
+
+Recognize exact accepted history removal after a failed save reply and guard capture retirement with live rollback. Preserve saved files and containing/special publication authority. Five suites pass 1,029 current assertions, including 26 process-exit/reopen cases; the actual prior core separately reproduces four rollbacks. Five programs build at 11.42.0.0. [Details and evidence](../docs/history-removal-publication-11.42.md). Generic orphan cleanup and installed IDM acceptance remain open. No installer or installation.
+
+## 11.41 / browser 0.75.5: completion icon readiness
+
+Request the completion type icon during construction and wake the form on shared-worker publication through a scoped interest and weak task identity. Keep Shell work off the interface thread, cache reuse/coalescing and the existing periodic fallback. Five focused suites pass 150 current assertions, including message-only delivery and all three real Shell modes. Five programs build at 11.41.0.0. [Details and evidence](../docs/completion-icon-wake-11.41.md). Physical rendering and IDM timing remain open. [Runtime recovery](../docs/desktop-runtime-recovery-11.41.md) restored capture; reconnect/unlock the disconnected Usama session before live input. No installer or installation.
+
+## 11.40 / browser 0.75.4: initial File Info output sizes
+
+Preserve already recorded saved/final/assembled output bytes in the immutable loading view and invalidate caches when ownership or the assembled-size announcement ends. Keep recorded/assembled labels distinct from current verification and estimates. Six native suites and the current formatter comparison pass 456 checks; a real 4 KiB prefetch matches the final file with one GET and no HEAD. Five programs build at 11.40.0.0. [Details and evidence](../docs/file-info-initial-size-11.40.md). Physical UI/IDM timing is blocked by the supported desktop helper error; no installer or installation.
+
+## 11.39 / browser 0.75.3: desktop/recovery directory lease
+
+Retain a no-sharing ordinary owner-file handle and a protected directory handle before desktop/recovery opens data, alongside the legacy local mutex. Refuse competing owners and release on kernel handle closure without deleting the marker. 174 current checks pass, including actual current/prior startup probes and a reviewed restore. Five native programs build at 11.39.0.0. [Details and activation limits](../docs/catalog-directory-lease-11.39.md). Unpatched older-writer migration and physical second-session/installed parity remain open. No installer or installation.
+
+## 11.38 / browser 0.75.2: final synchronization save recovery
+
+The final synchronization checkpoint now proves exact original/replacement metadata acceptance. Lost replies clear only a proven stale error; rejected saves retain the real complete files and storage warning for the ordinary periodic retry. Five focused suites pass 400 current assertions, including eight final-result scenarios and six surrounding process-exit/reopen cases. Five native programs build at 11.38.0.0. [Details and evidence](../docs/synchronization-result-11.38.md). No installer or installation; installed UDM/IDM acceptance remains open.
+
+## 11.37 / browser 0.75.1: recover pending cleanup automatically
+
+Desktop maintenance now retains ordinary pending cleanup and exact accepted-orphan recovery without replaying presentation/resume. Preserve active work, special protocols, shared/changed inputs and bounded per-outcome retry writes. Five programs build; 1,590 current assertions and 30 process-exit/reopen cases pass. [Architecture, validation and remaining gates](../docs/pending-duplicate-recovery-11.37.md). No installer or installation.
+
+## 11.36 / browser 0.75.0: detach ordinary duplicate disk work
+
+The eligible actual Existing/Cancel worker now retains off-lock inventory, save, retirement and acknowledgement. Preserve newer Pause, exact accepted retry and special-owner canonical handling. Five programs build; 1,499 current assertions and 24 surrounding process-exit/reopen cases pass. [Architecture, reader comparison and remaining gates](../docs/detached-removal-11.36.md). No installer or installation.
+
+## 11.35 / browser 0.74.99: keep accepted Existing/Cancel choices
+
+Canonical and actual dialog choices reconcile selected absence, capture presentation and remembered policy before rollback or cleanup. Preserve newer Pause intent and rejected old bytes. Five programs build; 1,446 current assertions and 28 surrounding process-exit/reopen cases pass. [Implementation and remaining gates](../docs/existing-cancel-publication-11.35.md). Model-locked IO remains canonical; no installer or installation.
+
+## 11.34 / browser 0.74.98: retain synchronization reservations
+
+Resolve complete replacement/restoration reservation publication before rollback or restart retirement. Lost replies preserve accepted worker/metadata; rejected saves retain original bytes. Five programs build; 1,032 current assertions pass across six suites, with 22 surrounding process-exit/reopen cases. [Implementation and remaining gates](../docs/synchronization-publication-11.34.md). No installer or installation.
+
+## 11.33 / browser 0.74.97: complete fallback request recovery
+
+Keep canonical bare-link and raw browser requests complete across failed save replies, including tracks, metadata, refresh intent and duplicate changes. Preserve outer transaction authority and reject unpublished requests without losing original bytes. Five programs build; 1,730 current assertions and 51 process-exit/reopen cases pass. [Implementation and remaining gates](../docs/fallback-admission-11.33.md). No installer or installation.
+
+## 11.32 / browser 0.74.96: retain accepted duplicate/CLI decisions
+
+Bind unfinished/completed Replace and canonical Numbered groups, exact candidate absence, capture presentation and remembered policy. CLI Replace-policy initial offers use batch ownership and final confirmation owns only its later delta. Five programs build; 1,454 current assertions and 46 process-exit/reopen cases pass. [Implementation and remaining gates](../docs/duplicate-save-publication-11.32.md). No installer or installation.
+
+## 11.31 / browser 0.74.95: retire accepted restart ancestry
+
+Fix repeated-Replace partial-file leaks, publish complete acceptance markers before retirement, refresh post-callback protection and preserve changed/shared/locked/uncertain files. Five programs build; 994 current assertions and 34 process-exit/reopen cases pass. [Implementation and remaining gates](../docs/restart-chain-cleanup-11.31.md). No installer or installation.
+
+## 11.30 / browser 0.74.94: retain accepted batch groups
+
+Bind selected/related jobs, queue and changed settings/receipts to publication. Five programs build; 1,044 current assertions and 36 process-exit/reopen cases pass. A separate repeated-Replace probe confirms an unresolved old-parts cleanup leak. [Implementation, evidence and next fix](../docs/batch-publication-11.30.md). No installation or installer.
+
+## 11.29 / browser 0.74.93: preserve accepted CLI handoffs
+
+Keep accepted New/Ask membership and live Existing presentation after lost save replies. Five programs build; 748 current assertions and 28 process-exit/reopen cases pass. [Implementation, boundaries and next work](../docs/cli-admission-publication-11.29.md). No installation or installer.
+
+## 11.28 / browser 0.74.92: preserve accepted scheduled downloads
+
+Keep the published new job, one-time queue and changed destination preferences together after lost save replies. Five programs build; 4,041 current assertions and 59 process-exit/reopen cases pass, including a complete timed local transfer with no early request. [Implementation and remaining gates](../docs/scheduled-admission-publication-11.28.md). No installation or installer.
+
+## 11.27 / browser 0.74.91: preserve published new downloads
+
+Bind redownload and standalone offline records to actual publication, preserving accepted copies and nested outer ownership. Actual rendered ZIP and local POST integration passes. Five programs build; 3,958 current assertions and 53 process-exit/reopen cases pass. [Implementation and remaining gates](../docs/new-download-publication-11.27.md). No installation or installer.
+
+## 11.26 / browser 0.74.90: preserve published capture receipts
+
+Prove canonical journal deltas before rollback; keep deferred admissions under outer transaction control. Cover preparation/release/discard/reconciliation and historical pruning, including file-backed input lifetimes and a complete local POST. Five programs build; 3,748 current assertions and 41 process-exit/reopen cases pass. [Implementation and remaining gates](../docs/capture-store-publication-11.26.md). No installation or installer.
+
+## 11.25 / browser 0.74.89: preserve accepted captured-link review
+
+Prove the canonical New/Refresh job tree and all changed receipts/presentations together. Preserve accepted choices after lost save replies and retain rejected rollback. Existing detached review suites still pass. Five programs build; 3,524 current assertions and 28 process-exit/reopen cases pass. [Implementation and remaining gates](../docs/capture-review-publication-11.25.md). No installation or installer.
+
+## 11.24 / browser 0.74.88: retain published response files
+
+Reconcile exact reservation publication before rollback may delete owned body/receipt files. Return original pinned handles after a lost save reply; retain later lost-delivery acknowledgement recovery. Five programs build; 963 current assertions and 22 process-exit/reopen cases pass. [Implementation and remaining gates](../docs/response-reservation-11.24.md). No installation or installer.
+
+## 11.23 / browser 0.74.87: preserve accepted Site Grabber batches
+
+Bind the exact project and selected job mutations to real catalog publication; keep successful batches after reply loss and accept their Resume intent only after the outer save. Five programs build; 663 focused suite assertions and five current containing-publication checks pass. Fourteen process-exit/reopen cases pass. [Implementation and remaining gates](../docs/project-publication-11.23.md). No installation or installer.
+
+## 11.22 / browser 0.74.86: retain published controls
+
+Reconcile exact successful catalog publication before handling a failed save reply. Preserve accepted Pause/Resume, queue state and newer Existing intent; retain actual written-only progress. Five programs build; 560 focused assertions pass across seven suites with six process-exit/reopen cases. [Implementation, evidence and remaining gates](../docs/control-publication-11.22.md). Outer batch and detached Existing/Cancel saving remain separate. No installation or installer.
+
+## 11.21 / browser 0.74.85: preserve newer Existing controls
+
+Guard the actual Existing presentation gap with manager/job-bound runtime intent and conditional Resume. Preserve newer Pause/Resume and observed queue controls, including no-op/ABA intent; changed or removed originals are not resumed. Two native authenticated transfers complete exactly through one request each. Five programs build; 357 focused native assertions pass across four actors. [Implementation and remaining gates](../docs/existing-offer-intent-11.21.md). Existing/Cancel final save remains canonical; full backend rerun and installed/IDM acceptance remain separate. No installation, installer or release.
+
+## 11.20 / browser 0.74.84: borrowed acknowledgement binding
+
+Validate accepted removal ownership without copying the whole model. Build private receipt copies outside the lock, revalidate current ownership, swap only the decision and destroy its displaced value after unlocking. All 22 reference interpretations agree; six borrowed binding measurements request zero ordinary allocations. Five programs build; 2,030 native assertions pass across sixteen actors. [Implementation and activation gates](../docs/acknowledgement-binding-11.20.md). Actual Existing/Cancel UI still awaits controls and presentation/resume coordination. No installation, installer or paired-IDM timing acceptance.
+
+## 11.19 / browser 0.74.83: durable removal acknowledgement
+
+Completed retirement results bind acknowledgement to the same manager lifetime and exact operation. Actual catalog publication, containing writers and orphan reconciliation precede conditional installation; failures and cancellation preserve pending input. Shared staged data survives collection. Five programs build; 1,972 native assertions pass across fifteen actors. [Implementation and activation gates](../docs/removal-acknowledgement-11.19.md). Actual Existing/Cancel UI still awaits exact controls and presentation/resume ownership. No installation, installer or paired-IDM timing acceptance.
+
+## 11.18 / browser 0.74.82: owned duplicate-file retirement
+
+Finite identity inventories and exact accepted removal capabilities authorize cleanup outside the model lock. Shared/changed files and readers defer completion; recovery and joined shutdown retain the pending outcome and staged input. Five programs build; 1,785 native assertions pass across fourteen actors. [Implementation and activation gates](../docs/retirement-files-11.18.md). Durable acknowledgement and actual Existing/Cancel UI migration remain pending. No installation, installer or paired-IDM timing acceptance.
+
+## 11.17 / browser 0.74.81: preserve incoming captures during removal
+
+Exclude typed retiring candidates, including durable orphans, from ordinary duplicate and source-video reuse matching. Actual native transports admit independent requests/receipts; credentials and form input survive older removal and reopen. All 32 current schedules succeed against qualified 11.16 ownership-failure controls. Five programs build; 1,730 native assertions, the root-format probe and 34 paired checks pass. [Implementation and activation scope](../docs/retiring-capture-11.17.md). Full UI migration still needs cleanup, acknowledgement and presentation/resume ownership. No installation, installer or release.
+
+## 11.16 / browser 0.74.80: typed removal publication and reconciliation
+
+Connect immutable Existing/Cancel plans to actual catalog publication tickets, containing writers, exact durable-orphan retry and conditional live installation. Preserve original progress and live-job row ownership. Five programs build; 1,344 native assertions and the current producer probe pass, including 231 new component assertions and six new process exits. The actual removal UI worker remains canonical until capture retention, file cleanup and exact presentation/resume handoff are ready. [Implementation and qualification](../docs/removal-persistence-11.16.md). No installation, installer or release.
+
+## 11.15 / browser 0.74.79: allocation-free protected removal validation
+
+Inspect protected payloads in place instead of copying strings during catalog-format and pending-outcome checks. All 76 recorded interpretations match the qualified 11.14 helper; nine measured current cases request zero allocations. Five native programs build; 1,113 native assertions, the current producer probe and 14 paired allocation/interpretation checks pass. [Implementation and evidence](../docs/removal-validation-11.15.md). Full detached Existing/Cancel remains pending. No installation, installer, release or IDM timing acceptance.
+
+## 11.14 / browser 0.74.78: recoverable removal catalog format
+
+Conditional root Schema 2 and a monotonic lifetime floor protect new native removal ownership from unsupported older readers. Recovery includes pending retired external assets and retained mux outputs. Five programs build; 1,019 native assertions, the current producer probe and 13 compatibility checks pass. Full detached removal remains unimplemented. Qualified 11.13 artifacts and 91 installed files are unchanged. [Format, recovery evidence and activation gates](../docs/catalog-format-11.14.md). No installer, installation or release.
+
+## 11.13 / browser 0.74.77: stale-removal guard and native removal plans
+
+Bind actual Cancel/Existing native workers to current affected browser ownership before they remove a pending duplicate. Add immutable removal plans, exact pending native acknowledgement and protected retired-input reference support. Five programs build; 639 focused native assertions and both current probes pass, including 27 process-loss cuts. Qualified 11.12 artifacts and 91 installed files retain their hashes. The full detached removal/cleanup coordinator remains unimplemented. [Details and remaining work](../docs/duplicate-removal-plans-11.13.md). No installer, installation or release.
+
+## 11.12 / browser 0.74.76: browser-referenced native choice history
+
+Retain the exact native duplicate decision while a saved browser identity or presentation refers to its removed candidate. Prune after final-reference release; malformed inventories retain decisions conservatively. All five native programs build at resource version 11.12.0.0. A total of 443 focused native assertions pass, including twenty process-loss cuts. Installed files and qualified 11.11 artifacts remain unchanged. [Qualification and remaining work](../docs/duplicate-decision-retention-11.12.md). No installer, installation or release.
+
+## 11.11 / browser 0.74.75: staged form-body retention
+
+Retain complete staged POST inputs through preparation, Review and private admission. Protect active sealing from cleanup, publish protected bytes with explicit flush, and transfer ownership only after exact catalog publication. Five native programs build at 11.11.0.0; 825 focused native assertions and 79 browser module checks pass. Installed files remain unchanged. [Details and remaining work](../docs/staged-post-body-retention-11.11.md). No installer, installation or release.
+
+## 11.10 / browser 0.74.74: completed replacement persistence; built, uninstalled
+
+Save an explicit completed-file Replace choice outside the catalog lock while preserving the measured original, backup reservation, current metadata and remembered-policy delta. Keep accepted but uninstalled jobs and destinations protected, including the optimized filename allocator, and reconcile an exact retry with the original operation GUID. Five native programs build; 2,969 native assertions pass, including 216 replacement assertions and retained Numbered, synchronization, recovery, admission and publication checks. Installed files remain unchanged. [Qualification, reproduced ownership/allocation gaps and remaining work](../docs/duplicate-replacement-persistence-11.10.md). No installer, installation, release or paired-IDM speed acceptance.
+
+## 11.9 / browser 0.74.73 — private numbered-copy persistence; built, uninstalled
+
+Save an explicit Numbered duplicate choice outside the catalog lock without exposing unaccepted changes. Bind the candidate delta, remembered policy and native operation to actual snapshot publication, preserve current settings/receipt metadata, reconcile containing writers and lost replies, and retire abandoned ownership at manager teardown. Five native programs build; 2,460 native assertions and four browser module tests pass, including 185 new assertions, twelve persistence cases, ten process exits, exact incoming native capture/replay and independent authenticated transfer completion. Installed files remain unchanged. [Qualification, retained failure evidence and remaining choice/journal work](../docs/duplicate-choice-persistence-11.9.md). No installer, installation, release or paired-IDM speed acceptance.
+
+## 11.8 / browser 0.74.72 — completed duplicate verification outside the catalog; built, uninstalled
+
+Hash an explicit completed-file replacement on the actual duplicate worker without holding the catalog. Pin the measured original against writes, reuse its digest/object identity and revalidate the displayed choice before saving. Bind late proxy/generation/response identity and preserve current settings on failed verification or publication. Five native programs build; 2,024 native assertions and four browser module tests pass, including 39 new verification cases, four process-loss boundaries, exact independent authenticated transfer completion and six canonical unfinished-restart regressions. Installed files remain unchanged. [Qualification, scope and remaining final-save/journal work](../docs/duplicate-verification-11.8.md). No installer, installation, release or paired-IDM speed acceptance.
+
+## 11.7 / browser 0.74.71 — captured-link Review retention without the outer catalog hold; built, uninstalled
+
+Persist audited ordinary/page/adopted-legacy pre-admission Review and media retry Review outside the catalog lock under typed receipt-only ownership. Preserve the protected request, current original and legacy identity; reserve no original job or destination. Resolve containing proof, keep failed preparations retryable, join exact retries and drain shutdown before exposing actionable Review. Five native programs build; 6,185 native assertions, ten controlled attribution assertions and four browser module tests pass. The new retention suite covers 96 cases and sixteen process exits. An authenticated original completes every byte and SHA-256 through one response while Review is held before IO. Installed files remain unchanged. [Qualification, pinned 11.6 comparison and remaining gates](../docs/review-retention-11.7.md). No installer, installation, release or paired-IDM speed acceptance.
+
+## 11.6 / browser 0.74.70 — recoverable legacy ordinary-refresh admission; built, uninstalled
+
+Retain the complete protected legacy replacement request before reusing the native protocol-2 transaction. Preserve separate legacy replay identity through acceptance and native New/Refresh/Discard; bind the original target, prior proposal and refresh arm. Publish the complete proposal and accepted receipt together outside the catalog, replacing three final saves with one for the eligible success route. Preserve newer controls/proposals for explicit review and recover interrupted requests after restart. Five native programs build; 5,107 focused native assertions and four browser test modules pass, including actual native Retry/Close/review workers and four new process-loss boundaries. Installed files remain unchanged. [Qualification, reproduced proposal race and remaining gates](../docs/legacy-refresh-capture-11.6.md). No installer, installation or release.
+
+## 11.5 / browser 0.74.69 — legacy existing-download receipt ownership; built, uninstalled
+
+Persist eligible legacy Existing-policy handoffs outside the catalog while retaining the original job, current progress and newer controls. Allow independent receipt-only owners and prevent an older retired capture from replacing the newer cancellation context in legacy and modern reuse. Five native programs build; 987 focused native assertions and eight browser receipt cases pass, including forty metadata cases, concurrent ownership, four new process-loss boundaries and complete authenticated transfer reuse through one response. Installed files remain unchanged. [Qualification, retained failure evidence and remaining routes](../docs/legacy-existing-capture-11.5.md). No installer, installation or release.
+
+## 11.4 / browser 0.74.68 — legacy browser ownership and new-download admission; built, uninstalled
+
+Five native programs build; 1,724 focused native assertions and eight browser receipt cases pass. Owned legacy Add separates a model-free pending ownership barrier from an eligible atomic new-job/accepted-receipt publication. It protects Add/reconcile/release races, newer writes, destinations and shutdown without treating pending durability as accepted durability. Non-append final routes retain their canonical behavior. [Qualification, process-loss scope and focused build/run instructions](../docs/legacy-capture-admission-11.4.md).
+
+## 11.3 / browser 0.74.67 — automatic pending-replacement refresh; built, uninstalled
+
+Five native programs build; 3,184 focused native assertions and eight browser receipt cases pass. Automatic matching ordinary/media address proposals for pending replacements now persist outside the model under exact dependency/original-file-hash/backup-path binding. Conflicts retain the capture for review; the original and staged bytes remain untouched. [Qualification, focused build/run instructions and legacy handoff source audit](../docs/replacement-automatic-refresh-11.3.md).
+
+## 11.2 / browser 0.74.66 — stopped File Info response preparation; built, uninstalled
+
+Five native programs build; 776 focused native assertions and eight browser receipt cases pass. The owned File Info worker prepares an interrupted captured prefix outside the catalog lock. Draft/settings remain private until revalidation; current/proposed destinations stay reserved, and Pause, shutdown and newer edits prevent a late Start. Final adoption uses current settings and existing transactional queue rollback. [Qualification and focused build/run instructions](../docs/stopped-file-info-response-11.2.md).
+
+## 11.1 / browser 0.74.65 — captured-response resume preparation; built, uninstalled
+
+Five native programs build; 606 focused native assertions and eight browser receipt cases pass. Selected interrupted-response Resume prepares its durable prefix outside the catalog lock, with destination ownership, Pause/shutdown cancellation, stale-identity rejection and transactional queue adoption. New notes and rate limits survive. Legacy nested and stopped File Info callers retain their existing behavior. [Qualification and focused build/run instructions](../docs/original-response-resume-11.1.md).
+
+## 11.0 / browser 0.74.64 - native toolbar tooltips on demand; built, uninstalled
+
+Five native products build. Startup makes no toolbar tooltip request/window; first native use applies its existing text/theme before display, with owned-HWND recovery and model-free pending-save captions. 899 current and 284 reference assertions pass; all 32 tooltip client states match. Constructor medians favor the change, with slower samples retained. [Qualification, limits and opt-in build/run instructions](../docs/lazy-toolbar-tooltip-11.0.md).
+
+Retained diagnostic follow-up on 10.99: [cold appearance attribution and next execution gates](../docs/appearance-startup-attribution-10.99.md). The first native tooltip getter, not its theme reset, accounts for about 10–11 ms in isolated controls. No new runtime version or speed acceptance is claimed.
+
+## 10.99 / browser 0.74.63 - single-pass tray registration; built, uninstalled
+
+Five native products build; 483 focused assertions cover registration failures, real owned icons, recovery, native image lists, appearance, Close and Exit. Visible startup registers once; hidden startup makes no Shell request. Controlled timing cohorts overlap and reverse; a startup speed benefit is not established. [Implementation, evidence and remaining gates](../docs/tray-registration-10.99.md).
+
+## 10.98 / browser 0.74.62 — built-in category pixels; built, uninstalled
+
+Five native products build; 895 focused assertions verify exact pixels, DPI scaling, overrides, recovery, native image lists, appearance and Exit/layout. Balanced window fixtures measure lower startup/rebuild medians; installed/IDM acceptance remains open. [Implementation and generator instructions](../docs/category-pixels-10.98.md).
+
+## 10.15 / browser 0.73.79 — immediate free-catalog Open snapshot; built, uninstalled
+
+Use an immediate nonblocking snapshot when the catalog is free and retain the owned worker under contention, including a lock acquired after snapshot preparation. Restore warm Open/Open-with medians to about 0.09/0.12 ms in the final controlled comparison, while preserving queue, scanner, target and modal checks. Sixty-eight current and 52 frozen UI assertions pass; all five native products build. Raw timing tails remain visible and do not prove every-sample or IDM parity. Physical-file/Windows launch work and D: capacity remain open. [Implementation, final timing table, limits and next work](../docs/listed-open-fast-10.15.md).
+
+
+## 10.14 / browser 0.73.78 — preserve distinct pending Open actions; built, uninstalled
+
+Keep up to 64 distinct waiting download/action intents in FIFO order while collapsing duplicate pending pairs. Preserve per-action revalidation and cancel all unlaunched work on Exit. The frozen 10.13 route drops two of three distinct intents; current dispatch retains all three in order. Fifty-two current assertions and 46 scoped frozen-control assertions pass across light/dark configurations. All five native products build. Uncontended timing, physical-file/Windows launch work and the D: reserve gate remain open. [Implementation, exact evidence and next work](../docs/listed-open-queue-10.14.md).
+
+
+## 10.13 / browser 0.73.77 — listed Open preparation avoids catalog waits; built, uninstalled
+
+Prepare Open/Open with through an owned reader, then revalidate current target, membership and scanner eligibility without waiting on the UI thread for catalog ownership. Frozen command dispatch waits 515–516 ms for a held catalog; current samples fall below the timer tick. Forty-two current UI assertions and ten frozen controls pass. All five native products build; file-presence and Windows helpers remain unchanged. Distinct pending-action admission, uncontended timing and physical-file/Windows launch work remain open, as does the D: reserve gate. [Implementation, exact evidence and ordered next work](../docs/listed-open-10.13.md).
+
+
+## 10.12 / browser 0.73.76 — listed Open folder stays responsive; built, uninstalled
+
+Resolve a selected download’s current folder on an owned background reader, preserving catalog membership checks, FIFO handoff, modal/error deferral and shutdown ownership. The frozen route waits 500 ms for a held catalog; current light/dark command dispatch returns in 0–16 ms and later opens the updated Unicode destination once. Ten reader and 32 UI assertions pass, plus 16 frozen-control assertions and current HTTP identity checks. All five native products build. D: still fails its workspace reserve, so delivery qualification remains false. [Implementation, exact evidence, preserved failures and remaining gates](../docs/listed-folder-10.12.md).
+
+
+## 10.11 / browser 0.73.75 — retain negotiated proxy authentication; built, uninstalled
+
+Retain bounded, exclusively owned curl handles after fully consumed authenticated proxy GETs, preserving curl negotiation and exact transport/request identity. Frozen/current controls reduce six sequential authentication challenges to two, six during Basic-to-Digest rotation to three, and 16 across three actual concurrent tracks to four. Wrong credentials remain rejected; all 35 successful resources match bytes/hashes. All five native products build, 18 new policy assertions and existing protocol/media regressions pass. D: still fails the workspace reserve, so delivery qualification remains false. [Implementation, exact evidence, pilot corrections and next gates](../docs/proxy-auth-reuse-10.11.md).
+
+
+## 10.10 / browser 0.73.74 — shared HTTP identity; built, uninstalled
+
+Both HTTP backends now advertise the current native version and preserve explicit/captured identity overrides. Case-insensitive captured-header replacement fixes a reproduced Windows send failure and duplicate curl fields. All five native programs build; 14 wire cases, 28 identity assertions, eight browser-session policy assertions and the existing protocol/media regressions pass. Fifteen core objects were recompiled. C: passes its build reserve; D: fails the unchanged workspace reserve, so delivery qualification remains false. [Implementation, frozen failures, exact evidence and next work](../docs/http-user-agent-10.10.md).
+
+
+## 10.9 / browser 0.73.73 — recording-owned resource transport; built, uninstalled
+
+Reuse bounded origin/preference/credential-specific body transports within a DASH recording, explicitly binding the owner on joined capture workers. Keep metadata separate and bound resolved-route retention without evicting in-use sessions. Owned controls reduce nine Windows HTTP and five curl TCP connections to one per sequential resource group, preserving bytes, hashes and explicit credentials. All five native programs build; 141 focused assertions and current protocol, cancellation, recording and complete-media regressions pass. Shared-session cancellation releases before held headers in the observed run. C: passes the build reserve; D: still fails its workspace reserve, so delivery acceptance remains false. [Ownership, exact results, limits and next work](../docs/dash-resource-transport-10.9.md).
+
+
 ## 10.8 / browser 0.73.72 — canonical HTTP identity encoding; built, uninstalled
 
 Emit one byte-preserving identity-encoding field for both Windows HTTP and curl, removing internal duplicates before request admission while retaining injection rejection. Frozen/current wire controls cover GET, POST, HEAD, ranges, lower/mixed-case and conflicting fields. All five native programs build; current parallel-origin, POST recovery, admission/decoder/read, metadata, crash, recording and complete-media regressions pass. C: has sufficient build reserve; D: still fails its workspace reserve, so combined delivery acceptance remains false. No installer or installation. [Implementation, complete counts, evidence and next work](../docs/http-wire-identity-10.8.md).

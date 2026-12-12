@@ -2,6 +2,7 @@
 #include "Core.hpp"
 #include "SocksProxy.hpp"
 #include "ProxyPolicy.hpp"
+#include "CurlRequestReuse.hpp"
 #include <curl/curl.h>
 #include <ws2tcpip.h>
 #include <sstream>
@@ -9,6 +10,9 @@
 #include <set>
 
 namespace udm {
+// Shared with WinHTTP. Defined out of line so the release identity has one
+// implementation and explicit transport preferences keep their precedence.
+std::string httpUserAgent(const Json&);
 // Preserve explicit loopback, encrypted proxy and local-DNS SOCKS routes.
 // WinHTTP and its SOCKS bridge cannot represent all three without changing routing.
 // A dropped established connection is separate from PAC route-establishment failure.
@@ -64,6 +68,7 @@ struct CurlRequestState {
   CURLcode result=CURLE_OK;DWORD status=0;size_t headerBytes=0,offset=0;
   Bytes buffer,postBody;std::vector<std::pair<std::string,std::string>> response;
   std::vector<std::string> cookies;std::exception_ptr callbackError;
+  std::string reuseIdentity;
   ~CurlRequestState();
   template<class T>void set(CURLoption option,T value){auto code=curl_easy_setopt(easy,option,value);if(code!=CURLE_OK)throw std::runtime_error("HTTP proxy configuration (option "+std::to_string(option)+"): "+curl_easy_strerror(code));}
   void append(const std::string& header){auto* next=curl_slist_append(outgoing,header.c_str());if(!next)throw std::bad_alloc();outgoing=next;}
@@ -146,7 +151,12 @@ class CurlSession {
  CURLM* multi=nullptr;
  std::mutex mutex;
  std::set<CurlRequestState*> requests;
+ std::multimap<std::string,CURL*> reusable;
  std::exception_ptr failure;
+ CURL* takeReusable(const std::string& key){
+  std::lock_guard<std::mutex> lock(mutex);if(!key.empty()){auto found=reusable.find(key);if(found!=reusable.end()){auto* easy=found->second;reusable.erase(found);return easy;}}
+  return curl_easy_init();
+ }
  void require(CURLMcode code){
   if(code==CURLM_OK)return;
   try{throw std::runtime_error(std::string("HTTP connection pool failed: ")+curl_multi_strerror(code));}catch(...){failure=std::current_exception();}
@@ -180,13 +190,20 @@ public:
    require(curl_multi_setopt(multi,CURLMOPT_MAX_CONCURRENT_STREAMS,32L));
   }catch(...){curl_multi_cleanup(multi);multi=nullptr;throw;}
  }
- ~CurlSession(){if(multi)curl_multi_cleanup(multi);}
+ ~CurlSession(){for(auto& entry:reusable)curl_easy_cleanup(entry.second);if(multi)curl_multi_cleanup(multi);}
  CurlSession(const CurlSession&)=delete;CurlSession& operator=(const CurlSession&)=delete;
 };
 inline CurlRequestState::~CurlRequestState(){
  // owner outlives this state, including constructor exceptions.
  std::unique_lock<std::mutex> lock;if(owner)lock=std::unique_lock<std::mutex>(owner->mutex);
- if(attached)curl_multi_remove_handle(owner->multi,easy);if(owner)owner->requests.erase(this);
+ const bool removed=!attached||curl_multi_remove_handle(owner->multi,easy)==CURLM_OK;if(owner)owner->requests.erase(this);
+ // Only fully consumed successful GETs can lend their authentication state.
+ // Failed, partial, paused, cancelled and submitted requests are discarded.
+ if(easy&&owner&&removed&&!owner->failure&&!reuseIdentity.empty()&&complete&&result==CURLE_OK&&!callbackError&&!submission&&!paused&&buffer.empty()&&status>=200&&status<400&&owner->reusable.size()<16){
+  if(curl_easy_setopt(easy,CURLOPT_HTTPHEADER,static_cast<curl_slist*>(nullptr))==CURLE_OK&&curl_easy_setopt(easy,CURLOPT_PRIVATE,static_cast<void*>(nullptr))==CURLE_OK&&curl_easy_setopt(easy,CURLOPT_HEADERDATA,static_cast<void*>(nullptr))==CURLE_OK&&curl_easy_setopt(easy,CURLOPT_WRITEDATA,static_cast<void*>(nullptr))==CURLE_OK){
+   try{owner->reusable.emplace(std::move(reuseIdentity),easy);easy=nullptr;}catch(...){/* Cache allocation cannot make destruction fail. */}
+  }
+ }
  if(easy)curl_easy_cleanup(easy);if(outgoing)curl_slist_free_all(outgoing);
 }
 class CurlHttp {
@@ -196,7 +213,10 @@ class CurlHttp {
  const int responseTimeout;
 public:
  CurlHttp(const std::string& address,const std::wstring& rawHeaders,const Json& prefs,const Cancel& cancel,const Bytes* body,bool head,const std::pair<std::string,std::string>& digest={},std::shared_ptr<CurlSession> shared={} ):session(body||!shared?std::make_shared<CurlSession>():std::move(shared)),responseTimeout(serverResponseSeconds(prefs)*1000){
-  auto& s=*state;s.owner=session.get();s.easy=curl_easy_init();if(!s.easy)throw std::bad_alloc();
+  auto& s=*state;s.owner=session.get();s.reuseIdentity=curlRequestReuseIdentity(address,rawHeaders,prefs,curlDirectRoute(Url(address),prefs),body!=nullptr,head,!digest.first.empty());s.easy=session->takeReusable(s.reuseIdentity);if(!s.easy)throw std::bad_alloc();
+  // A previous successful Negotiate fallback may have forced a fresh socket.
+  // That request-local retry flag must not follow a retained easy handle.
+  s.set(CURLOPT_FRESH_CONNECT,0L);
   s.set(CURLOPT_PRIVATE,&s);s.set(CURLOPT_PIPEWAIT,body?0L:1L);
   s.digest=!digest.first.empty();
   s.set(CURLOPT_URL,address.c_str());s.set(CURLOPT_PROTOCOLS_STR,"http,https");s.set(CURLOPT_FOLLOWLOCATION,0L);
@@ -214,7 +234,7 @@ public:
   const bool direct=curlDirectRoute(Url(address),prefs);auto proxy=direct?std::string{}:scheme+"://"+str(prefs,"Proxy");s.set(CURLOPT_PROXY,proxy.c_str());
   auto proxyUser=str(prefs,"ProxyUser"),proxySecret=reveal(str(prefs,"ProxySecret"));
   if(!direct&&!proxyUser.empty()){s.proxyAuth=true;s.set(CURLOPT_PROXYUSERNAME,proxyUser.c_str());s.set(CURLOPT_PROXYPASSWORD,proxySecret.c_str());s.set(CURLOPT_PROXYAUTH,proxyAuthSchemes(prefs));}
-  auto userAgent=str(prefs,"UserAgent");if(userAgent.empty())userAgent="UDM/0.67.0";s.set(CURLOPT_USERAGENT,userAgent.c_str());
+  auto userAgent=httpUserAgent(prefs);s.set(CURLOPT_USERAGENT,userAgent.c_str());
   std::istringstream input(utf8(rawHeaders));std::string line;
   while(std::getline(input,line)){
    if(!line.empty()&&line.back()=='\r')line.pop_back();if(line.empty())continue;

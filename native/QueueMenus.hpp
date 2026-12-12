@@ -8,15 +8,15 @@
  void fillMoveQueueCommands(CMenu& popup,const std::vector<std::string>& names,const QueueLabels& labels){
   moveQueueNames=names;while(popup.GetMenuItemCount()>0)popup.DeleteMenu(0,MF_BYPOSITION);
   for(size_t i=0;i<moveQueueNames.size()&&i<1000;++i)popup.AppendMenuW(MF_STRING,34000+(UINT)i,menuLabel(queueDisplayLabel(labels,moveQueueNames[i])).c_str());
-  if(moveQueueNames.size()>1000)popup.AppendMenuW(MF_STRING,CMD_MOVEQUEUE,L"Choose queue...");
+  if(moveQueueNames.size()>1000)popup.AppendMenuW(MF_STRING,CMD_MOVEQUEUE,uiText("queue.choose",L"Choose queue..."));
  }
- void fillQueueCommands(CMenu& popup,bool start,const std::vector<QueueCommandState>& states){
-  const auto labels=queueDisplayLabels(manager);
+ void fillQueueCommands(CMenu& popup,bool start,const std::vector<QueueCommandState>& states,const QueueLabels& labels){
   auto& names=start?startQueueNames:stopQueueNames;names.clear();names.reserve(states.size());for(const auto& item:states)names.push_back(item.name);
   while(popup.GetMenuItemCount()>0)popup.DeleteMenu(0,MF_BYPOSITION);
   for(size_t i=0;i<names.size()&&i<1000;++i)popup.AppendMenuW(MF_STRING|((start?states[i].canStart:states[i].canStop)?0:MF_GRAYED),(start?32000:33000)+(UINT)i,menuLabel(queueDisplayLabel(labels,names[i])).c_str());
-  if(names.size()>1000)popup.AppendMenuW(MF_STRING,start?CMD_STARTQUEUEMENU:CMD_STOPQUEUEMENU,L"Choose queue...");
+  if(names.size()>1000)popup.AppendMenuW(MF_STRING,start?CMD_STARTQUEUEMENU:CMD_STOPQUEUEMENU,uiText("queue.choose",L"Choose queue..."));
  }
+ void fillQueueCommands(CMenu& popup,bool start,const std::vector<QueueCommandState>& states){Json catalog;{Lock lock(manager.mutex);catalog=manager.state["Queues"];}fillQueueCommands(popup,start,states,localizedQueueLabels(catalog));}
  void fillQueueCommands(CMenu& popup,bool start){fillQueueCommands(popup,start,manager.queueCommandStates(!start));}
  bool runQueueMenuCommand(UINT id){
   if(!isQueueMenuCommand(id))return false;
@@ -43,6 +43,7 @@
  }
  bool updateQueuePopup(CMenu* popup){
   if(!popup||!popup->GetSafeHmenu())return false;
+  if(updateTrayQueuePopup(popup))return true;
   if(menu.GetSafeHmenu()){auto downloads=menu.GetSubMenu(2);if(downloads)for(int position:{9,10}){auto child=downloads->GetSubMenu(position);if(child&&child->GetSafeHmenu()==popup->GetSafeHmenu()){fillQueueCommands(*popup,position==9);return true;}}}
   // Tray submenus use the same bounded command ranges. Refresh on opening,
   // rather than retaining the state captured when the tray root was created.

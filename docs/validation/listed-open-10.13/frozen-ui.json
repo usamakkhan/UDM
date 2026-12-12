@@ -1,0 +1,79 @@
+{
+  "actualIdmComparison": false,
+  "checks": [
+    {
+      "name": "Frozen Open/Open with blocks behind the held catalog",
+      "passed": true
+    },
+    {
+      "name": "One current Unicode file reaches the intended Windows boundary",
+      "passed": true
+    },
+    {
+      "name": "Frozen Open/Open with blocks behind the held catalog",
+      "passed": true
+    },
+    {
+      "name": "One current Unicode file reaches the intended Windows boundary",
+      "passed": true
+    },
+    {
+      "name": "An active scanner still prevents opening the file",
+      "passed": true
+    },
+    {
+      "name": "Frozen Open/Open with blocks behind the held catalog",
+      "passed": true
+    },
+    {
+      "name": "One current Unicode file reaches the intended Windows boundary",
+      "passed": true
+    },
+    {
+      "name": "Frozen Open/Open with blocks behind the held catalog",
+      "passed": true
+    },
+    {
+      "name": "One current Unicode file reaches the intended Windows boundary",
+      "passed": true
+    },
+    {
+      "name": "An active scanner still prevents opening the file",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "installed": false,
+  "observations": [
+    {
+      "catalogHeldMs": 500,
+      "command": "Open",
+      "dark": false,
+      "dispatchMs": 516,
+      "realShellInvoked": false
+    },
+    {
+      "catalogHeldMs": 500,
+      "command": "Open with",
+      "dark": false,
+      "dispatchMs": 515,
+      "realShellInvoked": false
+    },
+    {
+      "catalogHeldMs": 500,
+      "command": "Open",
+      "dark": true,
+      "dispatchMs": 515,
+      "realShellInvoked": false
+    },
+    {
+      "catalogHeldMs": 500,
+      "command": "Open with",
+      "dark": true,
+      "dispatchMs": 516,
+      "realShellInvoked": false
+    }
+  ],
+  "passed": true,
+  "realShellInvoked": false
+}

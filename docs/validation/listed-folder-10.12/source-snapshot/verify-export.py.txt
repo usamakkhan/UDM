@@ -1,0 +1,55 @@
+from pathlib import Path
+import json,hashlib,os,subprocess,shutil
+repo=Path('D:/UDM');area=Path(__file__).parent;prior=area.parent/'proxy-auth-reuse-build-10.11'
+read=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest().upper()
+b=read(area/'build-result.json');assert b['passed'] and b['version']=='10.12' and len(b['coreObjects'])==42 and len(b['outputs'])==21
+assert all(sha(repo/e['path'])==e['sha256'] for e in b['sources'])
+assert all(sha(Path(e['path']))==e['sha256'] for e in b['coreObjects']+b['outputs'])
+assert b['coreObjects']==read(area/'early-core-record.json')['coreObjects']
+old=read(prior/'build-result.json');oldCore={Path(e['path']).stem:e['sha256'] for e in old['coreObjects']}
+changed=[Path(e['path']).stem for e in b['coreObjects'] if e['sha256']!=oldCore[Path(e['path']).stem]];assert set(changed)=={'Bridge','Transfer'}
+assert sha(area/'before-App.cpp')==next(e['sha256'] for e in old['sources'] if e['path']=='native/App.cpp')
+oldInputs=read(area/'initial-source-inputs-reconstructed.json')['sources'];assert [e['path'] for e in oldInputs if sha(repo/e['path'])!=e['sha256']]==['native/ShellFolderReadTaskTests.cpp']
+products=[e for e in b['outputs'] if e['name'] in ['UDM','Udm.NativeHost','Udm.Monitor','Udm.SetupHelper','Udm.Automation']];assert len(products)==5
+for e in products:
+ value=subprocess.check_output(['powershell.exe','-NoProfile','-Command',"(Get-Item -LiteralPath '"+e['path']+"').VersionInfo.ProductVersion"],text=True).strip();assert value=='10.12'
+assert all(read(repo/'browser'/name/'manifest.json')['version']=='0.73.76' for name in ['chromium','firefox'])
+for record,source in [('read-task-build.json','native/ShellFolderReadTaskTests.cpp'),('current-ui-build.json','native/ShellFolderUiTests.cpp'),('frozen-ui-build.json','native/ShellFolderUiTests.cpp')]:
+ q=read(area/record);assert q['passed'] and q['sourceSha256']==sha(repo/source) and all(sha(Path(e['path']))==e['sha256'] for e in q['outputs'])
+frozen=read(area/'frozen-ui/results.json');current=read(area/'current-ui/results.json');unit=read(area/'read-task-qualified-final/results.json')
+for q,count in [(frozen,16),(current,32),(unit,10)]:assert q['passed'] and len(q['checks'])==count and all(e['passed'] for e in q['checks'])
+before=[e['listedFolderDispatchMs'] for e in frozen['observations'] if 'listedFolderDispatchMs' in e];after=[e['listedFolderDispatchMs'] for e in current['observations'] if 'listedFolderDispatchMs' in e]
+assert len(before)==1 and before[0]>=350 and len(after)==2 and all(e<250 for e in after)
+identity=read(area/'identity-qualified/qualification.json');agent=read(area/'user-agent-qualified/qualification.json')
+assert identity['passed'] and identity['wireRequests']==16 and identity['actorChecks']==48 and agent['passed'] and agent['wireRequests']==14 and agent['actorAssertions']==28
+for q,name,recipe in [(identity,'Udm.HttpIdentityWorkflow','http-identity.native-live.py'),(agent,'Udm.HttpUserAgentWorkflow','http-user-agent.native-live.py')]:
+ assert q['actorSha256'].upper()==next(e['sha256'] for e in b['outputs'] if e['name']==name) and q['recipeSha256'].upper()==sha(repo/'tests'/recipe)
+protected=read(repo/'docs/validation/completion-claim-9.92/host-protection.json')['files'];assert all(sha(Path(e['path'].replace('<host-install>',r'C:\Program Files\UDM')))==e['sha256'] for e in protected)
+assert shutil.disk_usage(area).free>1024**3
+verification=dict(passed=False,technicalChecksPassed=True,releaseQualified=False,version='10.12',extensionVersion='0.73.76',verifiedSourceInputs=len(b['sources']),verifiedCoreObjects=42,changedCoreObjects=changed,mainExecutables=21,supplementalExecutables=3,nativeProducts=len(products),modelReadAssertions=10,currentUiAssertions=32,frozenUiAssertions=16,catalogHeldMs=500,frozenListedFolderDispatchMs=before,currentListedFolderDispatchMs=after,canonicalHeaderWireRequests=16,userAgentWireRequests=14,protectedInstalledFilesUnchanged=len(protected),buildVolumeReservePassed=True,workspaceReservePassed=shutil.disk_usage(repo).free>1024**3,initialBuildSourceGuardFailurePreserved=True,testOnlyCorrectionAudited=True,fullBuildEntrypointExecuted=False,fullSuiteExecuted=False,actualExplorerTiming=False,actualIdmComparison=False,actualBrowserTest=False,installed=False,installerCreated=False,explicitArtifactDeletion=False)
+(area/'verification.json').write_text(json.dumps(verification,indent=2),encoding='utf-8')
+public=repo/'docs/validation/listed-folder-10.12';public.mkdir(exist_ok=True);snap=public/'source-snapshot';snap.mkdir(exist_ok=True)
+def clean(v):
+ if isinstance(v,str):
+  for x,y in [(str(area),'<candidate>'),(str(repo),'<repository>'),(os.environ['USERPROFILE'],'<profile>')]:v=v.replace(x,y).replace(x.replace('\\','/'),y)
+  return v
+ if isinstance(v,list):return [clean(e) for e in v]
+ if isinstance(v,dict):return {k:clean(e) for k,e in v.items()}
+ return v
+def emit(name,v):
+ target=public/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(json.dumps(clean(v),indent=2)+'\n',encoding='utf-8')
+for source,name in [('verification.json','verification.json'),('build-result.json','build.json'),('early-core-record.json','core-build.json'),('dependency-audit.json','dependency-audit.json'),('initial-build-terminal.json','initial-build-terminal.json'),('initial-source-inputs-reconstructed.json','initial-source-inputs.json'),('test-only-source-correction.json','test-only-source-correction.json'),('frozen-ui-build.json','frozen-ui-build.json'),('current-ui-build.json','current-ui-build.json'),('read-task-build.json','read-task-build.json'),('frozen-ui/results.json','frozen-ui.json'),('current-ui/results.json','current-ui.json'),('read-task-qualified/results.json','initial-invalid-fixture.json'),('read-task-qualified-final/results.json','read-task.json'),('identity-qualified/qualification.json','header-qualification.json'),('user-agent-qualified/qualification.json','user-agent-qualification.json')]:emit(name,read(area/source))
+for name in ['initial-read-task-compile-failure.log','read-task-scratch-collision.log']:(public/name).write_text(clean((area/name).read_text(encoding='utf-8',errors='replace')),encoding='utf-8')
+sources=[]
+for name in ['native/App.cpp','native/ShellFolderReadTask.hpp','native/ShellFolderReadTaskTests.cpp','native/ShellFolderUiTests.cpp','native/backend-tests.json','native/Version.hpp','browser/chromium/manifest.json','browser/firefox/manifest.json']:
+ target=snap/(name.replace('/','__')+'.txt');target.write_bytes((repo/name).read_bytes());sources.append(dict(path=name,snapshot=target.relative_to(public).as_posix(),sha256=sha(target)))
+for name in ['before-App.cpp','initial-ShellFolderReadTaskTests.cpp','invalid-fixture-ShellFolderReadTaskTests.cpp','build.py','resume-build.py','build-frozen-ui.py','build-current-ui.py','build-read-task.py','verify-export.py']:
+ target=snap/(name+'.txt');target.write_bytes((area/name).read_bytes());sources.append(dict(recipeOrFrozenSource=name,snapshot=target.relative_to(public).as_posix(),sha256=sha(target)))
+emit('source-provenance.json',dict(sources=sources,compiledProductInputsUnchangedDuringBuild=True,onlyUncompiledTestChangedDuringInitialBuild=True,coreObjectReuseChecked=True,installedFilesPreserved=True))
+files=[dict(path=f.relative_to(public).as_posix(),sha256=sha(f),bytes=f.stat().st_size) for f in sorted(public.rglob('*')) if f.is_file() and f.name!='manifest.json']
+emit('manifest.json',dict(records=files,binariesIncluded=False,mediaIncluded=False,technicalChecksPassed=True,releaseQualified=False))
+for e in files:assert sha(public/e['path'])==e['sha256']
+for f in public.rglob('*'):
+ if f.is_file() and f.parent!=snap:assert os.environ['USERPROFILE'].encode() not in f.read_bytes(),f
+print('Verified 10.12 products, '+str(len(files))+' evidence records, 500 ms frozen versus '+str(after)+' ms current dispatch.')

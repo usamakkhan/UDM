@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "winhttp",
+      "passed": true,
+      "acceptedRequests": 6,
+      "proxyChallenges": 0,
+      "mediaConnections": 1,
+      "resources": 5,
+      "actualConcurrentInitializations": 1,
+      "exactOriginIdentity": true,
+      "exactProxyIdentity": true,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-loopback",
+      "passed": true,
+      "acceptedRequests": 6,
+      "proxyChallenges": 0,
+      "mediaConnections": 1,
+      "resources": 5,
+      "actualConcurrentInitializations": 1,
+      "exactOriginIdentity": true,
+      "exactProxyIdentity": true,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-auth",
+      "passed": true,
+      "acceptedRequests": 6,
+      "proxyChallenges": 2,
+      "mediaConnections": 1,
+      "resources": 5,
+      "actualConcurrentInitializations": 1,
+      "exactOriginIdentity": true,
+      "exactProxyIdentity": true,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-rotate",
+      "passed": true,
+      "acceptedRequests": 6,
+      "proxyChallenges": 3,
+      "mediaConnections": 1,
+      "resources": 5,
+      "actualConcurrentInitializations": 1,
+      "exactOriginIdentity": true,
+      "exactProxyIdentity": true,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-parallel",
+      "passed": true,
+      "acceptedRequests": 16,
+      "proxyChallenges": 4,
+      "mediaConnections": 3,
+      "resources": 15,
+      "actualConcurrentInitializations": 3,
+      "exactOriginIdentity": true,
+      "exactProxyIdentity": true,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-rejected",
+      "passed": true,
+      "expectedNativeFailure": true,
+      "acceptedRequests": 0,
+      "rejectedRequests": 2,
+      "error": "The server rejected the download URL (HTTP 407). The proxy requires authentication. Check Options > Proxy."
+    }
+  ],
+  "actorSha256": "8c2e2ed6eca056ad628f23f9b7ea7fcaae01f4884a24937f39285dcf550af3bf",
+  "recipeSha256": "7722c5b3b27fa3411905e321e0070d310fee28f3eb385efce9e81e33a8865acc",
+  "baseline": false,
+  "proxyServesOwnedOrigin": true,
+  "tlsConnectCovered": false,
+  "externalNetwork": false,
+  "installed": false,
+  "actualIdmComparison": false
+}

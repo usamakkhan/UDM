@@ -1,0 +1,30 @@
+from pathlib import Path
+import os,json,hashlib,subprocess,statistics,math
+area=Path(__file__).parent;repo=Path('D:/UDM');historical=area.parent/'listed-open-warm-research-10.14'
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest().upper()
+actors={'Original12':historical/'release-native/Udm.WarmOpenFrozen12.exe','Async14':historical/'release-native/Udm.WarmOpenCurrent.exe','Hybrid15':area/'release-native/Udm.WarmOpenFast.exe'}
+order=['Original12','Hybrid15','Async14','Async14','Hybrid15','Original12','Original12','Async14','Hybrid15']
+dataRoot=area/'timing-final';assert not dataRoot.exists();dataRoot.mkdir()
+source=sha(repo/'benchmarks/speed/listed_open_warm_workflow.cpp');recipe=sha(Path(__file__));records=[]
+for index,role in enumerate(order):
+ actor=actors[role];pin=sha(actor);folder=dataRoot/('warm-'+str(index)+'-'+role)
+ with (dataRoot/('warm-'+str(index)+'-'+role+'.log')).open('w',encoding='utf-8') as log:
+  p=subprocess.run([str(actor),str(folder)],env=dict(os.environ,TEMP=str(area),TMP=str(area)),stdout=log,stderr=subprocess.STDOUT,timeout=90)
+ q=json.loads((folder/'results.json').read_text(encoding='utf-8-sig'))
+ assert p.returncode==0 and q['passed'] and len(q['samples'])==220,(role,q.get('error'))
+ assert len([v for v in q['samples'] if not v['warmup']])==200 and not q['realShellInvoked']
+ assert sha(actor)==pin and sha(repo/'benchmarks/speed/listed_open_warm_workflow.cpp')==source
+ records.append(dict(index=index,role=role,actorSha256=pin,results=str(folder/'results.json'),resultsSha256=sha(folder/'results.json')))
+ print(role+' run '+str(index)+': passed',flush=True)
+summary=[]
+for role in actors:
+ for command in ['Open','Open with']:
+  values=[]
+  for r in records:
+   if r['role']==role:
+    q=json.loads(Path(r['results']).read_text(encoding='utf-8-sig'));values.extend(v['commandToBoundaryMs'] for v in q['samples'] if not v['warmup'] and v['command']==command)
+  values.sort();assert len(values)==300
+  summary.append(dict(role=role,command=command,samples=len(values),medianMs=statistics.median(values),p95Ms=values[math.ceil(.95*len(values))-1],minMs=values[0],maxMs=values[-1]))
+assert sha(Path(__file__))==recipe
+(dataRoot/'comparison.json').write_text(json.dumps(dict(passed=True,records=records,summary=summary,sourceSha256=source,recipeSha256=recipe,metric='Command start to owned Windows API entry, including unchanged physical-file checks',actualApplicationLaunchMeasured=False,allOutliersRetained=True,installed=False,actualIdmComparison=False),indent=2),encoding='utf-8')
+print(json.dumps(summary,indent=2))

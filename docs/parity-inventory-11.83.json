@@ -1,0 +1,1921 @@
+{
+  "candidateVersion": "11.83",
+  "extensionSourceVersion": "0.75.47",
+  "scope": "Reconcile all 103 historical feature IDs; bounded current source review of the 16 historical non-Implemented rows. No full-runtime audit, installed acceptance or parity percentage.",
+  "historicalInventory": {
+    "path": "docs/reference/parity-inventory-0.36.0.json",
+    "sha256": "4a9d988efa85acb60dae27b6a11974f42ce14c9795f2047b9f2a797095091992",
+    "version": "0.36.0"
+  },
+  "counts": {
+    "featureIds": 103,
+    "sourceReviewed": 16,
+    "notRequalified": 87
+  },
+  "reference": {
+    "executable": "IDMan.exe",
+    "fileVersion": "6, 43, 10, 2",
+    "sha256": "03cc62e9adb77a380f9dc12f67ccaaee5106f12844aa73ce32c914ddd16d607c",
+    "matchesProgressMetadata": true,
+    "liveInteraction": false
+  },
+  "desktopControl": {
+    "initialized": false,
+    "error": "failed to write kernel assets: The system cannot find the path specified. (os error 3)",
+    "inputPerformed": false
+  },
+  "sourcePins": [
+    {
+      "path": "native/CheckpointChecks.hpp",
+      "sha256": "bab61b18a6e4d244c41cd8c822ba2e909f6b3a5d5ee4d991f88ca371952af4a7",
+      "bytes": 2117
+    },
+    {
+      "path": "native/Catalog.hpp",
+      "sha256": "31602f4513c59118ccdf08b655d02730a4566b52ae20ba2a6503a8f61c5642f9",
+      "bytes": 11808
+    },
+    {
+      "path": "native/MediaPublication.hpp",
+      "sha256": "cd1c0844ae6d63ba1e7f67f8477d4a95a7b1c50e23b4444f8eea6725b711ee3b",
+      "bytes": 13164
+    },
+    {
+      "path": "native/QueueWake.cpp",
+      "sha256": "fb20f9eaacfefea377580babb2663835b526f55bf7df09bf599c9299a3ce83b0",
+      "bytes": 6244
+    },
+    {
+      "path": "native/QueueWake.hpp",
+      "sha256": "f4a9dde204eb17fda119879d504085d5218894151ef110a35bb3859b859ab78c",
+      "bytes": 634
+    },
+    {
+      "path": "native/WakeChecks.hpp",
+      "sha256": "cd8a2925fd0ff26c805c6d6cb2fc18d531fa15b9dd4c9ff9363dc9564c7b3d72",
+      "bytes": 12050
+    },
+    {
+      "path": "native/Core.hpp",
+      "sha256": "2251790e0e933505b455b3b6f70a0a4925505e615c00c412cbe24c65e91e5532",
+      "bytes": 36603
+    },
+    {
+      "path": "native/PostBodyStore.hpp",
+      "sha256": "9d167fa4260b5f565122f744849b0ed1d5f4f62d0a9c4ecb937d4572f1d92d78",
+      "bytes": 18554
+    },
+    {
+      "path": "native/Bridge.cpp",
+      "sha256": "5081f78d0f92826cb08a29c390e76994a8609711755798a054b0beb09ba142e7",
+      "bytes": 51518
+    },
+    {
+      "path": "browser/chromium/background.js",
+      "sha256": "3c4a893e4fad24001688bc73d5e9bca32f66837f917e7bf2eb7502510e77ea3a",
+      "bytes": 94148
+    },
+    {
+      "path": "browser/chromium/multipart.js",
+      "sha256": "fcb46e9833c1945eaa63422553a771dcfef96cfae076ea9c4e963a98fe98feb6",
+      "bytes": 7165
+    },
+    {
+      "path": "browser/chromium/content.js",
+      "sha256": "65c7e57ddaa3846c5ad66a8eb03435ab4d2cb48d688c3e4921683280b6e1ba13",
+      "bytes": 62249
+    },
+    {
+      "path": "browser/firefox/content.js",
+      "sha256": "65c7e57ddaa3846c5ad66a8eb03435ab4d2cb48d688c3e4921683280b6e1ba13",
+      "bytes": 62249
+    },
+    {
+      "path": "tests/video-menu.browser.cjs",
+      "sha256": "8cda872bcbb94dd57581fb236f92996aaea637838fff241f53dc6414e1dd2605",
+      "bytes": 9586
+    },
+    {
+      "path": "browser/chromium/sites.js",
+      "sha256": "ced38a139ba383a15f8e7c7ae22514f3d51b4fe62ac2de065e121d2280a2f2fa",
+      "bytes": 76477
+    },
+    {
+      "path": "browser/chromium/streaming-capture.js",
+      "sha256": "2ab027b7c09afad0e3b2c56b92cef5b9d0ea3e1e137c2756f50c900d3a3d0ef6",
+      "bytes": 7993
+    },
+    {
+      "path": "native/Adaptive.cpp",
+      "sha256": "fa737a3cc13dff59573c5f0383867cbe7d47268768dc987971de63efe7f5d3a6",
+      "bytes": 48631
+    },
+    {
+      "path": "native/LiveDash.hpp",
+      "sha256": "6224a2c8ffa8b193d4a152511ec258f75356a5be1ba4bcc53ac47d9089dd4e85",
+      "bytes": 46222
+    },
+    {
+      "path": "native/DashManifest.cpp",
+      "sha256": "0cdfe67f773f2df030774744911697f6eee1cc8588e00b52e3dd5901ce47fe17",
+      "bytes": 212235
+    },
+    {
+      "path": "native/Network.cpp",
+      "sha256": "b3babc40f85ee6b5968d245f5fa9c747eece98bedbbdf06d13634cee40eb9ea3",
+      "bytes": 18663
+    },
+    {
+      "path": "native/OriginalResponsePolicy.hpp",
+      "sha256": "3175b769d735dba281d907ab1ba671822598d03cba7201aa750daa6392648d23",
+      "bytes": 4088
+    },
+    {
+      "path": "native/CaptureAdmission.cpp",
+      "sha256": "e4f13e208ecaaea64c0a8737d7958bccd6e233f487aa3c9429bc4db0f5c24f6f",
+      "bytes": 123861
+    },
+    {
+      "path": "native/OriginalResponseTests.cpp",
+      "sha256": "6aaee4929daa0228a4669b98bf4c081ea331c461f4ed2ce8ccdda52f3b14ff65",
+      "bytes": 48059
+    },
+    {
+      "path": "native/ProxyPolicy.hpp",
+      "sha256": "4cff2bd282e7948ff7f9ec1fd69c87e9cf361591e62e3a41c5cb4fb767a388d4",
+      "bytes": 3598
+    },
+    {
+      "path": "native/BrowserProxy.hpp",
+      "sha256": "3ae5211ca71b68c436894fc50fcbf5115fe1b07c0ef0f28fc737f64f787c89ad",
+      "bytes": 6250
+    },
+    {
+      "path": "native/SocksProxy.cpp",
+      "sha256": "793c0c9011156aff02e7a9f8d6151190df4b93673bc5fca7c75054dfa53932d4",
+      "bytes": 22865
+    },
+    {
+      "path": "native/PacProxy.cpp",
+      "sha256": "f197b619dafdc1d383401ecb7a826e9ddd27a84968319246aacfccf1a7319387",
+      "bytes": 8008
+    },
+    {
+      "path": "native/Scanner.cpp",
+      "sha256": "b74dc4c7fcd1a9875716edadc1e4046d060b85e90a7a82a35c827f8fda51b594",
+      "bytes": 10338
+    },
+    {
+      "path": "native/ScannerUi.hpp",
+      "sha256": "3f65698ebc645c95a4e24247234dca9c5d97dbe193fd15337012e9e417c0d1a7",
+      "bytes": 3510
+    },
+    {
+      "path": "native/ScannerChecks.hpp",
+      "sha256": "5df38b1b8febceb95d000f2525217f3f8f73d8b86fa689b990f93076df3f0276",
+      "bytes": 13444
+    },
+    {
+      "path": "native/Localization.hpp",
+      "sha256": "a4496ae31a45ec18741e0455d9e58e811c491f0ee56f252117d835c2e3d265ab",
+      "bytes": 14455
+    },
+    {
+      "path": "native/MainMenuUi.hpp",
+      "sha256": "aaf721f47f9752044b9cb05de07e956d99d132f2e2c3eb0d05a9feeb92cbf879",
+      "bytes": 7068
+    },
+    {
+      "path": "native/MainShellUi.hpp",
+      "sha256": "f8b77720a2aa897ec9dc7b6f73457b6f3899df4018c24a882595e16de611c2df",
+      "bytes": 2989
+    },
+    {
+      "path": "native/MainFeatures.hpp",
+      "sha256": "75fd58afab7c047d4e7b1db2f25d93e072c5e620bced732c63cdd29c0982a1fc",
+      "bytes": 20609
+    },
+    {
+      "path": "native/AppearanceSettingsTask.hpp",
+      "sha256": "b849cb314a16c9326f3dcaff7cffc07c8ce04224bebc8df834c9bad93dd1b6e0",
+      "bytes": 6645
+    },
+    {
+      "path": "native/TipOfDayUiTests.cpp",
+      "sha256": "0c9e7e1a0e04d281d6fa264efd176147a1ff68a7e83ac68d3ff2a16b64245656",
+      "bytes": 42691
+    },
+    {
+      "path": "package.ps1",
+      "sha256": "f3085083caf772512760eecb91852968870933bb2fcf3f0d8b73a7976257a1dc",
+      "bytes": 523
+    },
+    {
+      "path": "native/SetupMain.cpp",
+      "sha256": "16df8214d337c7b02cad66736770393f5bd5806612af6cb2d96769efaf556e26",
+      "bytes": 911
+    },
+    {
+      "path": "native/UpdateUi.hpp",
+      "sha256": "34336f196e3d48d8f4fc42aad992c826bda975bece5314158abbb940c3723b28",
+      "bytes": 5992
+    },
+    {
+      "path": "native/OfflineSite.cpp",
+      "sha256": "c1ffb243a4d56ce5a276ef9673c1c59e8ca89cc1820ab1c88a4945121ed3f4c0",
+      "bytes": 41030
+    },
+    {
+      "path": "native/GrabberRendered.hpp",
+      "sha256": "7f72e0a53fa16ae9996b795ea75c631657541454b949a750762d0b116dc24089",
+      "bytes": 4330
+    },
+    {
+      "path": "native/GrabberRenderedStore.hpp",
+      "sha256": "8f483aedbe108fa483339bf27b0106c6cc8fc296b58a44e1c363bfc485ba2eb6",
+      "bytes": 5451
+    },
+    {
+      "path": "browser/chromium/grabber-rendered.js",
+      "sha256": "19ea49de21ed5e1c73049a0d91c0b6ad6fadc43fd1bfd3ca557ffc620e18f162",
+      "bytes": 13516
+    },
+    {
+      "path": "native/GrabberUi.hpp",
+      "sha256": "558f6eedbad7a556137a286bcc956bcf58cad59a27b8bdd389fd41d6c14cb4ba",
+      "bytes": 41968
+    },
+    {
+      "path": "docs/idm-parity-architecture-plan.md",
+      "sha256": "a2ef2da3a396346cc78138ec3beed421190ec851bee324d70931e1f05c41e1cd",
+      "bytes": 168100
+    },
+    {
+      "path": "docs/pending-file-info-details-11.83.md",
+      "sha256": "1a43674bf37c0e0a8c907cbebf813e1378590e42a9510d12a3242675b1461998",
+      "bytes": 5293
+    },
+    {
+      "path": "native/Ui.hpp",
+      "sha256": "1ad80395899ed7504853c0f2ade32d36e45e4febe908d70520f6acb0798ca037",
+      "bytes": 71471
+    },
+    {
+      "path": "native/ProgressDialogUiTests.cpp",
+      "sha256": "a2a2069632294a845c1e7bdf655bf47c3471cabc6041fea8133a13b630254c3d",
+      "bytes": 58717
+    },
+    {
+      "path": "native/ToolbarTooltipUiTests.cpp",
+      "sha256": "a1c640cdfec25355ef4da7f08cba0902fa61818b2adb072e0588e4f2275758b7",
+      "bytes": 16238
+    }
+  ],
+  "rows": [
+    {
+      "id": "F001",
+      "workflow": "Completed-file double-click",
+      "historicalState": "Implemented",
+      "historicalNotes": "Completed double-click defaults to Properties; Open is a separate command.",
+      "historicalSource": "App.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F002",
+      "workflow": "Properties from File and context menus",
+      "historicalState": "Implemented",
+      "historicalNotes": "Properties available from menus and keyboard actions.",
+      "historicalSource": "App.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F003",
+      "workflow": "Completed properties editing",
+      "historicalState": "Implemented",
+      "historicalNotes": "Rename/move, metadata edits and rollback preserve history/file integrity.",
+      "historicalSource": "FileWorkflows.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F004",
+      "workflow": "Paused-file properties",
+      "historicalState": "Implemented",
+      "historicalNotes": "Paused properties edit URL, destination, metadata and transfer settings.",
+      "historicalSource": "PropertiesUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F005",
+      "workflow": "Properties source page and authentication",
+      "historicalState": "Implemented",
+      "historicalNotes": "Source page, Referer, actual stream links and login editors exist.",
+      "historicalSource": "PropertiesUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F006",
+      "workflow": "Action enablement",
+      "historicalState": "Implemented",
+      "historicalNotes": "Shared action-state rules reject unsafe mixed/active selections.",
+      "historicalSource": "App.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F007",
+      "workflow": "Sorting every displayed column",
+      "historicalState": "Implemented",
+      "historicalNotes": "Column-specific stable sorting preserves selected records.",
+      "historicalSource": "App.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F008",
+      "workflow": "Keyboard context menu",
+      "historicalState": "Implemented",
+      "historicalNotes": "Menu key and Shift+F10 route to selected-download actions.",
+      "historicalSource": "App.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F009",
+      "workflow": "Column resizing and reordering",
+      "historicalState": "Implemented",
+      "historicalNotes": "Column widths, order and sort persist.",
+      "historicalSource": "MainFeatures.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F010",
+      "workflow": "Column visibility chooser",
+      "historicalState": "Implemented",
+      "historicalNotes": "Columns dialog offers visibility, width and ordering.",
+      "historicalSource": "MainFeatures.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F011",
+      "workflow": "Toolbar customization",
+      "historicalState": "Implemented",
+      "historicalNotes": "Toolbar order, visibility, size and text/icon modes; external skins remain outside this row.",
+      "historicalSource": "DesktopUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F012",
+      "workflow": "Find-file filtering",
+      "historicalState": "Implemented",
+      "historicalNotes": "Filename, description and address search with case/whole-string controls.",
+      "historicalSource": "DesktopUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F013",
+      "workflow": "Open downloaded file and folder",
+      "historicalState": "Implemented",
+      "historicalNotes": "Open and Open folder commands retain missing-file checks.",
+      "historicalSource": "App.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F014",
+      "workflow": "Select and remove history records",
+      "historicalState": "Implemented",
+      "historicalNotes": "Remove records retains files.",
+      "historicalSource": "App.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F015",
+      "workflow": "Remove all completed records",
+      "historicalState": "Implemented",
+      "historicalNotes": "Remove completed records retains files.",
+      "historicalSource": "App.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F016",
+      "workflow": "Delete files from disk workflow",
+      "historicalState": "Implemented",
+      "historicalNotes": "Separate reviewed Recycle Bin workflow; no permanent-delete fallback.",
+      "historicalSource": "FileWorkflows.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F017",
+      "workflow": "Duplicate-link choices",
+      "historicalState": "Implemented",
+      "historicalNotes": "Ask, reuse/resume, numbered copy and explicit verified replacement.",
+      "historicalSource": "Duplicates.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F018",
+      "workflow": "Category folders and rules",
+      "historicalState": "Implemented",
+      "historicalNotes": "Category destinations and extension/host rules.",
+      "historicalSource": "FileWorkflows.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F019",
+      "workflow": "Category edit/delete/tree menus",
+      "historicalState": "Implemented",
+      "historicalNotes": "Category create, edit, rename and delete workflows.",
+      "historicalSource": "FileWorkflows.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F020",
+      "workflow": "Hide category pane",
+      "historicalState": "Implemented",
+      "historicalNotes": "Category pane visibility persists.",
+      "historicalSource": "App.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F021",
+      "workflow": "Add URL with credentials",
+      "historicalState": "Implemented",
+      "historicalNotes": "Add URL includes credentials and URL history.",
+      "historicalSource": "Ui.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F022",
+      "workflow": "File Info start/later/cancel",
+      "historicalState": "Implemented",
+      "historicalNotes": "File Info provides Start, Later, destination, category, description and queue.",
+      "historicalSource": "Ui.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F023",
+      "workflow": "Pre-download size/type preview",
+      "historicalState": "Implemented",
+      "historicalNotes": "File Info independently queries HTTP headers or FTP metadata when no transfer is active. Shows size and server MIME type (Windows file type fallback), supports More > Refresh details and draft login, and skips POST/media/partial jobs. The actual native dialog issued HEAD with prefetch disabled and preserved zero saved bytes; visual/DPI acceptance remains in F095.",
+      "historicalSource": "DownloadPreview.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F024",
+      "workflow": "ZIP contents preview",
+      "historicalState": "Implemented",
+      "historicalNotes": "Bounded ZIP/ZIP64 central-directory preview; no execution or extraction.",
+      "historicalSource": "ZipPreview.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F025",
+      "workflow": "Download while File Info stays open",
+      "historicalState": "Implemented",
+      "historicalNotes": "Prefetch receives data before confirmation and prevents premature publication.",
+      "historicalSource": "Core.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F026",
+      "workflow": "Clipboard capture",
+      "historicalState": "Implemented",
+      "historicalNotes": "Opt-in extension/host-filtered capture offers either a suggestion or automatic File Info. Modal native acceptance remains pending.",
+      "historicalSource": "ClipboardPolicy.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F027",
+      "workflow": "Drop links onto main window",
+      "historicalState": "Implemented",
+      "historicalNotes": "OLE text URL drop routes through File Info.",
+      "historicalSource": "App.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F028",
+      "workflow": "Floating drop basket",
+      "historicalState": "Implemented",
+      "historicalNotes": "Floating drop basket with commands and saved placement.",
+      "historicalSource": "BasketUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F029",
+      "workflow": "Batch numeric/letter sequences",
+      "historicalState": "Implemented",
+      "historicalNotes": "Numeric/letter batch expansion, selection review and authorization.",
+      "historicalSource": "SelectionUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F030",
+      "workflow": "Import/export URL lists",
+      "historicalState": "Implemented",
+      "historicalNotes": "TXT and rich catalog import/export; optional encrypted credentials. This is not full application settings backup.",
+      "historicalSource": "DesktopUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F031",
+      "workflow": "Command-line integration",
+      "historicalState": "Implemented",
+      "historicalNotes": "Native command-line parsing and forwarding have isolated launch tests.",
+      "historicalSource": "Launch.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F032",
+      "workflow": "Status, bytes, ETA and resume capability",
+      "historicalState": "Implemented",
+      "historicalNotes": "Live status, byte counts, resume capability, speed and ETA.",
+      "historicalSource": "App.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F033",
+      "workflow": "Segment progress map",
+      "historicalState": "Implemented",
+      "historicalNotes": "Range map and individual connection progress.",
+      "historicalSource": "ProgressUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F034",
+      "workflow": "Pause/resume and reopen progress",
+      "historicalState": "Implemented",
+      "historicalNotes": "Pause/resume and reopen progress through manager state.",
+      "historicalSource": "App.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F035",
+      "workflow": "Close progress stops transfer",
+      "historicalState": "Implemented",
+      "historicalNotes": "Progress Close/Cancel pauses; explicit Hide keeps downloading.",
+      "historicalSource": "ProgressUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F036",
+      "workflow": "Per-file speed limiter",
+      "historicalState": "Implemented",
+      "historicalNotes": "Temporary and remembered per-file speed limits.",
+      "historicalSource": "ProgressUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F037",
+      "workflow": "Aggregate speed limiter",
+      "historicalState": "Implemented",
+      "historicalNotes": "Configurable aggregate or per-download global cap; a stricter per-file cap wins. Existing aggregate behavior is preserved by default.",
+      "historicalSource": "Core.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F038",
+      "workflow": "Completion dialog",
+      "historicalState": "Implemented",
+      "historicalNotes": "Modeless completion: Open, Open with, Open folder, Close, Minimize and suppression.",
+      "historicalSource": "Ui.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F039",
+      "workflow": "Drag completed file to another app",
+      "historicalState": "Implemented",
+      "historicalNotes": "Outgoing file drag source exists on completion workflows; native visual recheck is pending.",
+      "historicalSource": "DragUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F040",
+      "workflow": "Completion actions",
+      "historicalState": "Implemented",
+      "historicalNotes": "Per-download actions use cancellable, one-shot countdowns and optional wait-for-others.",
+      "historicalSource": "ProgressUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F041",
+      "workflow": "Progress customization",
+      "historicalState": "Implemented",
+      "historicalNotes": "Start mode, detail expansion and optional progress tabs.",
+      "historicalSource": "ProgressUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F042",
+      "workflow": "Per-event sounds",
+      "historicalState": "Implemented",
+      "historicalNotes": "Complete, failed and paused event sound selection/playback.",
+      "historicalSource": "WorkflowsUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F043",
+      "workflow": "Expired-address recovery",
+      "historicalState": "Implemented",
+      "historicalNotes": "Prior real Microsoft ISO refresh resumed retained data and matched the published hash.",
+      "historicalSource": "RecoveryChecks.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F044",
+      "workflow": "Refresh from original page",
+      "historicalState": "Implemented",
+      "historicalNotes": "Browser fresh-link handoff supports a pending refresh with review.",
+      "historicalSource": "RecoveryChecks.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F045",
+      "workflow": "Ambiguous replacement link",
+      "historicalState": "Implemented",
+      "historicalNotes": "Candidate review precedes applying an ambiguous fresh address.",
+      "historicalSource": "RecoveryChecks.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F046",
+      "workflow": "Safe partial-file reuse",
+      "historicalState": "Implemented",
+      "historicalNotes": "Validators/ranges/length checks protect partial-file reuse.",
+      "historicalSource": "RecoveryChecks.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F047",
+      "workflow": "HTTP segmented download and dynamic splitting",
+      "historicalState": "Implemented",
+      "historicalNotes": "Parallel HTTP ranges, bounded retries and dynamic splitting; speed parity is a separate row.",
+      "historicalSource": "TransferChecks.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F048",
+      "workflow": "Connection count and per-server overrides",
+      "historicalState": "Implemented",
+      "historicalNotes": "1–32 connections and per-server exceptions.",
+      "historicalSource": "Core.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F049",
+      "workflow": "Stalled-request cancellation and retries",
+      "historicalState": "Implemented",
+      "historicalNotes": "Asynchronous WinHTTP cancellation and bounded server-aware retry.",
+      "historicalSource": "TransferChecks.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F050",
+      "workflow": "Restart persistence",
+      "historicalState": "Implemented",
+      "historicalNotes": "Atomic checkpoints/backups and interrupted-job recovery.",
+      "historicalSource": "Core.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F051",
+      "workflow": "Authenticated downloads",
+      "historicalState": "Implemented",
+      "historicalNotes": "Basic/Digest challenge workflow, explicit/browsed headers and encrypted saved logins. Full authentication scheme coverage is not implied.",
+      "historicalSource": "AuthenticationChecks.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F052",
+      "workflow": "FTP transfer and resume",
+      "historicalState": "Implemented",
+      "historicalNotes": "Direct FTP supports validated resume, up to 32 fixed segments, cancellation, retries, active/passive modes and SHA-256 publication. Passive FTP also supports SOCKS4/4a/5 on control and data connections. Tested with fault injection and independent pyftpdlib. Other FTP proxy gaps remain in F079; size/time metadata is not a cryptographic identity.",
+      "historicalSource": "Ftp.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F053",
+      "workflow": "Expected SHA-256 checking",
+      "historicalState": "Implemented",
+      "historicalNotes": "Expected SHA-256 prevents publication of mismatched output.",
+      "historicalSource": "TransferChecks.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F054",
+      "workflow": "Disk-full and interrupted publication recovery",
+      "historicalState": "Partial",
+      "historicalNotes": "Checkpoint contention, rollback and publication failure tests exist; real disk exhaustion/removable-device UI recovery remains unqualified.",
+      "historicalSource": "CheckpointChecks.hpp",
+      "currentAssessment": "partial-source-present",
+      "currentSourceReview": "Restart/catalog/publication recovery machinery and targeted fault fixtures are present. Real exhausted/removable storage and physical power-loss behavior remain separate.",
+      "sourcePins": [
+        {
+          "path": "native/CheckpointChecks.hpp",
+          "sha256": "bab61b18a6e4d244c41cd8c822ba2e909f6b3a5d5ee4d991f88ca371952af4a7",
+          "bytes": 2117
+        },
+        {
+          "path": "native/Catalog.hpp",
+          "sha256": "31602f4513c59118ccdf08b655d02730a4566b52ae20ba2a6503a8f61c5642f9",
+          "bytes": 11808
+        },
+        {
+          "path": "native/MediaPublication.hpp",
+          "sha256": "cd1c0844ae6d63ba1e7f67f8477d4a95a7b1c50e23b4444f8eea6725b711ee3b",
+          "bytes": 13164
+        }
+      ],
+      "remainingAcceptance": [
+        "Qualify actual disk exhaustion, reconnect and whole UI recovery without losing partial or published bytes."
+      ]
+    },
+    {
+      "id": "F055",
+      "workflow": "Named queues and concurrency",
+      "historicalState": "Implemented",
+      "historicalNotes": "Named queues with per-queue/global concurrency.",
+      "historicalSource": "Queue.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F056",
+      "workflow": "Daily/weekday/overnight scheduling",
+      "historicalState": "Implemented",
+      "historicalNotes": "Day masks and overnight windows; DST qualification remains outside current tests.",
+      "historicalSource": "Queue.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F057",
+      "workflow": "One-time schedule",
+      "historicalState": "Implemented",
+      "historicalNotes": "Dated one-time schedules can be rearmed and survive restart.",
+      "historicalSource": "Queue.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F058",
+      "workflow": "Periodic synchronization queues",
+      "historicalState": "Implemented",
+      "historicalNotes": "Completed HTTP(S) update detection, verified replacement and retained prior version.",
+      "historicalSource": "Queue.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F059",
+      "workflow": "Repeat every N hours/minutes",
+      "historicalState": "Implemented",
+      "historicalNotes": "Repeat interval bounded by schedule window.",
+      "historicalSource": "Queue.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F060",
+      "workflow": "Queue completion actions",
+      "historicalState": "Implemented",
+      "historicalNotes": "Queue actions/countdowns cancel when new work arrives.",
+      "historicalSource": "SchedulerUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F061",
+      "workflow": "Separate queued membership from queue label",
+      "historicalState": "Implemented",
+      "historicalNotes": "Pending membership is separate from a history queue label.",
+      "historicalSource": "Queue.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F062",
+      "workflow": "Queue ordering",
+      "historicalState": "Implemented",
+      "historicalNotes": "Buttons and drag/drop reorder/move pending queue members.",
+      "historicalSource": "SchedulerUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F063",
+      "workflow": "Queue menus and toolbar chooser",
+      "historicalState": "Implemented",
+      "historicalNotes": "Queue menus and toolbar/tray commands.",
+      "historicalSource": "App.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F064",
+      "workflow": "Suppress dialogs for scheduled work",
+      "historicalState": "Implemented",
+      "historicalNotes": "Scheduled/repeating/action queues can suppress per-file prompts.",
+      "historicalSource": "Queue.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F065",
+      "workflow": "Wake computer for scheduled downloads",
+      "historicalState": "Partial",
+      "historicalNotes": "Opt-in wake timers now cover one-time and daily/weekday/overnight queue starts, repetition and synchronization. Real Windows timer registration/signaling and app timed downloads/restart are tested while awake. Physical sleep/hibernate wake remains unqualified and depends on Windows policy/hardware; UDM must remain running. IDM documents the same running-app/wake-policy prerequisite.",
+      "historicalSource": "QueueWake.cpp",
+      "currentAssessment": "partial-source-present",
+      "currentSourceReview": "One-time/recurring queue wake calculation and Windows timer integration are present. A source path and awake fixtures do not establish physical sleep/hibernate wake.",
+      "sourcePins": [
+        {
+          "path": "native/QueueWake.cpp",
+          "sha256": "fb20f9eaacfefea377580babb2663835b526f55bf7df09bf599c9299a3ce83b0",
+          "bytes": 6244
+        },
+        {
+          "path": "native/QueueWake.hpp",
+          "sha256": "f4a9dde204eb17fda119879d504085d5218894151ef110a35bb3859b859ab78c",
+          "bytes": 634
+        },
+        {
+          "path": "native/WakeChecks.hpp",
+          "sha256": "cd8a2925fd0ff26c805c6d6cb2fc18d531fa15b9dd4c9ff9363dc9564c7b3d72",
+          "bytes": 12050
+        }
+      ],
+      "remainingAcceptance": [
+        "Verify supported sleep/hibernate transitions on real hardware with the app running and record Windows wake policy."
+      ]
+    },
+    {
+      "id": "F066",
+      "workflow": "Chromium/Firefox native messaging",
+      "historicalState": "Implemented",
+      "historicalNotes": "Chromium and Firefox native messaging with persistent framing.",
+      "historicalSource": "Bridge.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F067",
+      "workflow": "Automatic ordinary download interception",
+      "historicalState": "Partial",
+      "historicalNotes": "Ordinary capture and bounded 64 KiB POST replay work. Multipart/file-upload/large-body replay and every browser configuration remain outside scope.",
+      "historicalSource": "../browser/chromium/background.js",
+      "currentAssessment": "partial-source-present",
+      "currentSourceReview": "The old 64 KiB statement is obsolete: current constants allow 4 MiB inline browser POST bodies and 64 MiB staged bodies in 4 MiB chunks. Staged storage, multipart handling and native capability negotiation exist. This does not establish universal request capture or replay safety.",
+      "sourcePins": [
+        {
+          "path": "native/Core.hpp",
+          "sha256": "2251790e0e933505b455b3b6f70a0a4925505e615c00c412cbe24c65e91e5532",
+          "bytes": 36603
+        },
+        {
+          "path": "native/PostBodyStore.hpp",
+          "sha256": "9d167fa4260b5f565122f744849b0ed1d5f4f62d0a9c4ecb937d4572f1d92d78",
+          "bytes": 18554
+        },
+        {
+          "path": "native/Bridge.cpp",
+          "sha256": "5081f78d0f92826cb08a29c390e76994a8609711755798a054b0beb09ba142e7",
+          "bytes": 51518
+        },
+        {
+          "path": "browser/chromium/background.js",
+          "sha256": "3c4a893e4fad24001688bc73d5e9bca32f66837f917e7bf2eb7502510e77ea3a",
+          "bytes": 94148
+        },
+        {
+          "path": "browser/chromium/multipart.js",
+          "sha256": "fcb46e9833c1945eaa63422553a771dcfef96cfae076ea9c4e963a98fe98feb6",
+          "bytes": 7165
+        }
+      ],
+      "remainingAcceptance": [
+        "Qualify complete supported form workflows in activated browsers, including multipart/files, failure and restart; retain unsupported-body refusal."
+      ]
+    },
+    {
+      "id": "F068",
+      "workflow": "Single-link context menu",
+      "historicalState": "Implemented",
+      "historicalNotes": "Link/media context menu sends the current browser context.",
+      "historicalSource": "../browser/chromium/background.js",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F069",
+      "workflow": "Download all/selected page links",
+      "historicalState": "Implemented",
+      "historicalNotes": "All/selected links have review and durable submission state.",
+      "historicalSource": "../browser/chromium/selection.js",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F070",
+      "workflow": "Capture force/bypass keys",
+      "historicalState": "Implemented",
+      "historicalNotes": "Configurable force/bypass keys, trusted gesture matching and bounded lifetime.",
+      "historicalSource": "BrowserSettingsUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F071",
+      "workflow": "Capture address exceptions",
+      "historicalState": "Implemented",
+      "historicalNotes": "Host/URL-pattern exceptions and captured-request exclusions.",
+      "historicalSource": "BrowserSettingsUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F072",
+      "workflow": "Cross-site video panels",
+      "historicalState": "Partial",
+      "historicalNotes": "Geometry/fullscreen/iframe/SPA controls and fixtures exist. Universal real-site panel coverage is not established.",
+      "historicalSource": "../browser/chromium/content.js",
+      "currentAssessment": "partial-source-present",
+      "currentSourceReview": "Both browser panel implementations and a browser fixture exist. Current behavior hides the pending format list rather than painting a normal empty menu, with separate tools/help surfaces.",
+      "sourcePins": [
+        {
+          "path": "browser/chromium/content.js",
+          "sha256": "65c7e57ddaa3846c5ad66a8eb03435ab4d2cb48d688c3e4921683280b6e1ba13",
+          "bytes": 62249
+        },
+        {
+          "path": "browser/firefox/content.js",
+          "sha256": "65c7e57ddaa3846c5ad66a8eb03435ab4d2cb48d688c3e4921683280b6e1ba13",
+          "bytes": 62249
+        },
+        {
+          "path": "tests/video-menu.browser.cjs",
+          "sha256": "8cda872bcbb94dd57581fb236f92996aaea637838fff241f53dc6414e1dd2605",
+          "bytes": 9586
+        }
+      ],
+      "remainingAcceptance": [
+        "Compare actual panel readiness, geometry, focus, fullscreen/iframes, SPA changes and clipping against responsive IDM."
+      ]
+    },
+    {
+      "id": "F073",
+      "workflow": "Panel preferences",
+      "historicalState": "Implemented",
+      "historicalNotes": "Compact/hover/corner/menu-width/per-site controls and reset/hide actions.",
+      "historicalSource": "BrowserSettingsUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F074",
+      "workflow": "Current-video quality association",
+      "historicalState": "Partial",
+      "historicalNotes": "Current-video association, format filtering and captured SABR have live successes; unsupported ciphered sessions remain.",
+      "historicalSource": "../browser/chromium/background.js",
+      "currentAssessment": "partial-source-present",
+      "currentSourceReview": "Site/current-player association and captured streaming-session code exist. Matching selection and a complete accepted public stream require live evidence, not an advertised format or prior success.",
+      "sourcePins": [
+        {
+          "path": "browser/chromium/background.js",
+          "sha256": "3c4a893e4fad24001688bc73d5e9bca32f66837f917e7bf2eb7502510e77ea3a",
+          "bytes": 94148
+        },
+        {
+          "path": "browser/chromium/sites.js",
+          "sha256": "ced38a139ba383a15f8e7c7ae22514f3d51b4fe62ac2de065e121d2280a2f2fa",
+          "bytes": 76477
+        },
+        {
+          "path": "browser/chromium/streaming-capture.js",
+          "sha256": "2ab027b7c09afad0e3b2c56b92cef5b9d0ea3e1e137c2756f50c900d3a3d0ef6",
+          "bytes": 7993
+        }
+      ],
+      "remainingAcceptance": [
+        "Verify selected identity, quality, language, requests, complete output and refresh/cancellation for current public YouTube/X sessions."
+      ]
+    },
+    {
+      "id": "F075",
+      "workflow": "Direct media and recorded HLS/static DASH",
+      "historicalState": "Partial",
+      "historicalNotes": "Clear recorded HLS/static DASH supported; live or protected formats and arbitrary manifests are not generally supported.",
+      "historicalSource": "Adaptive.cpp",
+      "currentAssessment": "partial-source-present",
+      "currentSourceReview": "The historical recorded-only description is obsolete: current source includes clear live DASH recording, HLS handling, selected captions and many advertised bounded capabilities. Protected/unsupported manifests remain distinct.",
+      "sourcePins": [
+        {
+          "path": "native/Adaptive.cpp",
+          "sha256": "fa737a3cc13dff59573c5f0383867cbe7d47268768dc987971de63efe7f5d3a6",
+          "bytes": 48631
+        },
+        {
+          "path": "native/LiveDash.hpp",
+          "sha256": "6224a2c8ffa8b193d4a152511ec258f75356a5be1ba4bcc53ac47d9089dd4e85",
+          "bytes": 46222
+        },
+        {
+          "path": "native/DashManifest.cpp",
+          "sha256": "0cdfe67f773f2df030774744911697f6eee1cc8588e00b52e3dd5901ce47fe17",
+          "bytes": 212235
+        },
+        {
+          "path": "native/Bridge.cpp",
+          "sha256": "5081f78d0f92826cb08a29c390e76994a8609711755798a054b0beb09ba142e7",
+          "bytes": 51518
+        }
+      ],
+      "remainingAcceptance": [
+        "Qualify complete selected streams, changes/expiry, retained resources and output integrity across supported families; do not infer arbitrary-manifest coverage."
+      ]
+    },
+    {
+      "id": "F076",
+      "workflow": "Native video/audio assembly",
+      "historicalState": "Implemented",
+      "historicalNotes": "Direct video/audio and supported adaptive streams assembled locally; no yt-dlp resolver.",
+      "historicalSource": "Transfer.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F077",
+      "workflow": "Live streams, subtitles, alternate tracks",
+      "historicalState": "Partial",
+      "historicalNotes": "Alternate audio/language selection is implemented for bounded clear recorded HLS and static MP4 DASH: exact group/representation binding, declared defaults, explicit selection, one in-band HLS option, and output language metadata. Chrome/Edge downloads verified with different audio signals. Live recording, subtitles, multiple in-band HLS audio tracks, audio-only output and YouTube-specific alternate audio remain unfinished.",
+      "historicalSource": "Adaptive.cpp",
+      "currentAssessment": "partial-source-present",
+      "currentSourceReview": "Current live DASH selection explicitly permits video with optional audio/caption, or audio-only M4A. Caption assembly/coverage validation and streaming-audio capabilities are present. Historical claims that all live/subtitle/audio-only work is absent are stale.",
+      "sourcePins": [
+        {
+          "path": "native/LiveDash.hpp",
+          "sha256": "6224a2c8ffa8b193d4a152511ec258f75356a5be1ba4bcc53ac47d9089dd4e85",
+          "bytes": 46222
+        },
+        {
+          "path": "native/DashManifest.cpp",
+          "sha256": "0cdfe67f773f2df030774744911697f6eee1cc8588e00b52e3dd5901ce47fe17",
+          "bytes": 212235
+        },
+        {
+          "path": "native/Adaptive.cpp",
+          "sha256": "fa737a3cc13dff59573c5f0383867cbe7d47268768dc987971de63efe7f5d3a6",
+          "bytes": 48631
+        },
+        {
+          "path": "native/Bridge.cpp",
+          "sha256": "5081f78d0f92826cb08a29c390e76994a8609711755798a054b0beb09ba142e7",
+          "bytes": 51518
+        }
+      ],
+      "remainingAcceptance": [
+        "Verify current browser selection through complete decoded output for each supported caption/audio/container combination and independent live-end/restart cases."
+      ]
+    },
+    {
+      "id": "F078",
+      "workflow": "Network driver",
+      "historicalState": "Partial",
+      "historicalNotes": "Signed WinDivert runtime, authenticated elevated helper and desktop monitoring are integrated and live-tested with Test Mode off. Scoped IPv4/IPv6 TCP redirection, HTTP framing/multipart ranges and crash cleanup are tested. Legacy protocol interpretation, automatic driver-level download handoff and broader HVCI/VPN compatibility remain open.",
+      "historicalSource": "Network.cpp",
+      "currentAssessment": "partial-source-present",
+      "currentSourceReview": "Current network-host source exposes response admission/credits and native OriginalResponse handling. The old blanket statement that automatic response handoff is absent is not a complete description of current source.",
+      "sourcePins": [
+        {
+          "path": "native/Network.cpp",
+          "sha256": "b3babc40f85ee6b5968d245f5fa9c747eece98bedbbdf06d13634cee40eb9ea3",
+          "bytes": 18663
+        },
+        {
+          "path": "native/OriginalResponsePolicy.hpp",
+          "sha256": "3175b769d735dba281d907ab1ba671822598d03cba7201aa750daa6392648d23",
+          "bytes": 4088
+        },
+        {
+          "path": "native/CaptureAdmission.cpp",
+          "sha256": "e4f13e208ecaaea64c0a8737d7958bccd6e233f487aa3c9429bc4db0f5c24f6f",
+          "bytes": 123861
+        },
+        {
+          "path": "native/OriginalResponseTests.cpp",
+          "sha256": "6aaee4929daa0228a4669b98bf4c081ea331c461f4ed2ce8ccdda52f3b14ff65",
+          "bytes": 48059
+        }
+      ],
+      "remainingAcceptance": [
+        "Qualify supported protocol/process boundaries and clean rollback on representative Windows, VPN and HVCI configurations."
+      ]
+    },
+    {
+      "id": "F079",
+      "workflow": "Proxy support",
+      "historicalState": "Partial",
+      "historicalNotes": "HTTP/HTTPS over Windows/PAC, HTTP proxy, SOCKS5 and SOCKS4/4a. Passive FTP now tunnels control and data through SOCKS4/4a/5, with remote destination DNS, separate logins, parallel/resume and no direct fallback. Explicit bypass permits direct FTP. Active FTP through SOCKS, FTP through HTTP/PAC, browser-specific proxy inheritance and per-protocol controls remain open. Shared SOCKS proxy-host lookup is cancellable; delayed DNS timing is not independently fault-injected.",
+      "historicalSource": "SocksProxy.cpp",
+      "currentAssessment": "partial-source-present",
+      "currentSourceReview": "Browser-bound proxy validation and per-protocol settings are present, including FTP gateway types and HTTP authentication selection. The old blanket missing-browser-inheritance/per-protocol note is stale; route support is still bounded.",
+      "sourcePins": [
+        {
+          "path": "native/ProxyPolicy.hpp",
+          "sha256": "4cff2bd282e7948ff7f9ec1fd69c87e9cf361591e62e3a41c5cb4fb767a388d4",
+          "bytes": 3598
+        },
+        {
+          "path": "native/BrowserProxy.hpp",
+          "sha256": "3ae5211ca71b68c436894fc50fcbf5115fe1b07c0ef0f28fc737f64f787c89ad",
+          "bytes": 6250
+        },
+        {
+          "path": "native/SocksProxy.cpp",
+          "sha256": "793c0c9011156aff02e7a9f8d6151190df4b93673bc5fca7c75054dfa53932d4",
+          "bytes": 22865
+        },
+        {
+          "path": "native/PacProxy.cpp",
+          "sha256": "f197b619dafdc1d383401ecb7a826e9ddd27a84968319246aacfccf1a7319387",
+          "bytes": 8008
+        }
+      ],
+      "remainingAcceptance": [
+        "Qualify actual browser inheritance and supported HTTP/HTTPS/FTP routes, PAC/DNS/auth failures, cancellation and no unintended direct fallback."
+      ]
+    },
+    {
+      "id": "F080",
+      "workflow": "Saved site logins",
+      "historicalState": "Implemented",
+      "historicalNotes": "HTTPS site/folder logins select the longest matching path at request time, including redirects; explicit per-file auth overrides them.",
+      "historicalSource": "WorkflowsUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F081",
+      "workflow": "Download quota",
+      "historicalState": "Implemented",
+      "historicalNotes": "Global quota amount and 1–168 hour windows.",
+      "historicalSource": "Core.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F082",
+      "workflow": "Temporary-files location",
+      "historicalState": "Implemented",
+      "historicalNotes": "New jobs use selected temporary storage; existing parts retain their locations.",
+      "historicalSource": "Core.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F083",
+      "workflow": "Virus scanner integration",
+      "historicalState": "Partial",
+      "historicalNotes": "Configurable executable/arguments, quoted {file} and [File] tokens, automatic filename fallback, monitored process exit, wait timeout, restart recovery, per-file rescan/results, synchronized replacements and deferred completion actions are implemented and fixture-tested. Generic exit codes are not malware verdicts; UDM does not quarantine. Real antivirus adapters/presets and native visual acceptance remain unqualified.",
+      "historicalSource": "Scanner.cpp",
+      "currentAssessment": "partial-source-present",
+      "currentSourceReview": "Defender and ClamAV presets and preset-specific exit interpretation already exist. Generic exit codes remain advisory, and UDM does not itself quarantine. Monitored scanner completion has a native progress fixture.",
+      "sourcePins": [
+        {
+          "path": "native/Scanner.cpp",
+          "sha256": "b74dc4c7fcd1a9875716edadc1e4046d060b85e90a7a82a35c827f8fda51b594",
+          "bytes": 10338
+        },
+        {
+          "path": "native/ScannerUi.hpp",
+          "sha256": "3f65698ebc645c95a4e24247234dca9c5d97dbe193fd15337012e9e417c0d1a7",
+          "bytes": 3510
+        },
+        {
+          "path": "native/ScannerChecks.hpp",
+          "sha256": "5df38b1b8febceb95d000f2525217f3f8f73d8b86fa689b990f93076df3f0276",
+          "bytes": 13444
+        }
+      ],
+      "remainingAcceptance": [
+        "Verify configured real scanner adapters and full visual/physical completion behavior; keep generic exits separate from malware verdicts."
+      ]
+    },
+    {
+      "id": "F084",
+      "workflow": "Dial-up/VPN connection automation",
+      "historicalState": "Implemented",
+      "historicalNotes": "Windows phone-book setup/properties/connect, opt-in shared automatic connection, retry/cancel and queue gating. Live success against a real modem/VPN remains unverified.",
+      "historicalSource": "DialUp.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F085",
+      "workflow": "Manual-download User-Agent setting",
+      "historicalState": "Implemented",
+      "historicalNotes": "Manual User-Agent setting with captured browser-header precedence.",
+      "historicalSource": "Core.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F086",
+      "workflow": "Tray controls",
+      "historicalState": "Implemented",
+      "historicalNotes": "Tray restore/add/queue/limiter/basket actions.",
+      "historicalSource": "App.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F087",
+      "workflow": "Start with Windows preference",
+      "historicalState": "Implemented",
+      "historicalNotes": "Start-with-Windows option and rollback on registration failure.",
+      "historicalSource": "Startup.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F088",
+      "workflow": "Language selection",
+      "historicalState": "Missing",
+      "historicalNotes": "No full localization catalog or language selector.",
+      "historicalSource": "App.cpp",
+      "currentAssessment": "partial-source-present",
+      "currentSourceReview": "Language selection is no longer missing. English/Spanish resources, persisted selection, menus, toolbar captions/tips, native column headers and navigation/search labels exist. This is partial localization, not a full catalog.",
+      "sourcePins": [
+        {
+          "path": "native/Localization.hpp",
+          "sha256": "a4496ae31a45ec18741e0455d9e58e811c491f0ee56f252117d835c2e3d265ab",
+          "bytes": 14455
+        },
+        {
+          "path": "native/MainMenuUi.hpp",
+          "sha256": "aaf721f47f9752044b9cb05de07e956d99d132f2e2c3eb0d05a9feeb92cbf879",
+          "bytes": 7068
+        },
+        {
+          "path": "native/MainShellUi.hpp",
+          "sha256": "f8b77720a2aa897ec9dc7b6f73457b6f3899df4018c24a882595e16de611c2df",
+          "bytes": 2989
+        },
+        {
+          "path": "native/MainFeatures.hpp",
+          "sha256": "75fd58afab7c047d4e7b1db2f25d93e072c5e620bced732c63cdd29c0982a1fc",
+          "bytes": 20609
+        },
+        {
+          "path": "native/AppearanceSettingsTask.hpp",
+          "sha256": "b849cb314a16c9326f3dcaff7cffc07c8ce04224bebc8df834c9bad93dd1b6e0",
+          "bytes": 6645
+        },
+        {
+          "path": "native/TipOfDayUiTests.cpp",
+          "sha256": "0c9e7e1a0e04d281d6fa264efd176147a1ff68a7e83ac68d3ff2a16b64245656",
+          "bytes": 42691
+        }
+      ],
+      "remainingAcceptance": [
+        "Migrate remaining transfer/status/parameterized/plural text, whole dialogs, help and browser UI; qualify clipping/accelerators and installed switching. Do not offer unqualified RTL."
+      ]
+    },
+    {
+      "id": "F089",
+      "workflow": "Signed installer, updater and repair",
+      "historicalState": "Partial",
+      "historicalNotes": "Installer rebuilt with the signed network runtime and no boot-policy/development-certificate changes. Build/package entrypoints include the helper and version 0.36.0. UDM application/installer publisher signing, updater and clean-machine install/repair/uninstall acceptance remain open.",
+      "historicalSource": "../package.ps1",
+      "currentAssessment": "partial-source-present",
+      "currentSourceReview": "Packaging/setup/update source exists; source presence and a signed network runtime do not establish publisher signing or clean-machine installation acceptance. Current native 11.83 was built without an installer or installation.",
+      "sourcePins": [
+        {
+          "path": "package.ps1",
+          "sha256": "f3085083caf772512760eecb91852968870933bb2fcf3f0d8b73a7976257a1dc",
+          "bytes": 523
+        },
+        {
+          "path": "native/SetupMain.cpp",
+          "sha256": "16df8214d337c7b02cad66736770393f5bd5806612af6cb2d96769efaf556e26",
+          "bytes": 911
+        },
+        {
+          "path": "native/UpdateUi.hpp",
+          "sha256": "34336f196e3d48d8f4fc42aad992c826bda975bece5314158abbb940c3723b28",
+          "bytes": 5992
+        }
+      ],
+      "remainingAcceptance": [
+        "For a requested milestone, verify app/setup publisher trust, clean install/repair/uninstall, updater/rollback, Explorer integration, browser activation and catalog preservation."
+      ]
+    },
+    {
+      "id": "F090",
+      "workflow": "Saved projects and extension filters",
+      "historicalState": "Implemented",
+      "historicalNotes": "Saved bounded same-origin HTML exploration and selectable file rules.",
+      "historicalSource": "Transfer.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F091",
+      "workflow": "Mirroring and offline browsing",
+      "historicalState": "Partial",
+      "historicalNotes": "Bounded static offline ZIP, rewritten links/assets and cached resume exist. Rendered/authenticated session mirroring and arbitrary hierarchy preservation remain different.",
+      "historicalSource": "OfflineSite.cpp",
+      "currentAssessment": "partial-source-present",
+      "currentSourceReview": "Rendered-page validation/storage, captured-page handoff and responsive-resource rewriting exist. The historical static-only rendering description is stale. The crawler remains bounded and cannot be declared universal.",
+      "sourcePins": [
+        {
+          "path": "native/OfflineSite.cpp",
+          "sha256": "c1ffb243a4d56ce5a276ef9673c1c59e8ca89cc1820ab1c88a4945121ed3f4c0",
+          "bytes": 41030
+        },
+        {
+          "path": "native/GrabberRendered.hpp",
+          "sha256": "7f72e0a53fa16ae9996b795ea75c631657541454b949a750762d0b116dc24089",
+          "bytes": 4330
+        },
+        {
+          "path": "native/GrabberRenderedStore.hpp",
+          "sha256": "8f483aedbe108fa483339bf27b0106c6cc8fc296b58a44e1c363bfc485ba2eb6",
+          "bytes": 5451
+        },
+        {
+          "path": "browser/chromium/grabber-rendered.js",
+          "sha256": "19ea49de21ed5e1c73049a0d91c0b6ad6fadc43fd1bfd3ca557ffc620e18f162",
+          "bytes": 13516
+        }
+      ],
+      "remainingAcceptance": [
+        "Qualify authenticated/rendered projects through complete usable offline output with correct resource identity, scope, links, media/captions and resume."
+      ]
+    },
+    {
+      "id": "F092",
+      "workflow": "Templates and advanced exploration filters",
+      "historicalState": "Partial",
+      "historicalNotes": "Multistep templates and filters exist; authenticated rendered exploration and exhaustive site rules are not covered.",
+      "historicalSource": "GrabberUi.hpp",
+      "currentAssessment": "partial-source-present",
+      "currentSourceReview": "Wizard/templates/filter and rendered-capture paths exist. Source support does not close exhaustive site-rule, authentication or actual popup-to-project acceptance.",
+      "sourcePins": [
+        {
+          "path": "native/GrabberUi.hpp",
+          "sha256": "558f6eedbad7a556137a286bcc956bcf58cad59a27b8bdd389fd41d6c14cb4ba",
+          "bytes": 41968
+        },
+        {
+          "path": "native/GrabberRendered.hpp",
+          "sha256": "7f72e0a53fa16ae9996b795ea75c631657541454b949a750762d0b116dc24089",
+          "bytes": 4330
+        },
+        {
+          "path": "native/GrabberRenderedStore.hpp",
+          "sha256": "8f483aedbe108fa483339bf27b0106c6cc8fc296b58a44e1c363bfc485ba2eb6",
+          "bytes": 5451
+        },
+        {
+          "path": "native/OfflineSite.cpp",
+          "sha256": "c1ffb243a4d56ce5a276ef9673c1c59e8ca89cc1820ab1c88a4945121ed3f4c0",
+          "bytes": 41030
+        }
+      ],
+      "remainingAcceptance": [
+        "Review each wizard/template/filter workflow and real rendered handoff; preserve project/date/path variables and explicit site scope."
+      ]
+    },
+    {
+      "id": "F093",
+      "workflow": "Project-specific scheduling and tree actions",
+      "historicalState": "Implemented",
+      "historicalNotes": "Saved projects, project tree actions and queue scheduling.",
+      "historicalSource": "GrabberUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F094",
+      "workflow": "Same-server real-world IDM speed parity",
+      "historicalState": "Unverified",
+      "historicalNotes": "One prior two-minute ISO pair was near equal with different routes. No universal speed equivalence or winner is established.",
+      "historicalSource": "../docs/parity-0.26.0.md",
+      "currentAssessment": "runtime-comparison-open",
+      "currentSourceReview": "Same-server whole-download/finishing/background-work parity remains unverified for the current uninstalled candidate. Native control checks and a matching reference hash are not a speed comparison.",
+      "sourcePins": [
+        {
+          "path": "docs/idm-parity-architecture-plan.md",
+          "sha256": "a2ef2da3a396346cc78138ec3beed421190ec851bee324d70931e1f05c41e1cd",
+          "bytes": 168100
+        },
+        {
+          "path": "docs/pending-file-info-details-11.83.md",
+          "sha256": "1a43674bf37c0e0a8c907cbebf813e1378590e42a9510d12a3242675b1461998",
+          "bytes": 5293
+        }
+      ],
+      "remainingAcceptance": [
+        "Run licensed responsive IDM and installed UDM in matched alternating cohorts, retaining slower cases and final background work."
+      ]
+    },
+    {
+      "id": "F095",
+      "workflow": "Mixed-DPI/accessibility behavior",
+      "historicalState": "Unverified",
+      "historicalNotes": "Network dialog start/events/stop and preserved main-window history verified through native UI on this PC. Mixed-DPI, screen-reader and high-contrast matrix remains open.",
+      "historicalSource": "Ui.hpp",
+      "currentAssessment": "partial-source-present",
+      "currentSourceReview": "Current fixtures inspect native controls at several DPI values and expose accessibility checks. They do not establish physical mixed-monitor, screen-reader or high-contrast acceptance.",
+      "sourcePins": [
+        {
+          "path": "native/Ui.hpp",
+          "sha256": "1ad80395899ed7504853c0f2ade32d36e45e4febe908d70520f6acb0798ca037",
+          "bytes": 71471
+        },
+        {
+          "path": "native/ProgressDialogUiTests.cpp",
+          "sha256": "a2a2069632294a845c1e7bdf655bf47c3471cabc6041fea8133a13b630254c3d",
+          "bytes": 58717
+        },
+        {
+          "path": "native/ToolbarTooltipUiTests.cpp",
+          "sha256": "a1c640cdfec25355ef4da7f08cba0902fa61818b2adb072e0588e4f2275758b7",
+          "bytes": 16238
+        }
+      ],
+      "remainingAcceptance": [
+        "Qualify actual monitor transitions, keyboard/pointer/screen-reader behavior, high contrast and external skins against the reference."
+      ]
+    },
+    {
+      "id": "F096",
+      "workflow": "Configurable completed-file double-click",
+      "historicalState": "Implemented",
+      "historicalNotes": "Open versus Properties completed-double-click preference.",
+      "historicalSource": "App.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F097",
+      "workflow": "Redownload command",
+      "historicalState": "Implemented",
+      "historicalNotes": "Redownload creates a fresh job without silently replacing the saved file.",
+      "historicalSource": "FileWorkflows.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F098",
+      "workflow": "Dark-mode preference",
+      "historicalState": "Implemented",
+      "historicalNotes": "Content dark theme and custom controls; standard Windows control details remain different.",
+      "historicalSource": "ThemeControls.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F099",
+      "workflow": "Font customization",
+      "historicalState": "Implemented",
+      "historicalNotes": "Font face, size and weight preferences.",
+      "historicalSource": "MainFeatures.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F100",
+      "workflow": "Tray-icon appearance choices",
+      "historicalState": "Implemented",
+      "historicalNotes": "Tray icon appearance choices.",
+      "historicalSource": "App.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F101",
+      "workflow": "Find Next navigation",
+      "historicalState": "Implemented",
+      "historicalNotes": "Find Next/F3 navigation.",
+      "historicalSource": "DesktopUi.hpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F102",
+      "workflow": "Use server file creation date",
+      "historicalState": "Implemented",
+      "historicalNotes": "Opt-in application of valid server timestamps.",
+      "historicalSource": "Core.cpp",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    },
+    {
+      "id": "F103",
+      "workflow": "Selected-text download panel",
+      "historicalState": "Implemented",
+      "historicalNotes": "Selected-text download panel has all/off/site-specific preferences and submission review.",
+      "historicalSource": "../browser/chromium/content.js",
+      "currentAssessment": "not-requalified-in-this-audit",
+      "currentSourceReview": "Historical Implemented is retained as historical data; this audit does not establish current runtime or installed parity for this row.",
+      "sourcePins": [],
+      "remainingAcceptance": [
+        "Retain historical implementation evidence, then qualify the current owning workflow before claiming complete parity."
+      ]
+    }
+  ]
+}

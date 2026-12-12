@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "winhttp",
+      "passed": true,
+      "expectedNativeFailure": true,
+      "error": "HTTP send failed (Windows error 12175).",
+      "manifestAdmitted": true,
+      "httpsApplicationRequests": 0
+    },
+    {
+      "case": "curl",
+      "passed": true,
+      "expectedNativeFailure": true,
+      "error": "HTTP proxy request failed: SSL peer certificate or SSH remote key was not OK.",
+      "manifestAdmitted": true,
+      "httpsApplicationRequests": 0
+    }
+  ],
+  "actorSha256": "e830f3039b76e356d73db39c4294093880851a8fa5bd55d4ba01dd06dd704ff5",
+  "recipeSha256": "d0a71e254c87c0eefa9ac7d6a54db889b7893105780886e5ad1a3c06cc69c0e0",
+  "trustStoreModified": false,
+  "certificateVerificationDisabled": false,
+  "successfulTlsReuseCovered": false,
+  "installed": false
+}

@@ -1,0 +1,68 @@
+{
+  "sources": [
+    {
+      "path": "native/App.cpp",
+      "snapshot": "source-snapshot/native__App.cpp.txt",
+      "sha256": "A14F7669091AFF63FEAF719026ABD7F53FBE32B6D5047EE49D905D3359C2A1E1"
+    },
+    {
+      "path": "native/Ui.hpp",
+      "snapshot": "source-snapshot/native__Ui.hpp.txt",
+      "sha256": "8569B26B6E8815D77EEB74BBD6C738F43C5AAC02E7A19CC87BB9598BE84BB684"
+    },
+    {
+      "path": "native/DownloadMenuTask.hpp",
+      "snapshot": "source-snapshot/native__DownloadMenuTask.hpp.txt",
+      "sha256": "EB2F886848B958D388733E508BF7B03B3D9DC94C6A181EAEF1A517606CC74EA0"
+    },
+    {
+      "path": "native/Version.hpp",
+      "snapshot": "source-snapshot/native__Version.hpp.txt",
+      "sha256": "AFD85850B33A57E9119AD319D584A49754B21DA1F23941470F3902B75306D2FE"
+    },
+    {
+      "path": "browser/chromium/manifest.json",
+      "snapshot": "source-snapshot/browser__chromium__manifest.json.txt",
+      "sha256": "BBCD3B9FB11A44067170F2FF2A5FA7002D05EE9162CC68C80768AEDE3B89C5EA"
+    },
+    {
+      "path": "browser/firefox/manifest.json",
+      "snapshot": "source-snapshot/browser__firefox__manifest.json.txt",
+      "sha256": "9F66001031428705416117243A883180EE5D99FBBE355ED078DA738017F5912F"
+    },
+    {
+      "path": "benchmarks/speed/listed_open_ui_workflow.cpp",
+      "snapshot": "source-snapshot/benchmarks__speed__listed_open_ui_workflow.cpp.txt",
+      "sha256": "3D14E188F2B20B4F5873BC52BDFA836826B27F412D37E9FDA1D9D97DE208C477"
+    },
+    {
+      "recipeOrFrozenSource": "before-App.cpp",
+      "snapshot": "source-snapshot/before-App.cpp.txt",
+      "sha256": "8E6DB0074011B0CD663F07120A9BEE6F8D5F0C3DAF646A60912B605139ADA6D9"
+    },
+    {
+      "recipeOrFrozenSource": "build.py",
+      "snapshot": "source-snapshot/build.py.txt",
+      "sha256": "35A5FA8E7856950778883F5FF1F0C4773C99BC3044F3C74CC845EE650D26C457"
+    },
+    {
+      "recipeOrFrozenSource": "build-frozen-ui.py",
+      "snapshot": "source-snapshot/build-frozen-ui.py.txt",
+      "sha256": "FCC4754E701B2B57A5A3BC7E34644E43EEDF6697DB9A9BBDC8D2E0143B32650D"
+    },
+    {
+      "recipeOrFrozenSource": "build-current-ui.py",
+      "snapshot": "source-snapshot/build-current-ui.py.txt",
+      "sha256": "D7ABF949D24016C815D32CF6BEE74DFFA64126983903E881230B9324EDAEFF12"
+    },
+    {
+      "recipeOrFrozenSource": "verify-export.py",
+      "snapshot": "source-snapshot/verify-export.py.txt",
+      "sha256": "CC97384640185F36A9086941616DB7287316B724D25D38A86383EE33C8B3173B"
+    }
+  ],
+  "frozenSourceVersion": "10.13",
+  "sameDriverSourceForFrozenAndCurrent": true,
+  "coreCacheVerified": true,
+  "installedFilesPreserved": true
+}

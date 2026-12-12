@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "winhttp",
+      "passed": true,
+      "acceptedRequests": 6,
+      "proxyChallenges": 0,
+      "mediaConnections": 1,
+      "resources": 5,
+      "exactOriginIdentity": true,
+      "exactProxyIdentity": true,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-loopback",
+      "passed": true,
+      "acceptedRequests": 6,
+      "proxyChallenges": 0,
+      "mediaConnections": 1,
+      "resources": 5,
+      "exactOriginIdentity": true,
+      "exactProxyIdentity": true,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-auth",
+      "passed": true,
+      "acceptedRequests": 6,
+      "proxyChallenges": 6,
+      "mediaConnections": 1,
+      "resources": 5,
+      "exactOriginIdentity": true,
+      "exactProxyIdentity": true,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-rotate",
+      "passed": true,
+      "acceptedRequests": 6,
+      "proxyChallenges": 6,
+      "mediaConnections": 1,
+      "resources": 5,
+      "exactOriginIdentity": true,
+      "exactProxyIdentity": true,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-rejected",
+      "passed": true,
+      "expectedNativeFailure": true,
+      "acceptedRequests": 0,
+      "rejectedRequests": 2,
+      "error": "The server rejected the download URL (HTTP 407). The proxy requires authentication. Check Options > Proxy."
+    }
+  ],
+  "actorSha256": "e830f3039b76e356d73db39c4294093880851a8fa5bd55d4ba01dd06dd704ff5",
+  "recipeSha256": "7c58ed2a69e21b59ca86ccde3d7e91e962cc0bd4d1758d37f6c06e5e260a3e0e",
+  "baseline": true,
+  "proxyServesOwnedOrigin": true,
+  "tlsConnectCovered": false,
+  "externalNetwork": false,
+  "installed": false,
+  "actualIdmComparison": false
+}

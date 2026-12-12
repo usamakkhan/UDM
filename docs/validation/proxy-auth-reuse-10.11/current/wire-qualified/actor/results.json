@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "name": "Actual manifest uses the recording-owned transport",
+      "passed": true
+    },
+    {
+      "name": "A repeated manifest remains bound to its source document",
+      "passed": true
+    },
+    {
+      "name": "Actual HTTP clock synchronization succeeds through sanitized preferences",
+      "passed": true
+    },
+    {
+      "name": "Identical sanitized settings still isolate clock and discovery roles",
+      "passed": true
+    },
+    {
+      "name": "HEAD fallback preserves the same strong version and full resource length",
+      "passed": true
+    },
+    {
+      "name": "Repeated version discovery retains its role-owned session",
+      "passed": true
+    },
+    {
+      "name": "Cross-origin redirect completes with its independently scoped transport",
+      "passed": true
+    },
+    {
+      "name": "Fully closed requests do not retain the recording's pool after scope exit",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true
+}

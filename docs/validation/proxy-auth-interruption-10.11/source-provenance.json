@@ -1,0 +1,38 @@
+{
+  "sources": [
+    {
+      "path": "benchmarks/speed/curl_proxy_interruption_workflow.cpp",
+      "snapshot": "source-snapshot/benchmarks__speed__curl_proxy_interruption_workflow.cpp.txt",
+      "sha256": "839A6C13EC56E03245532EBE96FE6783BB5399121CDF10D05725B94269029950"
+    },
+    {
+      "path": "tests/curl-proxy-interruption.native-live.py",
+      "snapshot": "source-snapshot/tests__curl-proxy-interruption.native-live.py.txt",
+      "sha256": "D225EB88302407608ECE9997B178F2EABAFFC52325BD65369449A0112CB42DBA"
+    },
+    {
+      "path": "native/CurlHttp.hpp",
+      "snapshot": "source-snapshot/native__CurlHttp.hpp.txt",
+      "sha256": "33FD857F7CC5A071B64E5CF1CFA805E91A2A6040B19BDDF789E55C8FD0BA6DF7"
+    },
+    {
+      "path": "native/CurlRequestReuse.hpp",
+      "snapshot": "source-snapshot/native__CurlRequestReuse.hpp.txt",
+      "sha256": "93EE9C6F77761CE0ED906FEDBF093CD006AB370CB7E159FAC247CBAFD91A08F3"
+    },
+    {
+      "recipe": "build.py",
+      "snapshot": "source-snapshot/build.py.txt",
+      "sha256": "30B287534A23B6D6AE3FAEAA1A0277D36A8D86A376DD4209F74C3A9BB15BF392"
+    },
+    {
+      "recipe": "verify-export.py",
+      "snapshot": "source-snapshot/verify-export.py.txt",
+      "sha256": "89985FC44685DFAA28EFCEC9AEA126300D5BB70E56B44EA30F3E16B12CB0080B"
+    }
+  ],
+  "productionCoreRecordVersion": "10.11",
+  "sameSharedCurlSessionAcrossAllRequests": true,
+  "initialCompileFailureRetained": true,
+  "mediaOrKeysIncluded": false
+}

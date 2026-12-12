@@ -22,6 +22,20 @@ int wmain(int argc,wchar_t** argv){
    std::promise<void> release;auto gate=release.get_future().share();std::atomic_bool held=false,waiting=false;std::thread writer([&]{Lock lock(manager.mutex);held=true;gate.wait();});struct Release{std::promise<void>& gate;std::thread& writer;~Release(){try{gate.set_value();}catch(...){}if(writer.joinable())writer.join();}} cleanup{release,writer};check(until([&]{return held.load();}),"A real model writer precedes wizard preparation");task.start(manager,job,{},[&](const char* stage){if(std::string(stage)=="waiting-model")waiting=true;});check(until([&]{return waiting.load();})&&!task.ready()&&held&&!manager.fileInfoDecisionPending,"The caller remains free while the advisory reader waits for Manager");bool duplicate=false;try{task.start(manager,job);}catch(...){duplicate=true;}check(duplicate,"One wizard cannot create duplicate outstanding preparation workers");task.cancelRead();check(until([&]{return task.ready();})&&task.take().cancelled&&held,"Cancel settles model acquisition before the external writer must release");release.set_value();writer.join();
   }
   manager.fileInfoDecisionPending=true;task.start(manager,job);Sleep(25);check(!task.ready(),"An unrelated accepted write defers advisory schedule preparation");task.cancelRead();check(until([&]{return task.ready();})&&task.take().cancelled&&manager.fileInfoDecisionPending,"Cancelling advisory work preserves another command's accepted guard");manager.fileInfoDecisionPending=false;
+  for(unsigned iteration=0;iteration<20;++iteration){
+   manager.fileInfoDecisionPending=true;unsigned waits=0;
+   {auto observer=[&](const char* stage){if(std::string(stage)=="waiting-model"){++waits;manager.fileInfoDecisionPending=false;}};task.start(manager,job,{},observer);}
+   check(until([&]{return task.ready();}),"A decision released immediately before registration cannot strand preparation");auto value=task.take();
+   check(!value.cancelled&&value.error.empty()&&value.connections==5&&waits==1,"Released preparation publishes its valid current cohort once");
+   manager.fileInfoDecisionPending=true;
+   {auto observer=[&](const char* stage){if(std::string(stage)=="waiting-model")task.cancelRead();};task.start(manager,job,{},observer);}
+   check(until([&]{return task.ready();})&&task.take().cancelled&&manager.fileInfoDecisionPending,"Pre-wait cancellation settles without clearing another command's ownership");manager.fileInfoDecisionPending=false;
+  }
+  {
+   SchedulePreparationTask reusable;auto retired=std::make_unique<Manager>(root/L"retired-preparation-owner");reusable.start(*retired);
+   check(until([&]{return reusable.ready();})&&reusable.take().error.empty(),"A separate preparation owner publishes its options before retirement");retired.reset();reusable.cancelRead();reusable.finish();reusable.finish();
+   reusable.start(manager);check(until([&]{return reusable.ready();})&&reusable.take().error.empty(),"A consumed preparation releases its manager reference and can safely be reused");
+  }
   auto failed=read(job,[](const char* stage){if(std::string(stage)=="before-read")throw std::runtime_error("Owned preparation failure");});check(failed.error=="Owned preparation failure"&&!task.valid(),"Preparation failure is returned without leaving an outstanding reader");check(read(job).error.empty(),"The same owner can Retry after a consumed preparation failure");
   std::atomic_bool notified=false;task.start(manager,job,[&]{notified=true;throw std::runtime_error("notification failure");});check(until([&]{return notified.load();})&&task.ready()&&task.take().error.empty(),"A throwing wake callback cannot undo an already-published result");
   job->data["Connections"]=9;manager.state["Settings"]["DownloadFolder"]=utf8((root/L"changed").wstring());auto fresh=read(job);check(initial.connections==5&&fresh.connections==9&&initial.settings!=fresh.settings,"Owned snapshots retain their values while a later request sees current defaults");

@@ -90,7 +90,7 @@ int wmain(int argc,wchar_t** argv){
    const auto folder=root/L"failed-alone";Manager manager(folder/L"state");mediaSettings(manager,folder);auto request=mediaRequest(mediaToken());auto before=manager.snapshot();
    std::shared_ptr<const FileInfoInitialView> view;std::string rejectedId;bool rejectionOutsideLock=false;
    const PreparedFileInfoSink prepared=[&](auto input){view=std::move(input);};
-   const RejectedFileInfoSink rejected=[&](const std::string& id){rejectedId=id;auto read=std::async(std::launch::async,[&]{std::unique_lock<std::recursive_mutex> lock(manager.mutex,std::try_to_lock);return lock.owns_lock();});rejectionOutsideLock=read.get();throw std::runtime_error("Rejected observer failed");};
+   const RejectedFileInfoSink rejected=[&](const std::string& id){rejectedId=id;auto read=std::async(std::launch::async,[&]{std::unique_lock<ModelMutex> lock(manager.mutex,std::try_to_lock);return lock.owns_lock();});rejectionOutsideLock=read.get();throw std::runtime_error("Rejected observer failed");};
    {BrowserAdmissionContext context(true,&prepared,&rejected);std::string failure;try{manager.receiveBrowserMedia(request,[](const char* stage){if(std::string(stage)=="temporary-flushed")throw std::runtime_error("Write failed");});}catch(const std::exception& e){failure=e.what();}
     check(failure=="Write failed","An uncommitted detached write preserves its failure even when the rejection observer throws");}
    check(view&&rejectedId==view->jobId&&rejectionOutsideLock,"Definite rejection identifies the delivered view and runs outside the Manager lock");
@@ -113,7 +113,7 @@ int wmain(int argc,wchar_t** argv){
    std::shared_ptr<const FileInfoInitialView> view;bool flushed=false,deliveredBeforeWrite=false,readable=false;
    const PreparedFileInfoSink sink=[&](std::shared_ptr<const FileInfoInitialView> prepared){
     view=std::move(prepared);deliveredBeforeWrite=!flushed;
-    auto read=std::async(std::launch::async,[&]{std::unique_lock<std::recursive_mutex> lock(manager.mutex,std::try_to_lock);return lock.owns_lock()?manager.snapshot():Json();});
+    auto read=std::async(std::launch::async,[&]{std::unique_lock<ModelMutex> lock(manager.mutex,std::try_to_lock);return lock.owns_lock()?manager.snapshot():Json();});
     readable=read.wait_for(std::chrono::milliseconds(500))==std::future_status::ready;
     const auto snapshot=read.get();readable=readable&&snapshot.is_object()&&snapshot["Downloads"].empty();
    };

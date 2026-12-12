@@ -1,4 +1,6 @@
 #include "Version.hpp"
+#include "Localization.hpp"
+#include "LocalizedMenu.hpp"
 #include "HelpContent.hpp"
 #include "GlobalLimiter.hpp"
 #include "RecoveryAvailability.hpp"
@@ -7,17 +9,22 @@
 #include <afxdlgs.h>
 #include <afxole.h>
 #include <atlimage.h>
+#include "CategoryImages.hpp"
 #include <shlwapi.h>
 #include <regex>
 #include "Core.hpp"
 #include "ColumnSettingsTask.hpp"
 #include "CompletionSettingsTask.hpp"
 #include "ShellFolderTask.hpp"
+#include "ListedFileTask.hpp"
 #include "CompletionReadinessTask.hpp"
+#include "CompletionAddressReader.hpp"
 #include "CompletionModalFence.hpp"
 #include "CompletionClaimTask.hpp"
 #include "CompletionCountdown.hpp"
 #include "QueueCompletionCountdown.hpp"
+#include "QueueCompletionFileTask.hpp"
+#include "FileCompletionFileTask.hpp"
 #include <deque>
 #include "GlobalLimitSettingsTask.hpp"
 #include "AppearanceSettingsTask.hpp"
@@ -25,6 +32,10 @@
 #include "MainClosePolicyTask.hpp"
 #include "MainExitLayoutTask.hpp"
 #include "DownloadMenuTask.hpp"
+#include "TrayMenuTask.hpp"
+#include "ToolbarCatalogTask.hpp"
+#include "ToolbarSkinReadTask.hpp"
+#include "BrowserRoutePreparationTask.hpp"
 #define UDM_DOWNLOAD_MENU_PREPARATION
 #ifdef UDM_FINISH_TIMING_TEST
 #include "ProductionUiTiming.hpp"
@@ -42,14 +53,22 @@
 #include "DownloadListEtaOrder.hpp"
 #include "DownloadListSizeOrder.hpp"
 #include "NavigationTreeSnapshot.hpp"
+#include "MainShellText.hpp"
+#include "DownloadStatusText.hpp"
+#include "ProgressStatusText.hpp"
+#include "ProgressCaptionText.hpp"
 #include "DownloadListTooltip.hpp"
 #include "ModalSizeRefresh.hpp"
 #include "HistoryReadSnapshot.hpp"
 #include "ModelMaintenance.hpp"
+#include "PendingDuplicateRecoveryTask.hpp"
+#include "PendingHistoryRemovalTask.hpp"
+#include "RemovalSelectionTask.hpp"
 #include "AutomaticPromptSnapshot.hpp"
 #include "CommandAvailability.hpp"
 #include "AsyncFileStatus.hpp"
 #include "PendingFileInfoInbox.hpp"
+#include "ShellFolderReadTask.hpp"
 #include "IdmTextSort.hpp"
 #include "HttpRepresentation.hpp"
 #include "AsyncFileIcons.hpp"
@@ -70,6 +89,7 @@ inline i64 displayedFileSize(const Json& data){
  }
 }
 #include "Ui.hpp"
+#include "TipOfDayUi.hpp"
 #include "MenuBarTheme.hpp"
 #include "UpdateUi.hpp"
 #include "ShareUi.hpp"
@@ -93,6 +113,7 @@ inline i64 displayedFileSize(const Json& data){
 #include "ToolbarImageCache.hpp"
 #include "QueueIndicators.hpp"
 #include "TrayIcon.hpp"
+#include "TrayRegistration.hpp"
 #include <shellapi.h>
 #include <fstream>
 namespace udm {
@@ -102,6 +123,7 @@ constexpr UINT CMD_HIDE_BASKET=CMD_TOOLBAR_DISCOVER+1;
 constexpr UINT CMD_EDIT_DOWNLOAD_SCHEDULE=CMD_HIDE_BASKET+1;
 constexpr UINT CMD_ADD_SCHEDULED_DOWNLOAD=CMD_EDIT_DOWNLOAD_SCHEDULE+1;
 constexpr UINT CMD_SCHEDULE_EXISTING_DOWNLOAD=CMD_ADD_SCHEDULED_DOWNLOAD+1;
+constexpr UINT CMD_LANGUAGE_SPANISH=CMD_SCHEDULE_EXISTING_DOWNLOAD+1;
 constexpr UINT TRANSFER_EVENTS=WM_APP+31,REFRESH_VISIBLE_HISTORY=WM_APP+29;
 constexpr UINT DISPATCH_QUEUE_WORK=WM_APP+30,CANCELLATION_FAILED=WM_APP+32;
 constexpr bool uniqueMainWakeups(){constexpr UINT ids[]={SHOW_APP,TRAY_MESSAGE,DROP_URL,INITIAL_REFRESH,PRESENT_CAPTURE,UPDATE_RESULT,UPDATE_LAUNCHED,COMMAND_FILE_REFRESH,PREPARED_FILE_INFO,TRANSFER_EVENTS,REFRESH_VISIBLE_HISTORY,DISPATCH_QUEUE_WORK,CANCELLATION_FAILED,UiTaskSignal::message};for(size_t i=0;i<std::size(ids);++i)for(size_t j=0;j<i;++j)if(ids[i]==ids[j])return false;return true;}
@@ -156,7 +178,7 @@ class MainWindow:public CFrameWnd {
  #define UDM_AUTOMATIC_PRESENTATION_AVAILABLE
  #define UDM_COMPLETION_CLOSE_PRIORITY_AVAILABLE
  #define UDM_COMPLETION_ACTION_QUEUE_TEST_AVAILABLE
- std::function<void(const fs::path&)> shellFolderLauncher;std::function<void(const ShellFolderResult&)> shellFolderErrorPresenter;
+ std::function<void(const fs::path&)> shellFolderLauncher;ShellFolderTask::DirectoryCreator shellFolderCreator;std::function<void(const ShellFolderResult&)> shellFolderErrorPresenter;
  std::function<void(const Json&)> automaticBrowserPresenter;std::function<void(const std::shared_ptr<const PendingFileInfoInbox::Operation>&)> automaticPreparedPresenter;
  std::function<void()> completionShutdownObserver;
  std::function<void(const char*)> exitLayoutObserver;std::function<void(const char*)> appearanceCommandObserver;
@@ -165,6 +187,134 @@ class MainWindow:public CFrameWnd {
  std::function<void(const std::string&,bool,const std::string&)> queueCompletionPerformer;
 #endif
  DownloadMenuTask downloadMenuTask;
+ struct BrowserRestoreRequest {Json offer;std::shared_ptr<const FileInfoInitialView> view;};
+ BrowserRoutePreparationTask browserRestoreTask;
+ AutomaticCaptureFinishTask browserCaptureFinishTask;
+ struct BrowserFinishRequest {Json context;bool cancelled=false,presented=false;std::string error;};
+ std::optional<BrowserFinishRequest> browserFinishRequest;
+ std::deque<BrowserRestoreRequest> browserRestoreRequests;
+ std::optional<BrowserRestoreRequest> browserRestoreActive;
+ std::vector<Json> browserRestoreDismissed;
+ bool browserRestoreDraining=false,browserRestoreClosePending=false;
+ bool captureReviewPresenting=false;std::function<void()> captureReviewClose;
+ std::set<std::string> pendingRefreshSeen;PreparedRefreshViewPtr pendingRefreshActive;bool pendingRefreshPresenting=false;
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+ std::function<void(PreparedRefreshViewPtr)> pendingRefreshPresenter;
+#endif
+ bool pollPendingRefresh(){
+  if(pendingRefreshPresenting||!automaticPresentationContextReady()||!automaticPresentationAllowed())return false;
+  const auto views=manager.tryPendingRefreshViews();if(!views)return false;
+  for(const auto& view:*views){if(pendingRefreshSeen.count(view->token))continue;
+   pendingRefreshSeen.insert(view->token);pendingRefreshActive=view;pendingRefreshPresenting=true;
+   struct Reset{MainWindow& owner;~Reset(){owner.pendingRefreshPresenting=false;owner.pendingRefreshActive.reset();try{owner.maintenanceSignal->notifier()();}catch(...){}}}reset{*this};
+   try{
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+    if(pendingRefreshPresenter)pendingRefreshPresenter(view);else
+#endif
+    {CaptureDialogOwner owner(this,true);refreshDownloadAddress(owner.get(this),manager,{},false,DownloadRefreshMode::AllowResume,nullptr,view);}
+   }catch(...){pendingRefreshSeen.erase(view->token);throw;}return true;
+  }return false;
+ }
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+ BrowserRoutePreparationTask::Observer browserRestoreObserver;
+ std::function<void(const Json&,JobPtr)> browserRestorePresenter;
+ std::function<bool(const std::string&)> browserRestoreErrorPresenter;
+#endif
+ bool ownsBrowserRestore(const Json& offer)const{
+  if(pendingRefreshActive&&str(offer,"id")==pendingRefreshActive->jobId&&offer.contains("tokens"))for(const auto& token:offer.at("tokens"))if(token==pendingRefreshActive->token)return true;
+  if(browserRestoreActive&&browserRestoreActive->offer==offer)return true;
+  for(const auto& request:browserRestoreRequests)if(request.offer==offer)return true;
+  return std::find(browserRestoreDismissed.begin(),browserRestoreDismissed.end(),offer)!=browserRestoreDismissed.end();
+ }
+ void queueBrowserRestore(const Json& offer,std::shared_ptr<const FileInfoInitialView> view){
+  if(ownsBrowserRestore(offer))return;
+  browserRestoreRequests.push_back({offer,std::move(view)});maintenanceSignal->notifier()();
+ }
+ bool recoverBrowserRestore(const std::string& failure){
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+  if(browserRestoreErrorPresenter)return browserRestoreErrorPresenter(failure);
+#endif
+  CaptureDialogOwner owner(this,true);Form dialog("Browser request could not be opened",470,168,owner.get(this));
+  dialog.init=[&]{dialog.label("The request remains saved. Retry checks it again; Close leaves it available for review after restarting UDM.",14,14,442,42);dialog.edit(failure,14,62,442,52,true,true);dialog.button("Retry",232,128,106,[&]{dialog.EndDialog(IDRETRY);});dialog.button("Close",350,128,106,[&]{dialog.EndDialog(IDCANCEL);});};
+  return dialog.DoModal()==IDRETRY;
+ }
+ bool pollBrowserRestores(){
+  if(browserRestoreDraining)return false;
+  if(browserRestoreClosePending){
+   if(browserRestoreTask.valid()){
+    if(!browserRestoreTask.ready())return true;
+    try{auto route=browserRestoreTask.take();if(!route.context.empty())browserFinishRequest=BrowserFinishRequest{std::move(route.context),false,false,{}};}catch(const std::exception& error){showStatus(error.what());}
+   }
+   if(browserFinishRequest){
+    if(!browserCaptureFinishTask.valid())browserCaptureFinishTask.start(manager,browserFinishRequest->context,browserFinishRequest->cancelled,maintenanceSignal->notifier());
+    if(!browserCaptureFinishTask.ready())return true;
+    try{browserCaptureFinishTask.take();}catch(const std::exception& error){showStatus(error.what());}
+    browserFinishRequest.reset();
+   }
+   browserRestoreActive.reset();browserRestoreRequests.clear();browserRestoreClosePending=false;OnClose();return true;
+  }
+  if(!browserRestoreTask.valid()&&!browserFinishRequest&&browserRestoreRequests.empty())return false;
+  if(!automaticPresentationContextReady(browserRestoreTask.valid())||!automaticPresentationAllowed())return false;
+  browserRestoreDraining=true;struct Drain{bool& active;~Drain(){active=false;}} drain{browserRestoreDraining};
+  if(browserFinishRequest){
+   if(!browserCaptureFinishTask.valid())browserCaptureFinishTask.start(manager,browserFinishRequest->context,browserFinishRequest->cancelled,maintenanceSignal->notifier());
+   if(!browserCaptureFinishTask.ready())return false;
+   const auto request=*browserRestoreActive;auto completion=std::move(*browserFinishRequest);browserFinishRequest.reset();
+   try{
+    const auto exclusion=browserCaptureFinishTask.take();
+    if(!completion.error.empty())throw std::runtime_error(completion.error);
+    if(completion.presented){if(!exclusion.empty()){CaptureDialogOwner owner(this,true);CaptureExclusionOffer dialog(owner.get(this),manager,exclusion);dialog.DoModal();}presentationAcknowledger()(request.offer);}
+   }catch(const std::exception& error){if(recoverBrowserRestore(error.what()))browserRestoreRequests.push_front(request);else browserRestoreDismissed.push_back(request.offer);}
+   browserRestoreActive.reset();
+  }
+  if(browserRestoreTask.valid()){
+   if(!browserRestoreTask.ready())return false;
+   const auto request=*browserRestoreActive;
+   try{
+    auto route=browserRestoreTask.take();
+    if(route.job&&!route.cancelled){
+     BrowserFinishRequest completion;completion.context=std::move(route.context);
+     try{
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+      if(browserRestorePresenter)browserRestorePresenter(route.offer,route.job);else
+#endif
+      completion.cancelled=presentPreparedBrowserRoute(this,manager,route,request.view);
+      completion.presented=true;
+     }catch(const std::exception& error){completion.error=error.what();}
+     browserFinishRequest=std::move(completion);
+     // Persist ownership even if creating the completion worker fails. The
+     // next notification/timer retries this stage, never the presented route.
+     browserCaptureFinishTask.start(manager,browserFinishRequest->context,browserFinishRequest->cancelled,maintenanceSignal->notifier());
+     return false;
+    }
+    browserRestoreDismissed.push_back(request.offer);
+   }catch(const std::exception& error){
+    if(browserFinishRequest)throw;
+    if(recoverBrowserRestore(error.what()))browserRestoreRequests.push_front(request);else browserRestoreDismissed.push_back(request.offer);
+   }
+   browserRestoreActive.reset();
+  }
+  if(!browserRestoreTask.valid()&&!browserFinishRequest&&!browserRestoreRequests.empty()){
+   browserRestoreActive=std::move(browserRestoreRequests.front());browserRestoreRequests.pop_front();
+   try{browserRestoreTask.start(manager,browserRestoreActive->offer,maintenanceSignal->notifier()
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+    ,browserRestoreObserver
+#endif
+   );}catch(...){browserRestoreRequests.push_front(std::move(*browserRestoreActive));browserRestoreActive.reset();throw;}
+  }
+  return false;
+ }
+ struct ProgressOpeningRequest {JobPtr job;bool explicitOpen=false;};
+ ProgressOpeningTask progressOpeningTask;
+ std::shared_ptr<UiTaskSignal> progressOpeningSignal=std::make_shared<UiTaskSignal>();
+ std::deque<ProgressOpeningRequest> progressOpeningRequests;
+ std::optional<ProgressOpeningRequest> progressOpeningActive;
+ ULONGLONG progressOpeningRevision=0;
+ bool progressOpeningDraining=false,progressOpeningPresentationCancelled=false;
+ JobPtr progressOpeningPresenting;
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+ ProgressOpeningTask::Observer progressOpeningObserver;
+#endif
  struct DownloadMenuAdvice {std::shared_ptr<const std::map<UINT,bool>> current;};
  std::shared_ptr<DownloadMenuAdvice> downloadMenuAdvice=std::make_shared<DownloadMenuAdvice>();
  struct DownloadMenuRequest {uint64_t generation;CPoint point;std::vector<JobPtr> selection;bool requireActive=false;};
@@ -173,7 +323,7 @@ class MainWindow:public CFrameWnd {
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
  std::function<void(CMenu&,CPoint)> downloadMenuPresenter;
 #endif
- Manager& manager;std::shared_ptr<UiTaskSignal> maintenanceSignal=std::make_shared<UiTaskSignal>();ModelMaintenance modelMaintenance;BrowserPresentationAcks presentationAcks{[this](const Json& offer){manager.finishBrowserPresentation(offer);},maintenanceSignal->notifier()};bool presentationRecoveryShowing=false;std::unique_ptr<NetworkCaptureSession> networkCapture;uint64_t networkErrorRevision=0;CMenu menu;MenuBarTheme menuTheme;CFont font;CTreeCtrl tree;ThemeList table;ThemeStatusBar status;CategoryPaneFrame categoryFrame;CStatic categoryHeading;PanelCloseButton categoryClose{mainDarkSurface};CEdit search;CStatic searchLabel;CButton searchFind,searchSettings;PanelCloseButton searchClose;
+ Manager& manager;std::shared_ptr<UiTaskSignal> maintenanceSignal=std::make_shared<UiTaskSignal>();ModelMaintenance modelMaintenance;PendingDuplicateRecoveryTask pendingDuplicateRecovery;PendingHistoryRemovalTask pendingHistoryRemoval;BrowserPresentationAcks presentationAcks{[this](const Json& offer){manager.finishBrowserPresentation(offer);},maintenanceSignal->notifier()};bool presentationRecoveryShowing=false;std::unique_ptr<NetworkCaptureSession> networkCapture;uint64_t networkErrorRevision=0;CMenu menu;MenuBarTheme menuTheme;CFont font;CTreeCtrl tree;ThemeList table;ThemeStatusBar status;CategoryPaneFrame categoryFrame;CStatic categoryHeading;PanelCloseButton categoryClose{mainDarkSurface};CEdit search;CStatic searchLabel;CButton searchFind,searchSettings;PanelCloseButton searchClose;
  static constexpr UINT SearchSubmit=505,SearchSettings=506,SearchClose=507;
  CButton clipboard;CImageList images;std::map<std::string,int> iconIndex;
  // These caches follow visible's row order; refresh owns all list text and icon updates.
@@ -189,8 +339,37 @@ class MainWindow:public CFrameWnd {
  std::set<std::string> presentedPublications;
  enum class CompletionRequestKind {Dialog,Complete,Finished,Started};
  struct CompletionRequest {JobPtr job;CompletionRequestKind kind;bool requested=false,publication=false;};
- std::deque<CompletionRequest> pendingCompletions;CompletionModalFence completionModalFence;CompletionReadinessTask completionReadiness;bool completionDraining=false;
+ std::deque<CompletionRequest> pendingCompletions;CompletionModalFence completionModalFence;CompletionReadinessTask completionReadiness;CompletionAddressReader completionAddresses;bool completionDraining=false;
+ enum class CompletionAction {Open,OpenWith,Folder};
+ struct CompletionActionState {
+  std::optional<CompletionAction> pending,active;bool dispatching=false,synchronizing=false,closing=false,deferred=false;
+  ListedFileTask physical;std::optional<ListedFileResult> result;CompletionReadinessTask catalog;std::optional<CompletionReadinessResult> catalogResult;std::function<void()> notify,formNotify;
+  bool physicalBusy()const{return physical.valid()||result.has_value()||catalog.valid()||catalogResult.has_value();}
+  bool preparing()const{return dispatching||synchronizing;}
+  bool controlsBusy()const{return pending.has_value()||dispatching||physicalBusy()||closing;}
+  bool busy()const{return controlsBusy()||synchronizing;}
+ };
+ std::vector<std::weak_ptr<CompletionActionState>> completionPhysicalActions;
+ bool completionPhysicalClosePending=false,completionPhysicalExplicitExit=false;
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+ ListedFileTask::Probe completionPhysicalProbe;ListedFileTask::Launcher completionPhysicalLauncher;
+ std::function<void(Form*,const ListedFileResult&)> completionPhysicalErrorPresenter;
+ std::function<void(const char*)> completionCatalogObserver;std::function<void(Form*,const std::string&)> completionCatalogErrorPresenter;
+#endif
  std::deque<QueueCompletionCountdownAction> pendingQueueActions;
+ ListedFileTask queueCompletionFileTask;std::optional<ListedFileResult> queueCompletionFileResult;
+ bool queueCompletionFileActive=false,queueCompletionFileDraining=false,queueCompletionFileClosePending=false,queueCompletionFileExplicitExit=false;
+ ListedFileTask fileCompletionFileTask;std::optional<ListedFileResult> fileCompletionFileResult;
+ std::optional<FileCompletionContinuation> fileCompletionContinuation;
+ bool fileCompletionFileDraining=false,fileCompletionDispatching=false;
+ bool fileCompletionBusy()const{return fileCompletionFileTask.valid()||fileCompletionFileResult.has_value()||fileCompletionFileDraining||fileCompletionDispatching;}
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+ ListedFileTask::Probe queueCompletionFileProbe;ListedFileTask::Launcher queueCompletionFileLauncher;
+ std::function<void(const ListedFileResult&)> queueCompletionFileErrorPresenter;
+ ListedFileTask::Probe fileCompletionFileProbe;ListedFileTask::Launcher fileCompletionFileLauncher;
+ std::function<void(const ListedFileResult&)> fileCompletionFileErrorPresenter;
+ std::function<void(const std::string&,bool,const fs::path&)> fileCompletionPerformer;
+#endif
  std::function<void()> completionCountdownWake;
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
  #define UDM_COMPLETION_COUNTDOWN_WAKE_AVAILABLE
@@ -205,7 +384,7 @@ class MainWindow:public CFrameWnd {
  std::vector<AutomaticConfirmation> automaticConfirmations;
  std::optional<std::vector<BrowserBatchRow>> browserBatchPresentation;
  std::unique_ptr<AuthenticationPromptTask> authenticationTask=std::make_unique<AuthenticationPromptTask>(manager);bool authenticationShowing=false;
- ResumeSelectionTask resumeTask;std::vector<JobPtr> resumePending,resumeActive;std::vector<ResumeRequestView> resumeFollowups;std::optional<ResumeContentDecision> resumeDecision;bool resumePresenting=false;
+ RemovalSelectionTask removalTask;bool removalClosePending=false,removalExplicitExit=false;ResumeSelectionTask resumeTask;std::vector<JobPtr> resumePending,resumeActive;std::vector<ResumeRequestView> resumeFollowups;std::optional<ResumeContentDecision> resumeDecision;bool resumePresenting=false;
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
  std::function<void(const char*)> resumeObserver;std::function<std::optional<ResumeContentDecision>(const ResumeRequestView&)> resumeContentPresenter;
 #endif
@@ -219,7 +398,7 @@ class MainWindow:public CFrameWnd {
  std::function<void(const JobPtr&)> automaticAuthenticationPresenter;
  std::function<void(const std::vector<BrowserBatchRow>&)> automaticBatchPresenter;
 #endif
- NOTIFYICONDATAW tray{};DropTarget drop{this};bool recoveryOnClose=false,quitting=false,refreshing=false,captureRefreshRequested=false,clipboardPromptPending=false;float scale=1;std::string filter="all",copiedUrl,lastClipboard;int sortColumn=-1;bool ascending=true;std::string lastTree;bool treeRebuilding=false;HTREEITEM treeSelection=nullptr;std::map<std::string,std::string> observedStates;std::unique_ptr<Basket> basket;std::vector<std::unique_ptr<Form>> completions;bool handlingQueueAction=false;std::vector<std::pair<JobPtr,Json>> fileActions;QueueDropTarget tableDrop,treeDrop;JobPtr draggedJob;
+ NOTIFYICONDATAW tray{};TrayRegistration trayRegistration;DropTarget drop{this};bool recoveryOnClose=false,quitting=false,refreshing=false,captureRefreshRequested=false,clipboardPromptPending=false;float scale=1;std::string filter="all",copiedUrl,lastClipboard;int sortColumn=-1;bool ascending=true;std::string lastTree;bool treeRebuilding=false;HTREEITEM treeSelection=nullptr;std::map<std::string,std::string> observedStates;std::unique_ptr<Basket> basket;std::vector<std::unique_ptr<Form>> completions;bool handlingQueueAction=false;std::vector<std::pair<JobPtr,Json>> fileActions;QueueDropTarget tableDrop,treeDrop;JobPtr draggedJob;
  ClipboardSnapshot clipboardSnapshot;SortKeyCache refererKeyCache;DownloadListOrder listOrderCache;
  bool historyRefreshDeferred=false,historyRefreshPosted=false,automationReviewDeferred=false;
  NavigationTreeSnapshot treeSnapshot;bool treeSnapshotValid=false;std::string treeFilter;
@@ -249,7 +428,7 @@ class MainWindow:public CFrameWnd {
   std::map<std::string,int> indices;std::array<int,8> queues{};CClientDC screen(this);
   for(auto key:{"folder","all","archives","documents","music","programs","video","images","other","complete","queue","grabber"}){
    CDC dc;dc.CreateCompatibleDC(&screen);CBitmap bitmap;bitmap.CreateCompatibleBitmap(&screen,px(16),px(16));auto old=dc.SelectObject(&bitmap);dc.FillSolidRect(0,0,px(16),px(16),RGB(255,0,255));
-   CImage image;if(SUCCEEDED(image.Load((appDir()/L"assets"/(wide(key)+L".png")).c_str())))image.Draw(dc.m_hDC,0,0,px(16),px(16));
+   CImage image;if(loadCategoryImage(image,appDir()/L"assets"/(wide(key)+L".png"),key))image.Draw(dc.m_hDC,0,0,px(16),px(16));
    else DrawIconEx(dc.m_hDC,0,0,AfxGetApp()->LoadIcon(1),px(16),px(16),0,nullptr,DI_NORMAL);
    dc.SelectObject(old);int index=next.Add(&bitmap,RGB(255,0,255));if(index<0)throw std::runtime_error("Cannot install category image.");indices[key]=index;
   }
@@ -280,6 +459,15 @@ class MainWindow:public CFrameWnd {
   return std::find(resumePending.begin(),resumePending.end(),job)!=resumePending.end()||std::find(resumeActive.begin(),resumeActive.end(),job)!=resumeActive.end()||
    std::any_of(resumeFollowups.begin(),resumeFollowups.end(),[&](const ResumeRequestView& view){return view.job==job;})||(resumeDecision&&resumeDecision->view.job==job)||
    std::find(requestedAuthenticationRequests.begin(),requestedAuthenticationRequests.end(),job)!=requestedAuthenticationRequests.end();
+ }
+ void removeSelectedDownloads(const std::vector<JobPtr>& chosen){
+  if(quitting||removalTask.active()||manager.fileInfoDecisionPending)return;
+  removeDownloadSelection(this,manager,chosen,{}, {},[this](RemovalSelectionDraft draft){removalTask.start(manager,std::move(draft),maintenanceSignal->notifier());showStatus("Removing selected downloads...");});
+ }
+ bool pollRemovalSelection(){
+  if(!removalTask.active()||!removalTask.ready())return false;
+  const auto result=removalTask.take();if(!result.error.empty())showStatus("Removed "+std::to_string(result.removed)+" download(s). "+result.error);else if(!result.warning.empty())showStatus("Removed "+std::to_string(result.removed)+" download(s). "+result.warning);else showStatus("Removed "+std::to_string(result.removed)+" download(s).");requestDeferredHistoryRefresh();
+  if(removalClosePending){removalClosePending=false;quitting=removalExplicitExit;removalExplicitExit=false;OnClose();return true;}return false;
  }
  void resumeSelectedDownloads(const std::vector<JobPtr>& chosen){
   if(quitting||resumePresenting)return;for(const auto& job:chosen)if(job&&!ownsResumeRequest(job))resumePending.push_back(job);pollResumeCommands();
@@ -346,6 +534,7 @@ class MainWindow:public CFrameWnd {
  }
  bool commandCanStop(JobPtr job){Lock lock(manager.mutex);return downloadStopAvailable(job->data,manager.isActive(job));}
  void closeStoppedProgress(const std::set<std::string>& stopped){
+  cancelProgressOpenings(stopped);
   for(auto& p:progress)if(p->GetSafeHwnd()&&stopped.count(p->downloadId()))p->requestCompletionClose();
   std::lock_guard<std::mutex> lock(eventsMutex);
   events.erase(std::remove_if(events.begin(),events.end(),[&](const auto& event){return event.second==TransferEvent::Started&&stopped.count(event.first->id());}),events.end());
@@ -471,38 +660,243 @@ class MainWindow:public CFrameWnd {
  }
  #include "QueueMenus.hpp"
  #include "ToolbarUi.hpp"
+#define UDM_LISTED_OPEN_TASK_AVAILABLE
+#define UDM_LISTED_OPEN_QUEUE_AVAILABLE
+#define UDM_LISTED_OPEN_FAST_AVAILABLE
+#define UDM_LISTED_FILE_TASK_AVAILABLE
+ DownloadMenuTask listedOpenTask;JobPtr listedOpenJob;UINT listedOpenCommand=0;std::optional<DownloadMenuResult> listedOpenResult;
+ std::deque<std::pair<JobPtr,UINT>> listedOpenQueue;
+ ListedFileTask listedFileTask;std::optional<ListedFileResult> listedFileResult;
+ bool listedFileClosePending=false,listedFileExplicitExit=false,listedFileProbeDeferred=false;
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+ ListedFileTask::Probe listedFileProbe;ListedFileTask::Launcher listedFileLauncher;
+ std::function<void(const std::string&)> listedFileErrorPresenter;
+ std::function<void()> listedFilePolicyEntered;
+#endif
+ void presentListedFileError(const std::string& message){
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+  if(listedFileErrorPresenter){listedFileErrorPresenter(message);return;}
+#endif
+  error(this,std::runtime_error(message));
+ }
+ void retireListedOpen(){listedOpenTask.finish();listedOpenResult.reset();listedOpenJob.reset();listedOpenCommand=0;if(!listedOpenQueue.empty())maintenanceSignal->notifier()();}
+ void cancelListedOpen(){listedOpenQueue.clear();listedFileTask.cancel();if(!listedFileTask.valid()){listedFileResult.reset();retireListedOpen();}}
+ void startListedOpen(JobPtr job,UINT command,bool notifyReady=true){
+  listedOpenJob=job;listedOpenCommand=command;
+  try{auto read=[this,job,command]{
+   DownloadMenuView view;
+   if(std::find(manager.jobs.begin(),manager.jobs.end(),job)==manager.jobs.end()){view.obsolete=true;return view;}
+   view.selection.push_back(job);auto& action=view.commands[command];action.enabled=canOpenDownloadLocked(job);
+   if(action.enabled)action.regularFiles.push_back(job->target());return view;
+  };
+  {
+   // This snapshot does no filesystem or Windows handoff work. Never wait
+   // for ownership, and never inspect an unfinished File Info transaction.
+   std::unique_lock lock(manager.mutex,std::try_to_lock);
+   if(lock.owns_lock()&&!manager.fileInfoDecisionPending){DownloadMenuResult result;result.view=read();listedOpenResult=std::move(result);if(notifyReady)maintenanceSignal->notifier()();return;}
+  }
+  listedOpenTask.start(manager,std::move(read),maintenanceSignal->notifier());
+  }catch(...){retireListedOpen();throw;}
+ }
+ void requestListedOpen(JobPtr job,UINT command){
+  if(quitting||completionPhysicalClosePending||shellFolderClosePending||listedFileClosePending||!job)return;
+  if(command!=CMD_OPEN&&command!=CMD_OPENWITH)throw std::runtime_error("Unknown downloaded-file action.");
+  if((listedOpenJob==job&&listedOpenCommand==command)||std::find(listedOpenQueue.begin(),listedOpenQueue.end(),std::make_pair(job,command))!=listedOpenQueue.end())return;
+  if(listedOpenJob||listedFileTask.valid()||listedFileResult||listedOpenTask.valid()||listedOpenResult||!listedOpenQueue.empty()){
+   if(listedOpenQueue.size()>=64)throw std::runtime_error("Too many files are waiting to open. Try again shortly.");
+   listedOpenQueue.emplace_back(std::move(job),command);return;
+  }
+  startListedOpen(std::move(job),command,false);pollListedOpen();
+ }
+ void pollListedOpen(){
+  try{
+  if(listedFileTask.ready())listedFileResult=listedFileTask.take();
+  if(listedFileClosePending&&!listedFileTask.valid()){
+   const auto explicitExit=listedFileExplicitExit;listedFileClosePending=false;
+   // An already committed Windows failure is reported before closing.
+   if(listedFileResult&&!listedFileResult->error.empty()&&!listedFileResult->cancelled){
+    if(!automaticPresentationContextReady()||!automaticPresentationAllowed()){listedFileClosePending=true;return;}
+    presentListedFileError(listedFileResult->error);
+   }
+   listedFileResult.reset();retireListedOpen();quitting=explicitExit;PostMessage(WM_CLOSE);return;
+  }
+  if(listedFileTask.valid())return;
+  if(listedFileResult){
+   if(!automaticPresentationContextReady()||!automaticPresentationAllowed()){listedFileProbeDeferred=true;return;}
+   auto inspected=std::move(*listedFileResult);listedFileResult.reset();
+   const auto job=listedOpenJob;const auto command=listedOpenCommand;
+   if(inspected.cancelled||inspected.obsolete){retireListedOpen();return;}
+   // Only a committed Windows call owns an immutable outcome. Every other
+   // receipt delayed behind a modal needs fresh physical inspection, including
+   // errors and missing-file results for ordinary Open.
+   if(inspected.retry||(listedFileProbeDeferred&&!inspected.launchCommitted)){listedFileProbeDeferred=false;retireListedOpen();startListedOpen(job,command);return;}
+   if(!inspected.error.empty()){retireListedOpen();presentListedFileError(inspected.error);return;}
+   if(inspected.launched){retireListedOpen();return;}
+   std::unique_lock lock(manager.mutex,std::try_to_lock);
+   if(!lock.owns_lock()||manager.fileInfoDecisionPending){if(lock.owns_lock())lock.unlock();retireListedOpen();startListedOpen(job,command);return;}
+   if(!job||std::find(manager.jobs.begin(),manager.jobs.end(),job)==manager.jobs.end()||!canOpenDownloadLocked(job)){lock.unlock();retireListedOpen();return;}
+   if(job->target()!=inspected.path){lock.unlock();retireListedOpen();startListedOpen(job,command);return;}
+   lock.unlock();listedFileProbeDeferred=false;retireListedOpen();
+   if(!inspected.regular)themedMessage(this,cs("The\r\n"+utf8(inspected.path.wstring())+" file has been moved."),L"Opening downloaded file",MB_OK|MB_ICONWARNING);
+   else if(command==CMD_OPENWITH)openInspectedFileWith(this,inspected.path);
+   return;
+  }
+  if(!listedOpenTask.valid()&&!listedOpenResult&&!listedOpenQueue.empty()&&!quitting&&!shellFolderClosePending){auto request=std::move(listedOpenQueue.front());listedOpenQueue.pop_front();startListedOpen(std::move(request.first),request.second);}
+  if(listedOpenTask.ready())listedOpenResult=listedOpenTask.take();
+  if(!listedOpenResult||!automaticPresentationContextReady()||!automaticPresentationAllowed())return;
+  if(!listedOpenResult->error.empty()){auto message=std::move(listedOpenResult->error);retireListedOpen();error(this,std::runtime_error(message));return;}
+  auto& result=*listedOpenResult;
+  const auto action=result.view.commands.find(listedOpenCommand);
+  if(result.cancelled||result.view.obsolete||action==result.view.commands.end()||!action->second.enabled||action->second.regularFiles.size()!=1){retireListedOpen();return;}
+  std::unique_lock lock(manager.mutex,std::try_to_lock);
+  if(!lock.owns_lock()||manager.fileInfoDecisionPending){
+   auto job=listedOpenJob;const auto command=listedOpenCommand;if(lock.owns_lock())lock.unlock();retireListedOpen();startListedOpen(std::move(job),command);return;
+  }
+  if(!listedOpenJob||std::find(manager.jobs.begin(),manager.jobs.end(),listedOpenJob)==manager.jobs.end()||!canOpenDownloadLocked(listedOpenJob)){lock.unlock();retireListedOpen();return;}
+  const auto target=listedOpenJob->target();const auto command=listedOpenCommand;
+  if(target!=action->second.regularFiles.front()){
+   auto job=listedOpenJob;lock.unlock();retireListedOpen();startListedOpen(std::move(job),command);return;
+  }
+  const auto job=listedOpenJob;lock.unlock();listedOpenResult.reset();listedFileProbeDeferred=false;
+  auto policy=[this,job,target](const std::function<bool()>& cancelled){
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+   if(listedFilePolicyEntered)listedFilePolicyEntered();
+#endif
+   for(;;){
+    if(!manager.mutex.lockUnless(cancelled))return ListedFilePolicy::Obsolete;
+    std::unique_lock lock(manager.mutex,std::adopt_lock);
+    if(cancelled())return ListedFilePolicy::Obsolete;
+    if(!manager.fileInfoDecisionPending){
+     if(std::find(manager.jobs.begin(),manager.jobs.end(),job)==manager.jobs.end()||!canOpenDownloadLocked(job))return ListedFilePolicy::Obsolete;
+     return job->target()==target?ListedFilePolicy::Ready:ListedFilePolicy::Retry;
+    }
+    lock.unlock();const auto ticket=manager.fileInfoDecisionPending.waitTicket();
+    if(manager.fileInfoDecisionPending&&!manager.fileInfoDecisionPending.waitForChange(ticket,cancelled))return ListedFilePolicy::Obsolete;
+   }
+  };
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+  listedFileTask.start(target,command==CMD_OPEN,std::move(policy),maintenanceSignal->notifier(),listedFileProbe,listedFileLauncher,[owner=&manager]{owner->mutex.wakeWaiters();owner->fileInfoDecisionPending.wakeWaiters();});
+#else
+  listedFileTask.start(target,command==CMD_OPEN,std::move(policy),maintenanceSignal->notifier(),{},{},[owner=&manager]{owner->mutex.wakeWaiters();owner->fileInfoDecisionPending.wakeWaiters();});
+#endif
+  }catch(const std::exception& failure){retireListedOpen();DownloadMenuResult pending;pending.error=failure.what();listedOpenResult=std::move(pending);}
+ }
  void releaseExitLayoutOwner(){if(completionModalFence.modalActive())exitLayoutRestorePending=true;else EnableWindow(exitLayoutOwnerEnabled);}
  void restoreExitLayoutOwnerIfReady(){if(exitLayoutRestorePending&&!completionModalFence.modalActive()){exitLayoutRestorePending=false;EnableWindow(exitLayoutOwnerEnabled);}}
- ShellFolderTask shellFolderTask;std::deque<fs::path> shellFolders;std::deque<ShellFolderResult> shellFolderErrors;bool shellFolderClosePending=false,shellFolderExplicitExit=false;
- void requestShellFolder(fs::path path){
+ struct ShellFolderRequest {fs::path path;JobPtr job;bool prepared=false,createDirectory=false;};
+ ShellFolderTask shellFolderTask;ShellFolderReadTask shellFolderReadTask;std::deque<ShellFolderRequest> shellFolders;std::deque<ShellFolderResult> shellFolderErrors;
+ fs::path shellFolderActiveCreate;bool shellFolderClosePending=false,shellFolderExplicitExit=false,shellFolderDraining=false;
+ void requestShellFolder(fs::path path,bool createDirectory=false){
   if(quitting||shellFolderClosePending)throw std::runtime_error("UDM is closing. Try opening the folder again after restart.");
   if(path.empty()||!path.is_absolute())throw std::runtime_error("The destination folder must be an absolute path.");
+  if(createDirectory&&(shellFolderActiveCreate==path||std::any_of(shellFolders.begin(),shellFolders.end(),[&](const auto& request){return request.createDirectory&&request.path==path;})))return;
   if(shellFolders.size()>=64)throw std::runtime_error("Too many folder requests are waiting for Windows. Try again shortly.");
-  shellFolders.push_back(std::move(path));pollShellFolders();
+  shellFolders.push_back({std::move(path),{},false,createDirectory});pollShellFolders();
+ }
+ void requestDownloadFolder(JobPtr job){
+  if(quitting||shellFolderClosePending)throw std::runtime_error("UDM is closing. Try opening the folder again after restart.");
+  if(!job)return;
+  if(shellFolders.size()>=64)throw std::runtime_error("Too many folder requests are waiting for Windows. Try again shortly.");
+  shellFolders.push_back({{},std::move(job)});pollShellFolders();
  }
  bool pollShellFolders(){
-  if(shellFolderTask.ready()){auto result=shellFolderTask.take();if(!result.error.empty())shellFolderErrors.push_back(std::move(result));}
+  if(shellFolderDraining)return false;shellFolderDraining=true;
+  struct Drain{bool* active;void release(){if(active){*active=false;active=nullptr;}}~Drain(){release();}}drain{&shellFolderDraining};
+  if(shellFolderTask.ready()){auto result=shellFolderTask.take();shellFolderActiveCreate.clear();if(!result.error.empty())shellFolderErrors.push_back(std::move(result));}
+  if(shellFolderReadTask.ready()){
+   auto result=shellFolderReadTask.take();
+   if(!shellFolders.empty()){
+    if(!result.error.empty()||result.cancelled){if(!result.error.empty())shellFolderErrors.push_back({result.path,std::move(result.error)});shellFolders.pop_front();}
+    else{shellFolders.front().path=std::move(result.path);shellFolders.front().prepared=true;}
+   }
+  }
   if(!shellFolderTask.valid()&&!shellFolders.empty()&&automaticPresentationContextReady()&&automaticPresentationAllowed()){
-   const auto path=shellFolders.front();
+   if(shellFolders.front().job&&!shellFolders.front().prepared){
+    if(!shellFolderReadTask.valid())try{shellFolderReadTask.start(manager,shellFolders.front().job,maintenanceSignal->notifier());}catch(const std::exception& e){shellFolderErrors.push_back({{},e.what()});shellFolders.pop_front();}
+    return false;
+   }
+   auto path=shellFolders.front().path;
    try{
+    if(const auto& job=shellFolders.front().job){
+     std::unique_lock lock(manager.mutex,std::try_to_lock);
+     if(!lock.owns_lock()){
+      shellFolders.front().prepared=false;
+      shellFolderReadTask.start(manager,job,maintenanceSignal->notifier());return false;
+     }
+     if(std::find(manager.jobs.begin(),manager.jobs.end(),job)==manager.jobs.end())throw std::runtime_error("This download is no longer in the list.");
+     path=job->target().parent_path();
+     if(path.empty()||!path.is_absolute())throw std::runtime_error("The destination folder must be an absolute path.");
+    }
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
-   shellFolderTask.start(path,maintenanceSignal->notifier(),shellFolderLauncher);
+    shellFolderTask.start(path,maintenanceSignal->notifier(),shellFolderLauncher,shellFolders.front().createDirectory,shellFolderCreator);
 #else
-   shellFolderTask.start(path,maintenanceSignal->notifier());
+    shellFolderTask.start(path,maintenanceSignal->notifier(),{},shellFolders.front().createDirectory);
 #endif
+    if(shellFolders.front().createDirectory)shellFolderActiveCreate=path;
    }catch(const std::exception& e){shellFolderErrors.push_back({path,e.what()});}
    shellFolders.pop_front();
+   if(!shellFolderTask.valid()&&!shellFolders.empty())maintenanceSignal->notifier()();
   }
   if(!shellFolderErrors.empty()&&automaticPresentationContextReady()&&automaticPresentationAllowed()){
-   auto result=std::move(shellFolderErrors.front());shellFolderErrors.pop_front();
+   const auto result=shellFolderErrors.front();
+   try{
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
-   if(shellFolderErrorPresenter)shellFolderErrorPresenter(result);else
+    if(shellFolderErrorPresenter)shellFolderErrorPresenter(result);else
 #endif
-   error(this,std::runtime_error(result.error+"\nFolder: "+utf8(result.path.wstring())));
+    error(this,std::runtime_error(result.error+"\nFolder: "+utf8(result.path.wstring())));
+    shellFolderErrors.pop_front();
+   }catch(const std::exception& failure){showStatus(failure.what());return false;}
   }
   if(shellFolderClosePending&&!shellFolderTask.valid()&&shellFolders.empty()&&shellFolderErrors.empty()&&automaticPresentationContextReady()&&automaticPresentationAllowed()){
-   const auto explicitExit=shellFolderExplicitExit;shellFolderClosePending=false;quitting=explicitExit;OnClose();return true;
+   const auto explicitExit=shellFolderExplicitExit;shellFolderClosePending=false;quitting=explicitExit;drain.release();OnClose();return true;
   }
+  if(!shellFolderTask.valid()&&!shellFolderReadTask.valid()&&!shellFolders.empty()&&automaticPresentationContextReady()&&automaticPresentationAllowed())maintenanceSignal->notifier()();
+  return false;
+ }
+
+ ProductLinkTask productLinkTask;std::string productLinkActive;std::deque<std::string> productLinks;std::deque<ProductLinkResult> productLinkErrors;
+ bool productLinkDraining=false,productLinkClosePending=false,productLinkExplicitExit=false;
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+ std::function<void(const ProductLinkResult&)> productLinkErrorPresenter;
+#endif
+ bool productLinkOtherExitPending()const{return (completionPhysicalClosePending&&completionPhysicalExplicitExit)||(queueCompletionFileClosePending&&queueCompletionFileExplicitExit)||(listedFileClosePending&&listedFileExplicitExit)||(shellFolderClosePending&&shellFolderExplicitExit);}
+ bool productLinkPresentationAllowed(){return !quitting&&!productLinkOtherExitPending()&&!refreshing&&GetSafeHwnd()&&IsWindowEnabled()&&!completionModalFence.modalActive()&&!optionsUiActive&&!optionsRefreshPending&&!optionsAppearanceSnapshot;}
+ void requestProductLink(const std::string& address){
+  validateProductLink(address);if(quitting||productLinkClosePending||productLinkOtherExitPending())throw std::runtime_error("UDM is closing. Try opening the link after restart.");
+  if(productLinkActive==address||std::find(productLinks.begin(),productLinks.end(),address)!=productLinks.end())return;
+  if(productLinks.size()>=64)throw std::runtime_error("Too many links are waiting for Windows. Try again shortly.");
+  productLinks.push_back(address);pollProductLinks();
+ }
+ bool pollProductLinks(){
+  if(productLinkDraining)return false;productLinkDraining=true;
+  struct Drain{bool* active;void release(){if(active){*active=false;active=nullptr;}}~Drain(){release();}}drain{&productLinkDraining};
+  try{
+   if(productLinkTask.ready()){auto result=productLinkTask.take();productLinkActive.clear();if(!result.error.empty())productLinkErrors.push_back(std::move(result));}
+   if(!productLinkErrors.empty()&&productLinkPresentationAllowed()){
+    // Retain the error until presentation returns. Nested wakes cannot
+    // repeat it or begin another handoff through this drain.
+    const auto result=productLinkErrors.front();
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+    if(productLinkErrorPresenter)productLinkErrorPresenter(result);else
+#endif
+    error(this,std::runtime_error(result.error+"\nLink: "+result.address));
+    productLinkErrors.pop_front();
+   }
+   if(!productLinkTask.valid()&&!productLinks.empty()&&productLinkErrors.empty()&&!productLinkClosePending&&productLinkPresentationAllowed()){
+    auto address=std::move(productLinks.front());productLinks.pop_front();
+    try{
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+     productLinkTask.start(address,maintenanceSignal->notifier(),productLinkTestLauncher);
+#else
+     productLinkTask.start(address,maintenanceSignal->notifier());
+#endif
+     productLinkActive=std::move(address);
+    }catch(const std::exception& failure){productLinkErrors.push_back({std::move(address),failure.what()});maintenanceSignal->notifier()();}
+   }
+   if(productLinkClosePending&&!productLinkTask.valid()&&productLinks.empty()&&productLinkErrors.empty()&&productLinkPresentationAllowed()){
+    const auto explicitExit=productLinkExplicitExit;productLinkClosePending=false;quitting=explicitExit;drain.release();OnClose();return true;
+   }
+  }catch(const std::exception& failure){showStatus(failure.what());}
   return false;
  }
  bool automaticPresentationDeferred=false,automaticPresentationDraining=false,automaticPresentationRetryPending=false,preparedPresentationActive=false,clipboardCaptureDeferred=false;
@@ -513,12 +907,12 @@ class MainWindow:public CFrameWnd {
   if(!clipboardCandidate(value,preferences())||!IsWindowEnabled())return;
   auto job=manager.offerDownload(value);presentDownload(this,manager,job);
  }
- bool automaticPresentationContextReady()const{return !quitting&&!refreshing&&!presentationRecoveryShowing&&!cancellationRecoveryShowing&&!optionsUiActive&&!optionsRefreshPending&&!optionsAppearanceSnapshot&&!manager.fileInfoDecisionPending;}
+ bool automaticPresentationContextReady(bool ownsDecision=false)const{return !quitting&&!refreshing&&!presentationRecoveryShowing&&!cancellationRecoveryShowing&&!optionsUiActive&&!optionsRefreshPending&&!optionsAppearanceSnapshot&&(ownsDecision||!manager.fileInfoDecisionPending);}
  void wakeDeferredAutomaticPresentation()noexcept{try{if(automaticPresentationDeferred&&!automaticPresentationDraining&&automaticPresentationContextReady()&&automaticPresentationAllowed())maintenanceSignal->notifier()();}catch(...){/* Main timer retries. */}}
  bool presentReadyPreparedFileInfo(){
   if(preparedPresentationActive||preparedFileInfoViews.empty())return false;
   std::shared_ptr<const PendingFileInfoInbox::Operation> operation;
-  for(const auto& entry:preparedFileInfoViews){const auto& candidate=entry.second;if(!candidate||!candidate->view)continue;const auto state=candidate->outcome();if((state==PendingFileInfoInbox::Outcome::Pending||state==PendingFileInfoInbox::Outcome::Accepted)&&candidate->view->media&&!candidate->view->formRequest&&!candidate->cancelRequested()){operation=candidate;break;}}
+  for(const auto& entry:preparedFileInfoViews){const auto& candidate=entry.second;if(!candidate||!candidate->view)continue;const auto state=candidate->outcome();if((state==PendingFileInfoInbox::Outcome::Pending||state==PendingFileInfoInbox::Outcome::Accepted)&&canPresentPendingFileInfo(*candidate->view)&&!candidate->cancelRequested()){operation=candidate;break;}}
   if(!operation)return false;
   if(!automaticPresentationContextReady()||!automaticPresentationAllowed()){automaticPresentationDeferred=true;return false;}
   preparedPresentationActive=true;struct Dispatch{bool& active;~Dispatch(){active=false;}}dispatch{preparedPresentationActive};
@@ -551,7 +945,7 @@ class MainWindow:public CFrameWnd {
   completed=true;return true;
   }catch(...){automaticPresentationDeferred=false;automaticPresentationRetryPending=true;throw;}
  }
- bool closeBlockedByDialog(bool includeMain=false){return (includeMain?completionModalFence.blocked():completionModalFence.modalActive())||presentationRecoveryShowing||fileInfoDialogShowing()||networkDialogShowing()||resumePresenting||duplicateDialogShowing()||authenticationShowing||authenticationDialogShowing()||manager.fileInfoDecisionPending;}
+ bool closeBlockedByDialog(bool includeMain=false){return (includeMain?completionModalFence.blocked():completionModalFence.modalActive())||presentationRecoveryShowing||fileInfoDialogShowing()||networkDialogShowing()||resumePresenting||duplicateDialogShowing()||authenticationShowing||authenticationDialogShowing()||(manager.fileInfoDecisionPending&&!browserRestoreTask.valid());}
  bool cancelClosePolicy(){if(!closePolicyTask.valid())return false;closePolicyTask.finish();showStatus("");wakeCompletionWork();return true;}
  bool prepareExitLayout(){
   if(!table.GetSafeHwnd())return true;
@@ -586,25 +980,111 @@ class MainWindow:public CFrameWnd {
  #include "DesktopUi.hpp"
  void showBasket(){auto p=preferences();bool enabled=yes(p,"DropBasket");if(!enabled){basket.reset();return;}if(!basket){auto window=std::make_unique<Basket>(this);if(!window->open((int)num(p,"BasketX",25),(int)num(p,"BasketY",100)))throw std::runtime_error("Cannot create the drop target.");window->moved=[this](int x,int y){try{auto prefs=preferences();prefs["BasketX"]=x;prefs["BasketY"]=y;manager.setSettings(prefs);}catch(const std::exception& e){error(this,e);}};basket=std::move(window);}basket->ShowWindow(SW_SHOWNOACTIVATE);}
 
+ bool confirmFileCompletion(const JobPtr& job,const Json& spec,const CompletionCountdownView& admission){
+  struct Guard{bool& value;explicit Guard(bool& v):value(v){value=true;}~Guard(){value=false;}}guard(handlingQueueAction);
+   auto action=str(spec,"Action")+(yes(spec,"Force")?" (force closing enabled)":"");bool execute=false;ULONGLONG end=GetTickCount64()+num(spec,"DelaySeconds",30)*1000;
+   CompletionCountdownDeadline deadline;CompletionCountdownWakeGuard countdownWake(completionCountdownWake);Form d("Download completion action",442,181,this);
+   d.init=[&]{countdownWake.bind(d.taskNotifier());d.label(admission.fileName+" completed.",15,16,412,28);d.label("Requested action: "+action,15,49,412,34);auto remaining=d.label("",15,88,412,28);d.defaultButton(d.button("Cancel action",276,140,150,[&]{d.close(IDCANCEL);}));d.accept=[&]{d.close(IDCANCEL);};d.pulse=[&,remaining]{const auto now=GetTickCount64();std::string tickError;const auto tick=deadline.poll(modelMaintenance,now>=end,tickError,!d.taskPulseActive());if(!tickError.empty()){showStatus(tickError);d.close(IDCANCEL);return;}if(tick==CompletionCountdownTick::Failed){d.close(IDCANCEL);return;}if(tick==CompletionCountdownTick::Pending){remaining->SetWindowText(L"Checking download status...");return;}const auto current=tryFileCompletionCountdown(manager,job,spec);if(current.state==CompletionCountdownState::Busy){remaining->SetWindowText(L"Checking download status...");return;}if(current.state!=CompletionCountdownState::Ready){d.close(IDCANCEL);return;}if(now>=end){execute=true;d.close();return;}remaining->SetWindowText(cs("Action starts in "+std::to_string((end-now+999)/1000)+" seconds."));};d.pulse();};
+   d.DoModal();countdownWake.reset();return execute;
+ }
+ void continueFileCompletionActions(){
+  if(!fileCompletionContinuation||fileCompletionBusy()||quitting||completionPhysicalClosePending||queueCompletionFileActive||queueCompletionFileDraining||queueCompletionFileClosePending||handlingQueueAction||!automaticPresentationContextReady()||!automaticPresentationAllowed())return;
+  fileCompletionDispatching=true;bool wake=false;
+  struct Dispatch{MainWindow& owner;bool& wake;~Dispatch(){owner.fileCompletionDispatching=false;if(wake||owner.completionPhysicalClosePending)owner.maintenanceSignal->notifier()();}}dispatch{*this,wake};
+  while(fileCompletionContinuation){
+   auto& request=*fileCompletionContinuation;
+   if(request.nextStep>=request.steps.size()){fileCompletionContinuation.reset();wake=true;return;}
+   const auto current=tryFileCompletionCountdown(manager,request.job,request.claim);
+   if(current.state==CompletionCountdownState::Busy||current.state==CompletionCountdownState::WaitingForOthers)return;
+   if(current.state!=CompletionCountdownState::Ready){fileCompletionContinuation.reset();wake=true;return;}
+   const auto step=request.steps[request.nextStep++];const auto job=request.job;const auto claim=request.claim;
+   try{
+    if(step=="Exit UDM"){if(!PostMessage(WM_COMMAND,CMD_EXIT))throw std::runtime_error("Cannot request UDM exit.");fileCompletionContinuation.reset();return;}
+    if(step=="Open downloaded file"){
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+     startFileCompletionFile(fileCompletionFileTask,manager,job,claim,current.target,maintenanceSignal->notifier(),fileCompletionFileProbe,fileCompletionFileLauncher);
+#else
+     startFileCompletionFile(fileCompletionFileTask,manager,job,claim,current.target,maintenanceSignal->notifier());
+#endif
+     return;
+    }
+    const bool force=yes(claim,"Force")&&(step=="Shut down"||step=="Restart");
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+    if(fileCompletionPerformer)fileCompletionPerformer(step,force,current.target);else
+#endif
+    performSystemAction(step,force);
+    // A nested explicit Exit can supersede the unaccepted continuation.
+    if(completionPhysicalClosePending||quitting)return;
+   }catch(...){fileCompletionContinuation.reset();throw;}
+  }
+ }
+ bool pollFileCompletionFile(){
+  if(fileCompletionFileDraining)return false;fileCompletionFileDraining=true;
+  struct Drain{bool* active;void release(){if(active){*active=false;active=nullptr;}}~Drain(){release();}}drain{&fileCompletionFileDraining};
+  if(fileCompletionFileTask.ready())fileCompletionFileResult=fileCompletionFileTask.take();
+  if(fileCompletionFileResult&&automaticPresentationContextReady()&&automaticPresentationAllowed()){
+   auto& result=*fileCompletionFileResult;
+   const bool failed=!result.cancelled&&!result.obsolete&&!result.retry&&(!result.error.empty()||!result.regular);
+   if(failed){
+    if(result.error.empty())result.error="The downloaded file is missing or is not a regular file.";
+    try{
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+     if(fileCompletionFileErrorPresenter)fileCompletionFileErrorPresenter(result);else
+#endif
+     error(this,std::runtime_error(result.error+"\nFile: "+utf8(result.path.wstring())));
+    }catch(const std::exception& failure){showStatus(failure.what());return false;}
+   }
+   if(failed||result.cancelled||result.obsolete||completionPhysicalClosePending)fileCompletionContinuation.reset();
+   else if(result.retry&&fileCompletionContinuation&&fileCompletionContinuation->nextStep) --fileCompletionContinuation->nextStep;
+   fileCompletionFileResult.reset();
+  }
+  if(!fileCompletionFileTask.valid()&&!fileCompletionFileResult&&!completionPhysicalClosePending&&!quitting){drain.release();try{continueFileCompletionActions();}catch(const std::exception& failure){error(this,failure);}}
+  return false;
+ }
  void fileCompletionActions(){
-  if(handlingQueueAction||!IsWindowEnabled()||completionModalFence.blocked())return;
+  if(fileCompletionContinuation){continueFileCompletionActions();return;}
+  if(quitting||fileCompletionBusy()||completionPhysicalClosePending||queueCompletionFileActive||queueCompletionFileDraining||queueCompletionFileClosePending||(!pendingQueueActions.empty()&&pendingQueueActions.front().confirmed)||handlingQueueAction||!IsWindowEnabled()||completionModalFence.blocked())return;
   for(size_t index=0;index<fileActions.size();){
    auto job=fileActions[index].first;auto spec=fileActions[index].second;
    const auto admission=tryFileCompletionCountdown(manager,job,spec);
    if(admission.state==CompletionCountdownState::Busy)return;
    if(admission.state==CompletionCountdownState::WaitingForOthers){++index;continue;}
    fileActions.erase(fileActions.begin()+index);if(admission.state==CompletionCountdownState::Obsolete)continue;
-   struct Guard{bool& v;Guard(bool& value):v(value){v=true;}~Guard(){v=false;}} guard(handlingQueueAction);
-   auto action=str(spec,"Action")+(yes(spec,"Force")?" (force closing enabled)":"");bool execute=false;ULONGLONG end=GetTickCount64()+num(spec,"DelaySeconds",30)*1000;
-   CompletionCountdownDeadline deadline;CompletionCountdownWakeGuard countdownWake(completionCountdownWake);Form d("Download completion action",442,181,this);
-   d.init=[&]{countdownWake.bind(d.taskNotifier());d.label(admission.fileName+" completed.",15,16,412,28);d.label("Requested action: "+action,15,49,412,34);auto remaining=d.label("",15,88,412,28);d.defaultButton(d.button("Cancel action",276,140,150,[&]{d.close(IDCANCEL);}));d.accept=[&]{d.close(IDCANCEL);};d.pulse=[&,remaining]{const auto now=GetTickCount64();std::string tickError;const auto tick=deadline.poll(modelMaintenance,now>=end,tickError,!d.taskPulseActive());if(!tickError.empty()){showStatus(tickError);d.close(IDCANCEL);return;}if(tick==CompletionCountdownTick::Failed){d.close(IDCANCEL);return;}if(tick==CompletionCountdownTick::Pending){remaining->SetWindowText(L"Checking download status...");return;}const auto current=tryFileCompletionCountdown(manager,job,spec);if(current.state==CompletionCountdownState::Busy){remaining->SetWindowText(L"Checking download status...");return;}if(current.state!=CompletionCountdownState::Ready){d.close(IDCANCEL);return;}if(now>=end){execute=true;d.close();return;}remaining->SetWindowText(cs("Action starts in "+std::to_string((end-now+999)/1000)+" seconds."));};d.pulse();};
-   d.DoModal();countdownWake.reset();if(!execute)continue;
-   const auto steps=validateCompletionSteps(spec.at("Actions").get<std::vector<std::string>>());
-   for(const auto& step:steps){if(step=="Exit UDM"){PostMessage(WM_COMMAND,CMD_EXIT);return;}if(step=="Open downloaded file")openDownloadedFile(this,job->target());else performSystemAction(step,yes(spec,"Force")&&(step=="Shut down"||step=="Restart"));}
+   if(!confirmFileCompletion(job,spec,admission))continue;
+   fileCompletionContinuation.emplace(job,std::move(spec));continueFileCompletionActions();return;
   }
  }
+ // Returns true only when the current window has been destroyed by deferred Exit.
+ bool pollQueueCompletionFile(){
+  if(queueCompletionFileDraining)return false;queueCompletionFileDraining=true;
+  struct Drain{bool* active;void release(){if(active){*active=false;active=nullptr;}}~Drain(){release();}}drain{&queueCompletionFileDraining};
+  if(queueCompletionFileTask.ready())queueCompletionFileResult=queueCompletionFileTask.take();
+  if(queueCompletionFileResult&&automaticPresentationContextReady()&&automaticPresentationAllowed()){
+   auto& result=*queueCompletionFileResult;
+   const bool failed=!result.cancelled&&!result.obsolete&&(!result.error.empty()||!result.regular);
+   if(failed){
+    if(result.error.empty())result.error="The downloaded file is missing or is not a regular file.";
+    try{
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+     if(queueCompletionFileErrorPresenter)queueCompletionFileErrorPresenter(result);else
+#endif
+     error(this,std::runtime_error(result.error+"\nFile: "+utf8(result.path.wstring())));
+    }catch(const std::exception& failure){showStatus(failure.what());return false;}
+   }
+   if((failed||result.obsolete||result.cancelled)&&!pendingQueueActions.empty())pendingQueueActions.pop_front();
+   queueCompletionFileResult.reset();queueCompletionFileActive=false;
+  }
+  if(queueCompletionFileClosePending&&!queueCompletionFileActive&&!queueCompletionFileTask.valid()&&!queueCompletionFileResult){
+   const auto explicitExit=queueCompletionFileExplicitExit;queueCompletionFileClosePending=false;quitting=explicitExit;drain.release();OnClose();return true;
+  }
+  if(!queueCompletionFileActive&&!pendingQueueActions.empty()&&!quitting&&automaticPresentationContextReady()&&automaticPresentationAllowed()){
+   // Release before the continuation: a following Exit is posted, never nested.
+   drain.release();try{queueCompletionActions();}catch(const std::exception& failure){error(this,failure);}
+  }
+  return false;
+ }
  void queueCompletionActions(){
-  if(quitting||handlingQueueAction||!IsWindowEnabled()||completionModalFence.blocked())return;
+  if(quitting||completionPhysicalClosePending||fileCompletionContinuation||fileCompletionBusy()||queueCompletionFileActive||queueCompletionFileDraining||queueCompletionFileClosePending||handlingQueueAction||!IsWindowEnabled()||completionModalFence.blocked())return;
   struct Guard{bool& value;Guard(bool& v):value(v){value=true;}~Guard(){value=false;}} guard(handlingQueueAction);
   {std::unique_lock lock(manager.mutex,std::try_to_lock);if(!lock.owns_lock()||manager.fileInfoDecisionPending)return;
    for(auto& completion:manager.takeQueueCompletions())pendingQueueActions.emplace_back(std::move(completion));}
@@ -645,7 +1125,14 @@ class MainWindow:public CFrameWnd {
      if(queueCompletionPerformer){queueCompletionPerformer(step,yes(request.completion,"Force"),str(request.completion,"File"));continue;}
 #endif
      if(step=="Exit UDM"){if(!PostMessage(WM_COMMAND,CMD_EXIT))throw std::runtime_error("Cannot request UDM exit.");pendingQueueActions.pop_front();return;}
-     if(step=="Open file")openFile(this,fs::path(wide(str(request.completion,"File"))));else performSystemAction(step,yes(request.completion,"Force"));
+     if(step=="Open file"){
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+      startQueueCompletionFile(queueCompletionFileTask,manager,request.completion,maintenanceSignal->notifier(),queueCompletionFileProbe,queueCompletionFileLauncher);
+#else
+      startQueueCompletionFile(queueCompletionFileTask,manager,request.completion,maintenanceSignal->notifier());
+#endif
+      queueCompletionFileActive=true;return;
+     }else performSystemAction(step,yes(request.completion,"Force"));
     }catch(...){pendingQueueActions.pop_front();throw;}
    }
    pendingQueueActions.pop_front();
@@ -674,20 +1161,20 @@ class MainWindow:public CFrameWnd {
   popup.CreatePopupMenu();
   // Keep the captured IDM groups together and put UDM extensions after them.
   auto flags=[&](UINT id){return MF_STRING|(enabled.at(id)?MF_ENABLED:MF_GRAYED);};
-  for(auto entry:std::vector<std::pair<UINT,const wchar_t*>>{{CMD_OPEN,L"Open"},{CMD_OPENWITH,L"Open with..."},{CMD_FOLDER,L"Open folder"},{0,nullptr},{CMD_RELOCATE,L"Move/Rename (Ctrl-M)"},{0,nullptr},{CMD_REDOWNLOAD,L"Redownload"},{0,nullptr},{CMD_RESUME,L"Resume Download"},{CMD_STOP,L"Stop Download"},{0,nullptr},{CMD_REFRESH_ADDRESS,L"Refresh download address"},{0,nullptr},{CMD_DELETE,L"Remove"},{0,nullptr}})
+  for(auto entry:std::vector<std::pair<UINT,const wchar_t*>>{{CMD_OPEN,uiLiteral("download.context.",L"Open")},{CMD_OPENWITH,uiLiteral("download.context.",L"Open with...")},{CMD_FOLDER,uiLiteral("download.context.",L"Open folder")},{0,nullptr},{CMD_RELOCATE,uiLiteral("download.context.",L"Move/Rename (Ctrl-M)")},{0,nullptr},{CMD_REDOWNLOAD,uiLiteral("download.context.",L"Redownload")},{0,nullptr},{CMD_RESUME,uiLiteral("download.context.",L"Resume Download")},{CMD_STOP,uiLiteral("download.context.",L"Stop Download")},{0,nullptr},{CMD_REFRESH_ADDRESS,uiLiteral("download.context.",L"Refresh download address")},{0,nullptr},{CMD_DELETE,uiLiteral("download.context.",L"Remove")},{0,nullptr}})
    if(entry.first)popup.AppendMenuW(flags(entry.first),entry.first,entry.second);else popup.AppendMenuW(MF_SEPARATOR);
-  {CMenu queues;queues.CreatePopupMenu();fillMoveQueueCommands(queues,view.queueNames,view.queueLabels);MENUITEMINFOW info{sizeof(info)};info.fMask=MIIM_ID|MIIM_SUBMENU|MIIM_STRING|MIIM_STATE;info.wID=CMD_MOVEQUEUE;info.hSubMenu=queues.Detach();info.fState=enabled.at(CMD_MOVEQUEUE)?MFS_ENABLED:MFS_GRAYED;std::wstring label=adding?L"Add to queue":L"Move to queue";info.dwTypeData=label.data();moveQueuePosition=popup.GetMenuItemCount();popup.InsertMenuItemW(moveQueuePosition,&info,TRUE);}
-  popup.AppendMenuW(flags(CMD_REMOVEQUEUE),CMD_REMOVEQUEUE,L"Delete from queue");popup.AppendMenuW(MF_SEPARATOR);
-  CMenu doubleClick;doubleClick.CreatePopupMenu();const auto& behavior=view.doubleClick;doubleClick.AppendMenuW(MF_STRING|(behavior=="Open"?MF_CHECKED:0),CMD_DOUBLE_OPEN,L"Open");doubleClick.AppendMenuW(MF_STRING|(behavior=="Properties"?MF_CHECKED:0),CMD_DOUBLE_PROPERTIES,L"Properties");popup.AppendMenuW(MF_POPUP,(UINT_PTR)doubleClick.Detach(),L"On Double click");
-  popup.AppendMenuW(MF_SEPARATOR);popup.AppendMenuW(flags(CMD_PROPERTIES),CMD_PROPERTIES,L"Properties");
+  {CMenu queues;queues.CreatePopupMenu();fillMoveQueueCommands(queues,view.queueNames,localizedQueueLabels(view.queues));MENUITEMINFOW info{sizeof(info)};info.fMask=MIIM_ID|MIIM_SUBMENU|MIIM_STRING|MIIM_STATE;info.wID=CMD_MOVEQUEUE;info.hSubMenu=queues.Detach();info.fState=enabled.at(CMD_MOVEQUEUE)?MFS_ENABLED:MFS_GRAYED;std::wstring label=adding?uiText("queue.add",L"Add to queue"):uiText("queue.move",L"Move to queue");info.dwTypeData=label.data();moveQueuePosition=popup.GetMenuItemCount();popup.InsertMenuItemW(moveQueuePosition,&info,TRUE);}
+  popup.AppendMenuW(flags(CMD_REMOVEQUEUE),CMD_REMOVEQUEUE,uiText("queue.remove",L"Delete from queue"));popup.AppendMenuW(MF_SEPARATOR);
+  CMenu doubleClick;doubleClick.CreatePopupMenu();const auto& behavior=view.doubleClick;doubleClick.AppendMenuW(MF_STRING|(behavior=="Open"?MF_CHECKED:0),CMD_DOUBLE_OPEN,uiLiteral("download.context.",L"Open"));doubleClick.AppendMenuW(MF_STRING|(behavior=="Properties"?MF_CHECKED:0),CMD_DOUBLE_PROPERTIES,uiLiteral("download.context.",L"Properties"));popup.AppendMenuW(MF_POPUP,(UINT_PTR)doubleClick.Detach(),uiLiteral("download.context.",L"On Double click"));
+  popup.AppendMenuW(MF_SEPARATOR);popup.AppendMenuW(flags(CMD_PROPERTIES),CMD_PROPERTIES,uiLiteral("download.context.",L"Properties"));
   CMenu more;more.CreatePopupMenu();
   for(const auto& entry:std::array<std::pair<UINT,const wchar_t*>,5>{{
-       {CMD_PROGRESS,L"Show progress"},{CMD_ZIP,L"ZIP contents..."},{CMD_RECYCLE,L"Recycle downloaded file..."},
-       {CMD_UP,L"Move up in queue"},{CMD_DOWN,L"Move down in queue"}}})
+       {CMD_PROGRESS,uiLiteral("download.context.",L"Show progress")},{CMD_ZIP,uiLiteral("download.context.",L"ZIP contents...")},{CMD_RECYCLE,uiLiteral("download.context.",L"Recycle downloaded file...")},
+       {CMD_UP,uiLiteral("download.context.",L"Move up in queue")},{CMD_DOWN,uiLiteral("download.context.",L"Move down in queue")}}})
    more.AppendMenuW(flags(entry.first),entry.first,entry.second);
-  if(enabled.at(CMD_EDIT_DOWNLOAD_SCHEDULE))popup.AppendMenuW(MF_STRING,CMD_EDIT_DOWNLOAD_SCHEDULE,L"Edit download schedule...");
-  else if(enabled.at(CMD_SCHEDULE_EXISTING_DOWNLOAD))popup.AppendMenuW(MF_STRING,CMD_SCHEDULE_EXISTING_DOWNLOAD,L"Schedule this download...");
-  popup.AppendMenuW(MF_SEPARATOR);popup.AppendMenuW(MF_POPUP,(UINT_PTR)more.Detach(),L"More actions");
+  if(enabled.at(CMD_EDIT_DOWNLOAD_SCHEDULE))popup.AppendMenuW(MF_STRING,CMD_EDIT_DOWNLOAD_SCHEDULE,uiLiteral("download.context.",L"Edit download schedule..."));
+  else if(enabled.at(CMD_SCHEDULE_EXISTING_DOWNLOAD))popup.AppendMenuW(MF_STRING,CMD_SCHEDULE_EXISTING_DOWNLOAD,uiLiteral("download.context.",L"Schedule this download..."));
+  popup.AppendMenuW(MF_SEPARATOR);popup.AppendMenuW(MF_POPUP,(UINT_PTR)more.Detach(),uiLiteral("download.context.",L"More actions"));
  }
 #ifdef UDM_CAPTURE_PRESENTATION_COMPONENT_TEST
  // Legacy layout/policy assertions prepare explicitly. Interactive opening
@@ -715,7 +1202,9 @@ class MainWindow:public CFrameWnd {
   // The read can outlive deletion or a queue/policy edit. Never wait here;
   // retry changed cohorts and reject removed selections before native display.
   bool stale=false;{
-   std::unique_lock lock(manager.mutex,std::try_to_lock);if(!lock.owns_lock()||manager.fileInfoDecisionPending)return;
+   std::unique_lock lock(manager.mutex,std::try_to_lock);if(!lock.owns_lock()||manager.fileInfoDecisionPending){
+    if(lock.owns_lock())lock.unlock();preparedDownloadMenu.reset();startDownloadMenuRead();return;
+   }
    auto& view=*preparedDownloadMenu;
    for(size_t i=0;i<view.selection.size();++i){const auto& job=view.selection[i];if(std::find(manager.jobs.begin(),manager.jobs.end(),job)==manager.jobs.end()){cancelDownloadMenu();return;}stale=stale||view.membership[i]!=std::make_pair(downloadQueueMember(job->data),str(job->data,"Status")=="Complete");}
    stale=stale||manager.state["Queues"]!=view.queues||str(manager.state["Settings"],"CompletedDoubleClick","Properties")!=view.doubleClick;
@@ -765,7 +1254,7 @@ class MainWindow:public CFrameWnd {
    }
    treeSnapshot=std::move(snapshot);return;
   }
-  auto key=snapshot.structureKey();std::set<std::string> expanded;std::vector<std::string> selectedKeys;
+  ++trayTreeEpoch;auto key=snapshot.structureKey();std::set<std::string> expanded;std::vector<std::string> selectedKeys;
   const bool initial=treeKeys.empty();
   for(const auto& item:treeKeys)if(tree.GetItemState(item.first,TVIS_EXPANDED)&TVIS_EXPANDED)expanded.insert(item.second);
   const auto selectedItem=tree.GetSelectedItem();
@@ -794,7 +1283,7 @@ class MainWindow:public CFrameWnd {
   const auto selectionIndex=tree.GetItemData(treeSelection);if(selectionIndex<filters.size())filter=filters[selectionIndex];
   if(!tree.SelectItem(treeSelection))throw std::runtime_error("Cannot restore navigation selection.");
   const auto anchor=treeItems.find(firstVisible);if(restoreAnchor&&anchor!=treeItems.end())tree.SelectSetFirstVisible(anchor->second);
-  treeFilter=filter;treeSnapshot=std::move(snapshot);lastTree=std::move(key);treeSnapshotValid=true;
+  treeFilter=filter;treeSnapshot=std::move(snapshot);lastTree=std::move(key);treeSnapshotValid=true;refreshNavigationLanguage();
  }
  int layoutSearchBar(int w,int top){
   if(!search.IsWindowVisible())return 0;
@@ -845,20 +1334,71 @@ class MainWindow:public CFrameWnd {
   status.MoveWindow(0,h-bottom,w,bottom);
   clipboard.MoveWindow(px(155),h-bottom-px(31),w-px(175),px(27));
  }
- void showProgress(JobPtr job,bool explicitOpen=true){
-  auto prefs=preferences();bool queueOrigin;
-  {Lock lock(manager.mutex);queueOrigin=yes(job->data,"QueueOrigin");}
-  const auto presentation=progressPresentation(str(prefs,"ProgressStartMode"),queueOrigin,yes(prefs,"QueueProgressMinimized",true),explicitOpen);
+ void stopProgressOpenings(){progressOpeningRequests.clear();progressOpeningTask.finish();progressOpeningActive.reset();progressOpeningPresentationCancelled=true;}
+ bool progressOpeningAllowed(){
+  if(quitting||!GetSafeHwnd())return false;
+  // Include a disabled root even without an enabled modal popup. Deferring an
+  // opening must arm the native re-enable wake, not wait for the main timer.
+  return !completionModalFence.blocked()&&IsWindowEnabled();
+ }
+ void cancelProgressOpenings(const std::set<std::string>& ids){
+  progressOpeningRequests.erase(std::remove_if(progressOpeningRequests.begin(),progressOpeningRequests.end(),[&](const auto& request){return ids.count(request.job->id())!=0;}),progressOpeningRequests.end());
+  if(progressOpeningActive&&ids.count(progressOpeningActive->job->id())){progressOpeningTask.finish();progressOpeningActive.reset();}
+  if(progressOpeningPresenting&&ids.count(progressOpeningPresenting->id()))progressOpeningPresentationCancelled=true;
+  if(!progressOpeningRequests.empty()&&!quitting)progressOpeningSignal->notifier()();
+ }
+ void showPreparedProgress(const std::shared_ptr<const ProgressOpeningView>& view,bool explicitOpen){
+  const auto& job=view->job;
+  for(auto& window:progress)if(window->GetSafeHwnd()&&window->downloadId()==job->id()){if(explicitOpen)window->showNormally();return;}
+  const auto& prefs=view->preferences;
+  const auto presentation=progressPresentation(str(prefs,"ProgressStartMode"),view->queueOrigin,yes(prefs,"QueueProgressMinimized",true),explicitOpen);
   if(presentation==ProgressPresentation::Hidden)return;
-  for(auto& window:progress)if(window->GetSafeHwnd()&&window->downloadId()==job->id()){
-   if(explicitOpen)window->showNormally();
-   return;
-  }
-  auto window=std::make_unique<Progress>(manager,job,this);
+  progressOpeningPresenting=job;progressOpeningPresentationCancelled=false;
+  struct Presenting {MainWindow& owner;~Presenting(){owner.progressOpeningPresenting.reset();}}presenting{*this};
+  CompletionModalFence::ModalScope invocation(GetSafeHwnd());
+  auto window=std::make_unique<Progress>(manager,job,this,view);
   if(!window->Create(101,this))throw std::runtime_error("Cannot create progress dialog.");
+  if(progressOpeningPresentationCancelled||quitting){window->DestroyWindow();return;}
   if(presentation==ProgressPresentation::Normal)window->showNormally();
   else if(presentation!=ProgressPresentation::Tray||!window->showInTray())window->ShowWindow(SW_SHOWMINNOACTIVE);
   progress.push_back(std::move(window));
+ }
+ void pollProgressOpenings(){
+  if(quitting||progressOpeningDraining||(!progressOpeningTask.valid()&&progressOpeningRequests.empty())||!progressOpeningAllowed())return;
+  progressOpeningDraining=true;struct Drain{bool& active;~Drain(){active=false;}}drain{progressOpeningDraining};
+  if(progressOpeningTask.valid()){
+   if(!progressOpeningTask.ready())return;
+   auto request=std::move(progressOpeningActive);progressOpeningActive.reset();
+   try{auto result=progressOpeningTask.take();if(request&&result.view&&!result.cancelled){
+    if(progressOpeningRevision!=completionModalFence.revision())progressOpeningRequests.push_front(std::move(*request));
+    else showPreparedProgress(result.view,request->explicitOpen);
+   }}
+   catch(const std::exception& error){showStatus(error.what());}
+  }else if(!progressOpeningRequests.empty()){
+   auto request=progressOpeningRequests.front();
+   try{
+    if(auto result=tryProgressOpening(manager,request.job)){progressOpeningRequests.pop_front();if(result->view)showPreparedProgress(result->view,request.explicitOpen);}
+    else{
+     progressOpeningActive=request;progressOpeningRequests.pop_front();
+     progressOpeningRevision=completionModalFence.revision();
+     progressOpeningTask.start(manager,request.job,progressOpeningSignal->notifier()
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+      ,progressOpeningObserver
+#endif
+     );return;
+    }
+   }catch(const std::exception& error){if(progressOpeningActive&&progressOpeningActive->job==request.job)progressOpeningActive.reset();else if(!progressOpeningRequests.empty()&&progressOpeningRequests.front().job==request.job)progressOpeningRequests.pop_front();showStatus(error.what());}
+  }
+  if(!progressOpeningRequests.empty())progressOpeningSignal->notifier()();
+ }
+ void showProgress(JobPtr job,bool explicitOpen=true){
+  if(!job||quitting)return;
+  for(auto& window:progress)if(window->GetSafeHwnd()&&window->downloadId()==job->id()){
+   if(!explicitOpen)return;if(progressOpeningAllowed()){window->showNormally();return;}break;
+  }
+  if(progressOpeningActive&&progressOpeningActive->job==job){progressOpeningActive->explicitOpen=progressOpeningActive->explicitOpen||explicitOpen;return;}
+  for(auto& request:progressOpeningRequests)if(request.job==job){request.explicitOpen=request.explicitOpen||explicitOpen;return;}
+  progressOpeningRequests.push_back({std::move(job),explicitOpen});pollProgressOpenings();
  }
  static std::string completionSizeText(i64 size){
   if(size<0)return {};
@@ -959,7 +1499,7 @@ class MainWindow:public CFrameWnd {
    // has drained. Durable catalog I/O must not precede this dialog's creation.
    if(claimAction&&completionClaimJob!=job&&std::find(pendingCompletionClaims.begin(),pendingCompletionClaims.end(),job)==pendingCompletionClaims.end())pendingCompletionClaims.push_back(job);
    playDownloadSound(sound,"Sound","CompletionSoundFile");
-   if(closeProgress)for(auto& p:progress)if(p->GetSafeHwnd()&&p->downloadId()==job->id())p->requestCompletionClose(true);
+   if(closeProgress){cancelProgressOpenings({job->id()});for(auto& p:progress)if(p->GetSafeHwnd()&&p->downloadId()==job->id())p->requestCompletionClose(true);}
    if(!completionFolder.empty())try{requestShellFolder(completionFolder);}catch(const std::exception& e){error(this,e);}
    if(presentedPublications.erase(job->id())||!showDialog)return true;
   }
@@ -978,6 +1518,25 @@ class MainWindow:public CFrameWnd {
   if(!result.saved){completionSettingsClosePending=false;quitting=false;recoveryOnClose=false;auto owner=source&&source->dialog->GetSafeHwnd()?static_cast<CWnd*>(source->dialog):static_cast<CWnd*>(this);error(owner,std::runtime_error(result.error.empty()?"The completion preference could not be saved.":result.error));}
   else if(completionSettingsClosePending)try{maintenanceSignal->notifier()();}catch(...){/* The main timer retains the accepted close decision. */}
   return true;
+ }
+ bool completionPhysicalPending(){
+  completionPhysicalActions.erase(std::remove_if(completionPhysicalActions.begin(),completionPhysicalActions.end(),[](const auto& entry){return entry.expired();}),completionPhysicalActions.end());
+  return fileCompletionBusy()||std::any_of(progress.begin(),progress.end(),[](const auto& window){return window->handoffPending();})||std::any_of(completionPhysicalActions.begin(),completionPhysicalActions.end(),[](const auto& entry){auto state=entry.lock();return state&&(state->physicalBusy()||state->preparing());});
+ }
+ bool pollCompletionPhysicalClose(){
+  // Modal teardown wakes the main owner; forward that wake to the exact Form.
+  for(auto& window:progress)window->wakeHandoff();
+  for(auto& entry:completionPhysicalActions)if(auto state=entry.lock())if(state->physical.ready()||state->result||state->catalog.ready()||state->catalogResult||state->pending)state->formNotify();
+  if(!completionPhysicalClosePending||completionPhysicalPending())return false;
+  const auto explicitExit=completionPhysicalExplicitExit;completionPhysicalClosePending=false;quitting=explicitExit;OnClose();return true;
+ }
+ void startCompletionPhysical(const std::shared_ptr<CompletionActionState>& state,JobPtr job,const fs::path& path,CompletionAction action){
+  state->active=action;state->deferred=false;
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+  startDownloadedFileTask(state->physical,manager,std::move(job),path,action==CompletionAction::Open,state->notify,completionPhysicalProbe,completionPhysicalLauncher);
+#else
+  startDownloadedFileTask(state->physical,manager,std::move(job),path,action==CompletionAction::Open,state->notify);
+#endif
  }
  void showCompletionDialog(JobPtr job,bool requested,bool publication=false){queueCompletionWork(std::move(job),CompletionRequestKind::Dialog,requested,publication);}
  bool tryShowCompletionDialog(JobPtr job,bool requested,bool publication){
@@ -1011,10 +1570,11 @@ class MainWindow:public CFrameWnd {
   // Damaged/foreign-account encryption must not suppress the completion
   // window or replace the source with a guessed URL.
   std::string address;bool addressUnavailable=false;
-  try{address=downloadAddress(addressInputs);}catch(const std::exception&){addressUnavailable=true;}
+  const bool deferredAddress=CompletionAddressReader::requiresRead(addressInputs);
+  if(!deferredAddress)try{address=downloadAddress(addressInputs);}catch(const std::exception&){addressUnavailable=true;}
   const int extra=scanSummary?33:0;
   auto dialog=std::make_unique<Form>("Download complete",303,132+extra,this);auto d=dialog.get();d->modeless=true;d->dialogUnits=true;
-  d->init=[this,d,job,address=std::move(address),addressUnavailable,target=std::move(target),fileSize,trackBytes,suppressed,scanSummary=std::move(scanSummary),extra]{
+  d->init=[this,d,job,address=std::move(address),addressUnavailable,target=std::move(target),fileSize,trackBytes,suppressed,scanSummary=std::move(scanSummary),extra,addressInputs=std::move(addressInputs),deferredAddress]()mutable{
    // The reference puts the file actions and suppression checkbox before the read-only edits in tab order.
    auto openButton=d->button("Open",7,96+extra,61,{});
    auto openWithButton=d->button("Open with...",76,96+extra,61,{});
@@ -1022,10 +1582,11 @@ class MainWindow:public CFrameWnd {
    auto closeButton=d->button("Close",235,96+extra,61,{});
    auto suppress=d->check("Don't show this dialog again",suppressed,16,117+extra,238);
    auto preferenceView=std::make_shared<CompletionPreferenceView>(CompletionPreferenceView{d,suppress,suppressed});
-   enum class CompletionAction {Open,OpenWith,Folder};
-   struct CompletionActionState {std::optional<CompletionAction> pending;bool dispatching=false;bool busy()const{return pending.has_value()||dispatching;}};
-   auto actionState=std::make_shared<CompletionActionState>();
-   auto close=[d,actionState]{actionState->pending.reset();d->close();};
+   auto actionState=std::make_shared<CompletionActionState>();completionPhysicalActions.push_back(actionState);
+   const auto formWake=d->taskNotifier(),mainWake=maintenanceSignal->notifier();
+   auto addressTicket=std::make_shared<std::shared_ptr<CompletionAddressReader::Ticket>>();
+   actionState->formNotify=formWake;actionState->notify=[formWake,mainWake]{formWake();mainWake();};
+   auto close=[d,actionState,mainWake,addressTicket]{actionState->pending.reset();actionState->closing=true;actionState->catalog.finish();actionState->catalogResult.reset();if(actionState->physicalBusy()||actionState->preparing()){actionState->physical.cancel();actionState->notify();return;}if(*addressTicket)(*addressTicket)->cancel();d->close();mainWake();};
    d->bind(closeButton,close);
    d->bind(suppress,[this,d,suppress,preferenceView]{
     if(completionSettingsTask.valid()||manager.fileInfoDecisionPending){suppress->SendMessage(BM_SETCHECK,preferenceView->confirmed?BST_CHECKED:BST_UNCHECKED);return;}
@@ -1034,7 +1595,7 @@ class MainWindow:public CFrameWnd {
     try{completionSettingsTask.start(manager,checked,maintenanceSignal->notifier());completionSettingsSource=preferenceView;suppress->EnableWindow(FALSE);}
     catch(...){suppress->SendMessage(BM_SETCHECK,preferenceView->confirmed?BST_CHECKED:BST_UNCHECKED);throw;}
    });
-   auto icon=d->make<FileDragIcon>(0,7,7,21,20);icon->setPath(target);
+   auto icon=d->make<FileDragIcon>(0,7,7,21,20);icon->setReadyNotification(d->taskNotifier());icon->setPath(target);
    std::string result="Download complete";
    if(fileSize>=0){
     result+="\r\nDownloaded "+completionSizeText(trackBytes?trackBytes:fileSize);
@@ -1042,18 +1603,39 @@ class MainWindow:public CFrameWnd {
    }
    d->label(result,34,7,262,32);
    constexpr DWORD fieldStyle=WS_BORDER|WS_TABSTOP|ES_AUTOHSCROLL|ES_READONLY;
-   d->label(addressUnavailable?"Address (unavailable)":"Address",7,38,289);
-   d->control(L"EDIT",address,fieldStyle,7,48,289,14);
+   auto addressLabel=d->label(addressUnavailable?"Address (unavailable)":"Address",7,38,289);
+   auto addressField=d->control(L"EDIT",address,fieldStyle,7,48,289,14);
+   if(deferredAddress)try{
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+    *addressTicket=completionAddresses.request(std::move(addressInputs),formWake,completionAddressTestObserver);
+#else
+    *addressTicket=completionAddresses.request(std::move(addressInputs),formWake);
+#endif
+   }catch(...){addressLabel->SetWindowText(L"Address (unavailable)");}
    d->label("The file saved as",7,66,289);
    auto location=d->control(L"EDIT",utf8(target.wstring()),fieldStyle,7,76,289,14);
    if(scanSummary)d->control(L"EDIT","Virus check: "+*scanSummary,WS_TABSTOP|ES_READONLY|ES_MULTILINE|ES_AUTOVSCROLL|WS_VSCROLL,7,94,289,29,WS_EX_CLIENTEDGE);
    auto drag=d->make<FileDragList>(WS_TABSTOP,276,115+extra,18,12);drag->setPath(target);
    struct CompletionTarget {fs::path path;bool canOpen=false;};
    auto syncTarget=[this,d,job,location,icon,drag,openButton,openWithButton,folderButton,suppress,preferenceView,actionState]()->std::optional<CompletionTarget>{
-    if(!d->GetSafeHwnd())return {};
+    if(!d->GetSafeHwnd()||actionState->synchronizing||actionState->closing||actionState->catalog.valid()||actionState->catalogResult)return {};
+    actionState->synchronizing=true;
+    struct SyncGuard{CompletionActionState& state;~SyncGuard(){state.synchronizing=false;if(state.closing)try{state.notify();}catch(...){}}}syncGuard{*actionState};
     std::unique_lock lock(manager.mutex,std::try_to_lock);
-    if(!lock.owns_lock())return {};
-    CompletionTarget current{job->target(),canOpenDownloadLocked(job)};
+    if(!lock.owns_lock()||manager.fileInfoDecisionPending){
+     if(lock.owns_lock())lock.unlock();
+     if(actionState->pending||(actionState->result&&!actionState->result->launchCommitted)){
+      // Availability is advisory: retry the live target read on its owned wake.
+      if(actionState->result)actionState->deferred=true;
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+      actionState->catalog.start(manager,actionState->notify,completionCatalogObserver);
+#else
+      actionState->catalog.start(manager,actionState->notify);
+#endif
+     }
+     return {};
+    }
+    CompletionTarget current{job->target(),std::find(manager.jobs.begin(),manager.jobs.end(),job)!=manager.jobs.end()&&canOpenDownloadLocked(job)};
     const bool suppressed=yes(manager.state["Settings"],"SuppressCompletionDialog");
     lock.unlock();
     if(!completionSettingsTask.valid()){preferenceView->confirmed=suppressed;if(d->checked(suppress)!=suppressed)suppress->SendMessage(BM_SETCHECK,suppressed?BST_CHECKED:BST_UNCHECKED);}
@@ -1064,8 +1646,8 @@ class MainWindow:public CFrameWnd {
      drag->setPath(current.path);
     }
     for(CWnd* control:{openButton,openWithButton,static_cast<CWnd*>(icon),static_cast<CWnd*>(drag)})
-     if((control->IsWindowEnabled()!=FALSE)!=(current.canOpen&&!actionState->busy()))control->EnableWindow(current.canOpen&&!actionState->busy());
-    if((folderButton->IsWindowEnabled()!=FALSE)!=!actionState->busy())folderButton->EnableWindow(!actionState->busy());
+     if((control->IsWindowEnabled()!=FALSE)!=(current.canOpen&&!actionState->controlsBusy()))control->EnableWindow(current.canOpen&&!actionState->controlsBusy());
+    if((folderButton->IsWindowEnabled()!=FALSE)!=!actionState->controlsBusy())folderButton->EnableWindow(!actionState->controlsBusy());
     return current;
    };
    for(CWnd* control:{openButton,openWithButton,static_cast<CWnd*>(icon),static_cast<CWnd*>(drag)})control->EnableWindow(FALSE);
@@ -1073,37 +1655,100 @@ class MainWindow:public CFrameWnd {
    icon->resolvePath=drag->resolvePath=[syncTarget,actionState]{
     if(actionState->busy())return fs::path{};
     auto current=syncTarget();
-    return current&&current->canOpen?std::move(current->path):fs::path{};
+    return !actionState->closing&&current&&current->canOpen?std::move(current->path):fs::path{};
    };
-   auto drain=[this,d,close,syncTarget,actionState]{
+   auto drain=[this,d,job,close,syncTarget,actionState]{
     if(!d->GetSafeHwnd()){actionState->pending.reset();return;}
-    if(!actionState->pending||actionState->dispatching)return;
+    if(actionState->preparing())return;
+    if(actionState->catalog.ready())actionState->catalogResult=actionState->catalog.take();
+    if(actionState->catalogResult){
+     if(actionState->closing)actionState->catalogResult.reset();
+     else{
+      const bool modal=completionModalFence.modalActive();if(modal||!d->IsWindowEnabled())return;
+      const auto read=std::move(*actionState->catalogResult);actionState->catalogResult.reset();
+      if(!read.error.empty()){
+       actionState->pending.reset();actionState->result.reset();actionState->active.reset();actionState->dispatching=true;
+       try{
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+        if(completionCatalogErrorPresenter)completionCatalogErrorPresenter(d,read.error);else
+#endif
+        error(d,std::runtime_error(read.error));
+       }catch(...){actionState->dispatching=false;throw;}
+       actionState->dispatching=false;if(actionState->closing)close();else syncTarget();return;
+      }
+      if(read.cancelled)actionState->pending.reset();
+     }
+    }
+    if(actionState->catalog.valid())return;
+    if(actionState->physical.ready())actionState->result=actionState->physical.take();
+    if(actionState->result){
+     if(!d->IsWindowEnabled()||completionModalFence.modalActive()){actionState->deferred=true;return;}
+     auto& result=*actionState->result;
+     if(actionState->closing){
+      actionState->dispatching=true;
+      try{if(result.launchCommitted&&!result.error.empty()){
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+       if(completionPhysicalErrorPresenter)completionPhysicalErrorPresenter(d,result);else
+#endif
+       error(d,std::runtime_error(result.error));
+      }}catch(...){actionState->dispatching=false;throw;}
+      actionState->result.reset();actionState->active.reset();actionState->dispatching=false;close();return;
+     }
+     if(result.cancelled||result.obsolete){actionState->result.reset();actionState->active.reset();syncTarget();return;}
+     const auto action=*actionState->active;
+     if(!result.launchCommitted){
+      auto current=syncTarget();if(actionState->closing||!current)return;
+      if(!current->canOpen){actionState->result.reset();actionState->active.reset();syncTarget();return;}
+      if(result.retry||current->path!=result.path||actionState->deferred){actionState->result.reset();actionState->active.reset();actionState->pending=action;}
+     }
+     if(actionState->result){
+      actionState->dispatching=true;
+      try{
+       if(!result.error.empty()||!result.regular){
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+        if(completionPhysicalErrorPresenter)completionPhysicalErrorPresenter(d,result);else
+#endif
+        if(!result.error.empty())error(d,std::runtime_error(result.error));else themedMessage(d,cs("The\r\n"+utf8(result.path.wstring())+" file has been moved."),L"Opening downloaded file",MB_OK|MB_ICONWARNING);
+       }else if(action==CompletionAction::OpenWith)openInspectedFileWith(d,result.path);
+      }catch(...){actionState->dispatching=false;throw;}
+      const bool launched=result.launched;actionState->result.reset();actionState->active.reset();actionState->dispatching=false;
+      if(launched||actionState->closing){close();return;}syncTarget();
+     }
+    }
+    if(actionState->closing){if(!actionState->physicalBusy())close();return;}
+    if(!actionState->pending||actionState->physicalBusy())return;
+    const bool modal=completionModalFence.modalActive();if(modal||!d->IsWindowEnabled())return;
+    const auto action=*actionState->pending;actionState->dispatching=true;
     std::optional<CompletionTarget> current;
-    try{current=syncTarget();}catch(...){actionState->pending.reset();throw;}
-    if(!current)return;
-    const auto action=*actionState->pending;actionState->pending.reset();actionState->dispatching=true;
+    try{current=syncTarget();}catch(...){actionState->pending.reset();actionState->dispatching=false;throw;}
+    if(actionState->closing){actionState->pending.reset();actionState->dispatching=false;close();return;}
+    if(!current){actionState->dispatching=false;return;}
+    actionState->pending.reset();
     try{
      if(action==CompletionAction::Folder||current->canOpen){
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
       if(completionActionObserver)completionActionObserver(action==CompletionAction::Open?"Open":action==CompletionAction::OpenWith?"Open with...":"Open folder",current->path);
 #endif
-      if(action==CompletionAction::Open){if(openDownloadedFile(d,current->path))close();}
-      else if(action==CompletionAction::OpenWith){if(confirmDownloadedFilePresent(d,current->path))openWith(d,current->path);}
-      else{requestShellFolder(current->path.parent_path());close();}
+      if(actionState->closing||quitting||productLinkOtherExitPending()){actionState->closing=true;actionState->dispatching=false;close();return;}
+      if(action==CompletionAction::Folder){requestShellFolder(current->path.parent_path());actionState->dispatching=false;close();return;}
+      startCompletionPhysical(actionState,job,current->path,action);
      }
     }catch(...){actionState->dispatching=false;throw;}
     actionState->dispatching=false;if(d->GetSafeHwnd())syncTarget();
    };
-   auto request=[drain,actionState,openButton,openWithButton,folderButton,icon,drag](CompletionAction action){
-    if(actionState->busy())return;
-    actionState->pending=action;
-    for(CWnd* control:{openButton,openWithButton,folderButton,static_cast<CWnd*>(icon),static_cast<CWnd*>(drag)})control->EnableWindow(FALSE);
+   auto request=[this,drain,close,actionState,openButton,openWithButton,folderButton,icon,drag](CompletionAction action){
+    if(actionState->busy()||quitting||productLinkOtherExitPending())return;
+    actionState->pending=action;actionState->dispatching=true;
+    try{for(CWnd* control:{openButton,openWithButton,folderButton,static_cast<CWnd*>(icon),static_cast<CWnd*>(drag)})control->EnableWindow(FALSE);}
+    catch(...){actionState->pending.reset();actionState->dispatching=false;throw;}
+    actionState->dispatching=false;
+    if(actionState->closing||quitting||productLinkOtherExitPending()){actionState->pending.reset();actionState->closing=true;close();return;}
     drain();
    };
    d->bind(openButton,[request]{request(CompletionAction::Open);});
    d->bind(openWithButton,[request]{request(CompletionAction::OpenWith);});
    d->bind(folderButton,[request]{request(CompletionAction::Folder);});
-   d->pulse=[d,syncTarget,drain,icon,actionState]{if(!d->GetSafeHwnd()){actionState->pending.reset();return;}syncTarget();drain();if(d->GetSafeHwnd())icon->refreshIcon();};
+   d->pulse=[d,syncTarget,drain,icon,actionState,addressTicket,addressLabel,addressField]{if(!d->GetSafeHwnd()){if(*addressTicket)(*addressTicket)->cancel();actionState->pending.reset();return;}if(*addressTicket)if(auto result=(*addressTicket)->take()){addressLabel->SetWindowText(result->unavailable?L"Address (unavailable)":L"Address");addressField->SetWindowText(cs(result->address));addressTicket->reset();}syncTarget();drain();if(d->GetSafeHwnd())icon->refreshIcon();};
    d->accept=[openButton,openWithButton,folderButton,closeButton,close]{
     // Owner-drawn buttons can leave Enter on the dialog's IDOK path.
     const auto focused=::GetFocus();
@@ -1251,10 +1896,11 @@ class MainWindow:public CFrameWnd {
   for(const auto& token:snapshot->reviews){
    if(!automaticPresentationAllowed())break;const auto added=captureReviewsSeen.insert(token).second;if(!added)continue;
    try{
+    captureReviewPresenting=true;struct ReviewOwner{MainWindow& owner;~ReviewOwner(){owner.captureReviewClose={};owner.captureReviewPresenting=false;try{owner.maintenanceSignal->notifier()();}catch(...){}}}reviewOwner{*this};
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
     if(automaticReviewPresenter)automaticReviewPresenter(token);else
 #endif
-    {CaptureDialogOwner owner(this,true);CaptureReviewDialog dialog(manager,token,owner.get(this));if(dialog.DoModal()==-1)throw std::runtime_error("Cannot open captured download review.");}
+    {CaptureDialogOwner owner(this,true);CaptureReviewDialog dialog(manager,token,owner.get(this));struct CloseCallback{MainWindow& owner;~CloseCallback(){owner.captureReviewClose={};}}closeCallback{*this};captureReviewClose=[&dialog]{dialog.requestExit();};if(dialog.DoModal()==-1)throw std::runtime_error("Cannot open captured download review.");}
    }catch(...){captureReviewsSeen.erase(token);throw;}
   }
   while(!automaticConfirmations.empty()&&automaticPresentationAllowed()){
@@ -1285,7 +1931,7 @@ class MainWindow:public CFrameWnd {
   for(const auto& offer:offers)capturedIds.insert(str(offer,"id"));
   for(const auto& id:terminalBefore)if(!capturedIds.count(id)){auto found=preparedFileInfoViews.find(id);if(found!=preparedFileInfoViews.end()){found->second->attach();preparedFileInfoViews.erase(found);}}
   for(const auto& offer:offers){
-   if(presentationAcks.owns(offer)||preparedFileInfo->ownsRetryPresentation(str(offer,"id")))continue;
+   if(presentationAcks.owns(offer)||ownsBrowserRestore(offer)||preparedFileInfo->ownsRetryPresentation(str(offer,"id")))continue;
    if(auto waiting=preparedFileInfoViews.find(str(offer,"id"));waiting!=preparedFileInfoViews.end()&&waiting->second->cancelRequested()&&!waiting->second->cancelFinished)continue;
    if(automaticPresentationAllowed()){
 #ifdef UDM_CAPTURE_PRESENTATION_COMPONENT_TEST
@@ -1307,10 +1953,10 @@ class MainWindow:public CFrameWnd {
     #ifdef UDM_TOOLBAR_COMPONENT_TEST
     if(automaticBrowserPresenter)automaticBrowserPresenter(offer);else
 #endif
-    if(preparedOperation&&preparedOperation->view->media&&!preparedOperation->view->formRequest&&str(offer,"kind")=="download"&&!preparedOperation->cancelRequested())presentPendingBrowserCapture(this,manager,preparedOperation,presentationAcknowledger());
+    if(preparedOperation&&canPresentPendingFileInfo(*preparedOperation->view)&&str(offer,"kind")=="download"&&!preparedOperation->cancelRequested())presentPendingBrowserCapture(this,manager,preparedOperation,presentationAcknowledger());
     else{
      if(preparedOperation&&preparedOperation->outcome()!=PendingFileInfoInbox::Outcome::Uncertain&&preparedOperation->attach())prepared=preparedOperation->view;
-     presentBrowserCapture(this,manager,offer,std::move(prepared),presentationAcknowledger());
+     queueBrowserRestore(offer,std::move(prepared));
     }
     if(IsWindowEnabled())presentTransferEvents();
    }
@@ -1448,7 +2094,7 @@ class MainWindow:public CFrameWnd {
    listOrderCache.remember(sortColumn,ascending,std::move(sortSource),std::move(savedKeys),next);
   }
  }else listOrderCache.clear();
- bool rebuild=next!=visible;if(rebuild)table.SetRedraw(FALSE);const bool settingsChanged=rowPreferences!=prefs||rowTree!=lastTree||rowAdded!=showAdded||rowPath!=showPath||rowReferer!=showReferer||rowRecovery!=showRecovery;if(rebuild){table.DeleteAllItems();visible=next;rowText.assign(visible.size(),{});rowImages.assign(visible.size(),std::array<int,2>{-1,-1});rowSnapshots.assign(visible.size(),std::shared_ptr<const DownloadListRow>{});rowQuota.assign(visible.size(),false);}for(int i=0;i<(int)visible.size();++i){auto& cached=rowText[i];auto& icons=rowImages[i];auto j=visible[i];const auto& row=*snapshotRows.at(j.get());const auto& d=row.data;const bool waiting=quotaWaiting.count(j)>0;if(!rebuild&&!settingsChanged&&rowSnapshots[i]==snapshotRows.at(j.get())&&rowQuota[i]==waiting)continue;auto state=str(d,"Status"),file=str(d,"FileName");if(rebuild){icons[0]=fileImage(d);table.InsertItem(i,cs(file),icons[0]);cached[0]=file;if(selection.count(str(d,"Id")))table.SetItemState(i,LVIS_SELECTED,LVIS_SELECTED);if(focusedId==str(d,"Id"))table.SetItemState(i,LVIS_FOCUSED,LVIS_FOCUSED);}else{if(cached[0]!=file){table.SetItemText(i,0,cs(file));cached[0]=file;}const int expected=fileImage(d);if(icons[0]!=expected){LVITEMW item{};item.mask=LVIF_IMAGE;item.iItem=i;item.iImage=expected;table.SetItem(&item);icons[0]=expected;}}auto total=displayedFileSize(d);auto rowProgress=downloadPermille(d);auto eta=downloadListSecondsLeft(d,row.speed);const auto listRate=downloadListIntegerRate(row.speed);LVITEMW queueItem{};queueItem.mask=LVIF_IMAGE;queueItem.iItem=i;queueItem.iSubItem=1;const int queueImage=static_cast<int>(num(d,"ListQueueImage",I_IMAGENONE));if(icons[1]!=queueImage){queueItem.iImage=queueImage;table.SetItem(&queueItem);icons[1]=queueImage;}std::string values[]={"",sizeCellText(d,total),waiting?"Waiting for quota":statusText(d,state,rowProgress),idmDuration(eta),listRate>0?bytes(static_cast<double>(listRate))+"/sec":"",str(d,"LastAttempt").empty()?"":dateText(d.value("LastAttempt",Json())),str(d,"Description"),(showAdded?dateText(d.value("Added",Json())):""),(showPath?utf8(downloadListTarget(d).wstring()):""),(showReferer?readHeaders(d)["Referer"]:""),(showRecovery?recoveryPage(d):"")};for(int c=0;c<11;++c)if(cached[c+1]!=values[c]){table.SetItemText(i,c+1,cs(values[c]));cached[c+1]=values[c];}rowSnapshots[i]=snapshotRows.at(j.get());rowQuota[i]=waiting;}rowPreferences=prefs;rowView=view;rowTree=lastTree;rowAdded=showAdded;rowPath=showPath;rowReferer=showReferer;rowRecovery=showRecovery;if(rebuild){
+ bool rebuild=next!=visible;if(rebuild)table.SetRedraw(FALSE);const bool settingsChanged=rowPreferences!=prefs||rowTree!=lastTree||rowAdded!=showAdded||rowPath!=showPath||rowReferer!=showReferer||rowRecovery!=showRecovery;if(rebuild){table.DeleteAllItems();visible=next;rowText.assign(visible.size(),{});rowImages.assign(visible.size(),std::array<int,2>{-1,-1});rowSnapshots.assign(visible.size(),std::shared_ptr<const DownloadListRow>{});rowQuota.assign(visible.size(),false);}for(int i=0;i<(int)visible.size();++i){auto& cached=rowText[i];auto& icons=rowImages[i];auto j=visible[i];const auto& row=*snapshotRows.at(j.get());const auto& d=row.data;const bool waiting=quotaWaiting.count(j)>0;if(!rebuild&&!settingsChanged&&rowSnapshots[i]==snapshotRows.at(j.get())&&rowQuota[i]==waiting)continue;auto state=str(d,"Status"),file=str(d,"FileName");if(rebuild){icons[0]=fileImage(d);table.InsertItem(i,cs(file),icons[0]);cached[0]=file;if(selection.count(str(d,"Id")))table.SetItemState(i,LVIS_SELECTED,LVIS_SELECTED);if(focusedId==str(d,"Id"))table.SetItemState(i,LVIS_FOCUSED,LVIS_FOCUSED);}else{if(cached[0]!=file){table.SetItemText(i,0,cs(file));cached[0]=file;}const int expected=fileImage(d);if(icons[0]!=expected){LVITEMW item{};item.mask=LVIF_IMAGE;item.iItem=i;item.iImage=expected;table.SetItem(&item);icons[0]=expected;}}auto total=displayedFileSize(d);auto rowProgress=downloadPermille(d);auto eta=downloadListSecondsLeft(d,row.speed);const auto listRate=downloadListIntegerRate(row.speed);LVITEMW queueItem{};queueItem.mask=LVIF_IMAGE;queueItem.iItem=i;queueItem.iSubItem=1;const int queueImage=static_cast<int>(num(d,"ListQueueImage",I_IMAGENONE));if(icons[1]!=queueImage){queueItem.iImage=queueImage;table.SetItem(&queueItem);icons[1]=queueImage;}std::string values[]={"",sizeCellText(d,total),waiting?localizedDownloadQuotaText():statusText(d,state,rowProgress),idmDuration(eta),listRate>0?bytes(static_cast<double>(listRate))+"/sec":"",str(d,"LastAttempt").empty()?"":dateText(d.value("LastAttempt",Json())),str(d,"Description"),(showAdded?dateText(d.value("Added",Json())):""),(showPath?utf8(downloadListTarget(d).wstring()):""),(showReferer?readHeaders(d)["Referer"]:""),(showRecovery?recoveryPage(d):"")};for(int c=0;c<11;++c)if(cached[c+1]!=values[c]){table.SetItemText(i,c+1,cs(values[c]));cached[c+1]=values[c];}rowSnapshots[i]=snapshotRows.at(j.get());rowQuota[i]=waiting;}rowPreferences=prefs;rowView=view;rowTree=lastTree;rowAdded=showAdded;rowPath=showPath;rowReferer=showReferer;rowRecovery=showRecovery;if(rebuild){
  // Keep the same history row at the top during automatic list changes.
  // Explicit sort, search and category changes start their new view normally.
  if(scrollAnchor&&!visible.empty()){
@@ -1487,7 +2133,7 @@ class MainWindow:public CFrameWnd {
  // IDM list formats: "Aug 05 09:14" dates, "19 min 26 sec" countdowns, two-decimal progress in the Status column.
  static std::string dateText(const Json& d){auto ms=parseDate(d);if(!ms)return "";auto t=toLocal(ms);static const char* months[]={"Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"};char text[40];sprintf_s(text,"%s %02u %02u:%02u",months[(t.wMonth-1)%12],t.wDay,t.wHour,t.wMinute);return text;}
  static std::string idmDuration(i64 seconds){return downloadTimeLeftText(seconds);}
- static std::string statusText(const Json& d,const std::string& state,int permille){return downloadStatusText(d,state,permille);}
+ static std::string statusText(const Json& d,const std::string& state,int permille){return localizedDownloadStatusText(d,state,permille);}
 
  AsyncFileIcons fileIconLoader;std::map<std::string,int> fileTypeImages;
  int fileImage(const Json& data,bool load=false){
@@ -1512,27 +2158,10 @@ class MainWindow:public CFrameWnd {
   if(!status.GetSafeHwnd())return;const bool show=!text.empty();if(show)status.SetText(cs(text),0,0);
   if(statusShown()!=show){status.ShowWindow(show?SW_SHOW:SW_HIDE);CRect area;GetClientRect(&area);layout(area.Width(),area.Height());}
  }
- void showTipOfDay(){
-  static const std::vector<std::string> tips={
-   "Double-click a completed download to open its properties. You can change this behavior from the download context menu.",
-   "Use Downloads > Speed Limiter to turn the limit off without forgetting your chosen rate.",
-   "Pause All keeps progress windows open. Stop All stops transfers and closes unfinished progress windows.",
-   "An expired address can be replaced through Refresh download address. Review the new link before resuming saved parts.",
-   "Use Downloads > Start queue to run a named queue. Scheduler lets you configure its times and parallel downloads.",
-   "Press Ctrl+F to find a download and F3 to find the next match.",
-   "View > Customize URL List lets you choose the columns shown in the download list.",
-   "Backup and recovery is under Tasks > Export. Pause active transfers before opening it."
-  };
-  auto settings=preferences();size_t index=(size_t)std::max<int64_t>(0,num(settings,"NextTipIndex"))%tips.size();
-  Form dialog("Tip of the Day",253,164,this);dialog.dialogUnits=true;
-  dialog.init=[&]{dialog.control(L"STATIC","",SS_ETCHEDFRAME,9,11,232,123);auto art=dialog.control(L"STATIC","",SS_ICON|SS_CENTERIMAGE,17,17,23,26);art->SendMessage(STM_SETICON,(WPARAM)AfxGetApp()->LoadIcon(1)); // IDM: 399x246 picture panel with a 40x53 image at its top left
-   dialog.label("Did you know...",55,29,168,12);auto body=dialog.label(tips[index],28,57,196,66);
-   auto startup=dialog.check("&Show Tips on StartUp",yes(settings,"ShowTipsOnStartup",true),12,146,101,10);
-   auto finish=[&,startup]{auto current=preferences();current["ShowTipsOnStartup"]=dialog.checked(startup);current["NextTipIndex"]=(index+1)%tips.size();manager.setSettings(current);dialog.close();};
-   dialog.button("&Next Tip",121,143,54,[&,body]{index=(index+1)%tips.size();body->SetWindowText(cs(tips[index]));},14);
-   dialog.defaultButton(dialog.button("&Close",183,143,54,finish,14));dialog.accept=finish;dialog.cancel=finish;
-  };dialog.DoModal();
- }
+ #include "TrayMenuUi.hpp"
+ #include "MainShellUi.hpp"
+ #include "MainMenuUi.hpp"
+ void showTipOfDay(){TipOfDayDialog dialog(manager,this);dialog.DoModal();}
  void showHelpTopic(size_t topic){
   Form dialog("UDM Help",620,420,this);auto titles=helpTopicTitles();std::function<void()> show;
   dialog.init=[&]{auto chooser=dialog.combo(titles,titles.at(topic),12,12,596);auto body=dialog.edit(helpTopicText(topic),12,45,596,325,true,true);
@@ -1543,6 +2172,22 @@ class MainWindow:public CFrameWnd {
   };dialog.DoModal();
  }
  void command(UINT id){try{if((appearanceClosePending&&quitting)||(appearanceCommandTask.valid()&&!globalLimitIndependentCommand(id)))return;if(appearanceClosePending)appearanceClosePending=false;if(exitLayoutTask.valid()||(globalLimitClosePending&&quitting)||(globalLimitCommandTask.valid()&&!globalLimitIndependentCommand(id)))return;if(globalLimitClosePending)globalLimitClosePending=false;cancelDownloadMenu();cancelClosePolicy();
+ if(id==CMD_TOOLBAR_FOLDER){
+  if(quitting||productLinkClosePending||productLinkOtherExitPending()||!IsWindowEnabled()||optionsUiActive||optionsRefreshPending||optionsAppearanceSnapshot)return;
+  requestShellFolder(manager.root/L"Toolbar",true);return;
+ }
+ if(id==CMD_HOME||id==CMD_SUPPORT||id==CMD_TOOLBAR_DISCOVER){
+  if(quitting||productLinkClosePending||productLinkOtherExitPending()||!IsWindowEnabled()||optionsUiActive||optionsRefreshPending||optionsAppearanceSnapshot)return;
+  requestProductLink(id==CMD_HOME?productHome:id==CMD_SUPPORT?productSupport:toolbarGallery);return;
+ }
+ if(id==CMD_OPEN||id==CMD_OPENWITH){
+  if(quitting||!IsWindowEnabled()||optionsUiActive||optionsRefreshPending||optionsAppearanceSnapshot)return;
+  const auto chosen=selected(false);if(chosen.size()==1)requestListedOpen(chosen.front(),id);return;
+ }
+ if(id==CMD_FOLDER){
+  if(quitting||!IsWindowEnabled()||optionsUiActive||optionsRefreshPending||optionsAppearanceSnapshot)return;
+  const auto chosen=selected(false);if(chosen.size()==1)requestDownloadFolder(chosen.front());return;
+ }
  if(id==CMD_EDIT_DOWNLOAD_SCHEDULE||id==CMD_SCHEDULE_EXISTING_DOWNLOAD){
   if(quitting||resumePresenting||authenticationDialogShowing()||fileInfoDialogShowing()||!IsWindowEnabled()||optionsUiActive||optionsRefreshPending||optionsAppearanceSnapshot||manager.fileInfoDecisionPending)return;
   const auto chosen=selected(false);if(chosen.size()!=1)return;
@@ -1558,18 +2203,6 @@ class MainWindow:public CFrameWnd {
  case CMD_ZIP:previewZip(chosen[0]);break;
  case CMD_BASKET:case CMD_HIDE_BASKET:preference("DropBasket",id==CMD_BASKET&&!yes(preferences(),"DropBasket"));showBasket();break;
  case CMD_RECYCLE:recycleDownloads(chosen);break;
- case CMD_OPEN:case CMD_OPENWITH:{
-  if(chosen.size()!=1)break;
-  fs::path target;
-  {
-   Lock lock(manager.mutex);
-   if(!canOpenDownloadLocked(chosen[0]))break;
-   target=chosen[0]->target();
-  }
-  if(id==CMD_OPEN)openDownloadedFile(this,target);
-  else if(confirmDownloadedFilePresent(this,target))openWith(this,target);
-  break;
- }
  case CMD_RELOCATE:if(chosen.size()==1)moveCompleted(this,manager,chosen[0]);else moveCompletedToFolder(this,manager,chosen);break;
  case CMD_REDOWNLOAD:{auto copy=manager.redownload(chosen[0]);downloadInfo(this,manager,copy);break;}
  case CMD_DOUBLE_OPEN:preference("CompletedDoubleClick","Open");break;
@@ -1584,7 +2217,7 @@ class MainWindow:public CFrameWnd {
  case CMD_LIMIT:globalLimitSettingsDialog();break;
  case CMD_SELECTALL:table.SetItemState(-1,LVIS_SELECTED,LVIS_SELECTED);break;
  case CMD_DARK:startAppearanceCommand({AppearanceChange::ToggleDark});break;
- case CMD_HOME:openProductLink(m_hWnd,productHome);break;case CMD_SUPPORT:openProductLink(m_hWnd,productSupport);break;case CMD_SHARE:showShareDialog(this);break;case CMD_CHECK_UPDATES:startUpdateCheck(true);break;case CMD_TIP_DAY:showTipOfDay();break;case CMD_HELP_CONTENTS:case CMD_HELP_TUTORIALS:case CMD_HELP_SCHEDULER:case CMD_HELP_GRABBER:showHelpTopic(id-CMD_HELP_CONTENTS);break;case CMD_LANGUAGE_ENGLISH:break;case CMD_FONT:chooseFont();break;
+ case CMD_HOME:requestProductLink(productHome);break;case CMD_SUPPORT:requestProductLink(productSupport);break;case CMD_SHARE:showShareDialog(this);break;case CMD_CHECK_UPDATES:startUpdateCheck(true);break;case CMD_TIP_DAY:showTipOfDay();break;case CMD_HELP_CONTENTS:case CMD_HELP_TUTORIALS:case CMD_HELP_SCHEDULER:case CMD_HELP_GRABBER:showHelpTopic(id-CMD_HELP_CONTENTS);break;case CMD_LANGUAGE_ENGLISH:case CMD_LANGUAGE_SPANISH:{AppearanceDraft draft;draft.change=AppearanceChange::Language;draft.toolbarValue=id==CMD_LANGUAGE_SPANISH?"es":"en";startAppearanceCommand(std::move(draft));break;}case CMD_FONT:chooseFont();break;
  case CMD_FONT_RESET:startAppearanceCommand({AppearanceChange::ResetFont});break;
  case CMD_TRAY_COLOR:startAppearanceCommand({AppearanceChange::Tray,{},11,400,"Color"});break;
  case CMD_TRAY_SYSTEM:startAppearanceCommand({AppearanceChange::Tray,{},11,400,"Classic"});break;
@@ -1594,19 +2227,13 @@ class MainWindow:public CFrameWnd {
  case CMD_REMOVEQUEUE:setQueueMembershipBatch(manager,chosen,false);break;
  case CMD_ADD:addAddress(this,manager,clipboardAddress());break;
  case CMD_ADD_SCHEDULED_DOWNLOAD:addScheduledDownload(this,manager,clipboardAddress());break;
- case CMD_PASTE:{auto value=copiedUrl.empty()?clipboardText():copiedUrl;clipboard.ShowWindow(SW_HIDE);copiedUrl.clear();if(value.find('\n')!=std::string::npos)selectExpandedBatch(this,manager,value);else addAddress(this,manager,value);break;}case CMD_BATCH:batchDialog(this,manager,clipboardAddress());break;case CMD_BATCH_CLIPBOARD:selectBatch(this,manager,importTextUrls(clipboardText()));break;case CMD_RESUME:resumeSelectedDownloads(chosen);break;case CMD_STOP:{std::set<std::string> stopped;for(auto j:chosen)if(commandCanStop(j)){manager.pause(j);stopped.insert(j->id());}closeStoppedProgress(stopped);break;}case CMD_STOPALL:case CMD_STOP_CLOSE_ALL:{std::vector<JobPtr> jobs;std::set<std::string> stopped;{Lock l(manager.mutex);jobs=manager.jobs;for(auto j:jobs)if(str(j->data,"Status")!="Complete"||manager.isActive(j))stopped.insert(j->id());}for(auto j:jobs)if(commandCanStop(j))manager.pause(j);if(id==CMD_STOP_CLOSE_ALL)closeStoppedProgress(stopped);break;}case CMD_DELETE:removeDownloadSelection(this,manager,chosen);break;case CMD_CLEAN:{std::vector<JobPtr> completed;{Lock l(manager.mutex);for(auto j:manager.jobs)if(str(j->data,"Status")=="Complete"&&!manager.isActive(j))completed.push_back(j);}removeDownloadSelection(this,manager,completed);}break;case CMD_OPTIONS:openMainOptions();return;case CMD_SCHEDULER:{Scheduler d(manager,this,selectedQueue());d.DoModal();break;}case CMD_STARTQUEUE:case CMD_STOPQUEUE:runPrimaryDownloadQueue(id==CMD_STARTQUEUE);break;case CMD_GRABBER:{GrabberDialog d(manager,this);d.DoModal();break;}case CMD_PROPERTIES:if(!chosen.empty()){if(str(chosen[0]->data,"Status")=="Complete")completedProperties(this,manager,chosen[0]);else if(!str(chosen[0]->data,"DuplicateOf").empty())presentDownload(this,manager,chosen[0]);else downloadInfo(this,manager,chosen[0],true);}break;case CMD_PROGRESS:if(!chosen.empty()){if(!str(chosen[0]->data,"DuplicateOf").empty())presentDownload(this,manager,chosen[0]);else showProgress(chosen[0]);}break;case CMD_REFRESH_ADDRESS:if(!chosen.empty())refreshDownloadAddress(this,manager,chosen[0]);break; case CMD_FOLDER:if(!chosen.empty())requestShellFolder(chosen[0]->target().parent_path());break;case CMD_NETWORK:{if(!networkCapture)networkCapture=std::make_unique<NetworkCaptureSession>(&manager,maintenanceSignal->notifier());NetworkDialog d(this,&manager,networkCapture.get());d.DoModal();break;}case CMD_BROWSER:openBrowserIntegration();return;case CMD_ABOUT:showAboutDialog(this,preferences());break;case CMD_IMPORT_IDM:importDownloads(1);break;case CMD_IMPORT_TEXT:importDownloads(2);break;case CMD_EXPORT_IDM:exportDownloads(chosen,2);break;case CMD_EXPORT_TEXT:exportDownloads(chosen,0);break;case CMD_IMPORT:importDownloads();break;case CMD_EXPORT:exportDownloads(chosen);break;case CMD_RECOVERY:{{Lock lock(manager.mutex);for(auto job:manager.jobs)if(manager.isActive(job))throw std::runtime_error("Pause active downloads before opening backup and recovery.");}recoveryOnClose=true;quitting=true;OnClose();return;}case CMD_EXIT:quitting=true;OnClose();return;case CMD_NEWQUEUE:{auto name=prompt(this,"Create new queue");if(!name.empty()){auto q=defaultQueue(name);q["Enabled"]=false;{Lock lock(manager.mutex);for(const auto& current:manager.state["Queues"])if(lower(str(current,"Name"))==lower(name))throw std::runtime_error("That queue already exists.");manager.setQueue(q);}Scheduler d(manager,this,name);d.DoModal();}break;}case CMD_NEWCATEGORY:categoryEditor();break;case CMD_UP:if(!chosen.empty())manager.move(chosen[0],-1);break;case CMD_DOWN:if(!chosen.empty())manager.move(chosen[0],1);break;case CMD_MOVEQUEUE:if(!chosen.empty()){auto choices=membershipQueues(chosen);if(choices.empty())throw std::runtime_error("Create a synchronization queue in Scheduler for completed files.");auto current=str(chosen[0]->data,"Queue");if(std::find(choices.begin(),choices.end(),current)==choices.end())current=choices.front();const bool adding=std::none_of(chosen.begin(),chosen.end(),[](const JobPtr& job){return downloadQueueMember(job->data);});Form d(adding?"Add to queue":"Move to queue",349,103,this);d.init=[&]{auto queue=d.queueCombo(manager,choices,current,13,14,322);d.button(adding?"Add":"Move",163,64,82,[&,queue]{setQueueMembershipBatch(manager,chosen,true,queue->queueName());d.close();});d.button("Cancel",257,64,79,[&]{d.close(IDCANCEL);});};d.DoModal();}break;case CMD_SEARCH:showFind();break;case CMD_QUICKFILTER:showSearchBar(!search.IsWindowVisible(),true);break;}refresh();}catch(const std::exception& e){error(this,e);}}
- afx_msg int OnCreate(LPCREATESTRUCT c){if(CFrameWnd::OnCreate(c)==-1)return -1;maintenanceSignal->arm(GetSafeHwnd());completionModalFence.attach(GetSafeHwnd(),maintenanceSignal->notifier());scale=GetDpiForWindow(m_hWnd)/96.0f;font.CreateFontW(-px(11),0,0,0,FW_NORMAL,FALSE,FALSE,FALSE,DEFAULT_CHARSET,OUT_DEFAULT_PRECIS,CLIP_DEFAULT_PRECIS,DEFAULT_QUALITY,DEFAULT_PITCH,L"Tahoma");menu.CreateMenu();addMenu(L"&Tasks",{{CMD_ADD,L"&Add new download"},{CMD_ADD_SCHEDULED_DOWNLOAD,L"Schedule a new &download..."},{CMD_BATCH,L"Add &batch download"},{CMD_BATCH_CLIPBOARD,L"Add batch download from &clipboard"},{CMD_GRABBER,L"Run site &grabber"},{0,L""},{CMD_BASKET,L"Show &drop target"},{0,L""},{CMD_EXPORT,L"E&xport"},{CMD_IMPORT,L"&Import"},{0,L""},{CMD_EXIT,L"&Exit"}});auto tasks=menu.GetSubMenu(0);CMenu exports;exports.CreatePopupMenu();exports.AppendMenuW(MF_STRING,CMD_EXPORT_IDM,L"To IDM export &file");exports.AppendMenuW(MF_STRING,CMD_EXPORT_TEXT,L"To &text file");exports.AppendMenuW(MF_STRING,CMD_EXPORT,L"To UDM &catalog...");exports.AppendMenuW(MF_SEPARATOR);exports.AppendMenuW(MF_STRING,CMD_RECOVERY,L"Backup and &recovery...");tasks->ModifyMenuW(CMD_EXPORT,MF_BYCOMMAND|MF_POPUP,(UINT_PTR)exports.Detach(),L"E&xport");CMenu imports;imports.CreatePopupMenu();imports.AppendMenuW(MF_STRING,CMD_IMPORT_IDM,L"&From IDM export file");imports.AppendMenuW(MF_STRING,CMD_IMPORT_TEXT,L"From &text file");imports.AppendMenuW(MF_STRING,CMD_IMPORT,L"From UDM &catalog...");tasks->ModifyMenuW(CMD_IMPORT,MF_BYCOMMAND|MF_POPUP,(UINT_PTR)imports.Detach(),L"&Import");addMenu(L"&File",{{CMD_STOP,L"&Stop Download"},{CMD_DELETE,L"&Remove"},{CMD_RESUME,L"&Download Now"},{CMD_REDOWNLOAD,L"R&edownload"}});addMenu(L"&Downloads",{{CMD_STOPALL,L"&Pause All"},{CMD_STOP_CLOSE_ALL,L"&Stop All"},{0,L""},{CMD_CLEAN,L"&Delete All Completed"},{0,L""},{CMD_SEARCH,L"Find (Ctrl-F)"},{CMD_FINDNEXT,L"Find Next (F3)"},{0,L""},{CMD_SCHEDULER,L"S&cheduler"},{CMD_STARTQUEUE,L"Start &queue"},{CMD_STOPQUEUE,L"S&top queue"},{0,L""},{CMD_LIMIT,L"Speed &Limiter"},{0,L""},{CMD_OPTIONS,L"&Options"}});CMenu startQueueMenu;startQueueMenu.CreatePopupMenu();startQueueMenu.AppendMenuW(MF_STRING,CMD_STARTQUEUE,L"Start");startQueueMenu.AppendMenuW(MF_STRING,CMD_STARTQUEUEMENU,L"Choose queue...");menu.GetSubMenu(2)->ModifyMenuW(CMD_STARTQUEUE,MF_BYCOMMAND|MF_POPUP,(UINT_PTR)startQueueMenu.Detach(),L"Start &queue");CMenu stopQueueMenu;stopQueueMenu.CreatePopupMenu();stopQueueMenu.AppendMenuW(MF_STRING,CMD_STOPQUEUE,L"Stop");stopQueueMenu.AppendMenuW(MF_STRING,CMD_STOPQUEUEMENU,L"Choose queue...");menu.GetSubMenu(2)->ModifyMenuW(CMD_STOPQUEUE,MF_BYCOMMAND|MF_POPUP,(UINT_PTR)stopQueueMenu.Detach(),L"S&top queue");addMenu(L"&View",{{CMD_HIDE_CATEGORIES,L"Hide &categories"},{CMD_TOOLBAR,L"&Toolbar"},{CMD_TRAY_COLOR,L"&UDM tray icon"},{CMD_COLUMNS,L"C&ustomize URL List..."},{CMD_DARK,L"Dark Mode support"},{CMD_FONT,L"Font"},{0,L""},{CMD_LANGUAGE_ENGLISH,L"&Language"}});CMenu trayChoices;trayChoices.CreatePopupMenu();trayChoices.AppendMenuW(MF_STRING,CMD_TRAY_COLOR,L"3&D style");trayChoices.AppendMenuW(MF_STRING,CMD_TRAY_SYSTEM,L"C&lassic style");trayChoices.AppendMenuW(MF_STRING,CMD_TRAY_HIDE,L"Do&n't show");menu.GetSubMenu(3)->ModifyMenuW(CMD_TRAY_COLOR,MF_BYCOMMAND|MF_POPUP,(UINT_PTR)trayChoices.Detach(),L"&UDM tray icon");CMenu languages;languages.CreatePopupMenu();languages.AppendMenuW(MF_STRING|MF_CHECKED,CMD_LANGUAGE_ENGLISH,L"&English");menu.GetSubMenu(3)->ModifyMenuW(CMD_LANGUAGE_ENGLISH,MF_BYCOMMAND|MF_POPUP,(UINT_PTR)languages.Detach(),L"&Language");addMenu(L"&Help",{{CMD_HELP_CONTENTS,L"H&elp contents"},{CMD_HELP_TUTORIALS,L"&Tutorials"},{CMD_HELP_SCHEDULER,L"&Scheduler and queues"},{CMD_HELP_GRABBER,L"&Grabber Help"},{CMD_TIP_DAY,L"Tip of the &Day..."},{0,L""},{CMD_HOME,L"UDM &Home Page"},{CMD_SUPPORT,L"&Contact UDM Support"},{0,L""},{CMD_CHECK_UPDATES,L"Check for &updates..."},{0,L""},{CMD_ABOUT,L"&About UDM"},{CMD_SHARE,L"Tell a &friend"}});CMenu limiter;limiter.CreatePopupMenu();limiter.AppendMenuW(MF_STRING,CMD_LIMIT_ON,L"Turn o&n");limiter.AppendMenuW(MF_STRING,CMD_LIMIT_OFF,L"Turn of&f");limiter.AppendMenuW(MF_SEPARATOR);limiter.AppendMenuW(MF_STRING,CMD_LIMIT,L"S&ettings...");
-menu.GetSubMenu(2)->ModifyMenuW(CMD_LIMIT,MF_BYCOMMAND|MF_POPUP,(UINT_PTR)limiter.Detach(),L"Speed &Limiter");
-CMenu fontMenu;fontMenu.CreatePopupMenu();fontMenu.AppendMenuW(MF_STRING,CMD_FONT,L"Choose Font...");fontMenu.AppendMenuW(MF_STRING,CMD_FONT_RESET,L"Reset to default Font");menu.GetSubMenu(3)->ModifyMenuW(CMD_FONT,MF_BYCOMMAND|MF_POPUP,(UINT_PTR)fontMenu.Detach(),L"Font");
-CMenu arrange;arrange.CreatePopupMenu();
-const wchar_t* arrangeLabels[]={L"By &Order Of Addition",L"By &File Name",L"By &Size",L"By St&atus",L"By &Time Left",L"By Transfer &Rate",L"By &Last Try Date",L"By &Description",L"By Save &Path",L"By R&eferer",L"By Parent &Web Page"};
-for(UINT i=0;i<11;++i)arrange.AppendMenuW(MF_STRING,CMD_SORT_ADDED+i,arrangeLabels[i]);
-menu.GetSubMenu(3)->InsertMenuW(1,MF_BYPOSITION|MF_POPUP,(UINT_PTR)arrange.Detach(),L"&Arrange files");
+ case CMD_PASTE:{auto value=copiedUrl.empty()?clipboardText():copiedUrl;clipboard.ShowWindow(SW_HIDE);copiedUrl.clear();if(value.find('\n')!=std::string::npos)selectExpandedBatch(this,manager,value);else addAddress(this,manager,value);break;}case CMD_BATCH:batchDialog(this,manager,clipboardAddress());break;case CMD_BATCH_CLIPBOARD:selectBatch(this,manager,importTextUrls(clipboardText()));break;case CMD_RESUME:resumeSelectedDownloads(chosen);break;case CMD_STOP:{std::set<std::string> stopped;for(auto j:chosen)if(commandCanStop(j)){manager.pause(j);stopped.insert(j->id());}closeStoppedProgress(stopped);break;}case CMD_STOPALL:case CMD_STOP_CLOSE_ALL:{std::vector<JobPtr> jobs;std::set<std::string> stopped;{Lock l(manager.mutex);jobs=manager.jobs;for(auto j:jobs)if(str(j->data,"Status")!="Complete"||manager.isActive(j))stopped.insert(j->id());}for(auto j:jobs)if(commandCanStop(j))manager.pause(j);if(id==CMD_STOP_CLOSE_ALL)closeStoppedProgress(stopped);break;}case CMD_DELETE:removeSelectedDownloads(chosen);break;case CMD_CLEAN:{std::vector<JobPtr> completed;{Lock l(manager.mutex);for(auto j:manager.jobs)if(str(j->data,"Status")=="Complete"&&!manager.isActive(j))completed.push_back(j);}removeSelectedDownloads(completed);}break;case CMD_OPTIONS:openMainOptions();return;case CMD_SCHEDULER:{Scheduler d(manager,this,selectedQueue());d.DoModal();break;}case CMD_STARTQUEUE:case CMD_STOPQUEUE:runPrimaryDownloadQueue(id==CMD_STARTQUEUE);break;case CMD_GRABBER:{GrabberDialog d(manager,this);d.DoModal();break;}case CMD_PROPERTIES:if(!chosen.empty()){if(str(chosen[0]->data,"Status")=="Complete")completedProperties(this,manager,chosen[0]);else if(!str(chosen[0]->data,"DuplicateOf").empty())presentDownload(this,manager,chosen[0]);else downloadInfo(this,manager,chosen[0],true);}break;case CMD_PROGRESS:if(!chosen.empty()){if(!str(chosen[0]->data,"DuplicateOf").empty())presentDownload(this,manager,chosen[0]);else showProgress(chosen[0]);}break;case CMD_REFRESH_ADDRESS:if(!chosen.empty())refreshDownloadAddress(this,manager,chosen[0]);break; case CMD_NETWORK:{if(!networkCapture)networkCapture=std::make_unique<NetworkCaptureSession>(&manager,maintenanceSignal->notifier());NetworkDialog d(this,&manager,networkCapture.get());d.DoModal();break;}case CMD_BROWSER:openBrowserIntegration();return;case CMD_ABOUT:showAboutDialog(this,preferences());break;case CMD_IMPORT_IDM:importDownloads(1);break;case CMD_IMPORT_TEXT:importDownloads(2);break;case CMD_EXPORT_IDM:exportDownloads(chosen,2);break;case CMD_EXPORT_TEXT:exportDownloads(chosen,0);break;case CMD_IMPORT:importDownloads();break;case CMD_EXPORT:exportDownloads(chosen);break;case CMD_RECOVERY:{{Lock lock(manager.mutex);for(auto job:manager.jobs)if(manager.isActive(job))throw std::runtime_error("Pause active downloads before opening backup and recovery.");}recoveryOnClose=true;quitting=true;OnClose();return;}case CMD_EXIT:quitting=true;OnClose();return;case CMD_NEWQUEUE:{auto name=prompt(this,"Create new queue");if(!name.empty()){auto q=defaultQueue(name);q["Enabled"]=false;{Lock lock(manager.mutex);for(const auto& current:manager.state["Queues"])if(lower(str(current,"Name"))==lower(name))throw std::runtime_error("That queue already exists.");manager.setQueue(q);}Scheduler d(manager,this,name);d.DoModal();}break;}case CMD_NEWCATEGORY:categoryEditor();break;case CMD_UP:if(!chosen.empty())manager.move(chosen[0],-1);break;case CMD_DOWN:if(!chosen.empty())manager.move(chosen[0],1);break;case CMD_MOVEQUEUE:if(!chosen.empty()){auto choices=membershipQueues(chosen);if(choices.empty())throw std::runtime_error("Create a synchronization queue in Scheduler for completed files.");auto current=str(chosen[0]->data,"Queue");if(std::find(choices.begin(),choices.end(),current)==choices.end())current=choices.front();const bool adding=std::none_of(chosen.begin(),chosen.end(),[](const JobPtr& job){return downloadQueueMember(job->data);});Form d(adding?"Add to queue":"Move to queue",349,103,this);d.init=[&]{auto queue=d.queueCombo(manager,choices,current,13,14,322);d.button(adding?"Add":"Move",163,64,82,[&,queue]{setQueueMembershipBatch(manager,chosen,true,queue->queueName());d.close();});d.button("Cancel",257,64,79,[&]{d.close(IDCANCEL);});};d.DoModal();}break;case CMD_SEARCH:showFind();break;case CMD_QUICKFILTER:showSearchBar(!search.IsWindowVisible(),true);break;}refresh();}catch(const std::exception& e){error(this,e);}}
+ afx_msg int OnCreate(LPCREATESTRUCT c){if(CFrameWnd::OnCreate(c)==-1)return -1;maintenanceSignal->arm(GetSafeHwnd());progressOpeningSignal->arm(GetSafeHwnd());completionModalFence.attach(GetSafeHwnd(),maintenanceSignal->notifier());scale=GetDpiForWindow(m_hWnd)/96.0f;font.CreateFontW(-px(11),0,0,0,FW_NORMAL,FALSE,FALSE,FALSE,DEFAULT_CHARSET,OUT_DEFAULT_PRECIS,CLIP_DEFAULT_PRECIS,DEFAULT_QUALITY,DEFAULT_PITCH,L"Tahoma");createMainMenus();
 // Bind controls once through saved appearance after all children exist.
-SetMenu(&menu);rebuildListImages();createToolbar();if(!categoryFrame.Create(L"",WS_CHILD|WS_VISIBLE|WS_CLIPSIBLINGS|SS_GRAYFRAME,CRect(0,0,1,1),this))return -1;categoryHeading.Create(L"Categories",WS_CHILD|WS_VISIBLE|SS_LEFT,CRect(0,0,1,1),this);categoryClose.Create(L"Close categories",WS_CHILD|WS_VISIBLE|WS_TABSTOP|BS_OWNERDRAW,CRect(0,0,1,1),this,CMD_HIDE_CATEGORIES);tree.Create(WS_CHILD|WS_VISIBLE|WS_TABSTOP|TVS_HASBUTTONS|TVS_HASLINES|TVS_LINESATROOT|TVS_SHOWSELALWAYS,CRect(0,0,1,1),this,501);tree.SetImageList(&images,TVSIL_NORMAL);tree.SetItemHeight((SHORT)px(17));table.Create(WS_CHILD|WS_VISIBLE|WS_TABSTOP|WS_BORDER|LVS_REPORT|LVS_SHOWSELALWAYS,CRect(0,0,1,1),this,502);if(!SetWindowSubclass(table.GetHeaderCtrl()->GetSafeHwnd(),headerContextProc,1,(DWORD_PTR)m_hWnd))throw std::runtime_error("Cannot initialize column header menu.");table.SetImageList(&images,LVSIL_SMALL);table.SetExtendedStyle(LVS_EX_FULLROWSELECT|LVS_EX_GRIDLINES|LVS_EX_DOUBLEBUFFER|LVS_EX_HEADERDRAGDROP|LVS_EX_SUBITEMIMAGES|LVS_EX_INFOTIP);for(int i=0;i<columnCount;++i)table.InsertColumn(i,columnName(i),LVCFMT_LEFT,i<visibleDefaultColumns?scaledColumnWidth(i,defaultColumnWidths[i],windowDpi()):0);restoreLayout();status.Create(WS_CHILD,CRect(0,0,1,1),this,503);search.Create(WS_CHILD|WS_TABSTOP|ES_AUTOHSCROLL|WS_BORDER,CRect(0,0,1,1),this,504);searchLabel.Create(L"Find:",WS_CHILD|SS_RIGHT,CRect(0,0,1,1),this);searchFind.Create(L"Find",WS_CHILD|WS_TABSTOP|BS_PUSHBUTTON,CRect(0,0,1,1),this,SearchSubmit);searchSettings.Create(L"Settings...",WS_CHILD|WS_TABSTOP|BS_PUSHBUTTON,CRect(0,0,1,1),this,SearchSettings);searchClose.Create(L"Close search",WS_CHILD|WS_TABSTOP|BS_OWNERDRAW,CRect(0,0,1,1),this,SearchClose);search.SendMessage(EM_SETCUEBANNER,TRUE,(LPARAM)L"Find using the fields and options selected in Find file");clipboard.Create(L"",WS_CHILD|WS_TABSTOP|BS_PUSHBUTTON,CRect(0,0,1,1),this,CMD_PASTE);tray.cbSize=sizeof(tray);tray.hWnd=m_hWnd;tray.uID=1;tray.uFlags=NIF_MESSAGE|NIF_ICON|NIF_TIP;tray.uCallbackMessage=TRAY_MESSAGE;tray.hIcon=AfxGetApp()->LoadIcon(1);wcscpy_s(tray.szTip,L"UDM Download Manager");Shell_NotifyIconW(NIM_ADD,&tray);drop.Register(this);tableDrop.attach(&table);treeDrop.attach(&tree);
+UDM_FINISH_POINT("menu-attach-begin");SetMenu(&menu);UDM_FINISH_POINT("menu-attach-end");UDM_FINISH_POINT("categories-begin");rebuildListImages();UDM_FINISH_POINT("categories-end");createToolbar();if(!categoryFrame.Create(L"",WS_CHILD|WS_VISIBLE|WS_CLIPSIBLINGS|SS_GRAYFRAME,CRect(0,0,1,1),this))return -1;categoryHeading.Create(L"Categories",WS_CHILD|WS_VISIBLE|SS_LEFT,CRect(0,0,1,1),this);categoryClose.Create(L"Close categories",WS_CHILD|WS_VISIBLE|WS_TABSTOP|BS_OWNERDRAW,CRect(0,0,1,1),this,CMD_HIDE_CATEGORIES);tree.Create(WS_CHILD|WS_VISIBLE|WS_TABSTOP|TVS_HASBUTTONS|TVS_HASLINES|TVS_LINESATROOT|TVS_SHOWSELALWAYS,CRect(0,0,1,1),this,501);tree.SetImageList(&images,TVSIL_NORMAL);tree.SetItemHeight((SHORT)px(17));table.Create(WS_CHILD|WS_VISIBLE|WS_TABSTOP|WS_BORDER|LVS_REPORT|LVS_SHOWSELALWAYS,CRect(0,0,1,1),this,502);if(!SetWindowSubclass(table.GetHeaderCtrl()->GetSafeHwnd(),headerContextProc,1,(DWORD_PTR)m_hWnd))throw std::runtime_error("Cannot initialize column header menu.");table.SetImageList(&images,LVSIL_SMALL);table.SetExtendedStyle(LVS_EX_FULLROWSELECT|LVS_EX_GRIDLINES|LVS_EX_DOUBLEBUFFER|LVS_EX_HEADERDRAGDROP|LVS_EX_SUBITEMIMAGES|LVS_EX_INFOTIP);for(int i=0;i<columnCount;++i)table.InsertColumn(i,columnName(i),LVCFMT_LEFT,i<visibleDefaultColumns?scaledColumnWidth(i,defaultColumnWidths[i],windowDpi()):0);restoreLayout();status.Create(WS_CHILD,CRect(0,0,1,1),this,503);search.Create(WS_CHILD|WS_TABSTOP|ES_AUTOHSCROLL|WS_BORDER,CRect(0,0,1,1),this,504);searchLabel.Create(L"Find:",WS_CHILD|SS_RIGHT,CRect(0,0,1,1),this);searchFind.Create(L"Find",WS_CHILD|WS_TABSTOP|BS_PUSHBUTTON,CRect(0,0,1,1),this,SearchSubmit);searchSettings.Create(L"Settings...",WS_CHILD|WS_TABSTOP|BS_PUSHBUTTON,CRect(0,0,1,1),this,SearchSettings);searchClose.Create(L"Close search",WS_CHILD|WS_TABSTOP|BS_OWNERDRAW,CRect(0,0,1,1),this,SearchClose);search.SendMessage(EM_SETCUEBANNER,TRUE,(LPARAM)L"Find using the fields and options selected in Find file");clipboard.Create(L"",WS_CHILD|WS_TABSTOP|BS_PUSHBUTTON,CRect(0,0,1,1),this,CMD_PASTE);tray.cbSize=sizeof(tray);tray.hWnd=m_hWnd;tray.uID=1;tray.uFlags=NIF_MESSAGE|NIF_ICON|NIF_TIP;tray.uCallbackMessage=TRAY_MESSAGE;tray.hIcon=AfxGetApp()->LoadIcon(1);wcscpy_s(tray.szTip,L"UDM Download Manager");drop.Register(this);tableDrop.attach(&table);treeDrop.attach(&tree);
  tableDrop.apply=[this](const std::string& id,CPoint point){JobPtr job;{Lock lock(manager.mutex);for(auto j:manager.jobs)if(j->id()==id)job=j;}int row=table.HitTest(point);JobPtr before=row>=0&&row<(int)visible.size()?visible[row]:JobPtr();auto queue=before?str(before->data,"Queue"):selectedQueue();manager.reorder(job,queue,before);sortColumn=-1;refresh();};
  treeDrop.apply=[this](const std::string& id,CPoint point){auto item=tree.HitTest(point);if(!item)return;auto index=tree.GetItemData(item);if(index>=filters.size()||filters[index].rfind("queue:",0)!=0)throw std::runtime_error("Drop an unfinished download onto a queue.");JobPtr job;{Lock lock(manager.mutex);for(auto j:manager.jobs)if(j->id()==id)job=j;}manager.reorder(job,filters[index].substr(6));refresh();};
- SetTimer(1,500,nullptr);manager.queueSound=[this](bool started){playDownloadSound(manager.state["Settings"],started?"QueueStartSoundEnabled":"QueueStopSoundEnabled",started?"QueueStartSoundFile":"QueueStopSoundFile");};manager.showCompletedDownload=[this](JobPtr job){complete(job,true);};
+ SetTimer(1,500,nullptr);manager.queueSound=[this](bool started){playDownloadSound(manager.state["Settings"],started?"QueueStartSoundEnabled":"QueueStopSoundEnabled",started?"QueueStartSoundFile":"QueueStopSoundFile");};manager.showCompletedDownload=[this](JobPtr job){complete(job,true);};manager.pendingRefreshReady=maintenanceSignal->notifier();
  const auto enqueueTransferEvent=[this,window=GetSafeHwnd()](JobPtr job,TransferEvent kind){
   std::lock_guard<std::mutex> lock(eventsMutex);const bool first=events.empty();events.emplace_back(std::move(job),kind);
   if(first)::PostMessageW(window,TRANSFER_EVENTS,0,0);
@@ -1617,7 +2244,7 @@ SetMenu(&menu);rebuildListImages();createToolbar();if(!categoryFrame.Create(L"",
  manager.filePublished=[enqueueTransferEvent](JobPtr job){
   enqueueTransferEvent(std::move(job),TransferEvent::Published);
  };
- buildTree();applyAppearance();showBasket();return 0;}
+ buildTree();applyAppearance();requestToolbarCatalog(renderedAppearance);showBasket();return 0;}
  afx_msg void OnLButtonUp(UINT flags,CPoint point){if(draggedJob){auto job=draggedJob;draggedJob.reset();ReleaseCapture();ClientToScreen(&point);CRect area;tree.GetWindowRect(&area);try{if(area.PtInRect(point)){tree.ScreenToClient(&point);treeDrop.apply(job->id(),point);}else{table.GetWindowRect(&area);if(area.PtInRect(point)){table.ScreenToClient(&point);tableDrop.apply(job->id(),point);}}}catch(const std::exception& e){error(this,e);}return;}CFrameWnd::OnLButtonUp(flags,point);}
  afx_msg void OnCaptureChanged(CWnd* window){draggedJob.reset();CFrameWnd::OnCaptureChanged(window);}
  afx_msg void OnMouseMove(UINT flags,CPoint point){if(draggedJob)::SetCursor(LoadCursor(nullptr,IDC_SIZEALL));CFrameWnd::OnMouseMove(flags,point);}
@@ -1650,12 +2277,16 @@ SetMenu(&menu);rebuildListImages();createToolbar();if(!categoryFrame.Create(L"",
   if(enabled&&!quitting&&GetSafeHwnd())PostMessage(TRANSFER_EVENTS);
  }
   void pollNetworkCapture(bool request=true){if(!networkCapture)return;networkCapture->pollReady();const auto& view=networkCapture->view();if(view.revision!=networkErrorRevision){networkErrorRevision=view.revision;if(!view.error.empty())showStatus(view.error);}if(request&&!quitting)networkCapture->requestPoll();}
-  afx_msg void OnTimer(UINT_PTR id){if(pollShellFolders())return;restoreExitLayoutOwnerIfReady();if(automaticPresentationRetryPending){automaticPresentationRetryPending=false;automaticPresentationDeferred=true;}try{resumeAutomaticPresentation();}catch(const std::exception& e){showStatus(e.what());}if(pollCompletionSettings())return;if(pollAppearanceCommand())return;if(pollGlobalLimitCommand())return;if(exitLayoutTask.valid()){pollExitLayout();return;}try{pollDownloadMenu();}catch(const std::exception& e){cancelDownloadMenu();showStatus(e.what());}if(closePolicyTask.valid()){pollClosePolicy();return;}try{if(pollCompletionWork())return;}catch(const std::exception& e){showStatus(e.what());return;}if(automationReviewDeferred&&!quitting)try{reviewAutomationBatches();}catch(const std::exception& e){showStatus(e.what());}try{pollResumeCommands();}catch(const std::exception& e){showStatus(e.what());}if(!cancellationRecoveryShowing)showCancellationRecovery();showPresentationRecovery();if(manager.fileInfoDecisionPending){CFrameWnd::OnTimer(id);return;}if(optionsAppearanceSnapshot){CFrameWnd::OnTimer(id);return;}if(optionsUiActive){tickOptionsModel();CFrameWnd::OnTimer(id);return;}if(optionsRefreshPending){try{finishOptionsAppearance();}catch(const std::exception& e){showStatus(e.what());}CFrameWnd::OnTimer(id);return;}if(deferredUpdateResult&&PostMessage(UPDATE_RESULT,0,reinterpret_cast<LPARAM>(deferredUpdateResult.get())))deferredUpdateResult.release();if(IsWindowEnabled())try{while(takeCliHangup(manager,false))performSystemAction("Disconnect dial-up / VPN");}catch(const std::exception& e){error(this,e);return;}if(postCliCompletionExit())return;try{pollNetworkCapture();}catch(const std::exception& e){showStatus(e.what());}try{showQuotaWarning();}catch(const std::exception& e){showStatus(e.what());}if(automaticPresentationAllowed()&&manager.browserSettingsRequested.exchange(false))PostMessage(WM_COMMAND,CMD_BROWSER);completions.erase(std::remove_if(completions.begin(),completions.end(),[](const auto& d){return !d->GetSafeHwnd();}),completions.end());rememberLayout();refresh(false,true);if(!refreshing)try{fileCompletionActions();queueCompletionActions();}catch(const std::exception& e){error(this,e);}if(!quitting)try{requestModelMaintenance();}catch(const std::exception& e){showStatus(e.what());}CFrameWnd::OnTimer(id);}
+  afx_msg void OnTimer(UINT_PTR id){if(id==1&&pollRemovalSelection())return;try{pollToolbarSkinRead();}catch(const std::exception& error){toolbarSkinNeedsRender=false;showStatus(error.what());}pollToolbarCatalog();try{pollTrayMenu();}catch(const std::exception& error){showStatus(error.what());}if(activeTray){CFrameWnd::OnTimer(id);return;}if(trayClosePending){trayClosePending=false;OnClose();return;}try{pollProgressOpenings();}catch(const std::exception& error){showStatus(error.what());}try{if(pollPendingRefresh())return;}catch(const std::exception& error){showStatus(error.what());}try{if(pollBrowserRestores())return;}catch(const std::exception& error){showStatus(error.what());}pollListedOpen();if(pollFileCompletionFile())return;if(pollCompletionPhysicalClose())return;if(pollQueueCompletionFile())return;if(pollProductLinks())return;if(pollShellFolders())return;restoreExitLayoutOwnerIfReady();if(automaticPresentationRetryPending){automaticPresentationRetryPending=false;automaticPresentationDeferred=true;}try{resumeAutomaticPresentation();}catch(const std::exception& e){showStatus(e.what());}if(pollCompletionSettings())return;if(pollAppearanceCommand())return;if(pollGlobalLimitCommand())return;if(exitLayoutTask.valid()){pollExitLayout();return;}try{pollDownloadMenu();}catch(const std::exception& e){cancelDownloadMenu();showStatus(e.what());}if(closePolicyTask.valid()){pollClosePolicy();return;}try{if(pollCompletionWork())return;}catch(const std::exception& e){showStatus(e.what());return;}if(automationReviewDeferred&&!quitting)try{reviewAutomationBatches();}catch(const std::exception& e){showStatus(e.what());}try{pollResumeCommands();}catch(const std::exception& e){showStatus(e.what());}if(!cancellationRecoveryShowing)showCancellationRecovery();showPresentationRecovery();if(manager.fileInfoDecisionPending){CFrameWnd::OnTimer(id);return;}if(optionsAppearanceSnapshot){CFrameWnd::OnTimer(id);return;}if(optionsUiActive){tickOptionsModel();CFrameWnd::OnTimer(id);return;}if(optionsRefreshPending){try{finishOptionsAppearance();}catch(const std::exception& e){showStatus(e.what());}CFrameWnd::OnTimer(id);return;}if(deferredUpdateResult&&PostMessage(UPDATE_RESULT,0,reinterpret_cast<LPARAM>(deferredUpdateResult.get())))deferredUpdateResult.release();if(IsWindowEnabled())try{while(takeCliHangup(manager,false))performSystemAction("Disconnect dial-up / VPN");}catch(const std::exception& e){error(this,e);return;}if(postCliCompletionExit())return;try{pollNetworkCapture();}catch(const std::exception& e){showStatus(e.what());}try{showQuotaWarning();}catch(const std::exception& e){showStatus(e.what());}if(automaticPresentationAllowed()&&manager.browserSettingsRequested.exchange(false))PostMessage(WM_COMMAND,CMD_BROWSER);completions.erase(std::remove_if(completions.begin(),completions.end(),[](const auto& d){return !d->GetSafeHwnd();}),completions.end());rememberLayout();refresh(false,true);if(!refreshing)try{fileCompletionActions();queueCompletionActions();}catch(const std::exception& e){error(this,e);}if(!quitting)try{requestModelMaintenance();}catch(const std::exception& e){showStatus(e.what());}CFrameWnd::OnTimer(id);}
   void consumeModelMaintenance(){const auto result=modelMaintenance.takeResult();if(!result.dispatchError.empty())showStatus(result.dispatchError);if(!result.tickError.empty())showStatus(result.tickError);}
-  void requestModelMaintenance(){consumeModelMaintenance();modelMaintenance.requestTick();}
+  void requestModelMaintenance(){consumeModelMaintenance();pendingDuplicateRecovery.pulse(manager);pendingHistoryRemoval.pulse(manager);modelMaintenance.requestTick();}
   afx_msg LRESULT OnModelMaintenanceReady(WPARAM identity,LPARAM){
+   if(progressOpeningSignal->matches(identity)){try{pollProgressOpenings();}catch(const std::exception& error){showStatus(error.what());}try{if(pollPendingRefresh())return 0;}catch(const std::exception& error){showStatus(error.what());}try{if(pollBrowserRestores())return 0;}catch(const std::exception& error){showStatus(error.what());}return 0;}
    if(!maintenanceSignal->matches(identity))return 0;
-   if(pollShellFolders())return 0;
+   if(pollRemovalSelection())return 0;
+   try{pollToolbarSkinRead();}catch(const std::exception& error){toolbarSkinNeedsRender=false;showStatus(error.what());}pollToolbarCatalog();try{pollTrayMenu();}catch(const std::exception& error){showStatus(error.what());}if(activeTray)return 0;if(trayClosePending){trayClosePending=false;OnClose();return 0;}
+   try{pollProgressOpenings();}catch(const std::exception& error){showStatus(error.what());}try{if(pollPendingRefresh())return 0;}catch(const std::exception& error){showStatus(error.what());}try{if(pollBrowserRestores())return 0;}catch(const std::exception& error){showStatus(error.what());}
+   pollListedOpen();if(pollFileCompletionFile())return 0;if(pollCompletionPhysicalClose())return 0;if(pollQueueCompletionFile())return 0;if(pollProductLinks())return 0;if(pollShellFolders())return 0;
    restoreExitLayoutOwnerIfReady();
    // Forward only a wake; Form rejects stale/recycled identities. The timer
    // remains the fallback if a notification cannot be delivered.
@@ -1710,7 +2341,7 @@ SetMenu(&menu);rebuildListImages();createToolbar();if(!categoryFrame.Create(L"",
 #ifdef UDM_PRODUCTION_UI_TIMING_TEST
     nativeUiTraceRecord("prepared-view-claimed");
 #endif
-    if(!presentReadyPreparedFileInfo()&&operation->view->media&&!operation->view->formRequest&&!operation->cancelRequested())automaticPresentationDeferred=true;
+    if(!presentReadyPreparedFileInfo()&&canPresentPendingFileInfo(*operation->view)&&!operation->cancelRequested())automaticPresentationDeferred=true;
    }catch(const std::exception& e){showStatus(e.what());}
    return 0;
   }
@@ -1731,7 +2362,7 @@ SetMenu(&menu);rebuildListImages();createToolbar();if(!categoryFrame.Create(L"",
   // retire. Use it immediately; the main timer remains a retry after modal UI,
   // a failed PostMessage or a later explicit save/scanner decision.
   bool postCliCompletionExit(){
-   if(quitting||!pendingCompletions.empty()||completionDraining||completionReadiness.valid()||completionClaimTask.valid()||!pendingCompletionClaims.empty()||shellFolderTask.valid()||!shellFolders.empty()||!shellFolderErrors.empty()||!quitAfterDownload||!IsWindowEnabled()||completionModalFence.blocked()||manager.fileInfoDecisionPending||optionsUiActive||optionsRefreshPending||optionsAppearanceSnapshot)return false;
+   if(quitting||completionPhysicalClosePending||fileCompletionContinuation||!fileActions.empty()||completionPhysicalPending()||queueCompletionFileActive||queueCompletionFileTask.valid()||queueCompletionFileResult||queueCompletionFileDraining||queueCompletionFileClosePending||!pendingQueueActions.empty()||!pendingCompletions.empty()||completionDraining||completionReadiness.valid()||completionClaimTask.valid()||!pendingCompletionClaims.empty()||productLinkTask.valid()||!productLinks.empty()||!productLinkErrors.empty()||productLinkDraining||productLinkClosePending||shellFolderTask.valid()||shellFolderDraining||!shellFolders.empty()||!shellFolderErrors.empty()||!quitAfterDownload||!IsWindowEnabled()||completionModalFence.blocked()||manager.fileInfoDecisionPending||optionsUiActive||optionsRefreshPending||optionsAppearanceSnapshot)return false;
    std::unique_lock lock(manager.mutex,std::try_to_lock);if(!lock.owns_lock()){if(!completionReadiness.valid())completionReadiness.start(manager,maintenanceSignal->notifier());return false;}const auto job=quitAfterDownload;
    if(std::find(manager.jobs.begin(),manager.jobs.end(),job)==manager.jobs.end()){quitAfterDownload.reset();return false;}
    if(!cliCompletionReady(manager,job)||!PostMessage(WM_COMMAND,CMD_EXIT))return false;
@@ -1814,12 +2445,12 @@ SetMenu(&menu);rebuildListImages();createToolbar();if(!categoryFrame.Create(L"",
    return 0;
   }
  afx_msg void OnGetMinMaxInfo(MINMAXINFO* info){info->ptMinTrackSize.x=px(596);info->ptMinTrackSize.y=px(340);CFrameWnd::OnGetMinMaxInfo(info);}
- afx_msg void OnClose(){restoreExitLayoutOwnerIfReady();if(completionSettingsTask.valid()){completionSettingsClosePending=true;showStatus("Saving completion preference before closing...");return;}completionSettingsClosePending=false;cancelDownloadMenu();if(appearanceCommandTask.valid()){appearanceClosePending=true;showStatus("Finishing appearance changes before closing...");return;}appearanceClosePending=false;if(globalLimitCommandTask.valid()){globalLimitClosePending=true;showStatus("Saving Speed Limiter settings before closing...");return;}globalLimitClosePending=false;if(exitLayoutTask.valid()){pollExitLayout();return;}if(closePolicyTask.valid()){if(!quitting)return;cancelClosePolicy();}if(closeBlockedByDialog()||(!IsWindowEnabled()&&!exitLayoutPrepared)){if(exitLayoutPrepared)releaseExitLayoutOwner();exitLayoutPrepared=false;quitting=false;recoveryOnClose=false;wakeCompletionWork();return;}UDM_FINISH_POINT("close-entry");if(!quitting){std::unique_lock lock(manager.mutex,std::try_to_lock);if(!lock.owns_lock()){try{closePolicyTask.start(manager,maintenanceSignal->notifier());showStatus("Waiting for download settings...");}catch(const std::exception& error){showStatus(error.what());}return;}if(yes(manager.state["Settings"],"CloseToTray")){ShowWindow(SW_HIDE);wakeCompletionWork();return;}}if(shellFolderTask.valid()||!shellFolders.empty()||!shellFolderErrors.empty()){shellFolderClosePending=true;shellFolderExplicitExit=quitting;quitting=false;showStatus("Waiting for Windows folder handoffs before closing...");pollShellFolders();return;}shellFolderClosePending=false;quitting=true;if(!exitLayoutPrepared)try{if(!prepareExitLayout())return;}catch(const std::exception& e){exitLayoutTask.finish();EnableWindow(exitLayoutOwnerEnabled);quitting=false;recoveryOnClose=false;showStatus(e.what());return;}exitLayoutPrepared=false;completionReadiness.finish();downloadMenuTask.finish();preparedFileInfo->close();preparedFileInfoViews.clear();if(updateCancel)updateCancel->stop=true;if(updateThread.joinable())updateThread.join();if(updateLaunchThread.joinable())updateLaunchThread.join();KillTimer(1);maintenanceSignal->disarm();modelMaintenance.stop();presentationAcks.stop();UDM_FINISH_POINT("integration-stop-begin");if(stopIntegration)stopIntegration();UDM_FINISH_POINT("integration-stop-end");preparedFileInfo->stopWorker();UDM_FINISH_POINT("file-info-stop-end");showStatus("Saving downloads and closing...");EnableWindow(FALSE);try{
+ afx_msg void OnClose(){if(removalTask.active()){removalClosePending=true;removalExplicitExit=removalExplicitExit||quitting;showStatus("Finishing download removal before closing...");maintenanceSignal->notifier()();return;}if(browserRestoreDraining||pendingRefreshPresenting||captureReviewPresenting){if(quitting){browserRestoreClosePending=true;if(captureReviewPresenting&&captureReviewClose)captureReviewClose();}return;}if(activeTray){trayClosePending=true;::EndMenu();return;}trayClosePending=false;trayMenuTask.cancelRead();restoreExitLayoutOwnerIfReady();if(completionSettingsTask.valid()){completionSettingsClosePending=true;showStatus("Saving completion preference before closing...");return;}completionSettingsClosePending=false;cancelDownloadMenu();if(appearanceCommandTask.valid()){appearanceClosePending=true;showStatus("Finishing appearance changes before closing...");return;}appearanceClosePending=false;if(globalLimitCommandTask.valid()){globalLimitClosePending=true;showStatus("Saving Speed Limiter settings before closing...");return;}globalLimitClosePending=false;if(exitLayoutTask.valid()){pollExitLayout();return;}if(closePolicyTask.valid()){if(!quitting)return;cancelClosePolicy();}if(closeBlockedByDialog()||(!IsWindowEnabled()&&!exitLayoutPrepared)){if(exitLayoutPrepared)releaseExitLayoutOwner();exitLayoutPrepared=false;quitting=false;recoveryOnClose=false;wakeCompletionWork();return;}if(quitting)productLinks.clear();cancelListedOpen();if(listedFileTask.valid()){listedFileClosePending=true;listedFileExplicitExit=quitting;quitting=false;showStatus("Waiting for the Windows file handoff before closing...");return;}UDM_FINISH_POINT("close-entry");if(!quitting){std::unique_lock lock(manager.mutex,std::try_to_lock);if(!lock.owns_lock()){try{closePolicyTask.start(manager,maintenanceSignal->notifier());showStatus("Waiting for download settings...");}catch(const std::exception& error){showStatus(error.what());}return;}if(yes(manager.state["Settings"],"CloseToTray")){ShowWindow(SW_HIDE);wakeCompletionWork();return;}}toolbarSkinReadRequested=false;toolbarSkinRead.cancelRead();if(toolbarSkinRead.valid()){if(!toolbarSkinRead.ready()){toolbarSkinClosePending=true;showStatus("Waiting for toolbar images to stop reading...");return;}toolbarSkinRead.take();}toolbarSkinClosePending=false;toolbarCatalogTask.cancelRead();if(toolbarCatalogTask.valid()){if(!toolbarCatalogTask.ready()){toolbarCatalogClosePending=true;showStatus("Waiting for toolbar discovery to stop...");return;}pollToolbarCatalog();}toolbarCatalogClosePending=false;if(browserRestoreTask.valid()||browserFinishRequest||browserCaptureFinishTask.valid()){browserRestoreClosePending=true;browserRestoreTask.cancel();pollBrowserRestores();return;}browserRestoreActive.reset();browserRestoreRequests.clear();fileCompletionContinuation.reset();if(completionPhysicalPending()){completionPhysicalClosePending=true;completionPhysicalExplicitExit=quitting;quitting=false;for(auto& window:progress)if(window->handoffPending())window->requestCompletionClose();for(auto& entry:completionPhysicalActions)if(auto state=entry.lock())if(state->physicalBusy()||state->preparing()){state->pending.reset();state->closing=true;state->catalog.cancelRead();state->catalogResult.reset();state->physical.cancel();state->notify();}showStatus("Waiting for completion file handoffs before closing...");maintenanceSignal->notifier()();return;}completionPhysicalClosePending=false;if(queueCompletionFileActive||queueCompletionFileTask.valid()||queueCompletionFileResult||queueCompletionFileDraining){pendingQueueActions.clear();queueCompletionFileClosePending=true;queueCompletionFileExplicitExit=quitting;quitting=false;showStatus("Waiting for the queue file handoff before closing...");maintenanceSignal->notifier()();return;}queueCompletionFileClosePending=false;productLinks.clear();if(productLinkTask.valid()||!productLinks.empty()||!productLinkErrors.empty()||productLinkDraining){productLinkClosePending=true;productLinkExplicitExit=quitting;quitting=false;showStatus("Waiting for the Windows link handoff before closing...");maintenanceSignal->notifier()();return;}productLinkClosePending=false;if(shellFolderTask.valid()||shellFolderDraining||!shellFolders.empty()||!shellFolderErrors.empty()){shellFolderClosePending=true;shellFolderExplicitExit=quitting;quitting=false;showStatus("Waiting for Windows folder handoffs before closing...");pollShellFolders();return;}shellFolderClosePending=false;quitting=true;if(!exitLayoutPrepared)try{if(!prepareExitLayout())return;}catch(const std::exception& e){exitLayoutTask.finish();EnableWindow(exitLayoutOwnerEnabled);quitting=false;recoveryOnClose=false;showStatus(e.what());return;}exitLayoutPrepared=false;completionReadiness.finish();downloadMenuTask.finish();preparedFileInfo->close();preparedFileInfoViews.clear();if(updateCancel)updateCancel->stop=true;if(updateThread.joinable())updateThread.join();if(updateLaunchThread.joinable())updateLaunchThread.join();KillTimer(1);stopProgressOpenings();progressOpeningSignal->disarm();maintenanceSignal->disarm();modelMaintenance.stop();presentationAcks.stop();UDM_FINISH_POINT("integration-stop-begin");if(stopIntegration)stopIntegration();UDM_FINISH_POINT("integration-stop-end");preparedFileInfo->stopWorker();UDM_FINISH_POINT("file-info-stop-end");showStatus("Saving downloads and closing...");EnableWindow(FALSE);try{
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
  if(completionShutdownObserver)completionShutdownObserver();
 #endif
- resumeTask.finish();resumePending.clear();resumeActive.clear();resumeFollowups.clear();resumeDecision.reset();requestedAuthenticationTask->finish();requestedAuthenticationRequests.clear();authenticationTask->finish();if(networkCapture)networkCapture->stop();for(auto& window:progress)window->finishPendingCommandForShutdown();for(auto& window:progress)window->flushQueuedLimitsForShutdown();if(completionClaimTask.valid()){auto claimedJob=std::move(completionClaimJob);auto claimed=completionClaimTask.finish();if(!claimed.saved){if(claimedJob)pendingCompletionClaims.push_front(std::move(claimedJob));throw std::runtime_error(claimed.error.empty()?"The completion action could not be saved before closing.":claimed.error);}}pendingCompletionClaims.clear();UDM_FINISH_POINT("manager-stop-begin");manager.stop();UDM_FINISH_POINT("manager-stop-end");}catch(const std::exception& e){EnableWindow(TRUE);quitting=false;recoveryOnClose=false;modelMaintenance.restart();presentationAcks.restart();maintenanceSignal->arm(GetSafeHwnd());SetTimer(1,500,nullptr);try{if(restartIntegration)restartIntegration();}catch(const std::exception& bridge){error(this,bridge);}error(this,e);return;}pendingCompletions.clear();UDM_FINISH_POINT("icons-stop-begin");fileIconLoader.stop();UDM_FINISH_POINT("icons-stop-end");commandFiles.stop();UDM_FINISH_POINT("command-files-stop-end");if(recoveryOnClose){try{launchRecoveryMode(manager.root,true);}catch(const std::exception& e){error(this,e);}}manager.event={};manager.filePublished={};manager.queueSound={};manager.showCompletedDownload={};if(quotaWarning&&quotaWarning->GetSafeHwnd())quotaWarning->DestroyWindow();quotaWarning.reset();for(auto& d:completions)if(d->GetSafeHwnd())d->DestroyWindow();completions.clear();basket.reset();tableDrop.Revoke();treeDrop.Revoke();drop.Revoke();for(auto& p:progress)if(p->GetSafeHwnd()){p->DestroyWindow();}Shell_NotifyIconW(NIM_DELETE,&tray);UDM_FINISH_POINT("windows-cleanup-end");completionModalFence.detach();CFrameWnd::OnClose();UDM_FINISH_POINT("close-return");}
- afx_msg LRESULT OnShow(WPARAM,LPARAM){if(exitLayoutTask.valid()||(appearanceClosePending&&quitting)||(globalLimitClosePending&&quitting))return 0;appearanceClosePending=false;globalLimitClosePending=false;cancelClosePolicy();ShowWindow(SW_RESTORE);SetForegroundWindow();requestDeferredHistoryRefresh();reviewAutomationBatches();return 0;}
+ removalTask.finish();resumeTask.finish();resumePending.clear();resumeActive.clear();resumeFollowups.clear();resumeDecision.reset();requestedAuthenticationTask->finish();requestedAuthenticationRequests.clear();authenticationTask->finish();if(networkCapture)networkCapture->stop();for(auto& window:progress)window->finishPendingCommandForShutdown();for(auto& window:progress)window->flushQueuedLimitsForShutdown();if(completionClaimTask.valid()){auto claimedJob=std::move(completionClaimJob);auto claimed=completionClaimTask.finish();if(!claimed.saved){if(claimedJob)pendingCompletionClaims.push_front(std::move(claimedJob));throw std::runtime_error(claimed.error.empty()?"The completion action could not be saved before closing.":claimed.error);}}pendingCompletionClaims.clear();UDM_FINISH_POINT("manager-stop-begin");manager.stop();UDM_FINISH_POINT("manager-stop-end");}catch(const std::exception& e){EnableWindow(TRUE);quitting=false;recoveryOnClose=false;modelMaintenance.restart();presentationAcks.restart();maintenanceSignal->arm(GetSafeHwnd());progressOpeningSignal->arm(GetSafeHwnd());SetTimer(1,500,nullptr);try{if(restartIntegration)restartIntegration();}catch(const std::exception& bridge){error(this,bridge);}error(this,e);return;}pendingCompletions.clear();completionAddresses.stop();UDM_FINISH_POINT("icons-stop-begin");fileIconLoader.stop();UDM_FINISH_POINT("icons-stop-end");commandFiles.stop();UDM_FINISH_POINT("command-files-stop-end");if(recoveryOnClose){try{launchRecoveryMode(manager.root,true);}catch(const std::exception& e){error(this,e);}}manager.event={};manager.filePublished={};manager.queueSound={};manager.showCompletedDownload={};if(quotaWarning&&quotaWarning->GetSafeHwnd())quotaWarning->DestroyWindow();quotaWarning.reset();for(auto& d:completions)if(d->GetSafeHwnd())d->DestroyWindow();completions.clear();basket.reset();tableDrop.Revoke();treeDrop.Revoke();drop.Revoke();for(auto& p:progress)if(p->GetSafeHwnd()){p->DestroyWindow();}removeTray();UDM_FINISH_POINT("windows-cleanup-end");completionModalFence.detach();CFrameWnd::OnClose();UDM_FINISH_POINT("close-return");}
+ afx_msg LRESULT OnShow(WPARAM,LPARAM){if(exitLayoutTask.valid()||(productLinkClosePending&&productLinkExplicitExit)||(appearanceClosePending&&quitting)||(globalLimitClosePending&&quitting))return 0;appearanceClosePending=false;globalLimitClosePending=false;cancelClosePolicy();ShowWindow(SW_RESTORE);SetForegroundWindow();maintenanceSignal->notifier()();requestDeferredHistoryRefresh();reviewAutomationBatches();return 0;}
  // Link arrays sent through automation wait, encrypted, until reviewed here.
  void reviewAutomationBatches(){
   automationReviewDeferred=true;
@@ -1839,21 +2470,24 @@ SetMenu(&menu);rebuildListImages();createToolbar();if(!categoryFrame.Create(L"",
   if(message==WM_MENUCHAR){LRESULT result=0;if(menuTheme.mnemonic(reinterpret_cast<HMENU>(l),(wchar_t)LOWORD(w),result))return result;}
   static const UINT recreated=RegisterWindowMessageW(L"TaskbarCreated");
   if(recreated&&message==recreated&&!quitting){
+   trayRegistration.shellRestarted();
    try{if(!updateTray())ShowWindow(SW_RESTORE);}catch(...){ShowWindow(SW_RESTORE);}
   }
   return CFrameWnd::WindowProc(message,w,l);
  }
- afx_msg LRESULT OnTray(WPARAM,LPARAM l){if(l==WM_LBUTTONDBLCLK||l==NIN_KEYSELECT||l==NIN_SELECT)OnShow(0,0);else if(l==WM_RBUTTONUP){if(closePolicyTask.valid())return 0;CMenu popup;popup.CreatePopupMenu();popup.AppendMenuW(MF_STRING,CMD_ADD,L"Add URL");popup.AppendMenuW(MF_STRING,CMD_RESUME,L"Resume selected");popup.AppendMenuW(MF_STRING,CMD_STOPALL,L"Pause all downloads");popup.AppendMenuW(MF_STRING,CMD_STOP_CLOSE_ALL,L"Stop all downloads");CMenu startQueues,stopQueues;startQueues.CreatePopupMenu();stopQueues.CreatePopupMenu();const auto queueStates=manager.queueCommandStates();fillQueueCommands(startQueues,true,queueStates);fillQueueCommands(stopQueues,false,queueStates);popup.AppendMenuW(MF_POPUP,(UINT_PTR)startQueues.Detach(),L"Start queue");popup.AppendMenuW(MF_POPUP,(UINT_PTR)stopQueues.Detach(),L"Stop queue");popup.AppendMenuW(MF_STRING,CMD_SCHEDULER,L"Scheduler");popup.AppendMenuW(MF_STRING,CMD_LIMIT,L"Speed limiter...");popup.AppendMenuW(MF_STRING,CMD_OPTIONS,L"Options");popup.AppendMenuW(MF_STRING|(yes(preferences(),"DropBasket")?MF_CHECKED:0),CMD_BASKET,L"Drop basket");popup.AppendMenuW(MF_SEPARATOR);popup.AppendMenuW(MF_STRING,CMD_EXIT,L"Exit UDM");CPoint p;GetCursorPos(&p);SetForegroundWindow();popup.TrackPopupMenu(TPM_RIGHTBUTTON,p.x,p.y,this);}return 0;}
+ afx_msg LRESULT OnTray(WPARAM,LPARAM l){if(l==WM_LBUTTONDBLCLK||l==NIN_KEYSELECT||l==NIN_SELECT)OnShow(0,0);else if(l==WM_RBUTTONUP){CPoint point;if(!::GetCursorPos(&point)){showStatus("Cannot locate the tray menu.");return 0;}try{presentTrayMenu(point);}catch(const std::exception& error){showStatus(error.what());}}return 0;}
  // MFC queries update routing before showing menus; OnCommand alone does not
  // advertise handlers and otherwise leaves every custom menu command disabled.
  afx_msg void OnUpdateAppCommand(CCmdUI* ui){
+  if(activeTray&&ui->m_pMenu&&(ui->m_pMenu->GetSafeHmenu()==activeTray->menu.GetSafeHmenu()||ui->m_pMenu->GetSafeHmenu()==activeTray->start||ui->m_pMenu->GetSafeHmenu()==activeTray->stop)){if(ui->m_pSubMenu){ui->Enable(TRUE);return;}if(ui->m_nID>=32000&&ui->m_nID<34000){const auto state=ui->m_pMenu?ui->m_pMenu->GetMenuState(ui->m_nIndex,MF_BYPOSITION):UINT(-1);ui->Enable(state!=UINT(-1)&&(state&(MF_DISABLED|MF_GRAYED))==0);return;}if(ui->m_nID==CMD_BASKET){ui->Enable(activeTray->loaded);ui->SetCheck(activeTray->dropBasket);return;}if(!activeTray->loaded){ui->Enable(ui->m_nID==CMD_EXIT);return;}}
+
   // A popup is routed using its first child's ID. An inactive first queue
   // must not disable access to the other queues in that submenu.
   if(ui->m_pSubMenu&&ui->m_nID>=32000&&ui->m_nID<34000){ui->Enable(TRUE);return;}
   if(ui->m_pSubMenu&&ui->m_nID==CMD_PROGRESS){ui->Enable(TRUE);return;}
   if(queuePopupUpdating&&ui->m_pMenu&&!ui->m_pSubMenu&&ui->m_nID>=32000&&ui->m_nID<34000){const auto state=ui->m_pMenu->GetMenuState(ui->m_nIndex,MF_BYPOSITION);ui->Enable(state!=UINT(-1)&&(state&(MF_DISABLED|MF_GRAYED))==0);return;}
   const auto enabled=advisoryCommandEnabled(ui->m_nID);if(!enabled)return;ui->Enable(*enabled);if(auto column=arrangeColumn(ui->m_nID);column>=0)ui->SetRadio(sortColumn==column);
-  if(ui->m_nID==CMD_LANGUAGE_ENGLISH){ui->SetRadio(TRUE);return;}
+  if(ui->m_nID==CMD_LANGUAGE_ENGLISH||ui->m_nID==CMD_LANGUAGE_SPANISH){ui->SetRadio(ui->m_nID==(activeUiLocale()==UiLocale::Spanish?CMD_LANGUAGE_SPANISH:CMD_LANGUAGE_ENGLISH));return;}
   switch(ui->m_nID){case CMD_TRAY_COLOR:case CMD_TRAY_SYSTEM:case CMD_TRAY_HIDE:case CMD_LIMIT_ON:case CMD_LIMIT_OFF:case CMD_BASKET:case CMD_DARK:case CMD_HIDE_CATEGORIES:break;default:return;}
   Json prefs;const auto captureFlags=[&](const Json& settings){for(const auto* key:{"TrayIcon","LimitKbps","DropBasket","DarkMode","HideCategories"})if(auto found=settings.find(key);found!=settings.end())prefs[key]=*found;};
   if(optionsAppearanceSnapshot)captureFlags(*optionsAppearanceSnapshot);else{std::unique_lock lock(manager.mutex,std::try_to_lock);if(!lock.owns_lock())return;captureFlags(manager.state["Settings"]);}
@@ -1868,7 +2502,7 @@ SetMenu(&menu);rebuildListImages();createToolbar();if(!categoryFrame.Create(L"",
    case CMD_HIDE_CATEGORIES:ui->SetCheck(yes(prefs,"HideCategories"));break;
   }
  }
- BOOL OnCommand(WPARAM w,LPARAM l)override{if(HIWORD(w)==BN_CLICKED)cancelClosePolicy();UINT id=LOWORD(w);if(id==CMD_STOPALL&&(HWND)l==toolbar.GetSafeHwnd())id=CMD_STOP_CLOSE_ALL;if((id>=CMD_ADD&&id<=CMD_SCHEDULE_EXISTING_DOWNLOAD)||(id>=31000&&id<31064)||isQueueMenuCommand(id)){command(id);return TRUE;}if(HIWORD(w)==BN_CLICKED&&(id==SearchSubmit||id==SearchSettings||id==SearchClose)){try{if(id==SearchSubmit)submitFindFilter();else if(id==SearchSettings)command(CMD_SEARCH);else{showSearchBar(false);refresh();}}catch(const std::exception& e){error(this,e);}return TRUE;}if(id==504&&HIWORD(w)==EN_CHANGE)return TRUE;return CFrameWnd::OnCommand(w,l);}
+ BOOL OnCommand(WPARAM w,LPARAM l)override{if(HIWORD(w)==BN_CLICKED)cancelClosePolicy();UINT id=LOWORD(w);if(id==CMD_STOPALL&&(HWND)l==toolbar.GetSafeHwnd())id=CMD_STOP_CLOSE_ALL;if((id>=CMD_ADD&&id<=CMD_LANGUAGE_SPANISH)||(id>=31000&&id<31064)||isQueueMenuCommand(id)){command(id);return TRUE;}if(HIWORD(w)==BN_CLICKED&&(id==SearchSubmit||id==SearchSettings||id==SearchClose)){try{if(id==SearchSubmit)submitFindFilter();else if(id==SearchSettings)command(CMD_SEARCH);else{showSearchBar(false);refresh();}}catch(const std::exception& e){error(this,e);}return TRUE;}if(id==504&&HIWORD(w)==EN_CHANGE)return TRUE;return CFrameWnd::OnCommand(w,l);}
  void activateDownloadRow(int row){
   if(row<0||row>=(int)visible.size())return;
   cancelDownloadMenu();
@@ -1928,8 +2562,8 @@ public:
   if(updateThread.joinable())updateThread.join();
   updateThread=std::thread([this,settings,cancel=updateCancel]{auto outcome=std::make_unique<UpdateOutcome>();try{outcome->manifest=fetchUpdateManifest(settings,*cancel);}catch(const Cancelled&){outcome->error="The update check was canceled or timed out.";}catch(const std::exception& e){outcome->error=e.what();}PostMessage(UPDATE_RESULT,0,(LPARAM)outcome.release());});
  }
- JobPtr quitAfterDownload;std::function<void()> stopIntegration,restartIntegration; ~MainWindow()override{completionModalFence.detach();maintenanceSignal->disarm();appearanceCommandTask.finish();globalLimitCommandTask.finish();exitLayoutTask.finish();downloadMenuTask.finish();closePolicyTask.finish();modelMaintenance.stop();presentationAcks.stop();try{authenticationTask->finish();}catch(...) {}}
- explicit MainWindow(Manager& m):manager(m),modelMaintenance([owner=&m]{tickDesktopModel(*owner);},[owner=&m]{dispatchDesktopModel(*owner);},maintenanceSignal->notifier()){findQuery=normalizedFindQuery(preferences().value("FindQuery",Json::object()));auto cls=AfxRegisterWndClass(CS_DBLCLKS,LoadCursor(nullptr,IDC_ARROW),(HBRUSH)(COLOR_BTNFACE+1),AfxGetApp()->LoadIcon(1));constexpr int initialWidth=759,initialHeight=449;if(!Create(cls,mainWindowTitle,WS_OVERLAPPEDWINDOW,CRect(160,150,160+initialWidth,150+initialHeight)))throw std::runtime_error("Cannot create UDM window.");SetWindowPos(nullptr,0,0,MulDiv(initialWidth,windowDpi(),96),MulDiv(initialHeight,windowDpi(),96),SWP_NOMOVE|SWP_NOZORDER);CenterWindow();}
+ JobPtr quitAfterDownload;std::function<void()> stopIntegration,restartIntegration; ~MainWindow()override{removalTask.finish();pendingHistoryRemoval.finish();pendingDuplicateRecovery.finish();browserRestoreTask.finish();browserCaptureFinishTask.finish();*trayLifetime=false;activeTray=nullptr;trayMenuTask.finish();toolbarCatalogTask.finish();toolbarMenu.Detach();stopProgressOpenings();progressOpeningSignal->disarm();fileCompletionFileTask.finish();completionModalFence.detach();maintenanceSignal->disarm();productLinkTask.finish();appearanceCommandTask.finish();globalLimitCommandTask.finish();exitLayoutTask.finish();downloadMenuTask.finish();closePolicyTask.finish();modelMaintenance.stop();presentationAcks.stop();try{authenticationTask->finish();}catch(...) {}}
+ explicit MainWindow(Manager& m):manager(m),modelMaintenance([owner=&m]{tickDesktopModel(*owner);},[owner=&m]{dispatchDesktopModel(*owner);},maintenanceSignal->notifier()){const auto initialPreferences=preferences();findQuery=normalizedFindQuery(initialPreferences.value("FindQuery",Json::object()));setActiveUiLocale(normalizedUiLocale(str(initialPreferences,"UiLanguage","en")));auto cls=AfxRegisterWndClass(CS_DBLCLKS,LoadCursor(nullptr,IDC_ARROW),(HBRUSH)(COLOR_BTNFACE+1),AfxGetApp()->LoadIcon(1));constexpr int initialWidth=759,initialHeight=449;if(!Create(cls,mainWindowTitle,WS_OVERLAPPEDWINDOW,CRect(160,150,160+initialWidth,150+initialHeight)))throw std::runtime_error("Cannot create UDM window.");SetWindowPos(nullptr,0,0,MulDiv(initialWidth,windowDpi(),96),MulDiv(initialHeight,windowDpi(),96),SWP_NOMOVE|SWP_NOZORDER);CenterWindow();}
 };
 BEGIN_MESSAGE_MAP(MainWindow,CFrameWnd)
  ON_WM_ENABLE()
@@ -1937,6 +2571,7 @@ BEGIN_MESSAGE_MAP(MainWindow,CFrameWnd)
  ON_WM_SETTINGCHANGE()
  ON_UPDATE_COMMAND_UI_RANGE(CMD_ADD,CMD_TOOLBAR_DISCOVER,OnUpdateAppCommand)
  ON_UPDATE_COMMAND_UI(CMD_EDIT_DOWNLOAD_SCHEDULE,OnUpdateAppCommand)
+ ON_UPDATE_COMMAND_UI(CMD_LANGUAGE_SPANISH,OnUpdateAppCommand)
  ON_UPDATE_COMMAND_UI(CMD_ADD_SCHEDULED_DOWNLOAD,OnUpdateAppCommand)
  ON_UPDATE_COMMAND_UI(CMD_SCHEDULE_EXISTING_DOWNLOAD,OnUpdateAppCommand)
  ON_UPDATE_COMMAND_UI_RANGE(32000,33999,OnUpdateAppCommand)

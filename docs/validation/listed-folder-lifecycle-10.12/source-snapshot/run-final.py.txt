@@ -1,0 +1,13 @@
+from pathlib import Path
+import os,subprocess,json,hashlib
+area=Path(__file__).parent;repo=Path('D:/UDM');actor=area/'release-native/Udm.ListedFolderLifecycle.exe'
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest().upper()
+before=sha(actor);source=sha(repo/'benchmarks/speed/listed_folder_lifecycle_workflow.cpp')
+env=dict(os.environ,TEMP=str(area),TMP=str(area))
+with (area/'qualified-final.log').open('w',encoding='utf-8') as log:
+ result=subprocess.run([str(actor),str(area/'qualified-final')],env=env,stdout=log,stderr=subprocess.STDOUT,timeout=45)
+assert sha(actor)==before and sha(repo/'benchmarks/speed/listed_folder_lifecycle_workflow.cpp')==source
+record=dict(exitCode=result.returncode,actorSha256=before,sourceSha256=source,resultsSha256=sha(area/'qualified-final/results.json'),timeoutSeconds=45)
+(area/'final-run.json').write_text(json.dumps(record,indent=2),encoding='utf-8')
+print('Final lifecycle exit:',result.returncode)
+raise SystemExit(result.returncode)

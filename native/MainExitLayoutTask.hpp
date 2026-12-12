@@ -19,7 +19,7 @@ public:
  bool ready()const{return valid()&&future.wait_for(std::chrono::seconds(0))==std::future_status::ready;}
  void start(Manager& manager,Json layout,std::function<void()> notify={},std::function<void(const char*)> observe={}){
   if(valid()||std::atomic_load(&operation))throw std::runtime_error("Exit layout preparation is already pending.");
-  auto work=std::make_shared<ManagedModelWork>();auto applied=std::make_shared<std::atomic_bool>(false);std::promise<MainExitLayoutResult> promise;future=promise.get_future();owner=&manager;accepted=applied;std::atomic_store(&operation,work);
+  auto work=std::make_shared<ManagedModelWork>([owner=&manager]{owner->fileInfoDecisionPending.wakeWaiters();});auto applied=std::make_shared<std::atomic_bool>(false);std::promise<MainExitLayoutResult> promise;future=promise.get_future();owner=&manager;accepted=applied;std::atomic_store(&operation,work);
   try{manager.retainModelWork(work);work->start([&manager,work,applied,layout=std::move(layout),notify=std::move(notify),observe=std::move(observe),promise=std::move(promise)]()mutable{
    MainExitLayoutResult result;
    try{for(;;){
@@ -29,7 +29,11 @@ public:
     // mutex contention adds no retry timer; cancellation is checked on entry.
     std::unique_lock lock(manager.mutex);
     if(work->isCancelled()){result.cancelled=true;break;}
-    if(manager.fileInfoDecisionPending){lock.unlock();work->waitForDecision();continue;}
+    if(manager.fileInfoDecisionPending){
+     lock.unlock();if(observe)observe("waiting-decision");const auto ticket=manager.fileInfoDecisionPending.waitTicket();
+     if(manager.fileInfoDecisionPending&&!manager.fileInfoDecisionPending.waitForChange(ticket,[&]{return work->isCancelled();})){result.cancelled=true;break;}
+     continue;
+    }
     if(observe)observe("before-merge");if(work->isCancelled()){result.cancelled=true;break;}
     mergeMainExitLayout(manager,std::move(layout));result.applied=true;*applied=true;lock.unlock();if(observe)observe("merged");break;
    }}catch(const std::exception& error){result.error=error.what();}catch(...){result.error="The download layout could not be prepared for Exit.";}

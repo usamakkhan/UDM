@@ -1,5 +1,6 @@
 #pragma once
 #include "Ui.hpp"
+#include "RemovalSelectionTask.hpp"
 namespace udm {
 struct RemovalChoice {bool accepted=false,recycle=false,suppress=false;};
 inline RemovalChoice confirmRemovalGroup(CWnd* owner,bool completed,bool suppress,size_t count,bool mixed){
@@ -19,7 +20,8 @@ inline RemovalChoice confirmRemovalGroup(CWnd* owner,bool completed,bool suppres
 inline RemovalChoice confirmRemoval(CWnd* owner,bool completed,bool suppress){return confirmRemovalGroup(owner,completed,suppress,0,false);}
 inline void removeDownloadSelection(CWnd* owner,Manager& manager,const std::vector<JobPtr>& selected,
  std::function<RemovalChoice(CWnd*,bool,bool)> confirm={},
- std::function<void(JobPtr,HWND)> recycle={}){
+ std::function<void(JobPtr,HWND)> recycle={},
+ std::function<void(RemovalSelectionDraft)> submit={}){
  if(selected.empty())return;
  size_t completed=0,incomplete=0;Json prefs;std::vector<std::pair<JobPtr,bool>> targets;
  {Lock lock(manager.mutex);prefs=manager.state["Settings"];for(auto job:selected){
@@ -33,14 +35,16 @@ inline void removeDownloadSelection(CWnd* owner,Manager& manager,const std::vect
  if(completed){finished=ask(true,completed,false);if(!finished.accepted)return;}
  if(incomplete){unfinished=ask(false,incomplete,completed!=0);if(!unfinished.accepted&&!completed)return;}
  if(!recycle)recycle=[&manager](JobPtr job,HWND window){manager.recycleCompleted(job,window,true);};
+ RemovalSelectionDraft draft;
  for(const auto& target:targets){const auto& job=target.first;const bool complete=target.second;if(!complete&&!unfinished.accepted)continue;
   {Lock lock(manager.mutex);if((str(job->data,"Status")=="Complete")!=complete)throw std::runtime_error("A selected download changed while removal was being confirmed. Review the selection and try again.");}
   if(complete&&finished.recycle)recycle(job,owner?owner->GetSafeHwnd():nullptr);
-  manager.remove(job,complete);
+  if(submit)draft.targets.emplace_back(job,complete);else manager.remove(job,complete);
  }
  // Never remember file deletion: a suppressed confirmation removes list entries only.
  const bool rememberFinished=finished.accepted&&finished.suppress&&!finished.recycle;
  const bool rememberUnfinished=unfinished.accepted&&unfinished.suppress;
+ if(submit){if(!draft.targets.empty()){draft.rememberCompleted=rememberFinished;draft.rememberIncomplete=rememberUnfinished;submit(std::move(draft));}return;}
  if(rememberFinished||rememberUnfinished){Json current;{Lock lock(manager.mutex);current=manager.state["Settings"];}if(rememberFinished)current["SkipCompletedRemovalConfirmation"]=true;if(rememberUnfinished)current["SkipIncompleteRemovalConfirmation"]=true;manager.setSettings(current);}
 }
 }

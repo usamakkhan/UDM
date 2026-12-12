@@ -1,0 +1,369 @@
+{
+  "passed": true,
+  "researchOnly": true,
+  "nativeVersion": "10.72",
+  "extensionSourceVersion": "0.74.36",
+  "productSourceChanged": false,
+  "newVersionRequired": false,
+  "normalAppSha256": "399E2276952CF69C7168DF0A585F4171A2B5A5EB5F7AB4354F3E9EA33F7E12B2",
+  "observerSha256": "23D98ABC49CB90D360853F5F0BE3AB29D23B55DF2EC1286ADF68A11CD8D2EE37",
+  "linkMapSha256": "8B13C35DC9D72A16C6133E3FA7CE648A8C0BFAF3EB20A839A8EAA6F9EC20FC60",
+  "observerSourceSha256": "065A7CC92379C3289DEE724F947817D105F15926C882A3563D6EDA7E277AF2BA",
+  "analyzerSourceSha256": "25A7C7AB88C98DDD59BA3B53D64C3C99E33E7302D9E8A0089E540EFE18997EAA",
+  "nativeBuildInputsVerified": 317,
+  "normalProductsUnchanged": 5,
+  "coreObjectsUnchanged": 42,
+  "installedFilesUnchanged": 9,
+  "tinyControl": {
+    "passed": true,
+    "bytes": 4096,
+    "normalExit": true,
+    "hashMatches": true,
+    "bodyFlushCalls": 1,
+    "allOwnedFlushes": 6,
+    "hookRestored": true,
+    "dropped": 0,
+    "activeCalls": 0
+  },
+  "identityOnlySamples": [
+    {
+      "volume": "C",
+      "bytes": 4194304,
+      "normalProcessExit": true,
+      "hashMatches": true,
+      "sha256": "7FD145086B19CD4C91911BB8A689C8ACDDF5C877464E768E87A272C7AE38D8AF",
+      "bodyIdentityMatched": true,
+      "bodyFlushCalls": 3,
+      "lastMatchedBodyFlushMs": 4.8705,
+      "bodyFlushCallMs": [
+        5.2728,
+        18.0852,
+        4.8705
+      ],
+      "appRecordedPublishedFlushMs": 5.3953,
+      "stageMode": "hard-link",
+      "sourceObserverSha256": "BB04B204B0F6DFB8C376D2EA1FB4F7D590DBABDACFBFB06F73431F38FE4998B5"
+    },
+    {
+      "volume": "D",
+      "bytes": 4194304,
+      "normalProcessExit": true,
+      "hashMatches": true,
+      "sha256": "7FD145086B19CD4C91911BB8A689C8ACDDF5C877464E768E87A272C7AE38D8AF",
+      "bodyIdentityMatched": true,
+      "bodyFlushCalls": 1,
+      "lastMatchedBodyFlushMs": 78.4554,
+      "bodyFlushCallMs": [
+        78.4554
+      ],
+      "appRecordedPublishedFlushMs": 78.5625,
+      "stageMode": "write-buffer",
+      "sourceObserverSha256": "BB04B204B0F6DFB8C376D2EA1FB4F7D590DBABDACFBFB06F73431F38FE4998B5"
+    }
+  ],
+  "stackAttribution": {
+    "passed": true,
+    "nativeVersion": "10.72",
+    "sourceBinarySha256": "23D98ABC49CB90D360853F5F0BE3AB29D23B55DF2EC1286ADF68A11CD8D2EE37",
+    "normalAppSha256": "399E2276952CF69C7168DF0A585F4171A2B5A5EB5F7AB4354F3E9EA33F7E12B2",
+    "mapSha256": "8B13C35DC9D72A16C6133E3FA7CE648A8C0BFAF3EB20A839A8EAA6F9EC20FC60",
+    "allFramesBoundToExactUnwindRoot": true,
+    "ownFrames": 18,
+    "calls": [
+      {
+        "seconds": 0.0102592,
+        "caller": "PrefinishWriteback",
+        "frames": [
+          {
+            "returnRva": 61490,
+            "runtimeFunctionBegin": 61168,
+            "unwindRootBegin": 61168,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "`anonymous namespace'::observedFlush",
+                "object": "flush-iat-observer.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 4634465,
+            "runtimeFunctionBegin": 4634448,
+            "unwindRootBegin": 4634448,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "std::_Func_impl_no_alloc<`udm::transferHttp'::`250'::<lambda_12>,bool>::_Do_call",
+                "object": "Transfer.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 4898935,
+            "runtimeFunctionBegin": 4898480,
+            "unwindRootBegin": 4898480,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "udm::PrefinishWriteback::run",
+                "object": "i Transfer.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 4456545,
+            "runtimeFunctionBegin": 4456528,
+            "unwindRootBegin": 4456528,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "std::thread::_Invoke<std::tuple<`udm::PrefinishWriteback::PrefinishWriteback'::`2'::<lambda_1> >,0>",
+                "object": "i Transfer.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 9328327,
+            "runtimeFunctionBegin": 9328248,
+            "unwindRootBegin": 9328248,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "thread_start<unsigned int (__cdecl*)(void * __ptr64),1>",
+                "object": "libucrt:thread.obj"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "seconds": 0.0098844,
+        "caller": "PrefinishWriteback",
+        "frames": [
+          {
+            "returnRva": 61490,
+            "runtimeFunctionBegin": 61168,
+            "unwindRootBegin": 61168,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "`anonymous namespace'::observedFlush",
+                "object": "flush-iat-observer.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 4634465,
+            "runtimeFunctionBegin": 4634448,
+            "unwindRootBegin": 4634448,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "std::_Func_impl_no_alloc<`udm::transferHttp'::`250'::<lambda_12>,bool>::_Do_call",
+                "object": "Transfer.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 4898935,
+            "runtimeFunctionBegin": 4898480,
+            "unwindRootBegin": 4898480,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "udm::PrefinishWriteback::run",
+                "object": "i Transfer.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 4456545,
+            "runtimeFunctionBegin": 4456528,
+            "unwindRootBegin": 4456528,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "std::thread::_Invoke<std::tuple<`udm::PrefinishWriteback::PrefinishWriteback'::`2'::<lambda_1> >,0>",
+                "object": "i Transfer.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 9328327,
+            "runtimeFunctionBegin": 9328248,
+            "unwindRootBegin": 9328248,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "thread_start<unsigned int (__cdecl*)(void * __ptr64),1>",
+                "object": "libucrt:thread.obj"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "seconds": 0.0039295,
+        "caller": "PreparedTransferCommit",
+        "frames": [
+          {
+            "returnRva": 61490,
+            "runtimeFunctionBegin": 61168,
+            "unwindRootBegin": 61168,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "`anonymous namespace'::observedFlush",
+                "object": "flush-iat-observer.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 4634964,
+            "runtimeFunctionBegin": 4634922,
+            "unwindRootBegin": 4634704,
+            "chainedRegions": 2,
+            "symbolAliases": [
+              {
+                "symbol": "std::_Func_impl_no_alloc<std::_Fake_no_copy_callable_adapter<`udm::PreparedTransferCommit::startWriteback'::`5'::<lambda_1> >,udm::PublishedWritebackResult>::_Do_call",
+                "object": "i Transfer.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 4631645,
+            "runtimeFunctionBegin": 4631600,
+            "unwindRootBegin": 4631600,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "std::_Packaged_state<udm::PublishedWritebackResult __cdecl(void)>::_Call_immediate",
+                "object": "i Transfer.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 1596003,
+            "runtimeFunctionBegin": 1595984,
+            "unwindRootBegin": 1595984,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "std::_Func_impl_no_alloc<`Concurrency::details::_MakeVoidToUnitFunc'::`2'::<lambda_1>,unsigned char>::_Do_call",
+                "object": "i App-observer-entry.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 4766224,
+            "runtimeFunctionBegin": 4766032,
+            "unwindRootBegin": 4766032,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "Concurrency::details::_PPLTaskHandle<unsigned char,Concurrency::task<unsigned char>::_InitialTaskHandle<void,`std::_Task_async_state<udm::PublishedWritebackResult>::_Task_async_state<udm::PublishedWritebackResult><std::_Fake_no_copy_callable_adapter<`udm::PreparedTransferCommit::startWriteback'::`5'::<lambda_1> > >'::`2'::<lambda_1>,Concurrency::details::_TypeSelectorNoAsync>,Concurrency::details::_TaskProcHandle>::invoke",
+                "object": "i Transfer.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 1675300,
+            "runtimeFunctionBegin": 1675280,
+            "unwindRootBegin": 1675280,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "Concurrency::details::_TaskProcHandle::_RunChoreBridge",
+                "object": "i App-observer-entry.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 1504504,
+            "runtimeFunctionBegin": 1504480,
+            "unwindRootBegin": 1504480,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "Concurrency::details::_DefaultPPLTaskScheduler::_PPLTaskChore::_Callback",
+                "object": "i App-observer-entry.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 7610491,
+            "runtimeFunctionBegin": 7610344,
+            "unwindRootBegin": 7610344,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "Concurrency::details::`anonymous namespace'::_Task_scheduler_callback",
+                "object": "libcpmt:taskscheduler.obj"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "negativeControls": [
+      {
+        "name": "Wrong final volume",
+        "passed": true
+      },
+      {
+        "name": "Wrong final file index",
+        "passed": true
+      },
+      {
+        "name": "Dropped events",
+        "passed": true
+      },
+      {
+        "name": "Unrestored hook",
+        "passed": true
+      },
+      {
+        "name": "Unknown file identity",
+        "passed": true
+      },
+      {
+        "name": "Out-of-image frame",
+        "passed": true
+      },
+      {
+        "name": "Header address without unwind coverage",
+        "passed": true
+      }
+    ],
+    "kernelCauseVerified": false,
+    "performanceComparison": false,
+    "scope": "Exact own-image PE64 unwind roots and release-map aliases; no PDB source lines or kernel caller claim"
+  },
+  "reference": {
+    "idmBinarySha256": "03CC62E9ADB77A380F9DC12F67CCAAEE5106F12844AA73CE32C914DDD16D607C",
+    "matchesRetainedWritebackAnalysis": true,
+    "desktopCaptureError": "IGraphicsCaptureItemInterop.CreateForMonitor failed: 0x80070057",
+    "refreshedAccessibilityReadHadUsableControls": false,
+    "desktopInputSent": false,
+    "preparedQueueHasReadyRecord": false,
+    "preparedQueueHasStoppedRecord": false,
+    "elevationRequested": false,
+    "traceStarted": false
+  },
+  "earlierControlRejected": {
+    "reason": "Matching the final filename missed successful staging-handle flushes; that run cannot support a no-flush claim",
+    "finalIdentityMatchingRequired": true
+  },
+  "temporaryPayloadBytesInventoried": 16793600,
+  "temporaryPayloadFilesDeleted": 0,
+  "kernelCauseVerified": false,
+  "installed": false,
+  "traceStarted": false,
+  "idmPerformanceCompared": false,
+  "limits": [
+    "Freshly compiled current App source entry and verified normal core objects under a diagnostic wrapper; instrumented timings are not normal-product performance",
+    "Own import calls during MFC entry are observed; no complete CRT/system background IO claim",
+    "C and D identity-only observations are single samples; not a benchmark or volume-wide guarantee",
+    "Unwind roots and release-map aliases identify own caller families; no source lines or kernel attribution"
+  ]
+}

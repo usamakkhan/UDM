@@ -1,0 +1,1205 @@
+{
+  "passed": true,
+  "cases": 17,
+  "results": [
+    {
+      "case": "fresh",
+      "mode": "capture",
+      "expectedSuccess": true,
+      "result": {
+        "accountedBytes": 4096,
+        "bodyObservations": 1,
+        "checks": [
+          {
+            "name": "Fixture selects one actual manifest track",
+            "passed": true
+          },
+          {
+            "name": "Strong response identity is checkpointed before body accounting",
+            "passed": true
+          },
+          {
+            "name": "Recovery verifies the accepted resource receipt",
+            "passed": true
+          },
+          {
+            "name": "Stored bytes and SHA-256 match the durable receipt",
+            "passed": true
+          }
+        ],
+        "error": "",
+        "index": {
+          "captureEnd": 1.0,
+          "captureStart": 0.0,
+          "schema": 2,
+          "selection": "2375d565e2fec62b93ba040441a7466386140815ee2ce2cf8329c6e14b090034",
+          "staticPresentation": true,
+          "tracks": [
+            {
+              "identity": {
+                "adaptation": "video",
+                "format": {
+                  "audioSamplingRate": "",
+                  "codecs": "avc1.42c01e",
+                  "contentType": "",
+                  "descriptors": [],
+                  "frameRate": "",
+                  "height": "90",
+                  "lang": "",
+                  "mimeType": "video/mp4",
+                  "sar": "",
+                  "scanType": "",
+                  "width": "160"
+                },
+                "period": "p",
+                "periodStart": 0.0,
+                "presentation": "72b6082bc6383b3877e06ac473d46ae0b5ad1616eaaf24d3e7894728cfae119d",
+                "presentationTimeOffset": 0,
+                "representation": "v",
+                "schema": 1,
+                "timescale": 1000
+              },
+              "initializationVerified": false,
+              "periodDuration": 1.0,
+              "segments": {
+                "1": {
+                  "binding": "876009cbe7b7a4f7cb1167bac416caaf3a5b63becae2039ae876911851f57acb",
+                  "committed": true,
+                  "duration": 1000,
+                  "number": 1,
+                  "resource": {
+                    "bytes": 4096,
+                    "file": "876009cbe7b7a4f7cb1167bac416caaf3a5b63becae2039ae876911851f57acb.part",
+                    "sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+                  },
+                  "resourceVersion": {
+                    "etag": "\"first\"",
+                    "total": 4096,
+                    "url": "http://127.0.0.1:49842/fresh/segment.bin"
+                  },
+                  "time": 0,
+                  "urls": [
+                    "http://127.0.0.1:49842/fresh/segment.bin"
+                  ],
+                  "versionRequired": true
+                }
+              }
+            }
+          ]
+        },
+        "passed": true
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/fresh/manifest.mpd",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/fresh/segment.bin",
+          "range": null,
+          "ifMatch": null
+        }
+      ]
+    },
+    {
+      "case": "head-supported",
+      "mode": "capture",
+      "expectedSuccess": true,
+      "result": {
+        "accountedBytes": 4096,
+        "bodyObservations": 1,
+        "checks": [
+          {
+            "name": "Fixture selects one actual manifest track",
+            "passed": true
+          },
+          {
+            "name": "Strong response identity is checkpointed before body accounting",
+            "passed": true
+          },
+          {
+            "name": "Recovery verifies the accepted resource receipt",
+            "passed": true
+          },
+          {
+            "name": "Stored bytes and SHA-256 match the durable receipt",
+            "passed": true
+          }
+        ],
+        "error": "",
+        "index": {
+          "captureEnd": 1.0,
+          "captureStart": 0.0,
+          "schema": 2,
+          "selection": "dbb2995ad7b44cdb3a7ae16e8b43eaf228f66aefea921d406a91640b8ec20e74",
+          "staticPresentation": true,
+          "tracks": [
+            {
+              "identity": {
+                "adaptation": "video",
+                "format": {
+                  "audioSamplingRate": "",
+                  "codecs": "avc1.42c01e",
+                  "contentType": "",
+                  "descriptors": [],
+                  "frameRate": "",
+                  "height": "90",
+                  "lang": "",
+                  "mimeType": "video/mp4",
+                  "sar": "",
+                  "scanType": "",
+                  "width": "160"
+                },
+                "period": "p",
+                "periodStart": 0.0,
+                "presentation": "e54464e15647f83adfa243fa43fa3b72c075e883e9b659046cb9c48664fa98fe",
+                "presentationTimeOffset": 0,
+                "representation": "v",
+                "schema": 1,
+                "timescale": 1000
+              },
+              "initializationVerified": false,
+              "periodDuration": 1.0,
+              "segments": {
+                "1": {
+                  "binding": "96ce54a909ab78ddaf1a399f807bc528198ee3e487444ade6976a9f2d475dcbd",
+                  "committed": true,
+                  "duration": 1000,
+                  "number": 1,
+                  "resource": {
+                    "bytes": 4096,
+                    "file": "96ce54a909ab78ddaf1a399f807bc528198ee3e487444ade6976a9f2d475dcbd.part",
+                    "sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+                  },
+                  "resourceVersion": {
+                    "etag": "\"first\"",
+                    "total": 4096,
+                    "url": "http://127.0.0.1:49842/head-supported/segment.bin"
+                  },
+                  "time": 0,
+                  "urls": [
+                    "http://127.0.0.1:49842/head-supported/segment.bin"
+                  ],
+                  "versionRequired": true
+                }
+              }
+            }
+          ]
+        },
+        "passed": true
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/head-supported/manifest.mpd",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/head-supported/segment.bin",
+          "range": null,
+          "ifMatch": null
+        }
+      ]
+    },
+    {
+      "case": "init",
+      "mode": "capture",
+      "expectedSuccess": true,
+      "result": {
+        "accountedBytes": 8192,
+        "bodyObservations": 2,
+        "checks": [
+          {
+            "name": "Fixture selects one actual manifest track",
+            "passed": true
+          },
+          {
+            "name": "Strong response identity is checkpointed before body accounting",
+            "passed": true
+          },
+          {
+            "name": "Strong response identity is checkpointed before body accounting",
+            "passed": true
+          },
+          {
+            "name": "Recovery verifies the accepted resource receipt",
+            "passed": true
+          },
+          {
+            "name": "Stored bytes and SHA-256 match the durable receipt",
+            "passed": true
+          }
+        ],
+        "error": "",
+        "index": {
+          "captureEnd": 1.0,
+          "captureStart": 0.0,
+          "schema": 2,
+          "selection": "f1b44117877cf128a67dedfb1385aff6f0a92629e5315465d395738e7b941c74",
+          "staticPresentation": true,
+          "tracks": [
+            {
+              "identity": {
+                "adaptation": "video",
+                "format": {
+                  "audioSamplingRate": "",
+                  "codecs": "avc1.42c01e",
+                  "contentType": "",
+                  "descriptors": [],
+                  "frameRate": "",
+                  "height": "90",
+                  "lang": "",
+                  "mimeType": "video/mp4",
+                  "sar": "",
+                  "scanType": "",
+                  "width": "160"
+                },
+                "period": "p",
+                "periodStart": 0.0,
+                "presentation": "8de05c7641c95b6aa66cf427380efe182af45ebcca181296ba26a3ea263caa5b",
+                "presentationTimeOffset": 0,
+                "representation": "v",
+                "schema": 1,
+                "timescale": 1000
+              },
+              "initialization": {
+                "binding": "10234d0028cd3eafc7d0750128e2c623268fad5ae9fdb91a0aa46eb07d8d191f",
+                "bytes": 4096,
+                "file": "10234d0028cd3eafc7d0750128e2c623268fad5ae9fdb91a0aa46eb07d8d191f.part",
+                "resourceVersion": {
+                  "etag": "\"first\"",
+                  "total": 4096,
+                  "url": "http://127.0.0.1:49842/init/init.bin"
+                },
+                "sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+                "urls": [
+                  "http://127.0.0.1:49842/init/init.bin"
+                ],
+                "versionRequired": true
+              },
+              "initializationVerified": true,
+              "periodDuration": 1.0,
+              "segments": {
+                "1": {
+                  "binding": "2abf4fac01b3dce0336eb7e84ebf8f89a676e977a6ad178728f8b18fd87b178b",
+                  "committed": true,
+                  "duration": 1000,
+                  "number": 1,
+                  "resource": {
+                    "bytes": 4096,
+                    "file": "2abf4fac01b3dce0336eb7e84ebf8f89a676e977a6ad178728f8b18fd87b178b.part",
+                    "sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+                  },
+                  "resourceVersion": {
+                    "etag": "\"first\"",
+                    "total": 4096,
+                    "url": "http://127.0.0.1:49842/init/segment.bin"
+                  },
+                  "time": 0,
+                  "urls": [
+                    "http://127.0.0.1:49842/init/segment.bin"
+                  ],
+                  "versionRequired": true
+                }
+              }
+            }
+          ]
+        },
+        "passed": true
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/init/manifest.mpd",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/init/init.bin",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/init/segment.bin",
+          "range": null,
+          "ifMatch": null
+        }
+      ]
+    },
+    {
+      "case": "ranged",
+      "mode": "capture",
+      "expectedSuccess": true,
+      "result": {
+        "accountedBytes": 4096,
+        "bodyObservations": 1,
+        "checks": [
+          {
+            "name": "Fixture selects one actual manifest track",
+            "passed": true
+          },
+          {
+            "name": "Strong response identity is checkpointed before body accounting",
+            "passed": true
+          },
+          {
+            "name": "Recovery verifies the accepted resource receipt",
+            "passed": true
+          },
+          {
+            "name": "Stored bytes and SHA-256 match the durable receipt",
+            "passed": true
+          }
+        ],
+        "error": "",
+        "index": {
+          "captureEnd": 1.0,
+          "captureStart": 0.0,
+          "schema": 1,
+          "selection": "95b20a2d771c88a1a2a88b9926629efef05abfcd3f9f5297bd9a8259d3d6afbf",
+          "staticPresentation": true,
+          "tracks": [
+            {
+              "identity": {
+                "adaptation": "video",
+                "format": {
+                  "audioSamplingRate": "",
+                  "codecs": "avc1.42c01e",
+                  "contentType": "",
+                  "descriptors": [],
+                  "frameRate": "",
+                  "height": "90",
+                  "lang": "",
+                  "mimeType": "video/mp4",
+                  "sar": "",
+                  "scanType": "",
+                  "width": "160"
+                },
+                "period": "p",
+                "periodStart": 0.0,
+                "presentation": "24bba3f8418e27bb5d3206243a93b6e7c4ec6525384ae357bd062fa37c265fc6",
+                "presentationTimeOffset": 0,
+                "representation": "v",
+                "schema": 1,
+                "timescale": 1000
+              },
+              "initializationVerified": false,
+              "periodDuration": 1.0,
+              "segments": {
+                "1": {
+                  "binding": "7c9dc790cf4ef91c2f5ac36d2833f74f4ce2012dfc81ddd3bb72d03bf51f842b",
+                  "byteRange": {
+                    "length": 4096,
+                    "start": 0
+                  },
+                  "committed": true,
+                  "duration": 1000,
+                  "number": 1,
+                  "resource": {
+                    "bytes": 4096,
+                    "file": "7c9dc790cf4ef91c2f5ac36d2833f74f4ce2012dfc81ddd3bb72d03bf51f842b.part",
+                    "sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+                  },
+                  "resourceVersion": {
+                    "etag": "\"first\"",
+                    "total": 4096,
+                    "url": "http://127.0.0.1:49842/ranged/segment.bin"
+                  },
+                  "time": 0,
+                  "urls": [
+                    "http://127.0.0.1:49842/ranged/segment.bin"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "passed": true
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/ranged/manifest.mpd",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "HEAD",
+          "path": "/ranged/segment.bin",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/ranged/segment.bin",
+          "range": "bytes=0-4095",
+          "ifMatch": "\"first\""
+        }
+      ]
+    },
+    {
+      "case": "fresh",
+      "mode": "capture",
+      "expectedSuccess": true,
+      "result": {
+        "accountedBytes": 0,
+        "bodyObservations": 0,
+        "checks": [
+          {
+            "name": "Fixture selects one actual manifest track",
+            "passed": true
+          },
+          {
+            "name": "Recovery verifies the accepted resource receipt",
+            "passed": true
+          },
+          {
+            "name": "Stored bytes and SHA-256 match the durable receipt",
+            "passed": true
+          }
+        ],
+        "error": "",
+        "index": {
+          "captureEnd": 1.0,
+          "captureStart": 0.0,
+          "schema": 2,
+          "selection": "2375d565e2fec62b93ba040441a7466386140815ee2ce2cf8329c6e14b090034",
+          "staticPresentation": true,
+          "tracks": [
+            {
+              "identity": {
+                "adaptation": "video",
+                "format": {
+                  "audioSamplingRate": "",
+                  "codecs": "avc1.42c01e",
+                  "contentType": "",
+                  "descriptors": [],
+                  "frameRate": "",
+                  "height": "90",
+                  "lang": "",
+                  "mimeType": "video/mp4",
+                  "sar": "",
+                  "scanType": "",
+                  "width": "160"
+                },
+                "period": "p",
+                "periodStart": 0.0,
+                "presentation": "72b6082bc6383b3877e06ac473d46ae0b5ad1616eaaf24d3e7894728cfae119d",
+                "presentationTimeOffset": 0,
+                "representation": "v",
+                "schema": 1,
+                "timescale": 1000
+              },
+              "initializationVerified": false,
+              "periodDuration": 1.0,
+              "segments": {
+                "1": {
+                  "binding": "876009cbe7b7a4f7cb1167bac416caaf3a5b63becae2039ae876911851f57acb",
+                  "committed": true,
+                  "duration": 1000,
+                  "number": 1,
+                  "resource": {
+                    "bytes": 4096,
+                    "file": "876009cbe7b7a4f7cb1167bac416caaf3a5b63becae2039ae876911851f57acb.part",
+                    "sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+                  },
+                  "resourceVersion": {
+                    "etag": "\"first\"",
+                    "total": 4096,
+                    "url": "http://127.0.0.1:49842/fresh/segment.bin"
+                  },
+                  "time": 0,
+                  "urls": [
+                    "http://127.0.0.1:49842/fresh/segment.bin"
+                  ],
+                  "versionRequired": true
+                }
+              }
+            }
+          ]
+        },
+        "passed": true
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/fresh/manifest.mpd",
+          "range": null,
+          "ifMatch": null
+        }
+      ]
+    },
+    {
+      "case": "html",
+      "mode": "capture",
+      "expectedSuccess": false,
+      "result": {
+        "checks": [
+          {
+            "name": "Fixture selects one actual manifest track",
+            "passed": true
+          }
+        ],
+        "error": "DASH discovery did not return a plain full resource.",
+        "passed": false
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/html/manifest.mpd",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/html/segment.bin",
+          "range": null,
+          "ifMatch": null
+        }
+      ]
+    },
+    {
+      "case": "encoding",
+      "mode": "capture",
+      "expectedSuccess": false,
+      "result": {
+        "checks": [
+          {
+            "name": "Fixture selects one actual manifest track",
+            "passed": true
+          }
+        ],
+        "error": "DASH discovery did not return a plain full resource.",
+        "passed": false
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/encoding/manifest.mpd",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/encoding/segment.bin",
+          "range": null,
+          "ifMatch": null
+        }
+      ]
+    },
+    {
+      "case": "content-range",
+      "mode": "capture",
+      "expectedSuccess": false,
+      "result": {
+        "checks": [
+          {
+            "name": "Fixture selects one actual manifest track",
+            "passed": true
+          }
+        ],
+        "error": "DASH discovery did not return a plain full resource.",
+        "passed": false
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/content-range/manifest.mpd",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/content-range/segment.bin",
+          "range": null,
+          "ifMatch": null
+        }
+      ]
+    },
+    {
+      "case": "duplicate",
+      "mode": "capture",
+      "expectedSuccess": false,
+      "result": {
+        "checks": [
+          {
+            "name": "Fixture selects one actual manifest track",
+            "passed": true
+          }
+        ],
+        "error": "Ambiguous DASH full-resource metadata.",
+        "passed": false
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/duplicate/manifest.mpd",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/duplicate/segment.bin",
+          "range": null,
+          "ifMatch": null
+        }
+      ]
+    },
+    {
+      "case": "weak",
+      "mode": "capture",
+      "expectedSuccess": false,
+      "result": {
+        "checks": [
+          {
+            "name": "Fixture selects one actual manifest track",
+            "passed": true
+          }
+        ],
+        "error": "DASH resource version requires a size and strong entity tag.",
+        "passed": false
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/weak/manifest.mpd",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/weak/segment.bin",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "HEAD",
+          "path": "/weak/segment.bin",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/weak/segment.bin",
+          "range": "bytes=0-0",
+          "ifMatch": null
+        }
+      ]
+    },
+    {
+      "case": "missing-tag",
+      "mode": "capture",
+      "expectedSuccess": false,
+      "result": {
+        "checks": [
+          {
+            "name": "Fixture selects one actual manifest track",
+            "passed": true
+          }
+        ],
+        "error": "DASH resource version requires a size and strong entity tag.",
+        "passed": false
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/missing-tag/manifest.mpd",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/missing-tag/segment.bin",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "HEAD",
+          "path": "/missing-tag/segment.bin",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/missing-tag/segment.bin",
+          "range": "bytes=0-0",
+          "ifMatch": null
+        }
+      ]
+    },
+    {
+      "case": "chunked",
+      "mode": "capture",
+      "expectedSuccess": true,
+      "result": {
+        "accountedBytes": 4096,
+        "bodyObservations": 1,
+        "checks": [
+          {
+            "name": "Fixture selects one actual manifest track",
+            "passed": true
+          },
+          {
+            "name": "Strong response identity is checkpointed before body accounting",
+            "passed": true
+          },
+          {
+            "name": "Recovery verifies the accepted resource receipt",
+            "passed": true
+          },
+          {
+            "name": "Stored bytes and SHA-256 match the durable receipt",
+            "passed": true
+          }
+        ],
+        "error": "",
+        "index": {
+          "captureEnd": 1.0,
+          "captureStart": 0.0,
+          "schema": 2,
+          "selection": "7f21b11ef0bb50ad3253c74a5759db566ec5e8f20a33ec965136af2a60a556ae",
+          "staticPresentation": true,
+          "tracks": [
+            {
+              "identity": {
+                "adaptation": "video",
+                "format": {
+                  "audioSamplingRate": "",
+                  "codecs": "avc1.42c01e",
+                  "contentType": "",
+                  "descriptors": [],
+                  "frameRate": "",
+                  "height": "90",
+                  "lang": "",
+                  "mimeType": "video/mp4",
+                  "sar": "",
+                  "scanType": "",
+                  "width": "160"
+                },
+                "period": "p",
+                "periodStart": 0.0,
+                "presentation": "b9b839270f5a162650f6284ad99b817d400cd8dc1d1300a17a8540b032635852",
+                "presentationTimeOffset": 0,
+                "representation": "v",
+                "schema": 1,
+                "timescale": 1000
+              },
+              "initializationVerified": false,
+              "periodDuration": 1.0,
+              "segments": {
+                "1": {
+                  "binding": "0aceb09e5bf984a5189a7cd12f7ae11d9302c4eb5a1b4e1d77663cd0a0eaf95d",
+                  "committed": true,
+                  "duration": 1000,
+                  "number": 1,
+                  "resource": {
+                    "bytes": 4096,
+                    "file": "0aceb09e5bf984a5189a7cd12f7ae11d9302c4eb5a1b4e1d77663cd0a0eaf95d.part",
+                    "sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+                  },
+                  "resourceVersion": {
+                    "etag": "\"first\"",
+                    "total": 4096,
+                    "url": "http://127.0.0.1:49842/chunked/segment.bin"
+                  },
+                  "time": 0,
+                  "urls": [
+                    "http://127.0.0.1:49842/chunked/segment.bin"
+                  ],
+                  "versionRequired": true
+                }
+              }
+            }
+          ]
+        },
+        "passed": true
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/chunked/manifest.mpd",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/chunked/segment.bin",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "HEAD",
+          "path": "/chunked/segment.bin",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/chunked/segment.bin",
+          "range": null,
+          "ifMatch": "\"first\""
+        }
+      ]
+    },
+    {
+      "case": "cancel",
+      "mode": "cancel",
+      "expectedSuccess": true,
+      "result": {
+        "accountedBytes": 4096,
+        "bodyObservations": 1,
+        "checks": [
+          {
+            "name": "Fixture selects one actual manifest track",
+            "passed": true
+          },
+          {
+            "name": "Strong response identity is checkpointed before body accounting",
+            "passed": true
+          },
+          {
+            "name": "Cancellation occurs after durable version admission and before body write",
+            "passed": true
+          }
+        ],
+        "error": "",
+        "index": {
+          "captureEnd": 1.0,
+          "captureStart": 0.0,
+          "schema": 2,
+          "selection": "8584d3130fd2ed171eace43d7e36b17ab48d28393f9c5c743b8200d999c23c10",
+          "tracks": [
+            {
+              "identity": {
+                "adaptation": "video",
+                "format": {
+                  "audioSamplingRate": "",
+                  "codecs": "avc1.42c01e",
+                  "contentType": "",
+                  "descriptors": [],
+                  "frameRate": "",
+                  "height": "90",
+                  "lang": "",
+                  "mimeType": "video/mp4",
+                  "sar": "",
+                  "scanType": "",
+                  "width": "160"
+                },
+                "period": "p",
+                "periodStart": 0.0,
+                "presentation": "c95228505e48b67bfa159bd7c321ab44c747f2969b98a0bced342e8364a794a6",
+                "presentationTimeOffset": 0,
+                "representation": "v",
+                "schema": 1,
+                "timescale": 1000
+              },
+              "periodDuration": 1.0,
+              "segments": {
+                "1": {
+                  "binding": "e8f3e12fd63d03e642ad9c329189c5475f9db71323636e01fd067451bbee57ad",
+                  "committed": false,
+                  "duration": 1000,
+                  "number": 1,
+                  "resourceVersion": {
+                    "etag": "\"first\"",
+                    "total": 4096,
+                    "url": "http://127.0.0.1:49842/cancel/segment.bin"
+                  },
+                  "time": 0,
+                  "urls": [
+                    "http://127.0.0.1:49842/cancel/segment.bin"
+                  ],
+                  "versionRequired": true
+                }
+              }
+            }
+          ]
+        },
+        "passed": true
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/cancel/manifest.mpd",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/cancel/segment.bin",
+          "range": null,
+          "ifMatch": null
+        }
+      ]
+    },
+    {
+      "case": "cancel",
+      "mode": "reconcile",
+      "expectedSuccess": true,
+      "result": {
+        "checks": [],
+        "error": "",
+        "index": {
+          "captureEnd": 1.0,
+          "captureStart": 0.0,
+          "schema": 2,
+          "selection": "8584d3130fd2ed171eace43d7e36b17ab48d28393f9c5c743b8200d999c23c10",
+          "tracks": [
+            {
+              "identity": {
+                "adaptation": "video",
+                "format": {
+                  "audioSamplingRate": "",
+                  "codecs": "avc1.42c01e",
+                  "contentType": "",
+                  "descriptors": [],
+                  "frameRate": "",
+                  "height": "90",
+                  "lang": "",
+                  "mimeType": "video/mp4",
+                  "sar": "",
+                  "scanType": "",
+                  "width": "160"
+                },
+                "period": "p",
+                "periodStart": 0.0,
+                "presentation": "c95228505e48b67bfa159bd7c321ab44c747f2969b98a0bced342e8364a794a6",
+                "presentationTimeOffset": 0,
+                "representation": "v",
+                "schema": 1,
+                "timescale": 1000
+              },
+              "initializationVerified": false,
+              "periodDuration": 1.0,
+              "segments": {
+                "1": {
+                  "binding": "e8f3e12fd63d03e642ad9c329189c5475f9db71323636e01fd067451bbee57ad",
+                  "committed": false,
+                  "duration": 1000,
+                  "number": 1,
+                  "resourceVersion": {
+                    "etag": "\"first\"",
+                    "total": 4096,
+                    "url": "http://127.0.0.1:49842/cancel/segment.bin"
+                  },
+                  "time": 0,
+                  "urls": [
+                    "http://127.0.0.1:49842/cancel/segment.bin"
+                  ],
+                  "versionRequired": true
+                }
+              }
+            }
+          ]
+        },
+        "passed": true
+      },
+      "requests": []
+    },
+    {
+      "case": "cancel",
+      "mode": "capture",
+      "expectedSuccess": false,
+      "result": {
+        "checks": [
+          {
+            "name": "Fixture selects one actual manifest track",
+            "passed": true
+          }
+        ],
+        "error": "The server rejected the download URL (HTTP 412).",
+        "passed": false
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/cancel/manifest.mpd",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/cancel/segment.bin",
+          "range": null,
+          "ifMatch": "\"first\""
+        }
+      ]
+    },
+    {
+      "case": "cancel",
+      "mode": "reconcile",
+      "expectedSuccess": true,
+      "result": {
+        "checks": [],
+        "error": "",
+        "index": {
+          "captureEnd": 1.0,
+          "captureStart": 0.0,
+          "schema": 2,
+          "selection": "8584d3130fd2ed171eace43d7e36b17ab48d28393f9c5c743b8200d999c23c10",
+          "tracks": [
+            {
+              "identity": {
+                "adaptation": "video",
+                "format": {
+                  "audioSamplingRate": "",
+                  "codecs": "avc1.42c01e",
+                  "contentType": "",
+                  "descriptors": [],
+                  "frameRate": "",
+                  "height": "90",
+                  "lang": "",
+                  "mimeType": "video/mp4",
+                  "sar": "",
+                  "scanType": "",
+                  "width": "160"
+                },
+                "period": "p",
+                "periodStart": 0.0,
+                "presentation": "c95228505e48b67bfa159bd7c321ab44c747f2969b98a0bced342e8364a794a6",
+                "presentationTimeOffset": 0,
+                "representation": "v",
+                "schema": 1,
+                "timescale": 1000
+              },
+              "initializationVerified": false,
+              "periodDuration": 1.0,
+              "segments": {
+                "1": {
+                  "binding": "e8f3e12fd63d03e642ad9c329189c5475f9db71323636e01fd067451bbee57ad",
+                  "committed": false,
+                  "duration": 1000,
+                  "number": 1,
+                  "resourceVersion": {
+                    "etag": "\"first\"",
+                    "total": 4096,
+                    "url": "http://127.0.0.1:49842/cancel/segment.bin"
+                  },
+                  "time": 0,
+                  "urls": [
+                    "http://127.0.0.1:49842/cancel/segment.bin"
+                  ],
+                  "versionRequired": true
+                }
+              }
+            }
+          ]
+        },
+        "passed": true
+      },
+      "requests": []
+    },
+    {
+      "case": "cancel",
+      "mode": "capture",
+      "expectedSuccess": true,
+      "result": {
+        "accountedBytes": 4096,
+        "bodyObservations": 1,
+        "checks": [
+          {
+            "name": "Fixture selects one actual manifest track",
+            "passed": true
+          },
+          {
+            "name": "Strong response identity is checkpointed before body accounting",
+            "passed": true
+          },
+          {
+            "name": "Recovery verifies the accepted resource receipt",
+            "passed": true
+          },
+          {
+            "name": "Stored bytes and SHA-256 match the durable receipt",
+            "passed": true
+          }
+        ],
+        "error": "",
+        "index": {
+          "captureEnd": 1.0,
+          "captureStart": 0.0,
+          "schema": 2,
+          "selection": "8584d3130fd2ed171eace43d7e36b17ab48d28393f9c5c743b8200d999c23c10",
+          "staticPresentation": true,
+          "tracks": [
+            {
+              "identity": {
+                "adaptation": "video",
+                "format": {
+                  "audioSamplingRate": "",
+                  "codecs": "avc1.42c01e",
+                  "contentType": "",
+                  "descriptors": [],
+                  "frameRate": "",
+                  "height": "90",
+                  "lang": "",
+                  "mimeType": "video/mp4",
+                  "sar": "",
+                  "scanType": "",
+                  "width": "160"
+                },
+                "period": "p",
+                "periodStart": 0.0,
+                "presentation": "c95228505e48b67bfa159bd7c321ab44c747f2969b98a0bced342e8364a794a6",
+                "presentationTimeOffset": 0,
+                "representation": "v",
+                "schema": 1,
+                "timescale": 1000
+              },
+              "initializationVerified": false,
+              "periodDuration": 1.0,
+              "segments": {
+                "1": {
+                  "binding": "e8f3e12fd63d03e642ad9c329189c5475f9db71323636e01fd067451bbee57ad",
+                  "committed": true,
+                  "duration": 1000,
+                  "number": 1,
+                  "resource": {
+                    "bytes": 4096,
+                    "file": "e8f3e12fd63d03e642ad9c329189c5475f9db71323636e01fd067451bbee57ad.part",
+                    "sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+                  },
+                  "resourceVersion": {
+                    "etag": "\"first\"",
+                    "total": 4096,
+                    "url": "http://127.0.0.1:49842/cancel/segment.bin"
+                  },
+                  "time": 0,
+                  "urls": [
+                    "http://127.0.0.1:49842/cancel/segment.bin"
+                  ],
+                  "versionRequired": true
+                }
+              }
+            }
+          ]
+        },
+        "passed": true
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/cancel/manifest.mpd",
+          "range": null,
+          "ifMatch": null
+        },
+        {
+          "method": "GET",
+          "path": "/cancel/segment.bin",
+          "range": null,
+          "ifMatch": "\"first\""
+        }
+      ]
+    }
+  ],
+  "recovery": [],
+  "actorSha256": "793eead376d1ee4952ca983e72048803054e44178f0aedd1bb01354d807aa5de",
+  "recipeSha256": "a9eac78971072951d0d9c71b3e6334225411905b793565b86a961691be6dc29e"
+}

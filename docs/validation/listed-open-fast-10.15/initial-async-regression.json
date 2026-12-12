@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "index": 0,
+      "role": "Frozen12",
+      "actorSha256": "DE822EE09154FBDC3BE3F28450F791B49D04C514A6563002C11DF9A26F319E50",
+      "results": "<profile>\\AppData\\Local\\UDM-Development\\listed-open-warm-research-10.14\\0-Frozen12\\results.json",
+      "resultsSha256": "28ACA4056F79E92A0BA69E14026FDAEC03ED0FB27C06AC427D0DF9A6EFEED354"
+    },
+    {
+      "index": 1,
+      "role": "Current",
+      "actorSha256": "AA28E45017CA8AC280FEBF181B6AFF12ED88265684FC2C1789DC5A696FEA33CC",
+      "results": "<profile>\\AppData\\Local\\UDM-Development\\listed-open-warm-research-10.14\\1-Current\\results.json",
+      "resultsSha256": "A1CE55BCC3DB5C2ED0B9AC7778DE2362E3812C65ADFCB5E399D6D926669AE482"
+    },
+    {
+      "index": 2,
+      "role": "Current",
+      "actorSha256": "AA28E45017CA8AC280FEBF181B6AFF12ED88265684FC2C1789DC5A696FEA33CC",
+      "results": "<profile>\\AppData\\Local\\UDM-Development\\listed-open-warm-research-10.14\\2-Current\\results.json",
+      "resultsSha256": "5AF95E9817B914E27E52126B54B4406250C001AF6EEC3ED4FF6A3F3D47487777"
+    },
+    {
+      "index": 3,
+      "role": "Frozen12",
+      "actorSha256": "DE822EE09154FBDC3BE3F28450F791B49D04C514A6563002C11DF9A26F319E50",
+      "results": "<profile>\\AppData\\Local\\UDM-Development\\listed-open-warm-research-10.14\\3-Frozen12\\results.json",
+      "resultsSha256": "F5705E713F880DFCC682109B4038FB3922B11DA9C154BD96B0F3178FA8836BE1"
+    },
+    {
+      "index": 4,
+      "role": "Frozen12",
+      "actorSha256": "DE822EE09154FBDC3BE3F28450F791B49D04C514A6563002C11DF9A26F319E50",
+      "results": "<profile>\\AppData\\Local\\UDM-Development\\listed-open-warm-research-10.14\\4-Frozen12\\results.json",
+      "resultsSha256": "02DB20F2A5AEFBCEAADAC9944450B9F0B34F5D31C29AF661506EDA341A973BEB"
+    },
+    {
+      "index": 5,
+      "role": "Current",
+      "actorSha256": "AA28E45017CA8AC280FEBF181B6AFF12ED88265684FC2C1789DC5A696FEA33CC",
+      "results": "<profile>\\AppData\\Local\\UDM-Development\\listed-open-warm-research-10.14\\5-Current\\results.json",
+      "resultsSha256": "CE78933D6A57D8FD4160183C669A7DB8D2178442BF952D44D4E4AD580CC984E3"
+    }
+  ],
+  "summary": [
+    {
+      "role": "Frozen12",
+      "command": "Open",
+      "samples": 300,
+      "medianMs": 0.0858,
+      "p95Ms": 0.1348,
+      "minMs": 0.0802,
+      "maxMs": 0.1743
+    },
+    {
+      "role": "Frozen12",
+      "command": "Open with",
+      "samples": 300,
+      "medianMs": 0.12175,
+      "p95Ms": 0.1645,
+      "minMs": 0.1155,
+      "maxMs": 0.2387
+    },
+    {
+      "role": "Current",
+      "command": "Open",
+      "samples": 300,
+      "medianMs": 0.61305,
+      "p95Ms": 0.7695,
+      "minMs": 0.5209,
+      "maxMs": 18.3819
+    },
+    {
+      "role": "Current",
+      "command": "Open with",
+      "samples": 300,
+      "medianMs": 0.6436999999999999,
+      "p95Ms": 0.8387,
+      "minMs": 0.5405,
+      "maxMs": 1.1863
+    }
+  ],
+  "sourceSha256": "AACA5DC41EE7D377A96DFF61CBB046EB39D61709FFB6F95E508D9AE0A26E2C3F",
+  "recipeSha256": "458B546CB0108F26CB61754CA6AD36BCB22EFD1F8016F72E5F803106B55B3182",
+  "metric": "Command start to owned Windows API boundary; actual application launch not measured",
+  "installed": false,
+  "actualIdmComparison": false
+}

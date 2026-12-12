@@ -3,7 +3,6 @@
 #include "DownloadPreview.hpp"
 #include "QueueRetry.hpp"
 #include <future>
-#include <condition_variable>
 namespace udm {
 struct FileInfoPreviewRequest {
  JobPtr job;uint64_t generation=0;std::string expectedUrl,user,password;
@@ -16,7 +15,7 @@ struct FileInfoPreviewResult {
 using FileInfoPreviewObserver=std::function<void(const char*)>;
 using FileInfoPreviewFactory=std::function<std::shared_ptr<DownloadPreview>(Json,Json,int,Manager*,JobPtr)>;
 class FileInfoPreviewTask {
- std::atomic_bool stopping=false;std::mutex mutex;std::condition_variable wake;
+ std::atomic_bool stopping=false;std::mutex mutex;Manager* owner=nullptr;
  std::future<FileInfoPreviewResult> future;std::thread worker;std::shared_ptr<DownloadPreview> created;
  bool eligible(Manager& manager,const FileInfoPreviewRequest& request,const Json& record)const{
   if(manager.isActive(request.job)&&!request.draftLogin)return false;
@@ -26,12 +25,19 @@ class FileInfoPreviewTask {
   if(request.automatic&&direct&&!request.draftLogin&&reportedDirectResponseSize(record)>0&&hasNonemptyString(record,"BrowserReportedFileName"))return false;
   return canPreviewDownload(*request.job,request.draftLogin);
  }
- std::unique_lock<std::recursive_mutex> acquire(Manager& manager,const FileInfoPreviewObserver& observe){
+ std::unique_lock<ModelMutex> acquire(Manager& manager,const FileInfoPreviewObserver& observe){
   for(;;){
    if(stopping)return {};
-   std::unique_lock lock(manager.mutex,std::try_to_lock);if(lock.owns_lock()&&!manager.fileInfoDecisionPending)return lock;
-   if(lock.owns_lock())lock.unlock();if(observe)observe("waiting-model");
-   std::unique_lock waiting(mutex);wake.wait_for(waiting,std::chrono::milliseconds(10),[&]{return stopping.load();});
+   const auto cancelled=[this]{return stopping.load();};
+   std::unique_lock lock(manager.mutex,std::try_to_lock);
+   if(!lock.owns_lock()){
+    if(observe)observe("waiting-model");if(!manager.mutex.lockUnless(cancelled))return {};
+    lock=std::unique_lock<ModelMutex>(manager.mutex,std::adopt_lock);
+   }
+   if(stopping)return {};
+   if(!manager.fileInfoDecisionPending)return lock;
+   lock.unlock();if(observe)observe("waiting-model");const auto ticket=manager.fileInfoDecisionPending.waitTicket();
+   if(manager.fileInfoDecisionPending&&!manager.fileInfoDecisionPending.waitForChange(ticket,cancelled))return {};
   }
  }
  FileInfoPreviewResult prepare(Manager& manager,const FileInfoPreviewRequest& request,const FileInfoPreviewObserver& observe,const FileInfoPreviewFactory& factory,const std::function<void()>& complete){
@@ -68,12 +74,12 @@ public:
  bool valid()const noexcept{return future.valid();}
  bool ready()const{return future.valid()&&future.wait_for(std::chrono::seconds(0))==std::future_status::ready;}
  bool start(Manager& manager,FileInfoPreviewRequest request,std::function<void()> notify={},FileInfoPreviewObserver observe={},FileInfoPreviewFactory factory={}){
-  if(valid())return false;if(!request.job||request.expectedUrl.empty())throw std::invalid_argument("Missing download address for file details.");stopping=false;std::promise<FileInfoPreviewResult> result;future=result.get_future();
-  try{worker=std::thread([this,&manager,request=std::move(request),notify=std::move(notify),observe=std::move(observe),factory=std::move(factory),result=std::move(result)]()mutable{try{result.set_value(prepare(manager,request,observe,factory,notify));}catch(...){result.set_exception(std::current_exception());}if(notify)try{notify();}catch(...) {}});}catch(...){future={};throw;}return true;
+  if(valid())return false;if(!request.job||request.expectedUrl.empty())throw std::invalid_argument("Missing download address for file details.");stopping=false;std::promise<FileInfoPreviewResult> result;future=result.get_future();{std::lock_guard<std::mutex> lock(mutex);owner=&manager;}
+  try{worker=std::thread([this,&manager,request=std::move(request),notify=std::move(notify),observe=std::move(observe),factory=std::move(factory),result=std::move(result)]()mutable{try{result.set_value(prepare(manager,request,observe,factory,notify));}catch(...){result.set_exception(std::current_exception());}if(notify)try{notify();}catch(...) {}});}catch(...){future={};std::lock_guard<std::mutex> lock(mutex);owner=nullptr;throw;}return true;
  }
- void cancel()noexcept{stopping=true;wake.notify_all();std::shared_ptr<DownloadPreview> value;{std::lock_guard<std::mutex> lock(mutex);value=created;}if(value)value->stop();}
- FileInfoPreviewResult take(){if(!ready())throw std::runtime_error("File details are still being prepared.");if(worker.joinable())worker.join();struct Clear{FileInfoPreviewTask& owner;~Clear(){std::lock_guard<std::mutex> lock(owner.mutex);owner.created.reset();}} clear{*this};return future.get();}
- void finish()noexcept{cancel();if(worker.joinable())worker.join();future={};std::lock_guard<std::mutex> lock(mutex);created.reset();}
+ void cancel()noexcept{stopping=true;std::shared_ptr<DownloadPreview> value;{std::lock_guard<std::mutex> lock(mutex);if(owner){owner->mutex.wakeWaiters();owner->fileInfoDecisionPending.wakeWaiters();}value=created;}if(value)value->stop();}
+ FileInfoPreviewResult take(){if(!ready())throw std::runtime_error("File details are still being prepared.");if(worker.joinable())worker.join();struct Clear{FileInfoPreviewTask& owner;~Clear(){std::lock_guard<std::mutex> lock(owner.mutex);owner.created.reset();owner.owner=nullptr;}} clear{*this};return future.get();}
+ void finish()noexcept{cancel();if(worker.joinable())worker.join();future={};std::lock_guard<std::mutex> lock(mutex);created.reset();owner=nullptr;}
 };
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
 inline FileInfoPreviewObserver fileInfoPreviewTestObserver;

@@ -1,0 +1,424 @@
+{
+  "superseded": true,
+  "installed": false,
+  "sourceSha256Before": "A2B074FB13699781BDE53B16D37070641D18587AB5D8F6539475FF086A9F2F2A",
+  "scope": "Explicit retained media review with an older accepted refresh prompt",
+  "report": {
+    "checks": [
+      {
+        "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+        "passed": true
+      },
+      {
+        "name": "Refreshing media never publishes a provisional new-download File Info view",
+        "passed": true
+      },
+      {
+        "name": "A successful media proposal accepts only the original identity with explicit proposal ownership",
+        "passed": true
+      },
+      {
+        "name": "Acceptance changes only the media proposal while retaining current progress",
+        "passed": true
+      },
+      {
+        "name": "Accepted media target and proposal bindings restore the original refresh workflow",
+        "passed": true
+      },
+      {
+        "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+        "passed": true
+      },
+      {
+        "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+        "passed": true
+      },
+      {
+        "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+        "passed": true
+      },
+      {
+        "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+        "passed": true
+      },
+      {
+        "name": "A current containing writer captures the pending media reservation",
+        "passed": true
+      },
+      {
+        "name": "Refreshing media never publishes a provisional new-download File Info view",
+        "passed": true
+      },
+      {
+        "name": "A successful media proposal accepts only the original identity with explicit proposal ownership",
+        "passed": true
+      },
+      {
+        "name": "Acceptance changes only the media proposal while retaining current progress",
+        "passed": true
+      },
+      {
+        "name": "Accepted media target and proposal bindings restore the original refresh workflow",
+        "passed": true
+      },
+      {
+        "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+        "passed": true
+      },
+      {
+        "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+        "passed": true
+      },
+      {
+        "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+        "passed": true
+      },
+      {
+        "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+        "passed": true
+      },
+      {
+        "name": "A current containing writer captures the pending media reservation",
+        "passed": true
+      },
+      {
+        "name": "Refreshing media never publishes a provisional new-download File Info view",
+        "passed": true
+      },
+      {
+        "name": "Superseded media returns a durable review result instead of claiming acceptance",
+        "passed": true
+      },
+      {
+        "name": "The complete protected session is retained for native review without an accepted presentation",
+        "passed": true
+      },
+      {
+        "name": "A containing review does not resurrect a removed original or append another job",
+        "passed": true
+      },
+      {
+        "name": "Protocol-three review is available through the existing native captured-link workflow",
+        "passed": true
+      },
+      {
+        "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+        "passed": true
+      },
+      {
+        "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+        "passed": true
+      },
+      {
+        "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+        "passed": true
+      },
+      {
+        "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+        "passed": true
+      },
+      {
+        "name": "A current containing writer captures the pending media reservation",
+        "passed": true
+      },
+      {
+        "name": "Refreshing media never publishes a provisional new-download File Info view",
+        "passed": true
+      },
+      {
+        "name": "Superseded media returns a durable review result instead of claiming acceptance",
+        "passed": true
+      },
+      {
+        "name": "The complete protected session is retained for native review without an accepted presentation",
+        "passed": true
+      },
+      {
+        "name": "A containing review does not resurrect a removed original or append another job",
+        "passed": true
+      },
+      {
+        "name": "Protocol-three review is available through the existing native captured-link workflow",
+        "passed": true
+      },
+      {
+        "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+        "passed": true
+      },
+      {
+        "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+        "passed": true
+      },
+      {
+        "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+        "passed": true
+      },
+      {
+        "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+        "passed": true
+      },
+      {
+        "name": "A current containing writer captures the pending media reservation",
+        "passed": true
+      },
+      {
+        "name": "Refreshing media never publishes a provisional new-download File Info view",
+        "passed": true
+      },
+      {
+        "name": "Superseded media returns a durable review result instead of claiming acceptance",
+        "passed": true
+      },
+      {
+        "name": "The complete protected session is retained for native review without an accepted presentation",
+        "passed": true
+      },
+      {
+        "name": "A containing review does not resurrect a removed original or append another job",
+        "passed": true
+      },
+      {
+        "name": "Protocol-three review is available through the existing native captured-link workflow",
+        "passed": true
+      },
+      {
+        "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+        "passed": true
+      },
+      {
+        "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+        "passed": true
+      },
+      {
+        "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+        "passed": true
+      },
+      {
+        "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+        "passed": true
+      },
+      {
+        "name": "A current containing writer captures the pending media reservation",
+        "passed": true
+      },
+      {
+        "name": "Refreshing media never publishes a provisional new-download File Info view",
+        "passed": true
+      },
+      {
+        "name": "Superseded media returns a durable review result instead of claiming acceptance",
+        "passed": true
+      },
+      {
+        "name": "The complete protected session is retained for native review without an accepted presentation",
+        "passed": true
+      },
+      {
+        "name": "A containing review does not resurrect a removed original or append another job",
+        "passed": true
+      },
+      {
+        "name": "Protocol-three review is available through the existing native captured-link workflow",
+        "passed": true
+      },
+      {
+        "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+        "passed": true
+      },
+      {
+        "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+        "passed": true
+      },
+      {
+        "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+        "passed": true
+      },
+      {
+        "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+        "passed": true
+      },
+      {
+        "name": "Refreshing media never publishes a provisional new-download File Info view",
+        "passed": true
+      },
+      {
+        "name": "A successful media proposal accepts only the original identity with explicit proposal ownership",
+        "passed": true
+      },
+      {
+        "name": "Acceptance changes only the media proposal while retaining current progress",
+        "passed": true
+      },
+      {
+        "name": "Accepted media target and proposal bindings restore the original refresh workflow",
+        "passed": true
+      },
+      {
+        "name": "Cancelling accepted media refresh is token-only and preserves original streams and progress",
+        "passed": true
+      },
+      {
+        "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+        "passed": true
+      },
+      {
+        "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+        "passed": true
+      },
+      {
+        "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+        "passed": true
+      },
+      {
+        "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+        "passed": true
+      },
+      {
+        "name": "Refreshing media never publishes a provisional new-download File Info view",
+        "passed": true
+      },
+      {
+        "name": "A failed uncontained media proposal restores its original data and removes only its transient preparation",
+        "passed": true
+      },
+      {
+        "name": "An explicitly retried failed media proposal reuses the original job",
+        "passed": true
+      },
+      {
+        "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+        "passed": true
+      },
+      {
+        "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+        "passed": true
+      },
+      {
+        "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+        "passed": true
+      },
+      {
+        "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+        "passed": true
+      },
+      {
+        "name": "Refreshing media never publishes a provisional new-download File Info view",
+        "passed": true
+      },
+      {
+        "name": "A successful media proposal accepts only the original identity with explicit proposal ownership",
+        "passed": true
+      },
+      {
+        "name": "Acceptance changes only the media proposal while retaining current progress",
+        "passed": true
+      },
+      {
+        "name": "Accepted media target and proposal bindings restore the original refresh workflow",
+        "passed": true
+      },
+      {
+        "name": "A newer accepted media proposal retires only the exact known prior refresh token",
+        "passed": true
+      },
+      {
+        "name": "Cancellation of superseded media cannot remove the newer accepted proposal",
+        "passed": true
+      },
+      {
+        "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+        "passed": true
+      },
+      {
+        "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+        "passed": true
+      },
+      {
+        "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+        "passed": true
+      },
+      {
+        "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+        "passed": true
+      },
+      {
+        "name": "A current containing writer captures the pending media reservation",
+        "passed": true
+      },
+      {
+        "name": "Refreshing media never publishes a provisional new-download File Info view",
+        "passed": true
+      },
+      {
+        "name": "Superseded media returns a durable review result instead of claiming acceptance",
+        "passed": true
+      },
+      {
+        "name": "The complete protected session is retained for native review without an accepted presentation",
+        "passed": true
+      },
+      {
+        "name": "A containing review does not resurrect a removed original or append another job",
+        "passed": true
+      },
+      {
+        "name": "Protocol-three review is available through the existing native captured-link workflow",
+        "passed": true
+      },
+      {
+        "name": "Explicit new media review creates a confirmation-only job without changing the edited original",
+        "passed": true
+      },
+      {
+        "name": "Media proposal acceptance, conflict and review preserve original partial-file contents",
+        "passed": true
+      },
+      {
+        "name": "Published catalog bytes agree with the final live media receipt and history before shutdown",
+        "passed": true
+      },
+      {
+        "name": "Restart preserves accepted, reviewed or discarded media without resurrecting history",
+        "passed": true
+      },
+      {
+        "name": "A held media proposal releases the model and exposes neither unaccepted streams nor an accepted receipt",
+        "passed": true
+      },
+      {
+        "name": "A current containing writer captures the pending media reservation",
+        "passed": true
+      },
+      {
+        "name": "Refreshing media never publishes a provisional new-download File Info view",
+        "passed": true
+      },
+      {
+        "name": "Superseded media returns a durable review result instead of claiming acceptance",
+        "passed": true
+      },
+      {
+        "name": "The complete protected session is retained for native review without an accepted presentation",
+        "passed": true
+      },
+      {
+        "name": "A containing review does not resurrect a removed original or append another job",
+        "passed": true
+      },
+      {
+        "name": "Protocol-three review is available through the existing native captured-link workflow",
+        "passed": true
+      },
+      {
+        "name": "A changed original invalidates a previously displayed media review",
+        "passed": true
+      },
+      {
+        "name": "Explicit media review retires only the previously known accepted refresh presentation",
+        "passed": false
+      }
+    ],
+    "error": "Explicit media review retires only the previously known accepted refresh presentation",
+    "passed": false
+  }
+}

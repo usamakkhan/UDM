@@ -40,7 +40,7 @@ int wmain(int argc,wchar_t** argv){
    auto work=std::async(std::launch::async,[&]{m.recoverReplacements();});
    struct Release {std::promise<void>& value;~Release(){try{value.set_value();}catch(...){}}} release{released};
    if(ready.wait_for(std::chrono::seconds(5))!=std::future_status::ready)throw std::runtime_error("Pruning did not reach its actual catalog flush");
-   bool available=false;{std::unique_lock<std::recursive_mutex> snapshot(m.mutex,std::try_to_lock);available=snapshot.owns_lock();}
+   bool available=false;{std::unique_lock<ModelMutex> snapshot(m.mutex,std::try_to_lock);available=snapshot.owns_lock();}
    released.set_value();work.get();CatalogCheckpointTestAccess::observe(m,{});
    const auto saved=Json::parse(readText(m.root/L"state.json"));
    bool exact=true;for(const auto& output:outputs)exact=exact&&fileHash(output.first)==output.second;

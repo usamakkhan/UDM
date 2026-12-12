@@ -1,0 +1,205 @@
+{
+  "accountedBytes": 10240,
+  "bodyObservations": 5,
+  "checks": [
+    {
+      "name": "Fixture worker count is bounded",
+      "passed": true
+    },
+    {
+      "name": "Fixture selects bounded actual manifest tracks",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "index": {
+    "captureEnd": 1.0,
+    "captureStart": 0.0,
+    "schema": 2,
+    "selection": "7debb8e456ef1c25e54c87b45a627a43fe79565a9b34372521fead1e3e6c3975",
+    "staticPresentation": true,
+    "tracks": [
+      {
+        "identity": {
+          "adaptation": "a0",
+          "format": {
+            "audioSamplingRate": "",
+            "codecs": "mp4a.40.2",
+            "contentType": "",
+            "descriptors": [],
+            "frameRate": "",
+            "height": "",
+            "lang": "",
+            "mimeType": "audio/mp4",
+            "sar": "",
+            "scanType": "",
+            "width": ""
+          },
+          "period": "p",
+          "periodStart": 0.0,
+          "presentation": "42f93b3bdc4ab78ef9789a1f5cb46d66c4a59a154084acf1961fc0fa68094dab",
+          "presentationTimeOffset": 0,
+          "representation": "r0",
+          "schema": 1,
+          "timescale": 1000
+        },
+        "initialization": {
+          "binding": "f2299931f027d04d13c335619c5d627c7fcbc9237e0fbf015d7e13b03849de52",
+          "bytes": 2048,
+          "file": "f2299931f027d04d13c335619c5d627c7fcbc9237e0fbf015d7e13b03849de52.part",
+          "resourceVersion": {
+            "etag": "\"init.bin\"",
+            "total": 2048,
+            "url": "http://files.example.test/winhttp/init.bin"
+          },
+          "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08",
+          "urls": [
+            "http://files.example.test/winhttp/init.bin"
+          ],
+          "versionRequired": true
+        },
+        "initializationVerified": true,
+        "periodDuration": 1.0,
+        "segments": {
+          "1": {
+            "binding": "8c1d16b3ec3dfc7e7750f81abfbbe6384d347597d1096b877c7f5c779437c4ef",
+            "committed": true,
+            "duration": 250,
+            "number": 1,
+            "resource": {
+              "bytes": 2048,
+              "file": "8c1d16b3ec3dfc7e7750f81abfbbe6384d347597d1096b877c7f5c779437c4ef.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s0.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/winhttp/s0.bin"
+            },
+            "time": 0,
+            "urls": [
+              "http://files.example.test/winhttp/s0.bin"
+            ],
+            "versionRequired": true
+          },
+          "2": {
+            "binding": "07d696f49fd2b4ada371c202ddb403b02f7859882e43df9b824115c00b399794",
+            "committed": true,
+            "duration": 250,
+            "number": 2,
+            "resource": {
+              "bytes": 2048,
+              "file": "07d696f49fd2b4ada371c202ddb403b02f7859882e43df9b824115c00b399794.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s1.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/winhttp/s1.bin"
+            },
+            "time": 250,
+            "urls": [
+              "http://files.example.test/winhttp/s1.bin"
+            ],
+            "versionRequired": true
+          },
+          "3": {
+            "binding": "f908e73f7a84f3519d7c3223ab922c533d74daf191d8e9b3ac2832162cb1b3b4",
+            "committed": true,
+            "duration": 250,
+            "number": 3,
+            "resource": {
+              "bytes": 2048,
+              "file": "f908e73f7a84f3519d7c3223ab922c533d74daf191d8e9b3ac2832162cb1b3b4.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s2.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/winhttp/s2.bin"
+            },
+            "time": 500,
+            "urls": [
+              "http://files.example.test/winhttp/s2.bin"
+            ],
+            "versionRequired": true
+          },
+          "4": {
+            "binding": "988523537527a35440d2d50fd61a462b7f005e4fb0fdfcb7c42be6591e0c755f",
+            "committed": true,
+            "duration": 250,
+            "number": 4,
+            "resource": {
+              "bytes": 2048,
+              "file": "988523537527a35440d2d50fd61a462b7f005e4fb0fdfcb7c42be6591e0c755f.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s3.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/winhttp/s3.bin"
+            },
+            "time": 750,
+            "urls": [
+              "http://files.example.test/winhttp/s3.bin"
+            ],
+            "versionRequired": true
+          }
+        }
+      }
+    ]
+  },
+  "passed": true
+}

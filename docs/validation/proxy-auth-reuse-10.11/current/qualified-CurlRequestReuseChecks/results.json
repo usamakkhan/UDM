@@ -1,0 +1,78 @@
+{
+  "checks": [
+    {
+      "name": "Authenticated automatic proxy GET has an exact bounded reuse identity",
+      "passed": true
+    },
+    {
+      "name": "Resource URL and replaced range/conditional fields do not discard negotiated authentication",
+      "passed": true
+    },
+    {
+      "name": "Origin port and scheme isolate retained handles",
+      "passed": true
+    },
+    {
+      "name": "Another origin cannot borrow retained authentication state",
+      "passed": true
+    },
+    {
+      "name": "Proxy",
+      "passed": true
+    },
+    {
+      "name": "ProxyUser",
+      "passed": true
+    },
+    {
+      "name": "ProxySecret",
+      "passed": true
+    },
+    {
+      "name": "ProxyBypass",
+      "passed": true
+    },
+    {
+      "name": "Changed origin authorization cannot borrow the retained handle",
+      "passed": true
+    },
+    {
+      "name": "Changed origin cookies cannot borrow the retained handle",
+      "passed": true
+    },
+    {
+      "name": "Direct, POST, HEAD and origin-Digest requests keep ordinary ownership",
+      "passed": true
+    },
+    {
+      "name": "Basic",
+      "passed": true
+    },
+    {
+      "name": "Digest",
+      "passed": true
+    },
+    {
+      "name": "NTLM",
+      "passed": true
+    },
+    {
+      "name": "Negotiate",
+      "passed": true
+    },
+    {
+      "name": "Anonymous proxy requests are not retained by the authentication optimization",
+      "passed": true
+    },
+    {
+      "name": "Oversized complete identities fall back without retention",
+      "passed": true
+    },
+    {
+      "name": "Malformed identity header cannot enter the reuse pool",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true
+}

@@ -3,6 +3,7 @@
 #include <chrono>
 #include <condition_variable>
 #include <exception>
+#include <functional>
 #include <memory>
 #include <mutex>
 #include <stdexcept>
@@ -17,8 +18,10 @@ class ManagedModelWork:public std::enable_shared_from_this<ManagedModelWork> {
  std::thread worker;std::mutex lifecycle,waiting;std::condition_variable wake;
  std::atomic_bool cancelled=false,completed=false,wasJoined=false;
  bool retired=false,started=false;const void* owner=nullptr;
+ const std::function<void()> cancellationWake;
 public:
- ManagedModelWork()=default;ManagedModelWork(const ManagedModelWork&)=delete;ManagedModelWork& operator=(const ManagedModelWork&)=delete;
+ explicit ManagedModelWork(std::function<void()> onCancel={}):cancellationWake(std::move(onCancel)){}
+ ManagedModelWork(const ManagedModelWork&)=delete;ManagedModelWork& operator=(const ManagedModelWork&)=delete;
  ~ManagedModelWork(){if(worker.joinable())std::terminate();}
  void bindOwner(const void* value){std::lock_guard<std::mutex> lock(lifecycle);if(started||retired||!value||(owner&&owner!=value))throw std::logic_error("The model worker cannot change owners.");owner=value;}
  template<class Action>void start(Action action){
@@ -30,7 +33,7 @@ public:
    self->completed=true;
   });}catch(...){retired=true;wasJoined=true;completed=true;throw;}
  }
- void cancel()noexcept{{std::lock_guard<std::mutex> lock(waiting);cancelled=true;}wake.notify_all();}
+ void cancel()noexcept{{std::lock_guard<std::mutex> lock(waiting);cancelled=true;}wake.notify_all();if(cancellationWake)try{cancellationWake();}catch(...){/* Cancellation remains published even if a wake fails. */}}
  bool isCancelled()const noexcept{return cancelled.load();}
  bool isComplete()const noexcept{return completed.load();}
  bool joined()const noexcept{return wasJoined.load();}

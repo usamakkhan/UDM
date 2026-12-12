@@ -1,0 +1,20 @@
+#include "Core.hpp"
+#include "UiTextFormat.hpp"
+#include <iostream>
+using namespace udm;
+int wmain(int argc,wchar_t** argv){if(argc!=2)return 2;auto root=fs::absolute(argv[1]);if(fs::exists(root))return 2;fs::create_directories(root);Json checks=Json::array();std::string error;auto check=[&](bool ok,const char* name){checks.push_back({{"name",name},{"passed",ok}});if(!ok)throw std::runtime_error(name);};auto rejects=[&](const std::function<void()>& run){bool rejected=false;try{run();}catch(const std::exception&){rejected=true;}check(rejected,"Malformed resource or mismatched argument contract is rejected explicitly");};
+ try{
+  check(uiFormatText("missing",L"Unicode Ω",{})==L"Unicode Ω","A missing resource preserves its exact Unicode fallback");
+  check(uiFormatText("missing",L"{{prefix}} {value} {{}}",{{L"value",L"Ω"}})==L"{prefix} Ω {}","Escaped template braces remain literal alongside a named value");
+  for(const std::wstring value:{L"",L"{other}",L"{{value}}",L"%n %s",L"A & B",L"雪 Ω 😀",L"line\r\nnext",L"C:\\Complete {percent}\\file.bin"}){const auto before=value;check(uiFormatText("missing",L"[{value}] / {value}",{{L"value",value}})==L"["+value+L"] / "+value&&value==before,"User values are appended literally without recursive interpolation, encoding loss or mutation");}
+  rejects([]{uiFormatText("missing",L"{missing}",{});});rejects([]{uiFormatText("missing",L"literal",{{L"unused",L"x"}});});rejects([]{uiFormatText("missing",L"{x}",{{L"x",L"a"},{L"x",L"b"}});});
+  for(const auto pattern:{L"{",L"}",L"{}",L"{x{y}",L"{bad name}",L"{1name}",L"{雪}"})rejects([&]{uiFormatText("missing",pattern,{});});
+  rejects([]{uiFormatText("missing",L"literal",{{L"1name",L"x"}});});rejects([]{uiFormatText("missing",nullptr,{});});
+  const std::wstring limit(65536,L'x');check(uiFormatText("missing",L"{value}",{{L"value",limit}})==limit,"The documented output boundary accepts an exact-size value");rejects([&]{uiFormatText("missing",L"x{value}",{{L"value",limit}});});rejects([&]{uiFormatText("missing",(limit+L"x").c_str(),{});});
+  check(uiFormatText("progress.format.checking-data",L"Checking saved download data ({percent}%)",{{L"percent",L"33"}},UiLocale::English)==L"Checking saved download data (33%)","An explicit English resource formats its named numeric value");
+  check(uiFormatText("progress.format.checking-data",L"Checking saved download data ({percent}%)",{{L"percent",L"33"}},UiLocale::Spanish)==L"Comprobando datos guardados (33%)","The Spanish resource uses the same argument contract");
+  const std::pair<const char*,const wchar_t*> contracts[]={{"save-to",L"path"},{"copying",L"percent"},{"checking-data",L"percent"},{"tracks",L"size"},{"estimated",L"size"},{"verified",L"bytes"},{"saved",L"bytes"},{"prefetch-size",L"size"},{"prefetch-peak",L"rate"},{"prefetch-opening-rate",L"rate"},{"rate",L"rate"}};
+  for(const auto& contract:contracts)for(const auto locale:{UiLocale::English,UiLocale::Spanish}){const std::wstring opaque=L"{other} Ω %n";const auto formatted=uiFormatText(std::string("progress.format.")+contract.first,L"Missing format",{{contract.second,opaque}},locale);check(formatted.find(opaque)!=std::wstring::npos,"Each compiled progress template in both languages consumes its exact named argument literally");}
+  std::atomic_bool isolated=true;std::vector<std::thread> workers;for(int i=0;i<8;++i)workers.emplace_back([&,i]{const auto locale=i%2?UiLocale::Spanish:UiLocale::English;const auto prefix=i%2?L"Guardar en: ":L"Save To: ";for(int j=0;j<32;++j){const auto value=L"{percent} Ω "+std::to_wstring(i)+L"/"+std::to_wstring(j);if(uiFormatText("progress.format.save-to",L"Save To: {path}",{{L"path",value}},locale)!=prefix+value)isolated=false;}});for(auto& worker:workers)worker.join();check(isolated,"Parallel explicit locale lookups keep each caller's literal values isolated");
+ }catch(const std::exception& e){error=e.what();}atomicText(root/L"results.json",Json{{"passed",error.empty()},{"checks",checks},{"error",error}}.dump(2),false);std::cout<<checks.size()<<" checks; "<<(error.empty()?"passed":error)<<"\n";return error.empty()?0:1;
+}

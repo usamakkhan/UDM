@@ -1,0 +1,4278 @@
+{
+  "passed": true,
+  "version": "10.98",
+  "extensionSourceVersion": "0.74.62",
+  "totalNativeAssertions": 895,
+  "assertionCounts": {
+    "CategoryImageTests": 334,
+    "CategoryImageStartupUiTests": 176,
+    "AppearanceRepaintUiTests": 36,
+    "AppearanceCommandUiTests": 322,
+    "MainExitLayoutUiTests": 27
+  },
+  "reports": {
+    "CategoryImageTests": {
+      "checks": [
+        {
+          "name": "Reference PNG decodes through the original ATL path",
+          "passed": true
+        },
+        {
+          "name": "Unmodified packaged PNG selects the built-in path",
+          "passed": true
+        },
+        {
+          "name": "All decoded BGRA bytes match the original decoder",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "A missing external default recovers exact built-in pixels",
+          "passed": true
+        },
+        {
+          "name": "A changed external asset retains the original decoding and pixels",
+          "passed": true
+        },
+        {
+          "name": "A corrupt default recovers built-in category artwork",
+          "passed": true
+        },
+        {
+          "name": "Reference PNG decodes through the original ATL path",
+          "passed": true
+        },
+        {
+          "name": "Unmodified packaged PNG selects the built-in path",
+          "passed": true
+        },
+        {
+          "name": "All decoded BGRA bytes match the original decoder",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "A missing external default recovers exact built-in pixels",
+          "passed": true
+        },
+        {
+          "name": "A changed external asset retains the original decoding and pixels",
+          "passed": true
+        },
+        {
+          "name": "A corrupt default recovers built-in category artwork",
+          "passed": true
+        },
+        {
+          "name": "Reference PNG decodes through the original ATL path",
+          "passed": true
+        },
+        {
+          "name": "Unmodified packaged PNG selects the built-in path",
+          "passed": true
+        },
+        {
+          "name": "All decoded BGRA bytes match the original decoder",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "A missing external default recovers exact built-in pixels",
+          "passed": true
+        },
+        {
+          "name": "A changed external asset retains the original decoding and pixels",
+          "passed": true
+        },
+        {
+          "name": "A corrupt default recovers built-in category artwork",
+          "passed": true
+        },
+        {
+          "name": "Reference PNG decodes through the original ATL path",
+          "passed": true
+        },
+        {
+          "name": "Unmodified packaged PNG selects the built-in path",
+          "passed": true
+        },
+        {
+          "name": "All decoded BGRA bytes match the original decoder",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "A missing external default recovers exact built-in pixels",
+          "passed": true
+        },
+        {
+          "name": "A changed external asset retains the original decoding and pixels",
+          "passed": true
+        },
+        {
+          "name": "A corrupt default recovers built-in category artwork",
+          "passed": true
+        },
+        {
+          "name": "Reference PNG decodes through the original ATL path",
+          "passed": true
+        },
+        {
+          "name": "Unmodified packaged PNG selects the built-in path",
+          "passed": true
+        },
+        {
+          "name": "All decoded BGRA bytes match the original decoder",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "A missing external default recovers exact built-in pixels",
+          "passed": true
+        },
+        {
+          "name": "A changed external asset retains the original decoding and pixels",
+          "passed": true
+        },
+        {
+          "name": "A corrupt default recovers built-in category artwork",
+          "passed": true
+        },
+        {
+          "name": "Reference PNG decodes through the original ATL path",
+          "passed": true
+        },
+        {
+          "name": "Unmodified packaged PNG selects the built-in path",
+          "passed": true
+        },
+        {
+          "name": "All decoded BGRA bytes match the original decoder",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "A missing external default recovers exact built-in pixels",
+          "passed": true
+        },
+        {
+          "name": "A changed external asset retains the original decoding and pixels",
+          "passed": true
+        },
+        {
+          "name": "A corrupt default recovers built-in category artwork",
+          "passed": true
+        },
+        {
+          "name": "Reference PNG decodes through the original ATL path",
+          "passed": true
+        },
+        {
+          "name": "Unmodified packaged PNG selects the built-in path",
+          "passed": true
+        },
+        {
+          "name": "All decoded BGRA bytes match the original decoder",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "A missing external default recovers exact built-in pixels",
+          "passed": true
+        },
+        {
+          "name": "A changed external asset retains the original decoding and pixels",
+          "passed": true
+        },
+        {
+          "name": "A corrupt default recovers built-in category artwork",
+          "passed": true
+        },
+        {
+          "name": "Reference PNG decodes through the original ATL path",
+          "passed": true
+        },
+        {
+          "name": "Unmodified packaged PNG selects the built-in path",
+          "passed": true
+        },
+        {
+          "name": "All decoded BGRA bytes match the original decoder",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "A missing external default recovers exact built-in pixels",
+          "passed": true
+        },
+        {
+          "name": "A changed external asset retains the original decoding and pixels",
+          "passed": true
+        },
+        {
+          "name": "A corrupt default recovers built-in category artwork",
+          "passed": true
+        },
+        {
+          "name": "Reference PNG decodes through the original ATL path",
+          "passed": true
+        },
+        {
+          "name": "Unmodified packaged PNG selects the built-in path",
+          "passed": true
+        },
+        {
+          "name": "All decoded BGRA bytes match the original decoder",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "A missing external default recovers exact built-in pixels",
+          "passed": true
+        },
+        {
+          "name": "A changed external asset retains the original decoding and pixels",
+          "passed": true
+        },
+        {
+          "name": "A corrupt default recovers built-in category artwork",
+          "passed": true
+        },
+        {
+          "name": "Reference PNG decodes through the original ATL path",
+          "passed": true
+        },
+        {
+          "name": "Unmodified packaged PNG selects the built-in path",
+          "passed": true
+        },
+        {
+          "name": "All decoded BGRA bytes match the original decoder",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "A missing external default recovers exact built-in pixels",
+          "passed": true
+        },
+        {
+          "name": "A changed external asset retains the original decoding and pixels",
+          "passed": true
+        },
+        {
+          "name": "A corrupt default recovers built-in category artwork",
+          "passed": true
+        },
+        {
+          "name": "Reference PNG decodes through the original ATL path",
+          "passed": true
+        },
+        {
+          "name": "Unmodified packaged PNG selects the built-in path",
+          "passed": true
+        },
+        {
+          "name": "All decoded BGRA bytes match the original decoder",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "A missing external default recovers exact built-in pixels",
+          "passed": true
+        },
+        {
+          "name": "A changed external asset retains the original decoding and pixels",
+          "passed": true
+        },
+        {
+          "name": "A corrupt default recovers built-in category artwork",
+          "passed": true
+        },
+        {
+          "name": "Reference PNG decodes through the original ATL path",
+          "passed": true
+        },
+        {
+          "name": "Unmodified packaged PNG selects the built-in path",
+          "passed": true
+        },
+        {
+          "name": "All decoded BGRA bytes match the original decoder",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "Native scaled rendering is byte-identical at each DPI and background",
+          "passed": true
+        },
+        {
+          "name": "A missing external default recovers exact built-in pixels",
+          "passed": true
+        },
+        {
+          "name": "A changed external asset retains the original decoding and pixels",
+          "passed": true
+        },
+        {
+          "name": "A corrupt default recovers built-in category artwork",
+          "passed": true
+        },
+        {
+          "name": "Malformed built-in data cannot allocate or partially paint an image",
+          "passed": true
+        },
+        {
+          "name": "Malformed built-in data cannot allocate or partially paint an image",
+          "passed": true
+        },
+        {
+          "name": "Malformed built-in data cannot allocate or partially paint an image",
+          "passed": true
+        },
+        {
+          "name": "Malformed built-in data cannot allocate or partially paint an image",
+          "passed": true
+        },
+        {
+          "name": "Malformed built-in data cannot allocate or partially paint an image",
+          "passed": true
+        },
+        {
+          "name": "Malformed built-in data cannot allocate or partially paint an image",
+          "passed": true
+        },
+        {
+          "name": "Malformed built-in data cannot allocate or partially paint an image",
+          "passed": true
+        },
+        {
+          "name": "Create a valid occupied image",
+          "passed": true
+        },
+        {
+          "name": "An occupied image cannot be overwritten by the decoder",
+          "passed": true
+        },
+        {
+          "name": "Unknown missing artwork keeps the caller's application-icon fallback",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "passed": true
+    },
+    "CategoryImageStartupUiTests": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "Initial main window has twelve category images and eight queue indicators",
+          "passed": true
+        },
+        {
+          "name": "Tree and table use the same installed native image list",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "A live rebuild replaces both native control handles with the complete image list",
+          "passed": true
+        },
+        {
+          "name": "A system-color update retains installed category artwork",
+          "passed": true
+        },
+        {
+          "name": "Initial main window has twelve category images and eight queue indicators",
+          "passed": true
+        },
+        {
+          "name": "Tree and table use the same installed native image list",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "A live rebuild replaces both native control handles with the complete image list",
+          "passed": true
+        },
+        {
+          "name": "A system-color update retains installed category artwork",
+          "passed": true
+        },
+        {
+          "name": "Initial main window has twelve category images and eight queue indicators",
+          "passed": true
+        },
+        {
+          "name": "Tree and table use the same installed native image list",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "A live rebuild replaces both native control handles with the complete image list",
+          "passed": true
+        },
+        {
+          "name": "A system-color update retains installed category artwork",
+          "passed": true
+        },
+        {
+          "name": "Initial main window has twelve category images and eight queue indicators",
+          "passed": true
+        },
+        {
+          "name": "Tree and table use the same installed native image list",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Category image ordering and lookup keys retain their native indices",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Queue indicator indices stay separate from category artwork",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "Every installed category or queue image renders through the native image list",
+          "passed": true
+        },
+        {
+          "name": "A live rebuild replaces both native control handles with the complete image list",
+          "passed": true
+        },
+        {
+          "name": "A system-color update retains installed category artwork",
+          "passed": true
+        }
+      ],
+      "currentCases": 4,
+      "allTwentyImageListRastersIdentical": true
+    },
+    "AppearanceRepaintUiTests": {
+      "checks": [
+        {
+          "name": "Appearance event returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "Appearance event adds no catalog write",
+          "passed": true
+        },
+        {
+          "name": "Initial appearance is owned after its render scope ends",
+          "passed": true
+        },
+        {
+          "name": "Create a real modeless companion for theme propagation",
+          "passed": true
+        },
+        {
+          "name": "Appearance event returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "Appearance event adds no catalog write",
+          "passed": true
+        },
+        {
+          "name": "Busy theme refresh uses the last rendered dark preference",
+          "passed": true
+        },
+        {
+          "name": "Busy theme refresh reaches the real companion button",
+          "passed": true
+        },
+        {
+          "name": "A busy theme refresh does not replace cached font toolbar or layout settings",
+          "passed": true
+        },
+        {
+          "name": "Available settings supply the latest dark preference",
+          "passed": true
+        },
+        {
+          "name": "A theme-only refresh advances only its rendered preference",
+          "passed": true
+        },
+        {
+          "name": "Latest light theme restores the companion native button",
+          "passed": true
+        },
+        {
+          "name": "Appearance event returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "Appearance event adds no catalog write",
+          "passed": true
+        },
+        {
+          "name": "Busy DPI change renders the cached font at the new scale",
+          "passed": true
+        },
+        {
+          "name": "Busy DPI change preserves the last applied layout and latest applied palette",
+          "passed": true
+        },
+        {
+          "name": "Busy DPI layout uses the same owned appearance snapshot as its font",
+          "passed": true
+        },
+        {
+          "name": "Toolbar rendering and scope cleanup retain the cached snapshot",
+          "passed": true
+        },
+        {
+          "name": "Appearance event returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "Appearance event adds no catalog write",
+          "passed": true
+        },
+        {
+          "name": "DPI roundtrip preserves custom and hidden widths and column order",
+          "passed": true
+        },
+        {
+          "name": "Available DPI repaint uses the latest complete settings",
+          "passed": true
+        },
+        {
+          "name": "Successful full repaint owns the complete latest settings and ends its scope",
+          "passed": true
+        },
+        {
+          "name": "Fresh DPI layout applies latest toolbar and category visibility",
+          "passed": true
+        },
+        {
+          "name": "Appearance event returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "Appearance event adds no catalog write",
+          "passed": true
+        },
+        {
+          "name": "Busy ordinary resize keeps a genuinely hidden toolbar hidden",
+          "passed": true
+        },
+        {
+          "name": "Appearance event returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "Appearance event adds no catalog write",
+          "passed": true
+        },
+        {
+          "name": "Accepted Options snapshot takes priority over cache and busy model",
+          "passed": true
+        },
+        {
+          "name": "Repaint preserves the outer Options owner and restores its own read scope",
+          "passed": true
+        },
+        {
+          "name": "Render preparation failure restores scope and preserves the previously applied cache and font",
+          "passed": true
+        },
+        {
+          "name": "Render readers use their owned snapshot without redirecting ordinary live preference commands",
+          "passed": true
+        },
+        {
+          "name": "All theme and DPI rendering leaves the model and durable settings unchanged",
+          "passed": true
+        },
+        {
+          "name": "Nested appearance apply restores the outer read scope before its final render",
+          "passed": true
+        },
+        {
+          "name": "An ordinary successful appearance apply still reads current committed settings",
+          "passed": true
+        }
+      ],
+      "diagnostics": {
+        "dpi-busy": {
+          "returnMs": 143.3454999923706,
+          "writerExpired": false,
+          "writerHeld": true
+        },
+        "dpi-options": {
+          "returnMs": 145.55170001089573,
+          "writerExpired": false,
+          "writerHeld": true
+        },
+        "dpi-roundtrip": {
+          "returnMs": 126.89429999887943,
+          "writerExpired": false,
+          "writerHeld": true
+        },
+        "resize-hidden-toolbar": {
+          "returnMs": 2.3404000103473663,
+          "writerExpired": false,
+          "writerHeld": true
+        },
+        "setting-change": {
+          "returnMs": 30.3163999915123,
+          "writerExpired": false,
+          "writerHeld": true
+        },
+        "system-colors": {
+          "returnMs": 20.316599994897842,
+          "writerExpired": false,
+          "writerHeld": true
+        },
+        "toolbar-visibility": {
+          "actualWindowStyleVisible": false,
+          "storedToolbarStyleVisible": true
+        }
+      },
+      "error": "",
+      "passed": true
+    },
+    "AppearanceCommandUiTests": {
+      "checks": [
+        {
+          "name": "Appearance command returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "An accepted appearance intent keeps the main window responsive and its decision guarded",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance work neither writes speculatively nor announces an uncommitted render",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance disables conflicting font choices without reading Manager",
+          "passed": true
+        },
+        {
+          "name": "Toolbar and queue popup preparation does not wait for a pending appearance save",
+          "passed": true
+        },
+        {
+          "name": "Duplicate appearance selection sort timer and paint do not wait for the catalog",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Weak wake or timer acknowledges and joins the accepted appearance save",
+          "passed": true
+        },
+        {
+          "name": "Acknowledged appearance renders from its owned result while a new writer holds Manager",
+          "passed": true
+        },
+        {
+          "name": "Accepted appearance preserves unrelated live settings",
+          "passed": true
+        },
+        {
+          "name": "Dark toggle uses the current committed value and publishes its saved render",
+          "passed": true
+        },
+        {
+          "name": "Ordinary appearance acknowledgement keeps the main window visible",
+          "passed": true
+        },
+        {
+          "name": "Appearance command returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "An accepted appearance intent keeps the main window responsive and its decision guarded",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance work neither writes speculatively nor announces an uncommitted render",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance disables conflicting font choices without reading Manager",
+          "passed": true
+        },
+        {
+          "name": "Toolbar and queue popup preparation does not wait for a pending appearance save",
+          "passed": true
+        },
+        {
+          "name": "Duplicate appearance selection sort timer and paint do not wait for the catalog",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Weak wake or timer acknowledges and joins the accepted appearance save",
+          "passed": true
+        },
+        {
+          "name": "Accepted appearance preserves unrelated live settings",
+          "passed": true
+        },
+        {
+          "name": "Acknowledged category hiding changes the pane and returns focus to downloads",
+          "passed": true
+        },
+        {
+          "name": "Ordinary appearance acknowledgement keeps the main window visible",
+          "passed": true
+        },
+        {
+          "name": "Appearance command returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "An accepted appearance intent keeps the main window responsive and its decision guarded",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance work neither writes speculatively nor announces an uncommitted render",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance disables conflicting font choices without reading Manager",
+          "passed": true
+        },
+        {
+          "name": "Toolbar and queue popup preparation does not wait for a pending appearance save",
+          "passed": true
+        },
+        {
+          "name": "Duplicate appearance selection sort timer and paint do not wait for the catalog",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Weak wake or timer acknowledges and joins the accepted appearance save",
+          "passed": true
+        },
+        {
+          "name": "Accepted appearance preserves unrelated live settings",
+          "passed": true
+        },
+        {
+          "name": "Font intent and Reset render the acknowledged exact font metrics",
+          "passed": true
+        },
+        {
+          "name": "Ordinary appearance acknowledgement keeps the main window visible",
+          "passed": true
+        },
+        {
+          "name": "Appearance command returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "An accepted appearance intent keeps the main window responsive and its decision guarded",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance work neither writes speculatively nor announces an uncommitted render",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance disables conflicting font choices without reading Manager",
+          "passed": true
+        },
+        {
+          "name": "Toolbar and queue popup preparation does not wait for a pending appearance save",
+          "passed": true
+        },
+        {
+          "name": "Duplicate appearance selection sort timer and paint do not wait for the catalog",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Weak wake or timer acknowledges and joins the accepted appearance save",
+          "passed": true
+        },
+        {
+          "name": "Accepted appearance preserves unrelated live settings",
+          "passed": true
+        },
+        {
+          "name": "Font intent and Reset render the acknowledged exact font metrics",
+          "passed": true
+        },
+        {
+          "name": "Ordinary appearance acknowledgement keeps the main window visible",
+          "passed": true
+        },
+        {
+          "name": "Appearance command returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "An accepted appearance intent keeps the main window responsive and its decision guarded",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance work neither writes speculatively nor announces an uncommitted render",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance disables conflicting font choices without reading Manager",
+          "passed": true
+        },
+        {
+          "name": "Toolbar and queue popup preparation does not wait for a pending appearance save",
+          "passed": true
+        },
+        {
+          "name": "Duplicate appearance selection sort timer and paint do not wait for the catalog",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Weak wake or timer acknowledges and joins the accepted appearance save",
+          "passed": true
+        },
+        {
+          "name": "Accepted appearance preserves unrelated live settings",
+          "passed": true
+        },
+        {
+          "name": "Tray acknowledgement updates only its rendered preference and exact durable style",
+          "passed": true
+        },
+        {
+          "name": "Ordinary appearance acknowledgement keeps the main window visible",
+          "passed": true
+        },
+        {
+          "name": "Appearance command returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "An accepted appearance intent keeps the main window responsive and its decision guarded",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance work neither writes speculatively nor announces an uncommitted render",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance disables conflicting font choices without reading Manager",
+          "passed": true
+        },
+        {
+          "name": "Toolbar and queue popup preparation does not wait for a pending appearance save",
+          "passed": true
+        },
+        {
+          "name": "Duplicate appearance selection sort timer and paint do not wait for the catalog",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Weak wake or timer acknowledges and joins the accepted appearance save",
+          "passed": true
+        },
+        {
+          "name": "Accepted appearance preserves unrelated live settings",
+          "passed": true
+        },
+        {
+          "name": "Tray acknowledgement updates only its rendered preference and exact durable style",
+          "passed": true
+        },
+        {
+          "name": "Ordinary appearance acknowledgement keeps the main window visible",
+          "passed": true
+        },
+        {
+          "name": "Appearance command returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "An accepted appearance intent keeps the main window responsive and its decision guarded",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance work neither writes speculatively nor announces an uncommitted render",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance disables conflicting font choices without reading Manager",
+          "passed": true
+        },
+        {
+          "name": "Toolbar and queue popup preparation does not wait for a pending appearance save",
+          "passed": true
+        },
+        {
+          "name": "Duplicate appearance selection sort timer and paint do not wait for the catalog",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Weak wake or timer acknowledges and joins the accepted appearance save",
+          "passed": true
+        },
+        {
+          "name": "Accepted appearance preserves unrelated live settings",
+          "passed": true
+        },
+        {
+          "name": "Tray acknowledgement updates only its rendered preference and exact durable style",
+          "passed": true
+        },
+        {
+          "name": "Ordinary appearance acknowledgement keeps the main window visible",
+          "passed": true
+        },
+        {
+          "name": "Appearance command returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "An accepted appearance intent keeps the main window responsive and its decision guarded",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance work neither writes speculatively nor announces an uncommitted render",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance disables conflicting font choices without reading Manager",
+          "passed": true
+        },
+        {
+          "name": "Toolbar and queue popup preparation does not wait for a pending appearance save",
+          "passed": true
+        },
+        {
+          "name": "Duplicate appearance selection sort timer and paint do not wait for the catalog",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Weak wake or timer acknowledges and joins the accepted appearance save",
+          "passed": true
+        },
+        {
+          "name": "Failed save preserves the catalog and render and cancels deferred Exit for explicit retry",
+          "passed": true
+        },
+        {
+          "name": "A failed appearance command can be retried and acknowledged",
+          "passed": true
+        },
+        {
+          "name": "Accepted appearance preserves unrelated live settings",
+          "passed": true
+        },
+        {
+          "name": "Dark toggle uses the current committed value and publishes its saved render",
+          "passed": true
+        },
+        {
+          "name": "Ordinary appearance acknowledgement keeps the main window visible",
+          "passed": true
+        },
+        {
+          "name": "Appearance command returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "An accepted appearance intent keeps the main window responsive and its decision guarded",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance work neither writes speculatively nor announces an uncommitted render",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance disables conflicting font choices without reading Manager",
+          "passed": true
+        },
+        {
+          "name": "Toolbar and queue popup preparation does not wait for a pending appearance save",
+          "passed": true
+        },
+        {
+          "name": "Duplicate appearance selection sort timer and paint do not wait for the catalog",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Normal Close defers until the appearance result is acknowledged",
+          "passed": true
+        },
+        {
+          "name": "Weak wake or timer acknowledges and joins the accepted appearance save",
+          "passed": true
+        },
+        {
+          "name": "Accepted appearance preserves unrelated live settings",
+          "passed": true
+        },
+        {
+          "name": "Dark toggle uses the current committed value and publishes its saved render",
+          "passed": true
+        },
+        {
+          "name": "Deferred Close uses the current Close to Tray policy after saving",
+          "passed": true
+        },
+        {
+          "name": "Appearance command returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "An accepted appearance intent keeps the main window responsive and its decision guarded",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance work neither writes speculatively nor announces an uncommitted render",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance disables conflicting font choices without reading Manager",
+          "passed": true
+        },
+        {
+          "name": "Toolbar and queue popup preparation does not wait for a pending appearance save",
+          "passed": true
+        },
+        {
+          "name": "Duplicate appearance selection sort timer and paint do not wait for the catalog",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Normal Close defers until the appearance result is acknowledged",
+          "passed": true
+        },
+        {
+          "name": "Show cancels a normal deferred Close without cancelling the accepted save",
+          "passed": true
+        },
+        {
+          "name": "Weak wake or timer acknowledges and joins the accepted appearance save",
+          "passed": true
+        },
+        {
+          "name": "Accepted appearance preserves unrelated live settings",
+          "passed": true
+        },
+        {
+          "name": "Dark toggle uses the current committed value and publishes its saved render",
+          "passed": true
+        },
+        {
+          "name": "Ordinary appearance acknowledgement keeps the main window visible",
+          "passed": true
+        },
+        {
+          "name": "Appearance command returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "An accepted appearance intent keeps the main window responsive and its decision guarded",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance work neither writes speculatively nor announces an uncommitted render",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance disables conflicting font choices without reading Manager",
+          "passed": true
+        },
+        {
+          "name": "Toolbar and queue popup preparation does not wait for a pending appearance save",
+          "passed": true
+        },
+        {
+          "name": "Duplicate appearance selection sort timer and paint do not wait for the catalog",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Normal Close defers until the appearance result is acknowledged",
+          "passed": true
+        },
+        {
+          "name": "Weak wake or timer acknowledges and joins the accepted appearance save",
+          "passed": true
+        },
+        {
+          "name": "Acknowledgement preserves the cancellable normal Close decision",
+          "passed": true
+        },
+        {
+          "name": "Show can cancel normal Close after acknowledgement before replay",
+          "passed": true
+        },
+        {
+          "name": "Accepted appearance preserves unrelated live settings",
+          "passed": true
+        },
+        {
+          "name": "Dark toggle uses the current committed value and publishes its saved render",
+          "passed": true
+        },
+        {
+          "name": "Ordinary appearance acknowledgement keeps the main window visible",
+          "passed": true
+        },
+        {
+          "name": "Appearance command returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "An accepted appearance intent keeps the main window responsive and its decision guarded",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance work neither writes speculatively nor announces an uncommitted render",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance disables conflicting font choices without reading Manager",
+          "passed": true
+        },
+        {
+          "name": "Toolbar and queue popup preparation does not wait for a pending appearance save",
+          "passed": true
+        },
+        {
+          "name": "Duplicate appearance selection sort timer and paint do not wait for the catalog",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Explicit Exit stays queued through Show and duplicate commands",
+          "passed": true
+        },
+        {
+          "name": "Weak wake or timer acknowledges and joins the accepted appearance save",
+          "passed": true
+        },
+        {
+          "name": "Show cannot cancel an acknowledged explicit Exit",
+          "passed": true
+        },
+        {
+          "name": "Accepted appearance preserves unrelated live settings",
+          "passed": true
+        },
+        {
+          "name": "Dark toggle uses the current committed value and publishes its saved render",
+          "passed": true
+        },
+        {
+          "name": "Deferred or retried explicit Exit completes after all accepted appearance work",
+          "passed": true
+        },
+        {
+          "name": "Final background cleanup preserves the accepted setting and newest layout",
+          "passed": true
+        },
+        {
+          "name": "Appearance command returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "An accepted appearance intent keeps the main window responsive and its decision guarded",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance work neither writes speculatively nor announces an uncommitted render",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance disables conflicting font choices without reading Manager",
+          "passed": true
+        },
+        {
+          "name": "Toolbar and queue popup preparation does not wait for a pending appearance save",
+          "passed": true
+        },
+        {
+          "name": "Duplicate appearance selection sort timer and paint do not wait for the catalog",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Explicit Exit stays queued through Show and duplicate commands",
+          "passed": true
+        },
+        {
+          "name": "Weak wake or timer acknowledges and joins the accepted appearance save",
+          "passed": true
+        },
+        {
+          "name": "Failed save preserves the catalog and render and cancels deferred Exit for explicit retry",
+          "passed": true
+        },
+        {
+          "name": "A failed appearance command can be retried and acknowledged",
+          "passed": true
+        },
+        {
+          "name": "Accepted appearance preserves unrelated live settings",
+          "passed": true
+        },
+        {
+          "name": "Dark toggle uses the current committed value and publishes its saved render",
+          "passed": true
+        },
+        {
+          "name": "Deferred or retried explicit Exit completes after all accepted appearance work",
+          "passed": true
+        },
+        {
+          "name": "Final background cleanup preserves the accepted setting and newest layout",
+          "passed": true
+        },
+        {
+          "name": "Appearance command returns before the catalog writer releases",
+          "passed": true
+        },
+        {
+          "name": "An accepted appearance intent keeps the main window responsive and its decision guarded",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance work neither writes speculatively nor announces an uncommitted render",
+          "passed": true
+        },
+        {
+          "name": "Pending appearance disables conflicting font choices without reading Manager",
+          "passed": true
+        },
+        {
+          "name": "Toolbar and queue popup preparation does not wait for a pending appearance save",
+          "passed": true
+        },
+        {
+          "name": "Duplicate appearance selection sort timer and paint do not wait for the catalog",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Conflicting present toolbar buttons remain disabled during accepted work",
+          "passed": true
+        },
+        {
+          "name": "Forced destruction joins accepted appearance work and releases its guard",
+          "passed": true
+        },
+        {
+          "name": "Forced destruction preserves the completed durable appearance change",
+          "passed": true
+        }
+      ],
+      "diagnostics": {
+        "cancel-after-ack": {
+          "commandReturnMs": 21.57710000872612
+        },
+        "cancel-close": {
+          "commandReturnMs": 22.341399997472763
+        },
+        "categories": {
+          "commandReturnMs": 21.753000006079674
+        },
+        "close-tray": {
+          "commandReturnMs": 22.841600000858307
+        },
+        "dark": {
+          "commandReturnMs": 28.315999999642372
+        },
+        "destroy-pending": {
+          "commandReturnMs": 21.72410000860691
+        },
+        "exit": {
+          "commandReturnMs": 23.001000002026558
+        },
+        "exit-failure": {
+          "commandReturnMs": 22.445700004696846
+        },
+        "failure-retry": {
+          "commandReturnMs": 23.529100000858307
+        },
+        "font": {
+          "commandReturnMs": 19.453099995851517
+        },
+        "font-reset": {
+          "commandReturnMs": 19.865299999713898
+        },
+        "tray-classic": {
+          "commandReturnMs": 19.128600001335144
+        },
+        "tray-color": {
+          "commandReturnMs": 21.58900000154972
+        },
+        "tray-hidden": {
+          "commandReturnMs": 24.094899997115135
+        }
+      },
+      "error": "",
+      "passed": true
+    },
+    "MainExitLayoutUiTests": {
+      "checks": [
+        {
+          "name": "Actual CMD_EXIT returns while its layout writer still owns Manager",
+          "passed": true
+        },
+        {
+          "name": "One owned layout stage disables new input before stopping integration",
+          "passed": true
+        },
+        {
+          "name": "Duplicate Exit Close Show timer and paint preserve the pending owner without waiting",
+          "passed": true
+        },
+        {
+          "name": "Exit preparation does not add an early catalog save",
+          "passed": true
+        },
+        {
+          "name": "Prepared layout continues the real shutdown exactly once",
+          "passed": true
+        },
+        {
+          "name": "The final canonical checkpoint contains the captured layout and concurrent settings",
+          "passed": true
+        },
+        {
+          "name": "Actual CMD_EXIT returns while its layout writer still owns Manager",
+          "passed": true
+        },
+        {
+          "name": "One owned layout stage disables new input before stopping integration",
+          "passed": true
+        },
+        {
+          "name": "Duplicate Exit Close Show timer and paint preserve the pending owner without waiting",
+          "passed": true
+        },
+        {
+          "name": "Exit preparation does not add an early catalog save",
+          "passed": true
+        },
+        {
+          "name": "A layout failure restores usable input before any shutdown work",
+          "passed": true
+        },
+        {
+          "name": "A failed merge preserves the prior layout and saved catalog",
+          "passed": true
+        },
+        {
+          "name": "Retry completes actual Exit and stops integration exactly once",
+          "passed": true
+        },
+        {
+          "name": "Retry saves the newest layout and retains the concurrent settings change",
+          "passed": true
+        },
+        {
+          "name": "Actual CMD_EXIT returns while its layout writer still owns Manager",
+          "passed": true
+        },
+        {
+          "name": "One owned layout stage disables new input before stopping integration",
+          "passed": true
+        },
+        {
+          "name": "Duplicate Exit Close Show timer and paint preserve the pending owner without waiting",
+          "passed": true
+        },
+        {
+          "name": "Exit preparation does not add an early catalog save",
+          "passed": true
+        },
+        {
+          "name": "Direct destruction returns while Manager retains the cancelled acquisition",
+          "passed": true
+        },
+        {
+          "name": "A cancelled unaccepted layout stage neither merges nor runs shutdown integration",
+          "passed": true
+        },
+        {
+          "name": "Actual CMD_EXIT returns while its layout writer still owns Manager",
+          "passed": true
+        },
+        {
+          "name": "One owned layout stage disables new input before stopping integration",
+          "passed": true
+        },
+        {
+          "name": "Duplicate Exit Close Show timer and paint preserve the pending owner without waiting",
+          "passed": true
+        },
+        {
+          "name": "Exit preparation does not add an early catalog save",
+          "passed": true
+        },
+        {
+          "name": "An intervening decision defers accepted layout preparation without starting shutdown",
+          "passed": true
+        },
+        {
+          "name": "Prepared layout continues the real shutdown exactly once",
+          "passed": true
+        },
+        {
+          "name": "The final canonical checkpoint contains the captured layout and concurrent settings",
+          "passed": true
+        }
+      ],
+      "diagnostics": {
+        "busy-exit": {
+          "exitAndManagerStopMs": 107.9949000030756,
+          "exitReturnMs": 19.44709999859333,
+          "writerExpiredAtReturn": false,
+          "writerHeldAtReturn": true
+        },
+        "decision-release": {
+          "exitAndManagerStopMs": 98.18030001223087,
+          "exitReturnMs": 19.390400007367134,
+          "writerExpiredAtReturn": false,
+          "writerHeldAtReturn": true
+        },
+        "destroy-pending": {
+          "exitReturnMs": 17.823300004005432,
+          "writerExpiredAtReturn": false,
+          "writerHeldAtReturn": true
+        },
+        "failure-retry": {
+          "exitAndManagerStopMs": 175.5637999922037,
+          "exitReturnMs": 17.52419999241829,
+          "writerExpiredAtReturn": false,
+          "writerHeldAtReturn": true
+        }
+      },
+      "error": "",
+      "passed": true
+    }
+  },
+  "metrics": {
+    "old": {
+      "constructorMedianMs": 491.83410000000003,
+      "rebuildMedianMs": 199.31109999999998,
+      "categoryColdMedianMs": 203.0394
+    },
+    "new": {
+      "constructorMedianMs": 303.54015,
+      "rebuildMedianMs": 10.970799999999999,
+      "categoryColdMedianMs": 5.8953
+    }
+  },
+  "windowSamples": [
+    {
+      "variant": "old",
+      "theme": "light",
+      "ordinal": 0,
+      "constructorSeconds": 0.4985105,
+      "rebuildSeconds": 0.2019219,
+      "processWallSeconds": 0.8445158999966225,
+      "imageRasterSha256": [
+        "280F35661E5E4359C1DDDCD9F10231CEB20C5C0140DC3DADD6C80BC7C8A267B8",
+        "B836973CFB11BF71DB2012E2F5EC5A336F1DE0F7478137C83C8E01BAEA94F27A",
+        "C9255A127B4F517D1EAB2D84E968EF949AC228329A073B13E4AD4A76BF5ACC9A",
+        "84FCB9F2C15726325469EB14AE6BA0BADD59D2E23669E2B3B2FB8E90C90C77AE",
+        "53C4309C639778A97D38C5052A330F56FA51CCA78E425148DB83DE3C1DCBCD90",
+        "5CBACA34AFE48750818F1984C7CA6DD6F544D93DACD6522850AB973F89E40EC7",
+        "B4CFBFEDE49547B767FFE9F2DEED7DB4D06F886B221C4A4EA027AE3601851FA7",
+        "3745BF0A6C29372E37B16E2B1141D7B662057B92B22B63A01467FCA37CA2D15D",
+        "CFA43FEDAAAFC5B4CB51D18159F7AA678CDF861B4FCBEA5F4C4903EAA6295ED6",
+        "63A486CC02551905A48B7C954724ED7CA62C2A5C3DCFB37FAE2E56AD90F88C57",
+        "5B1180A51A749033417CFBBE2949394EAEE52B6D35B40F46EEFDF476E405C2AB",
+        "0F1822E1E78528003328DEDF97845117C07810BFF8AB66037B715B7963E19C67",
+        "D98E494BC98BA428AADA6CCB7782E61C46801D00FBDA4ED7CC31D7007A5A59C1",
+        "A85AB329DC6486E2A20815732D2FD15D33B2E6AB6587F51399689CBBD1594705",
+        "1165411511610B0C09DC25569B6A760089ACA8D3050057FDEC82222FA0B5BB0C",
+        "3F4922D6E9AB5BA3626ECA7F426C5193102EBDC9296C137A970966DD28391E61",
+        "AE4B627789D5215794924ABA1356978C652F0CBF8528424676B94CFC3A72B2DC",
+        "BFB940A5DFA1AB7857F386A72281CCF2661CF476B662BCE6EB6354B391483712",
+        "061F65CE3988AFE90E0FE894CB1A2E3CCA5B042FF88540E02798048C70464906",
+        "19AF2763C99C4963167235EAD2895A7CC1ED5C2FD60CA8E55D0A4C0B1B7BEC82"
+      ]
+    },
+    {
+      "variant": "new",
+      "theme": "light",
+      "ordinal": 1,
+      "constructorSeconds": 0.2946278,
+      "rebuildSeconds": 0.0118605,
+      "processWallSeconds": 0.4524395999906119,
+      "imageRasterSha256": [
+        "280F35661E5E4359C1DDDCD9F10231CEB20C5C0140DC3DADD6C80BC7C8A267B8",
+        "B836973CFB11BF71DB2012E2F5EC5A336F1DE0F7478137C83C8E01BAEA94F27A",
+        "C9255A127B4F517D1EAB2D84E968EF949AC228329A073B13E4AD4A76BF5ACC9A",
+        "84FCB9F2C15726325469EB14AE6BA0BADD59D2E23669E2B3B2FB8E90C90C77AE",
+        "53C4309C639778A97D38C5052A330F56FA51CCA78E425148DB83DE3C1DCBCD90",
+        "5CBACA34AFE48750818F1984C7CA6DD6F544D93DACD6522850AB973F89E40EC7",
+        "B4CFBFEDE49547B767FFE9F2DEED7DB4D06F886B221C4A4EA027AE3601851FA7",
+        "3745BF0A6C29372E37B16E2B1141D7B662057B92B22B63A01467FCA37CA2D15D",
+        "CFA43FEDAAAFC5B4CB51D18159F7AA678CDF861B4FCBEA5F4C4903EAA6295ED6",
+        "63A486CC02551905A48B7C954724ED7CA62C2A5C3DCFB37FAE2E56AD90F88C57",
+        "5B1180A51A749033417CFBBE2949394EAEE52B6D35B40F46EEFDF476E405C2AB",
+        "0F1822E1E78528003328DEDF97845117C07810BFF8AB66037B715B7963E19C67",
+        "D98E494BC98BA428AADA6CCB7782E61C46801D00FBDA4ED7CC31D7007A5A59C1",
+        "A85AB329DC6486E2A20815732D2FD15D33B2E6AB6587F51399689CBBD1594705",
+        "1165411511610B0C09DC25569B6A760089ACA8D3050057FDEC82222FA0B5BB0C",
+        "3F4922D6E9AB5BA3626ECA7F426C5193102EBDC9296C137A970966DD28391E61",
+        "AE4B627789D5215794924ABA1356978C652F0CBF8528424676B94CFC3A72B2DC",
+        "BFB940A5DFA1AB7857F386A72281CCF2661CF476B662BCE6EB6354B391483712",
+        "061F65CE3988AFE90E0FE894CB1A2E3CCA5B042FF88540E02798048C70464906",
+        "19AF2763C99C4963167235EAD2895A7CC1ED5C2FD60CA8E55D0A4C0B1B7BEC82"
+      ]
+    },
+    {
+      "variant": "new",
+      "theme": "dark",
+      "ordinal": 2,
+      "constructorSeconds": 0.3124525,
+      "rebuildSeconds": 0.0106993,
+      "processWallSeconds": 0.4663899000006495,
+      "imageRasterSha256": [
+        "8C5FE64733E42D6AB7AACC26F4004E1B0F8D69998517EF96E1D604525FD62381",
+        "F7DDAA6528169FB449E5D916B02DE800F655C6BC1F9193D32DB4D15F8F621C0D",
+        "7C8AAE24CCD06A637C0939CF6A3D8173A77517EEEDC7B60AD39F845E0AC92E66",
+        "FF5542FF12CEDBCEACA60C786DBB47C47F2287EA548F10E43C51A76A8C3F42B1",
+        "B6B47D001F6F2D1F3FC31F2434D342C4F3C61E34919A8A80BA5388A9F22A0AE6",
+        "1111E0C8043EEB5C752D8A0F675E73E4F1739D6217B2A14B3C5BEEAADFB0A6D6",
+        "FF6EF5B3E839F205603CA0EACE57A9045B4CB7451E44886CBE350228A8D105C8",
+        "E4154087E0C064CD41F26DFF086F6B6DDCB932A1500797410F028B8FEE0213BD",
+        "41FF4CCC95763EDD77F7AEF8BA70CB54525123CC450F271FC4728947DEC61EFF",
+        "8F45E79BFC46C985A5EB91CE00447E3492284FB1B3E95E7A61B5BFF822D78903",
+        "3DE8A9C5B2E55F8CD76B7610A1883EB4BF23628EDD7FF09F5DB881365DB94365",
+        "447DD3F319344E1E73B84B989A18771179F7F1DDEBB4D442717C795ADA22A022",
+        "31E19E77BB0E39C9347683BBBBB9C577C8235A4EC3624DBF49439DA54CBECCE6",
+        "47E820B5B6FE15E7899A24153463C8B094CC39AFAF5DABD33C97E94BD0C617B4",
+        "61989CFE489D0B200640B178955E579A1BD305AE240A3200BFF21E7DBC6AAB99",
+        "786DEAC513F8C50DEF971C2184072969C1B9302908153F45B43C5700243C54E5",
+        "F578747A095C696CEAEF98661C01BDD48142A8D1B3EA556631563948C9829783",
+        "C50B77D35B51818DA64863F43B89C15564465F6157E51B28B98ECF6BEF599D92",
+        "8DAE7BB838357357796BC7F9638A7021DA62BA6D068D80CD59B95C084B90DBD8",
+        "B03A6EF6828D281656EE27DDF8F505BBD18C38A0CB550481C73A6376172FC983"
+      ]
+    },
+    {
+      "variant": "old",
+      "theme": "dark",
+      "ordinal": 3,
+      "constructorSeconds": 0.5821285,
+      "rebuildSeconds": 0.1967003,
+      "processWallSeconds": 0.9377536999963922,
+      "imageRasterSha256": [
+        "8C5FE64733E42D6AB7AACC26F4004E1B0F8D69998517EF96E1D604525FD62381",
+        "F7DDAA6528169FB449E5D916B02DE800F655C6BC1F9193D32DB4D15F8F621C0D",
+        "7C8AAE24CCD06A637C0939CF6A3D8173A77517EEEDC7B60AD39F845E0AC92E66",
+        "FF5542FF12CEDBCEACA60C786DBB47C47F2287EA548F10E43C51A76A8C3F42B1",
+        "B6B47D001F6F2D1F3FC31F2434D342C4F3C61E34919A8A80BA5388A9F22A0AE6",
+        "1111E0C8043EEB5C752D8A0F675E73E4F1739D6217B2A14B3C5BEEAADFB0A6D6",
+        "FF6EF5B3E839F205603CA0EACE57A9045B4CB7451E44886CBE350228A8D105C8",
+        "E4154087E0C064CD41F26DFF086F6B6DDCB932A1500797410F028B8FEE0213BD",
+        "41FF4CCC95763EDD77F7AEF8BA70CB54525123CC450F271FC4728947DEC61EFF",
+        "8F45E79BFC46C985A5EB91CE00447E3492284FB1B3E95E7A61B5BFF822D78903",
+        "3DE8A9C5B2E55F8CD76B7610A1883EB4BF23628EDD7FF09F5DB881365DB94365",
+        "447DD3F319344E1E73B84B989A18771179F7F1DDEBB4D442717C795ADA22A022",
+        "31E19E77BB0E39C9347683BBBBB9C577C8235A4EC3624DBF49439DA54CBECCE6",
+        "47E820B5B6FE15E7899A24153463C8B094CC39AFAF5DABD33C97E94BD0C617B4",
+        "61989CFE489D0B200640B178955E579A1BD305AE240A3200BFF21E7DBC6AAB99",
+        "786DEAC513F8C50DEF971C2184072969C1B9302908153F45B43C5700243C54E5",
+        "F578747A095C696CEAEF98661C01BDD48142A8D1B3EA556631563948C9829783",
+        "C50B77D35B51818DA64863F43B89C15564465F6157E51B28B98ECF6BEF599D92",
+        "8DAE7BB838357357796BC7F9638A7021DA62BA6D068D80CD59B95C084B90DBD8",
+        "B03A6EF6828D281656EE27DDF8F505BBD18C38A0CB550481C73A6376172FC983"
+      ]
+    },
+    {
+      "variant": "old",
+      "theme": "dark",
+      "ordinal": 4,
+      "constructorSeconds": 0.4709719,
+      "rebuildSeconds": 0.1910137,
+      "processWallSeconds": 0.8433630999934394,
+      "imageRasterSha256": [
+        "8C5FE64733E42D6AB7AACC26F4004E1B0F8D69998517EF96E1D604525FD62381",
+        "F7DDAA6528169FB449E5D916B02DE800F655C6BC1F9193D32DB4D15F8F621C0D",
+        "7C8AAE24CCD06A637C0939CF6A3D8173A77517EEEDC7B60AD39F845E0AC92E66",
+        "FF5542FF12CEDBCEACA60C786DBB47C47F2287EA548F10E43C51A76A8C3F42B1",
+        "B6B47D001F6F2D1F3FC31F2434D342C4F3C61E34919A8A80BA5388A9F22A0AE6",
+        "1111E0C8043EEB5C752D8A0F675E73E4F1739D6217B2A14B3C5BEEAADFB0A6D6",
+        "FF6EF5B3E839F205603CA0EACE57A9045B4CB7451E44886CBE350228A8D105C8",
+        "E4154087E0C064CD41F26DFF086F6B6DDCB932A1500797410F028B8FEE0213BD",
+        "41FF4CCC95763EDD77F7AEF8BA70CB54525123CC450F271FC4728947DEC61EFF",
+        "8F45E79BFC46C985A5EB91CE00447E3492284FB1B3E95E7A61B5BFF822D78903",
+        "3DE8A9C5B2E55F8CD76B7610A1883EB4BF23628EDD7FF09F5DB881365DB94365",
+        "447DD3F319344E1E73B84B989A18771179F7F1DDEBB4D442717C795ADA22A022",
+        "31E19E77BB0E39C9347683BBBBB9C577C8235A4EC3624DBF49439DA54CBECCE6",
+        "47E820B5B6FE15E7899A24153463C8B094CC39AFAF5DABD33C97E94BD0C617B4",
+        "61989CFE489D0B200640B178955E579A1BD305AE240A3200BFF21E7DBC6AAB99",
+        "786DEAC513F8C50DEF971C2184072969C1B9302908153F45B43C5700243C54E5",
+        "F578747A095C696CEAEF98661C01BDD48142A8D1B3EA556631563948C9829783",
+        "C50B77D35B51818DA64863F43B89C15564465F6157E51B28B98ECF6BEF599D92",
+        "8DAE7BB838357357796BC7F9638A7021DA62BA6D068D80CD59B95C084B90DBD8",
+        "B03A6EF6828D281656EE27DDF8F505BBD18C38A0CB550481C73A6376172FC983"
+      ]
+    },
+    {
+      "variant": "new",
+      "theme": "dark",
+      "ordinal": 5,
+      "constructorSeconds": 0.2902029,
+      "rebuildSeconds": 0.0108833,
+      "processWallSeconds": 0.44629719998920336,
+      "imageRasterSha256": [
+        "8C5FE64733E42D6AB7AACC26F4004E1B0F8D69998517EF96E1D604525FD62381",
+        "F7DDAA6528169FB449E5D916B02DE800F655C6BC1F9193D32DB4D15F8F621C0D",
+        "7C8AAE24CCD06A637C0939CF6A3D8173A77517EEEDC7B60AD39F845E0AC92E66",
+        "FF5542FF12CEDBCEACA60C786DBB47C47F2287EA548F10E43C51A76A8C3F42B1",
+        "B6B47D001F6F2D1F3FC31F2434D342C4F3C61E34919A8A80BA5388A9F22A0AE6",
+        "1111E0C8043EEB5C752D8A0F675E73E4F1739D6217B2A14B3C5BEEAADFB0A6D6",
+        "FF6EF5B3E839F205603CA0EACE57A9045B4CB7451E44886CBE350228A8D105C8",
+        "E4154087E0C064CD41F26DFF086F6B6DDCB932A1500797410F028B8FEE0213BD",
+        "41FF4CCC95763EDD77F7AEF8BA70CB54525123CC450F271FC4728947DEC61EFF",
+        "8F45E79BFC46C985A5EB91CE00447E3492284FB1B3E95E7A61B5BFF822D78903",
+        "3DE8A9C5B2E55F8CD76B7610A1883EB4BF23628EDD7FF09F5DB881365DB94365",
+        "447DD3F319344E1E73B84B989A18771179F7F1DDEBB4D442717C795ADA22A022",
+        "31E19E77BB0E39C9347683BBBBB9C577C8235A4EC3624DBF49439DA54CBECCE6",
+        "47E820B5B6FE15E7899A24153463C8B094CC39AFAF5DABD33C97E94BD0C617B4",
+        "61989CFE489D0B200640B178955E579A1BD305AE240A3200BFF21E7DBC6AAB99",
+        "786DEAC513F8C50DEF971C2184072969C1B9302908153F45B43C5700243C54E5",
+        "F578747A095C696CEAEF98661C01BDD48142A8D1B3EA556631563948C9829783",
+        "C50B77D35B51818DA64863F43B89C15564465F6157E51B28B98ECF6BEF599D92",
+        "8DAE7BB838357357796BC7F9638A7021DA62BA6D068D80CD59B95C084B90DBD8",
+        "B03A6EF6828D281656EE27DDF8F505BBD18C38A0CB550481C73A6376172FC983"
+      ]
+    },
+    {
+      "variant": "new",
+      "theme": "light",
+      "ordinal": 6,
+      "constructorSeconds": 0.3133986,
+      "rebuildSeconds": 0.0110583,
+      "processWallSeconds": 0.46128930000122637,
+      "imageRasterSha256": [
+        "280F35661E5E4359C1DDDCD9F10231CEB20C5C0140DC3DADD6C80BC7C8A267B8",
+        "B836973CFB11BF71DB2012E2F5EC5A336F1DE0F7478137C83C8E01BAEA94F27A",
+        "C9255A127B4F517D1EAB2D84E968EF949AC228329A073B13E4AD4A76BF5ACC9A",
+        "84FCB9F2C15726325469EB14AE6BA0BADD59D2E23669E2B3B2FB8E90C90C77AE",
+        "53C4309C639778A97D38C5052A330F56FA51CCA78E425148DB83DE3C1DCBCD90",
+        "5CBACA34AFE48750818F1984C7CA6DD6F544D93DACD6522850AB973F89E40EC7",
+        "B4CFBFEDE49547B767FFE9F2DEED7DB4D06F886B221C4A4EA027AE3601851FA7",
+        "3745BF0A6C29372E37B16E2B1141D7B662057B92B22B63A01467FCA37CA2D15D",
+        "CFA43FEDAAAFC5B4CB51D18159F7AA678CDF861B4FCBEA5F4C4903EAA6295ED6",
+        "63A486CC02551905A48B7C954724ED7CA62C2A5C3DCFB37FAE2E56AD90F88C57",
+        "5B1180A51A749033417CFBBE2949394EAEE52B6D35B40F46EEFDF476E405C2AB",
+        "0F1822E1E78528003328DEDF97845117C07810BFF8AB66037B715B7963E19C67",
+        "D98E494BC98BA428AADA6CCB7782E61C46801D00FBDA4ED7CC31D7007A5A59C1",
+        "A85AB329DC6486E2A20815732D2FD15D33B2E6AB6587F51399689CBBD1594705",
+        "1165411511610B0C09DC25569B6A760089ACA8D3050057FDEC82222FA0B5BB0C",
+        "3F4922D6E9AB5BA3626ECA7F426C5193102EBDC9296C137A970966DD28391E61",
+        "AE4B627789D5215794924ABA1356978C652F0CBF8528424676B94CFC3A72B2DC",
+        "BFB940A5DFA1AB7857F386A72281CCF2661CF476B662BCE6EB6354B391483712",
+        "061F65CE3988AFE90E0FE894CB1A2E3CCA5B042FF88540E02798048C70464906",
+        "19AF2763C99C4963167235EAD2895A7CC1ED5C2FD60CA8E55D0A4C0B1B7BEC82"
+      ]
+    },
+    {
+      "variant": "old",
+      "theme": "light",
+      "ordinal": 7,
+      "constructorSeconds": 0.4851577,
+      "rebuildSeconds": 0.292624,
+      "processWallSeconds": 0.9235802999901352,
+      "imageRasterSha256": [
+        "280F35661E5E4359C1DDDCD9F10231CEB20C5C0140DC3DADD6C80BC7C8A267B8",
+        "B836973CFB11BF71DB2012E2F5EC5A336F1DE0F7478137C83C8E01BAEA94F27A",
+        "C9255A127B4F517D1EAB2D84E968EF949AC228329A073B13E4AD4A76BF5ACC9A",
+        "84FCB9F2C15726325469EB14AE6BA0BADD59D2E23669E2B3B2FB8E90C90C77AE",
+        "53C4309C639778A97D38C5052A330F56FA51CCA78E425148DB83DE3C1DCBCD90",
+        "5CBACA34AFE48750818F1984C7CA6DD6F544D93DACD6522850AB973F89E40EC7",
+        "B4CFBFEDE49547B767FFE9F2DEED7DB4D06F886B221C4A4EA027AE3601851FA7",
+        "3745BF0A6C29372E37B16E2B1141D7B662057B92B22B63A01467FCA37CA2D15D",
+        "CFA43FEDAAAFC5B4CB51D18159F7AA678CDF861B4FCBEA5F4C4903EAA6295ED6",
+        "63A486CC02551905A48B7C954724ED7CA62C2A5C3DCFB37FAE2E56AD90F88C57",
+        "5B1180A51A749033417CFBBE2949394EAEE52B6D35B40F46EEFDF476E405C2AB",
+        "0F1822E1E78528003328DEDF97845117C07810BFF8AB66037B715B7963E19C67",
+        "D98E494BC98BA428AADA6CCB7782E61C46801D00FBDA4ED7CC31D7007A5A59C1",
+        "A85AB329DC6486E2A20815732D2FD15D33B2E6AB6587F51399689CBBD1594705",
+        "1165411511610B0C09DC25569B6A760089ACA8D3050057FDEC82222FA0B5BB0C",
+        "3F4922D6E9AB5BA3626ECA7F426C5193102EBDC9296C137A970966DD28391E61",
+        "AE4B627789D5215794924ABA1356978C652F0CBF8528424676B94CFC3A72B2DC",
+        "BFB940A5DFA1AB7857F386A72281CCF2661CF476B662BCE6EB6354B391483712",
+        "061F65CE3988AFE90E0FE894CB1A2E3CCA5B042FF88540E02798048C70464906",
+        "19AF2763C99C4963167235EAD2895A7CC1ED5C2FD60CA8E55D0A4C0B1B7BEC82"
+      ]
+    }
+  ],
+  "windowComparisonScope": "Alternating own hidden MainWindow fixtures at Od; not normal-product, installed, input-to-paint or paired IDM timing",
+  "compilerProcessesObservedBeforeAndAfter": 0,
+  "allTwentyImageListRastersIdentical": true,
+  "coldComponentSamples": [
+    {
+      "mode": "old",
+      "ordinal": 0,
+      "seconds": 0.2030394,
+      "decodeSeconds": 0.050541600000000006,
+      "drawSeconds": 0.0281946,
+      "processWallSeconds": 0.42255269999441225
+    },
+    {
+      "mode": "new",
+      "ordinal": 1,
+      "seconds": 0.0065305,
+      "decodeSeconds": 0.004567699999999999,
+      "drawSeconds": 0.0017561999999999999,
+      "processWallSeconds": 0.12279680000210647
+    },
+    {
+      "mode": "new",
+      "ordinal": 2,
+      "seconds": 0.0058953,
+      "decodeSeconds": 0.0039954,
+      "drawSeconds": 0.0016946000000000003,
+      "processWallSeconds": 0.12199840000539552
+    },
+    {
+      "mode": "old",
+      "ordinal": 3,
+      "seconds": 0.2056836,
+      "decodeSeconds": 0.0469162,
+      "drawSeconds": 0.023964500000000003,
+      "processWallSeconds": 0.3205481999902986
+    },
+    {
+      "mode": "old",
+      "ordinal": 4,
+      "seconds": 0.1904206,
+      "decodeSeconds": 0.056381200000000006,
+      "drawSeconds": 0.0273319,
+      "processWallSeconds": 0.3740174999984447
+    },
+    {
+      "mode": "new",
+      "ordinal": 5,
+      "seconds": 0.005545,
+      "decodeSeconds": 0.0036621,
+      "drawSeconds": 0.0016603000000000002,
+      "processWallSeconds": 0.115885299994261
+    }
+  ],
+  "generator": {
+    "passed": true,
+    "source": "tools/category-image-generator.cpp",
+    "sourceSha256": "73E0E013CA7E55541F890FF332B3F826E3AFC78ADFBA9A77F869323597CBF291",
+    "binarySha256": "02A5E7918CEC88E66391CDC90BFA2E17872482CA25BF3256EEDE58FD51CDED88",
+    "output": "native/CategoryImageData.hpp",
+    "outputSha256": "59F692DBF633E96AE0D3FB8A16888FD66CF4E26D8733BD18F5A658F6A7F1F89B"
+  },
+  "generatorReproducible": true,
+  "builtInPngSha256": {
+    "folder": "3DA0A269E48FF61640764724ACA8D71BFB7D64657E9A37D87CE55F18C0C28CEF",
+    "all": "48962BF37CA04840E08D96CF580E794DCF5BE26BBE3CDCA58D25D4B3A6BA3074",
+    "archives": "CFCE40C41B53372C4EEB22200BF33DD34EFDCE13868FFEF8F7679FD4C3558D80",
+    "documents": "0BA5B3522C8FAB28E690E354E284FC51041B3F4C146FD5DA1140FCDB71C850AF",
+    "music": "83A1C3D87B628162BF2F7C6ADF8DA3FC369B07C355F5E68162AEB8F43DF11820",
+    "programs": "23C93D8630D892B8342BD4A79DDF1786E2EC1B45DC60340A12DBC5310BE17835",
+    "video": "936A190F6A66B28176F599900EDFF6D745B4B75D2B0E20F03DF64683DC6566DB",
+    "images": "3637BE93BD6478ECED65F9B6A2F386B38BD86CAE59FE2C7185FFCFF48D93B8AA",
+    "other": "58024963F569D1D45E6A68088CD3EBC841D2103244C179D67678EF4F020B995E",
+    "complete": "7E7C4A2211C5306FF8C6220763AFFA8B871832DB981E61390C458596CD91D238",
+    "queue": "12F1B3ABB7D6607DFAE6798BB6BE8311E9E2F855C2837EFA24630BC67A9467A5",
+    "grabber": "C7502F85879CFCC48A99BAD17B40E4C71124053C79697B1F0FA08D1EB1586F60"
+  },
+  "dpiValues": [
+    96,
+    120,
+    144,
+    168,
+    192,
+    240,
+    288
+  ],
+  "renderBackgrounds": [
+    "magenta",
+    "white",
+    "dark"
+  ],
+  "outputs": [
+    {
+      "name": "UDM.exe",
+      "sha256": "8658C2631415C9501396CF91099EBBDB48F369A805F66F31BE2365A0D121934B",
+      "version": [
+        10,
+        98,
+        0,
+        0
+      ],
+      "bytes": 13709312
+    },
+    {
+      "name": "Udm.NativeHost.exe",
+      "sha256": "0B7B1D5C2721EFE7E42C5B83867ECCC6AEB65CB1C6E6C7992F276AAF46F72598",
+      "version": [
+        10,
+        98,
+        0,
+        0
+      ],
+      "bytes": 1990656
+    },
+    {
+      "name": "Udm.Monitor.exe",
+      "sha256": "C00D044B7B35228EE7B9D163D03354E1770FBC473D93F270D7B601549E78A8E7",
+      "version": [
+        10,
+        98,
+        0,
+        0
+      ],
+      "bytes": 2568704
+    },
+    {
+      "name": "Udm.SetupHelper.exe",
+      "sha256": "2F7E6988496896C7875C7125DFA8261E51AE06C307F4A68CCF9C2708B47B7860",
+      "version": [
+        10,
+        98,
+        0,
+        0
+      ],
+      "bytes": 1305088
+    },
+    {
+      "name": "Udm.Automation.exe",
+      "sha256": "65D4F3F71DC5844048AA44EC51DA9933942BFB35904AD3C169EB5270D9C79727",
+      "version": [
+        10,
+        98,
+        0,
+        0
+      ],
+      "bytes": 1342976
+    }
+  ],
+  "productionInputCount": 392,
+  "coreObjectCount": 42,
+  "recompiledCoreNames": [
+    "Transfer",
+    "DashManifest",
+    "Bridge"
+  ],
+  "actors": [
+    {
+      "source": "native/CategoryImageTests.cpp",
+      "sha256": "C84B9EA0F76B65CBDE04B0C6628CC44B738E3C924E7CDE3BB50A776E135FA83C",
+      "currentQuotedClosureVerified": true,
+      "optimization": "O2"
+    },
+    {
+      "source": "native/CategoryImageStartupUiTests.cpp",
+      "sha256": "577935AA6FE0E6469D9F9CEE40475E60B37B588779D51CC89168A8F97C68B490",
+      "currentQuotedClosureVerified": true,
+      "optimization": "Od"
+    },
+    {
+      "source": "native/AppearanceRepaintUiTests.cpp",
+      "sha256": "978329CB95D87473CBE6BED91C4B0E242EDE3221747ECF4D35E2D300594A25B0",
+      "currentQuotedClosureVerified": true,
+      "optimization": "Od"
+    },
+    {
+      "source": "native/AppearanceCommandUiTests.cpp",
+      "sha256": "FD2BC275C1FD3F665DA2D84688025CD24FAE2306D6D4D7D80430637C5D7F53D4",
+      "currentQuotedClosureVerified": true,
+      "optimization": "Od"
+    },
+    {
+      "source": "native/MainExitLayoutUiTests.cpp",
+      "sha256": "4F47D36DF1E0F73BBA611A69FD6B179AA991A2D753DC224C684E096212EF7640",
+      "currentQuotedClosureVerified": true,
+      "optimization": "Od"
+    }
+  ],
+  "browserReceiptCases": 8,
+  "browserJavaScriptUnchanged": true,
+  "browserManifestChangeOnlyVersion": true,
+  "installedFilesUnchanged": 9,
+  "retainedInstalledBrowserPinsUnchanged": true,
+  "previousFiveProductsUnchanged": true,
+  "compaction": {
+    "passed": true,
+    "batches": [
+      {
+        "batch": "batch-1",
+        "files": 26,
+        "reclaimedStoredBytes": 352815550
+      },
+      {
+        "batch": "batch-2",
+        "files": 26,
+        "reclaimedStoredBytes": 349022666
+      }
+    ],
+    "reclaimedStoredBytes": 701838216,
+    "deletedFiles": 0,
+    "freeBytes": {
+      "C": 1837543424,
+      "D": 5574623232
+    }
+  },
+  "installed": false,
+  "installerCreated": false,
+  "pairedIdmAcceptance": false,
+  "remaining": [
+    "Installed cold startup and browser handoff input-to-paint",
+    "Tray registration and appearance startup ownership",
+    "Final writeback and complete background IO attribution; paired IDM timing",
+    "Broader remaining feature and media/browser parity"
+  ],
+  "documentedGeneratorCommand": {
+    "passed": true,
+    "developerPromptCommandCompiled": true,
+    "extraLibraries": [
+      "gdi32.lib",
+      "user32.lib",
+      "ole32.lib",
+      "oleaut32.lib",
+      "gdiplus.lib"
+    ]
+  },
+  "auxiliaryQualification": {
+    "browserReceiptCases": 8,
+    "browserSource": "tests/media-receipt-errors.test.cjs",
+    "browserSourceSha256": "D2F0147777073E1E74E7A174AE16BAD8A981686B5A33D1CC052C104D7358F2CB",
+    "buildEntrypointSyntaxPassed": true,
+    "buildEntrypointSource": "native/build.ps1",
+    "buildEntrypointSha256": "9BCC1ED58F5504C3A45A09A536792767033F013571E7C8F8356E48CF48702125",
+    "fullBuildEntrypointExecuted": false
+  },
+  "inactiveUiObjectCompaction": {
+    "passed": true,
+    "files": [
+      {
+        "name": "Udm.CategoryImageStartupUiTests.Baseline.obj",
+        "sha256": "193E1D693BAE78B7D59E512E0941FB2F4AF6DBD9E5BB196ADA86237C43D7CEAF",
+        "logicalBytes": 93072803,
+        "storedBefore": 93072803,
+        "storedAfter": 25899008,
+        "bytesAndIdentityPreserved": true
+      },
+      {
+        "name": "Udm.CategoryImageStartupUiTests.Current.obj",
+        "sha256": "7189FA6E2A75A1F1C6DC1B3EB9E90A12DC4631B0AB152BFD999B47D82C9EC9CB",
+        "logicalBytes": 93087421,
+        "storedBefore": 93087421,
+        "storedAfter": 25833472,
+        "bytesAndIdentityPreserved": true
+      },
+      {
+        "name": "Udm.AppearanceRepaintUiTests.Current.obj",
+        "sha256": "9E4BD12334F78095A417AFD0A54DD455F8D5EE71310C1E44C5235742D6665724",
+        "logicalBytes": 93491536,
+        "storedBefore": 93491536,
+        "storedAfter": 26005504,
+        "bytesAndIdentityPreserved": true
+      },
+      {
+        "name": "Udm.AppearanceCommandUiTests.Current.obj",
+        "sha256": "5AEB913DBEFBE1C8D88FD218E7A4432786A342901D08450925E0C666CD76A900",
+        "logicalBytes": 93275604,
+        "storedBefore": 93275604,
+        "storedAfter": 25939968,
+        "bytesAndIdentityPreserved": true
+      },
+      {
+        "name": "Udm.MainExitLayoutUiTests.Current.obj",
+        "sha256": "EF3A2BDD39D413037AD4FB81BC0893F8DE87394FA6CDB9D767A19B93574DEB50",
+        "logicalBytes": 93249250,
+        "storedBefore": 93249250,
+        "storedAfter": 25894912,
+        "bytesAndIdentityPreserved": true
+      }
+    ],
+    "reclaimedStoredBytes": 336603750,
+    "deletedFiles": 0,
+    "freeBytes": {
+      "C": 1496997888,
+      "D": 5573836800
+    }
+  }
+}

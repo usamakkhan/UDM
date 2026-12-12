@@ -14,6 +14,8 @@ package/
 release-native/
 release-legacy-*/
 native/out/
+# Named local native build/probe roots contain regenerable overlays and binaries.
+/native/out-*/
 native/validation-state/
 native/ui-downloads/
 native/ui-fixture.json
@@ -54,3 +56,7 @@ benchmarks/ui/*
 !benchmarks/ui/silent_launch.py
 !benchmarks/ui/owned_windows_process.py
 !benchmarks/ui/owned_desktop_probe.cpp
+
+# Generated versioned installer staging and release payloads stay local.
+/installer-build-*/
+/installer-out-*/

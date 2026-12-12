@@ -1,0 +1,74 @@
+from pathlib import Path
+import os,json,hashlib,subprocess,shutil
+repo=Path('D:/UDM');area=Path(__file__).parent;prior=area.parent/'listed-open-queue-build-10.14'
+read=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest().upper()
+b=read(area/'build-result.json');old=read(prior/'build-result.json');assert b['passed'] and b['version']=='10.15' and len(b['coreObjects'])==42 and len(b['outputs'])==21
+assert all(sha(repo/e['path'])==e['sha256'] for e in b['sources'])
+assert all(sha(Path(e['path']))==e['sha256'] for e in b['coreObjects']+b['outputs'])
+assert b['coreObjects']==read(area/'early-core-record.json')['coreObjects']
+oldCore={Path(e['path']).stem:e['sha256'] for e in old['coreObjects']};changed=[Path(e['path']).stem for e in b['coreObjects'] if e['sha256']!=oldCore[Path(e['path']).stem]];assert set(changed)=={'Bridge','Transfer'}
+assert sha(area/'before-App.cpp')==next(e['sha256'] for e in old['sources'] if e['path']=='native/App.cpp')
+assert sha(repo/'native/Ui.hpp')==next(e['sha256'] for e in old['sources'] if e['path']=='native/Ui.hpp')
+products=[e for e in b['outputs'] if e['name'] in ['UDM','Udm.NativeHost','Udm.Monitor','Udm.SetupHelper','Udm.Automation']];assert len(products)==5
+for e in products:
+ version=subprocess.check_output(['powershell.exe','-NoProfile','-Command',"(Get-Item -LiteralPath '"+e['path']+"').VersionInfo.ProductVersion"],text=True).strip();assert version=='10.15'
+assert all(read(repo/'browser'/f/'manifest.json')['version']=='0.73.79' for f in ['chromium','firefox'])
+for name,source in [('frozen-ui-build.json',repo/'benchmarks/speed/listed_open_ui_workflow.cpp'),('current-ui-build.json',repo/'benchmarks/speed/listed_open_ui_workflow.cpp')]:
+ q=read(area/name);assert q['passed'] and q['sourceSha256']==sha(source) and all(sha(Path(e['path']))==e['sha256'] for e in q['outputs'])
+frozen=read(area/'frozen-ui/results.json');current=read(area/'current-ui/results.json')
+for q,count in [(frozen,52),(current,68)]:assert q['passed'] and len(q['checks'])==count and all(e['passed'] for e in q['checks']) and len(q['observations'])==6 and not q['realShellInvoked']
+before=[e['dispatchMs'] for e in frozen['observations'] if 'dispatchMs' in e];after=[e['dispatchMs'] for e in current['observations'] if 'dispatchMs' in e];assert len(before)==4 and len(after)==4 and all(e<250 for e in before) and all(e<250 for e in after)
+oldQueue=[e for e in frozen['observations'] if e.get('queuedIntentScenario')];newQueue=[e for e in current['observations'] if e.get('queuedIntentScenario')]
+assert len(oldQueue)==len(newQueue)==2 and all(not e['knownDroppedIntentDefect'] and e['actualHandoffs']==3 and e['expectedDistinctIntents']==3 for e in oldQueue)
+assert all(not e['knownDroppedIntentDefect'] and e['actualHandoffs']==3 and e['expectedDistinctIntents']==3 and e['duplicateCollapsed'] for e in newQueue)
+for folder,actor,recipe,count in [('identity-qualified','Udm.HttpIdentityWorkflow','http-identity.native-live.py',16),('user-agent-qualified','Udm.HttpUserAgentWorkflow','http-user-agent.native-live.py',14)]:
+ q=read(area/folder/'qualification.json');assert q['passed'] and q['wireRequests']==count and q['actorSha256'].upper()==next(e['sha256'] for e in b['outputs'] if e['name']==actor) and q['recipeSha256'].upper()==sha(repo/'tests'/recipe)
+warm=read(area/'timing-final/comparison.json');assert warm['passed'] and len(warm['records'])==9 and len(warm['summary'])==6
+assert warm['sourceSha256']==sha(repo/'benchmarks/speed/listed_open_warm_workflow.cpp') and warm['recipeSha256']==sha(area/'compare-warm-final.py')
+import statistics,math
+historical=area.parent/'listed-open-warm-research-10.14'
+controls={'Original12':read(historical/'Frozen12-build.json'),'Async14':read(historical/'Current-build.json'),'Hybrid15':read(area/'warm-build.json')}
+for record in warm['records']:
+ control=controls[record['role']];assert control['sourceSha256']==warm['sourceSha256'] and record['actorSha256']==control['outputs'][0]['sha256']==sha(Path(control['outputs'][0]['path']))
+ assert record['resultsSha256']==sha(Path(record['results']));data=read(Path(record['results']));assert data['passed'] and len(data['samples'])==220 and not data['realShellInvoked']
+for entry in warm['summary']:
+ values=sorted(e['commandToBoundaryMs'] for record in warm['records'] if record['role']==entry['role'] for e in read(Path(record['results']))['samples'] if not e['warmup'] and e['command']==entry['command'])
+ assert len(values)==entry['samples']==300 and statistics.median(values)==entry['medianMs'] and values[math.ceil(.95*len(values))-1]==entry['p95Ms'] and values[0]==entry['minMs'] and values[-1]==entry['maxMs']
+protected=read(repo/'docs/validation/completion-claim-9.92/host-protection.json')['files'];assert all(sha(Path(e['path'].replace('<host-install>',r'C:\Program Files\UDM')))==e['sha256'] for e in protected)
+assert shutil.disk_usage(area).free>1024**3
+result=dict(passed=False,technicalChecksPassed=True,releaseQualified=False,version='10.15',extensionVersion='0.73.79',verifiedSourceInputs=len(b['sources']),verifiedCoreObjects=42,changedCoreObjects=changed,mainExecutables=21,supplementalUiExecutables=2,currentUiAssertions=68,frozenUiAssertions=52,catalogHeldMs=500,frozenDispatchMs=before,currentDispatchMs=after,physicalPresenceHelpersUnchanged=True,currentScannerRevalidationPassed=True,changedTargetAndMembershipRevalidationPassed=True,pendingOpenCancelledBeforeExit=True,newOpenBlockedDuringFolderExit=True,distinctPendingIntentsQueued=True,waitingOpenLimit=64,frozenDroppedIntentDefectReproduced=False,currentDistinctHandoffs=3,frozenDistinctHandoffs=3,orderedDistinctRequestsPassed=True,queueCapacityAndExitCancellationPassed=True,filesystemAndWindowsShellWorkMovedOffUi=False,canonicalHeaderWireRequests=16,userAgentWireRequests=14,protectedInstalledFilesUnchanged=len(protected),buildVolumeReservePassed=True,workspaceReservePassed=shutil.disk_usage(repo).free>1024**3,intentionalBuildCancellationRecorded=False,fullBuildEntrypointExecuted=False,fullSuiteExecuted=False,actualExplorerTiming=False,actualIdmComparison=False,actualBrowserTest=False,installed=False,installerCreated=False,explicitArtifactDeletion=False)
+result.update(warmSummary=warm['summary'],measuredWarmSamples=1800,excludedWarmupSamples=180,ownedBuildsAndFunctionalTestsTerminalBeforeFinalTiming=True,allOutliersRetained=True,allSamplesNoSlowerThanOriginalProven=False,fastSnapshotAndModalDeferralPassed=True,midflightLockRaceWorkerWakePassed=True)
+(area/'verification.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+public=repo/'docs/validation/listed-open-fast-10.15';public.mkdir(exist_ok=True);snap=public/'source-snapshot';snap.mkdir(exist_ok=True)
+def clean(v):
+ if isinstance(v,str):
+  for x,y in [(str(area),'<candidate>'),(str(repo),'<repository>'),(os.environ['USERPROFILE'],'<profile>')]:v=v.replace(x,y).replace(x.replace('\\','/'),y)
+  return v
+ if isinstance(v,list):return [clean(e) for e in v]
+ if isinstance(v,dict):return {k:clean(e) for k,e in v.items()}
+ return v
+def emit(name,v):(public/name).write_text(json.dumps(clean(v),indent=2)+'\n',encoding='utf-8')
+for source,name in [('verification.json','verification.json'),('build-result.json','build.json'),('early-core-record.json','core-build.json'),('dependency-audit.json','dependency-audit.json'),('frozen-ui-build.json','frozen-ui-build.json'),('current-ui-build.json','current-ui-build.json'),('frozen-ui/results.json','frozen-ui.json'),('current-ui/results.json','current-ui.json'),('identity-qualified/qualification.json','header-qualification.json'),('user-agent-qualified/qualification.json','user-agent-qualification.json')]:emit(name,read(area/source))
+emit('warm-comparison.json',warm)
+emit('initial-overlapped-warm-pilot.json',read(area/'warm-comparison.json'))
+emit('initial-async-regression.json',read(historical/'comparison.json'))
+for record in warm['records']:emit('warm-'+str(record['index'])+'-'+record['role']+'.json',read(Path(record['results'])))
+emit('warm-build.json',read(area/'warm-build.json'))
+for role,control in controls.items():emit('warm-actor-'+role+'.json',control)
+sources=[]
+for name in ['native/App.cpp','native/Ui.hpp','native/DownloadMenuTask.hpp','native/Version.hpp','browser/chromium/manifest.json','browser/firefox/manifest.json','benchmarks/speed/listed_open_ui_workflow.cpp','benchmarks/speed/listed_open_warm_workflow.cpp']:
+ target=snap/(name.replace('/','__')+'.txt');target.write_bytes((repo/name).read_bytes());sources.append(dict(path=name,snapshot=target.relative_to(public).as_posix(),sha256=sha(target)))
+for name in ['before-App.cpp','build.py','build-frozen-ui.py','build-current-ui.py','build-warm.py','compare-warm.py','compare-warm-final.py','verify-export.py']:
+ target=snap/(name+'.txt');target.write_bytes((area/name).read_bytes());sources.append(dict(recipeOrFrozenSource=name,snapshot=target.relative_to(public).as_posix(),sha256=sha(target)))
+oldApp=area.parent/'listed-open-build-10.13/before-App.cpp'
+assert sha(oldApp)==next(e['sha256'] for e in read(area.parent/'listed-folder-build-10.12/build-result.json')['sources'] if e['path']=='native/App.cpp')
+for label,path in [('original-12-App.cpp',oldApp),('historical-build-Current.py',historical/'build-Current.py'),('historical-build-Frozen12.py',historical/'build-Frozen12.py'),('historical-compare.py',historical/'compare.py')]:
+ target=snap/(label+'.txt');target.write_bytes(path.read_bytes());sources.append(dict(frozenSourceOrRecipe=label,snapshot=target.relative_to(public).as_posix(),sha256=sha(target)))
+emit('source-provenance.json',dict(sources=sources,frozenSourceVersion='10.14',sameDriverSourceForFrozenAndCurrent=True,coreCacheVerified=True,installedFilesPreserved=True))
+files=[dict(path=f.relative_to(public).as_posix(),sha256=sha(f),bytes=f.stat().st_size) for f in sorted(public.rglob('*')) if f.is_file() and f.name!='manifest.json']
+emit('manifest.json',dict(records=files,binariesIncluded=False,mediaIncluded=False,technicalChecksPassed=True,releaseQualified=False))
+for e in files:assert sha(public/e['path'])==e['sha256']
+for f in public.rglob('*'):
+ if f.is_file() and f.parent!=snap:assert os.environ['USERPROFILE'].encode() not in f.read_bytes(),f
+print('Verified 10.15 products and '+str(len(files))+' evidence/source records; frozen '+str(before)+' ms, current '+str(after)+' ms.')

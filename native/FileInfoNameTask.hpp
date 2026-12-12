@@ -3,7 +3,6 @@
 #include "OptionsModel.hpp"
 #include "DownloadPreview.hpp"
 #include <future>
-#include <condition_variable>
 namespace udm {
 struct FileInfoNameDraft {
  fs::path destination;std::string category,ruleFolder;bool remember=false,categoryTouched=false,draftLogin=false;uint64_t categoryRevision=0,previewGeneration=0;
@@ -35,12 +34,12 @@ inline FileInfoNameResult planFileInfoServerName(const FileInfoNameRequest& requ
 }
 using FileInfoNameObserver=std::function<void(const char*)>;
 class FileInfoNameTask {
- std::future<FileInfoNameResult> future;std::thread worker;std::atomic_bool cancelled=false;std::mutex mutex;std::condition_variable wake;
+ std::future<FileInfoNameResult> future;std::thread worker;std::atomic_bool cancelled=false;std::mutex mutex;Manager* owner=nullptr;
 public:
  FileInfoNameTask()=default;FileInfoNameTask(const FileInfoNameTask&)=delete;FileInfoNameTask& operator=(const FileInfoNameTask&)=delete;~FileInfoNameTask(){finish();}
  bool valid()const noexcept{return future.valid();}bool ready()const{return valid()&&future.wait_for(std::chrono::seconds(0))==std::future_status::ready;}
  void start(Manager& manager,JobPtr job,FileInfoNameRequest request,std::function<void()> notify={},FileInfoNameObserver observe={}){
-  if(valid()||worker.joinable())throw std::runtime_error("A server filename is already being checked.");cancelled=false;std::promise<FileInfoNameResult> promise;future=promise.get_future();
+  if(valid()||worker.joinable())throw std::runtime_error("A server filename is already being checked.");cancelled=false;std::promise<FileInfoNameResult> promise;future=promise.get_future();{std::lock_guard lock(mutex);owner=&manager;}
   try{worker=std::thread([this,&manager,job=std::move(job),request=std::move(request),notify=std::move(notify),observe=std::move(observe),promise=std::move(promise)]()mutable{
    FileInfoNameResult result;result.request=request;
    try{
@@ -49,14 +48,20 @@ public:
     for(;;){
      if(cancelled){result.cancelled=true;break;}
      std::unique_lock lock(manager.mutex,std::try_to_lock);
-     if(lock.owns_lock()&&!manager.fileInfoDecisionPending){
+     if(!lock.owns_lock()){
+      if(observe)observe("waiting-model");if(!manager.mutex.lockUnless([this]{return cancelled.load();})) {result.cancelled=true;break;}
+      lock=std::unique_lock<ModelMutex>(manager.mutex,std::adopt_lock);
+     }
+     if(cancelled){result.cancelled=true;break;}
+     if(!manager.fileInfoDecisionPending){
       if(!job||std::find(manager.jobs.begin(),manager.jobs.end(),job)==manager.jobs.end())throw std::runtime_error("This download is no longer available.");
       const auto categories=manager.categories();if(std::find(categories.begin(),categories.end(),request.draft.category)==categories.end())throw std::runtime_error("That category is no longer available. Choose another category.");
       const auto current=job->snapshot();const bool active=manager.isActive(job);const bool replacement=request.directResponse&&yes(current,"RefreshPendingValidation")&&Url(str(current,"Url")).scheme!="ftp";
       result=planFileInfoServerName(request,current,fileInfoNamePreferences(manager.state["Settings"]),metadata,!replacement&&(!active||request.draft.draftLogin)&&canPreviewDownload(*job,request.draft.draftLogin),active);savedTarget=job->target();
       if(!result.stale){if(manager.relocationReserves(result.destination))throw std::runtime_error("That destination is reserved by a file move.");if(manager.downloadDestinationReserved(result.destination,job))throw std::runtime_error("That destination belongs to another download.");}break;
      }
-     if(lock.owns_lock())lock.unlock();if(observe)observe("waiting-model");std::unique_lock waiting(mutex);wake.wait_for(waiting,std::chrono::milliseconds(10),[&]{return cancelled.load();});
+     lock.unlock();if(observe)observe("waiting-model");const auto ticket=manager.fileInfoDecisionPending.waitTicket();
+     if(manager.fileInfoDecisionPending&&!manager.fileInfoDecisionPending.waitForChange(ticket,[this]{return cancelled.load();})){result.cancelled=true;break;}
     }
     if(!result.cancelled&&!result.stale){
      if(observe)observe("checking-destination");if(cancelled)result.cancelled=true;
@@ -65,11 +70,11 @@ public:
     result.cancelled=result.cancelled||cancelled.load();
    }catch(const std::exception& error){result.error=error.what();result.cancelled=cancelled;}catch(...){result.error="The server filename could not be checked. Try again.";result.cancelled=cancelled;}
    promise.set_value(std::move(result));if(notify)try{notify();}catch(...){}
-  });}catch(...){future={};throw;}
+  });}catch(...){future={};std::lock_guard lock(mutex);owner=nullptr;throw;}
  }
- void cancelRead()noexcept{cancelled=true;wake.notify_all();}
- FileInfoNameResult take(){if(!ready())throw std::runtime_error("The server filename is still being checked.");auto result=future.get();if(worker.joinable())worker.join();return result;}
- void finish()noexcept{cancelRead();if(worker.joinable())worker.join();future={};}
+ void cancelRead()noexcept{cancelled=true;std::lock_guard lock(mutex);if(owner){owner->mutex.wakeWaiters();owner->fileInfoDecisionPending.wakeWaiters();}}
+ FileInfoNameResult take(){if(!ready())throw std::runtime_error("The server filename is still being checked.");auto result=future.get();if(worker.joinable())worker.join();{std::lock_guard lock(mutex);owner=nullptr;}return result;}
+ void finish()noexcept{cancelRead();if(worker.joinable())worker.join();future={};std::lock_guard lock(mutex);owner=nullptr;}
 };
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
 inline FileInfoNameObserver fileInfoNameTestObserver;

@@ -1,0 +1,160 @@
+{
+  "sources": [
+    {
+      "path": "native/BrowserSession.hpp",
+      "snapshot": "source-snapshot/native__BrowserSession.hpp.txt",
+      "sha256": "D4D65A5E57EC3CA3FE92390D4613E9DE71FA5A84DC273412DFCAB3139EBEDBC1"
+    },
+    {
+      "path": "native/CurlHttp.hpp",
+      "snapshot": "source-snapshot/native__CurlHttp.hpp.txt",
+      "sha256": "102A1F24E3557EB47C9C0EC92F4290A9A79E1FE774758DC26D30AB15402BEF40"
+    },
+    {
+      "path": "native/Transfer.cpp",
+      "snapshot": "source-snapshot/native__Transfer.cpp.txt",
+      "sha256": "756B3E0C3C7C11006290F3176B6EDC8C46D2BC44E5DD45CA7A04EB2A404D1B58"
+    },
+    {
+      "path": "native/Version.hpp",
+      "snapshot": "source-snapshot/native__Version.hpp.txt",
+      "sha256": "8387FA380049496434F7FEBCC07E6B04699D962979E48EEA5019806746178E93"
+    },
+    {
+      "path": "browser/chromium/manifest.json",
+      "snapshot": "source-snapshot/browser__chromium__manifest.json.txt",
+      "sha256": "76BAF6820C0F757CD02E45565D7ADDA72CC0F7394FA53B22164F634EB212AB3D"
+    },
+    {
+      "path": "browser/firefox/manifest.json",
+      "snapshot": "source-snapshot/browser__firefox__manifest.json.txt",
+      "sha256": "2AD245C672823553B4397F003A17790BBA4D0EA3DF894923D085ADC45A10C570"
+    },
+    {
+      "path": "benchmarks/speed/http_user_agent_workflow.cpp",
+      "snapshot": "source-snapshot/benchmarks__speed__http_user_agent_workflow.cpp.txt",
+      "sha256": "242B2120AD8FD771A2783CA88569114886FF5949320257C7576D9DCF1672FDD9"
+    },
+    {
+      "path": "benchmarks/speed/browser_identity_checks.cpp",
+      "snapshot": "source-snapshot/benchmarks__speed__browser_identity_checks.cpp.txt",
+      "sha256": "5FB8BE9E87372FFEE9BC02AB0F3A2D3D1596FF30445F3508C749D41A5BE50D72"
+    },
+    {
+      "path": "tests/http-user-agent.native-live.py",
+      "snapshot": "source-snapshot/tests__http-user-agent.native-live.py.txt",
+      "sha256": "411730ACD6535B6AE9094A79DBCF1251AF1CFB187BD32F0F5413A177670399AA"
+    },
+    {
+      "path": "tests/dash-resource-anonymous.native-live.py",
+      "snapshot": "source-snapshot/tests__dash-resource-anonymous.native-live.py.txt",
+      "sha256": "C674BF45B51219A1890424119926EF0A172D7D1ABFC3E55E21FF2637363A85CD"
+    },
+    {
+      "path": "tests/dash-resource-proxy.native-live.py",
+      "snapshot": "source-snapshot/tests__dash-resource-proxy.native-live.py.txt",
+      "sha256": "356B8A84B4E0A125EDA4609680061F2DBF3A1466354CF0974A73A72246B98A52"
+    },
+    {
+      "path": "tests/dash-resource-untrusted-tls.native-live.py",
+      "snapshot": "source-snapshot/tests__dash-resource-untrusted-tls.native-live.py.txt",
+      "sha256": "D0A71E254C87C0EEFA9AC7D6A54DB889B7893105780886E5AD1A3C06CC69C0E0"
+    },
+    {
+      "path": "native/BrowserSession.hpp",
+      "version": "10.9",
+      "snapshot": "source-snapshot/frozen-10.9-BrowserSession.hpp.txt",
+      "sha256": "F3236DC39B19AF78C25D6EFFFFC48D8DFA21AE60D7A99EC26BCCEE02BAD0B815"
+    },
+    {
+      "path": "native/CurlHttp.hpp",
+      "version": "10.9",
+      "snapshot": "source-snapshot/frozen-10.9-CurlHttp.hpp.txt",
+      "sha256": "094F3E6FDB595315B566A40A97D3CE070DDBB80C916C333F22FD5804539EF52A"
+    },
+    {
+      "path": "native/Transfer.cpp",
+      "version": "10.9",
+      "snapshot": "source-snapshot/frozen-10.9-Transfer.cpp.txt",
+      "sha256": "70CF20AB4FFCE48162CD1ABD22FDD14B9A610D3211D1551BC87C06D59D0C6B23"
+    },
+    {
+      "recipe": "build.py",
+      "snapshot": "source-snapshot/build.py.txt",
+      "sha256": "B26241BEDF98B540DD5BFDAF418FF9F70916B3DE2B889E0C4C7DE74AE1B9D7FF"
+    },
+    {
+      "recipe": "build-control.py",
+      "snapshot": "source-snapshot/build-control.py.txt",
+      "sha256": "A0E9F249FBD83B48D5AC330F9E28825074C07EE81FF0841043081653698B7A05"
+    },
+    {
+      "recipe": "build-browser-identity.py",
+      "snapshot": "source-snapshot/build-browser-identity.py.txt",
+      "sha256": "DE2B6A5685C0BF54EC394ED79366A12E1F75CEB4711BA6DFFEA1B74032211B47"
+    },
+    {
+      "recipe": "build-extra.py",
+      "snapshot": "source-snapshot/build-extra.py.txt",
+      "sha256": "9854AF30850A5DDF86EFCAA16DC0B5EEC5BAC0F8197829657F1A71AFC424C186"
+    },
+    {
+      "recipe": "build-http-units.py",
+      "snapshot": "source-snapshot/build-http-units.py.txt",
+      "sha256": "EA5B8236CB91A2BC59F50A8BAFD2A5F2471B2DBB0369FB97D6C9DEB6E7B308D5"
+    },
+    {
+      "recipe": "build-alias.py",
+      "snapshot": "source-snapshot/build-alias.py.txt",
+      "sha256": "87511A4045BB933A4F667F0D4215662820F5ED1338D33DB6F486BCD1685BEBDF"
+    },
+    {
+      "recipe": "build-cancellation.py",
+      "snapshot": "source-snapshot/build-cancellation.py.txt",
+      "sha256": "56E26F03CE3D62F335F2CCD6BA5ABDE8267413DFC6BA2A3DBF89952C530AA3A7"
+    },
+    {
+      "recipe": "raw-validation.py",
+      "snapshot": "source-snapshot/raw-validation.py.txt",
+      "sha256": "32BF0F65AE540F4E6247FCFF951FD8C53BEC8D706950B20913B4FF26186A82EC"
+    },
+    {
+      "recipe": "media-validation.py",
+      "snapshot": "source-snapshot/media-validation.py.txt",
+      "sha256": "0E7E9A3FB6F9D7152C5D566044BD0975E1DA38255411C8271D910D5A434A9B01"
+    },
+    {
+      "recipe": "metadata-validation.py",
+      "snapshot": "source-snapshot/metadata-validation.py.txt",
+      "sha256": "9F3E7ADE28F5DB3B5289EF3E4565E1DB32E423E7767F713E1B52561A7D7C2CA9"
+    },
+    {
+      "recipe": "finish-validation.py",
+      "snapshot": "source-snapshot/finish-validation.py.txt",
+      "sha256": "21067B4BC167CEF4A08F153D43DDE35DC370E68361B241FA446F49ED40D6FE2C"
+    },
+    {
+      "recipe": "verify.py",
+      "snapshot": "source-snapshot/verify.py.txt",
+      "sha256": "F03501232FD6D7206D68F255B29E435B0BB390025077BF9CFF8F889DA04823AC"
+    },
+    {
+      "recipe": "initial-user-agent-workflow.cpp",
+      "snapshot": "source-snapshot/initial-user-agent-workflow.cpp.txt",
+      "sha256": "6253585F0BB309A8DA6F7927D542DF073DC553B8A15262D7B516218028FA9B93"
+    },
+    {
+      "recipe": "export.py",
+      "snapshot": "source-snapshot/export.py.txt",
+      "sha256": "B82408CCE737072FE713E73DF4B47C4D180C3AA57660DBA68BB6B40F1A781E2B"
+    }
+  ],
+  "rebuiltCoreCount": 15,
+  "reusedCoreCount": 27,
+  "initialControlFailureRetained": true,
+  "baselineCompleteNativeFailureExpected": true,
+  "technicalChecksPassed": true,
+  "releaseQualified": false,
+  "installed": false,
+  "actualIdmComparison": false
+}

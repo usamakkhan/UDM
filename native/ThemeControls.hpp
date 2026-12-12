@@ -198,6 +198,7 @@ class GlyphCheckBox:public CButton {
  CString accessibleName;
 public:
  explicit GlyphCheckBox(const CString& name):accessibleName(name){EnableActiveAccessibility();}
+ void setAccessibleCaption(const CString& name){if(accessibleName==name)return;accessibleName=name;if(GetSafeHwnd())::NotifyWinEvent(EVENT_OBJECT_NAMECHANGE,m_hWnd,OBJID_CLIENT,CHILDID_SELF);}
  HRESULT get_accName(VARIANT child,BSTR* value)override{
   if(child.vt==VT_I4&&child.lVal==CHILDID_SELF){if(!value)return E_POINTER;*value=accessibleName.AllocSysString();return *value?S_OK:E_OUTOFMEMORY;}
   return CButton::get_accName(child,value);

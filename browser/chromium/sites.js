@@ -770,6 +770,21 @@ const UdmSites=(()=>{
   });
   if(!result?.ok)throw Error(result?.error||'UDM did not accept this video.');return result;
  }
+ async function readMediaOriginCookies(origins,scope){
+  const entries=new Array(origins.length);let next=0,failed=false;
+  const collect=async()=>{
+   try{for(;;){
+    if(failed)return;scope.check();const index=next++;if(index>=origins.length)return;
+    const origin=origins[index],cookies=await api.cookies.getAll({url:origin+'/'});
+    scope.check();entries[index]=[origin,cookies.map(cookie=>cookie.name+'='+cookie.value).join('; ')];
+   }}catch(error){failed=true;throw error;}
+  };
+  // Independent origins need not delay each other. Keep a small read pool;
+  // only a complete, still-current snapshot can enter the native handoff.
+  await Promise.all(Array.from({length:Math.min(4,origins.length)},collect));scope.check();
+  // Completion order must not change request identity or receipt fingerprints.
+  return Object.fromEntries(entries);
+ }
  async function prepareAdaptiveSelection(ctx,storedOffers,offer,message,scope,checkedOrigins,readHls){
   scope.check();
   readHls??=address=>{
@@ -906,7 +921,9 @@ const UdmSites=(()=>{
   if(plan.live&&plan.type==='dash')for(const resource of resources){const origin=new URL(resource.url).origin;if(!originHeaders[origin])originHeaders[origin]={'User-Agent':navigator.userAgent,'Referer':new URL(ctx.player.page).origin+'/'};}
   if(allowCredentials){
    const origins=[...new Set(resources.map(s=>new URL(s.url).origin))];if(origins.length>20)throw Error('Too many media origins.');
-   for(const origin of origins){scope.check();originCookies[origin]=(await api.cookies.getAll({url:origin+'/'})).map(c=>c.name+'='+c.value).join('; ');}
+   // Keep the common single-origin route free of pool scheduling overhead.
+   if(origins.length<2){for(const origin of origins){scope.check();originCookies[origin]=(await api.cookies.getAll({url:origin+'/'})).map(c=>c.name+'='+c.value).join('; ');}}
+   else Object.assign(originCookies,await readMediaOriginCookies(origins,scope));
   }
   const request={action:'adaptive',url:ctx.player.page,filename:ctx.player.title||'Video',plan,
    ...(!plan.live&&displayManifest?{manifestUrl:displayManifest}:{}),originCookies,originHeaders,userAgent:navigator.userAgent,referrer:new URL(ctx.player.page).origin+'/'};

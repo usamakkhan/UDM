@@ -1,0 +1,205 @@
+{
+  "accountedBytes": 10240,
+  "bodyObservations": 5,
+  "checks": [
+    {
+      "name": "Fixture worker count is bounded",
+      "passed": true
+    },
+    {
+      "name": "Fixture selects bounded actual manifest tracks",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "index": {
+    "captureEnd": 1.0,
+    "captureStart": 0.0,
+    "schema": 2,
+    "selection": "18ce4458bdb341b26f50f11d7214c63e206b52d15453df2349e842681ad01d8c",
+    "staticPresentation": true,
+    "tracks": [
+      {
+        "identity": {
+          "adaptation": "a",
+          "format": {
+            "audioSamplingRate": "",
+            "codecs": "mp4a.40.2",
+            "contentType": "",
+            "descriptors": [],
+            "frameRate": "",
+            "height": "",
+            "lang": "",
+            "mimeType": "audio/mp4",
+            "sar": "",
+            "scanType": "",
+            "width": ""
+          },
+          "period": "p",
+          "periodStart": 0.0,
+          "presentation": "0e17618fa2920f3a7de2fd4d98ba94ed0fa06797ad35e778d375d6d3b433fe60",
+          "presentationTimeOffset": 0,
+          "representation": "r",
+          "schema": 1,
+          "timescale": 1000
+        },
+        "initialization": {
+          "binding": "51214e22f2be9f608f007e6c1be7a1803b88b8a44b8d538df544b642be95d61a",
+          "bytes": 2048,
+          "file": "51214e22f2be9f608f007e6c1be7a1803b88b8a44b8d538df544b642be95d61a.part",
+          "resourceVersion": {
+            "etag": "\"init.bin\"",
+            "total": 2048,
+            "url": "http://files.example.test/curl-rotate/init.bin"
+          },
+          "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08",
+          "urls": [
+            "http://files.example.test/curl-rotate/init.bin"
+          ],
+          "versionRequired": true
+        },
+        "initializationVerified": true,
+        "periodDuration": 1.0,
+        "segments": {
+          "1": {
+            "binding": "71ad30a1d86d30687af40baf58c60162a8826fbd02db3d495ffc932d2422a4a5",
+            "committed": true,
+            "duration": 250,
+            "number": 1,
+            "resource": {
+              "bytes": 2048,
+              "file": "71ad30a1d86d30687af40baf58c60162a8826fbd02db3d495ffc932d2422a4a5.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s0.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/curl-rotate/s0.bin"
+            },
+            "time": 0,
+            "urls": [
+              "http://files.example.test/curl-rotate/s0.bin"
+            ],
+            "versionRequired": true
+          },
+          "2": {
+            "binding": "a45717ab9113d713128a7f765e00932625ce613070873e479be79aa2f24e8516",
+            "committed": true,
+            "duration": 250,
+            "number": 2,
+            "resource": {
+              "bytes": 2048,
+              "file": "a45717ab9113d713128a7f765e00932625ce613070873e479be79aa2f24e8516.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s1.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/curl-rotate/s1.bin"
+            },
+            "time": 250,
+            "urls": [
+              "http://files.example.test/curl-rotate/s1.bin"
+            ],
+            "versionRequired": true
+          },
+          "3": {
+            "binding": "ba246f982996eee3ce39299edf6552ed5ea850c30a9788c9be4d349342b5cc3e",
+            "committed": true,
+            "duration": 250,
+            "number": 3,
+            "resource": {
+              "bytes": 2048,
+              "file": "ba246f982996eee3ce39299edf6552ed5ea850c30a9788c9be4d349342b5cc3e.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s2.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/curl-rotate/s2.bin"
+            },
+            "time": 500,
+            "urls": [
+              "http://files.example.test/curl-rotate/s2.bin"
+            ],
+            "versionRequired": true
+          },
+          "4": {
+            "binding": "44e8b398ccfdd43ab75a14030427e605a953fabda95c02d1e22807a9c4b4c6f7",
+            "committed": true,
+            "duration": 250,
+            "number": 4,
+            "resource": {
+              "bytes": 2048,
+              "file": "44e8b398ccfdd43ab75a14030427e605a953fabda95c02d1e22807a9c4b4c6f7.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s3.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/curl-rotate/s3.bin"
+            },
+            "time": 750,
+            "urls": [
+              "http://files.example.test/curl-rotate/s3.bin"
+            ],
+            "versionRequired": true
+          }
+        }
+      }
+    ]
+  },
+  "passed": true
+}

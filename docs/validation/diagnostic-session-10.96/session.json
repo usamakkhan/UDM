@@ -1,0 +1,36 @@
+{
+  "nativeVersion": "10.96",
+  "extensionVersion": "0.74.60",
+  "productChanged": false,
+  "installed": false,
+  "sessionMinutes": 60,
+  "maxTraceRequests": 20,
+  "recordingDeadlineSeconds": 35,
+  "expiresUtc": "2026-12-09T08:28:35.6593376Z",
+  "workerReadinessVerified": true,
+  "collectorSha256": "D99A6413ACE8210419631DF4BB1B154F7C4BC7AEAB4C9150167D69AB3ABF67AF",
+  "fixture": {
+    "bytes": 8192,
+    "normalExit": true,
+    "traceElapsedMs": 3594,
+    "eventsLost": 0,
+    "buffersLost": 0,
+    "pendingDiskOperations": 0,
+    "loggerStopped": true,
+    "selectedPrefixPassed": true,
+    "fullSchemaPassed": false,
+    "fullSchemaFailures": [
+      "profile",
+      "unknownMetadataEvents",
+      "context switch evidence",
+      "native flush thread scheduling overlap"
+    ],
+    "nativeFlushMs": [
+      33.4927,
+      13.5061
+    ],
+    "temporaryPayloadAndCopyRemoved": true
+  },
+  "performanceComparison": false,
+  "kernelCauseVerified": false
+}

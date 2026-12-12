@@ -1,0 +1,11 @@
+ShellFolderReadTaskTests.cpp
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\xutility(476): error C2512: 'udm::Job::Job': no appropriate default constructor available
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\xutility(476): note: while trying to match the argument list '()'
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\xutility(476): note: the template instantiation context (the oldest one first) is
+<repository>\benchmarks\speed\..\..\native\ShellFolderReadTaskTests.cpp(16): note: see reference to function template instantiation 'std::shared_ptr<udm::Job> std::make_shared<udm::Job,>(void)' being compiled
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\memory(2913): note: see reference to function template instantiation 'std::_Ref_count_obj2<udm::Job>::_Ref_count_obj2<>(void)' being compiled
+<repository>\.media-cache\driver-toolchain\Microsoft.VC.14.44.17.14.CRT.Headers.base\Contents\VC\Tools\MSVC\14.44.35207\include\memory(2100): note: see reference to function template instantiation 'void std::_Construct_in_place<_Ty,>(_Ty &) noexcept(false)' being compiled
+        with
+        [
+            _Ty=udm::Job
+        ]

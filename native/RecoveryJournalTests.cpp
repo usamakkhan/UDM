@@ -28,7 +28,7 @@ int wmain(int argc,wchar_t** argv){
    const std::string newer="{\"IndependentNewerIntent\":true}";bool reached=false,mutated=false,readable=false,modelAvailable=false;std::string failure;
    CatalogCheckpointTestAccess::observe(manager,[&](const char* point){
     if(std::string_view(point)!="temporary-flushed"||reached)return;reached=true;
-    modelAvailable=std::async(std::launch::async,[&]{std::unique_lock<std::recursive_mutex> lease(manager.mutex,std::try_to_lock);return lease.owns_lock();}).get();
+    modelAvailable=std::async(std::launch::async,[&]{std::unique_lock<ModelMutex> lease(manager.mutex,std::try_to_lock);return lease.owns_lock();}).get();
     if(attack=="save-failure")throw std::runtime_error("Owned recovery catalog failure");
     if(attack=="rename"){
      mutated=MoveFileExW(journal.c_str(),retained.c_str(),0)!=FALSE;if(mutated)atomicText(journal,newer,false);

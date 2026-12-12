@@ -1,0 +1,246 @@
+{
+  "compaction-results.json": {
+    "passed": true,
+    "deletedFiles": 0,
+    "files": [
+      {
+        "path": "<development>\\post-body-retention-11.11\\objects\\Bridge.obj",
+        "sha256": "31a37c7a4938623ea042572cc5ef686ddc98d39d9282029f5131c5da5aa0ec0f",
+        "bytes": 12737911,
+        "modified": 1796838857789829700,
+        "inode": 275845477176451112,
+        "allocated": 12737911,
+        "allocatedAfter": 3743744
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\objects\\CaptureAdmission.obj",
+        "sha256": "b1300faaa0075497c75f4104a7c68903dcfd92de62702dd6290e4e64bdf31c29",
+        "bytes": 13691898,
+        "modified": 1796838882776997200,
+        "inode": 5348024557645882,
+        "allocated": 13691898,
+        "allocatedAfter": 4075520
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\objects\\Core.obj",
+        "sha256": "56cd0a9e9865d3cfcf479530cf60f7b45fef2e4c5febbcb3e09b0e69a05a875b",
+        "bytes": 17674881,
+        "modified": 1796838774578412300,
+        "inode": 6755399441198857,
+        "allocated": 17674881,
+        "allocatedAfter": 5353472
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\objects\\DashManifest.obj",
+        "sha256": "45c888b2717f0320babd8844e06aa60058d67c3b21d77d4823f7a23c1acd0809",
+        "bytes": 16511174,
+        "modified": 1796836002747432900,
+        "inode": 49539595901387933,
+        "allocated": 16511174,
+        "allocatedAfter": 5070848
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\objects\\Duplicates.obj",
+        "sha256": "badc53e6b805425fcd7ed00879ae2b5c100e6398b8a91f0702f995f263e453b3",
+        "bytes": 12183517,
+        "modified": 1796837107341199900,
+        "inode": 3377699720794829,
+        "allocated": 12183517,
+        "allocatedAfter": 3604480
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\objects\\FileWorkflows.obj",
+        "sha256": "702a6ef29b6508b297f568d83ef33e870e8c3e6fd90d796b38b6e7173ea4de2d",
+        "bytes": 11393770,
+        "modified": 1796837083573663500,
+        "inode": 15762598695940137,
+        "allocated": 11393770,
+        "allocatedAfter": 3411968
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\objects\\Transfer.obj",
+        "sha256": "ff1aeec13aaddd5be3e8186ed13f71131de96cb9c0fcf63f5d206de7b8b438ac",
+        "bytes": 19713197,
+        "modified": 1796838834542420800,
+        "inode": 16325548649520692,
+        "allocated": 19713197,
+        "allocatedAfter": 6144000
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\objects\\Udm.LegacyRefreshCaptureTests.obj",
+        "sha256": "698b11f268cc7fba5fcbd848b332834677004440f252aa905601086f554ca1fd",
+        "bytes": 7633474,
+        "modified": 1796837855744645800,
+        "inode": 3659174698370581,
+        "allocated": 7633474,
+        "allocatedAfter": 2310144
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\objects\\Udm.PeriodicSyncLiveTests.obj",
+        "sha256": "347487550bc6741c60cbb3cc1c8c12e0d5a4ff7f28eabaafe446c7feb540e4d9",
+        "bytes": 3361880,
+        "modified": 1796837697979251000,
+        "inode": 6755399441199005,
+        "allocated": 3361880,
+        "allocatedAfter": 1007616
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\objects\\Udm.PreparedCaptureAdmissionTests.obj",
+        "sha256": "d724dd3036251a12443ca001049beb124a46b4500a771bef047b28d5d61cd311",
+        "bytes": 9951398,
+        "modified": 1796837734453721900,
+        "inode": 10977524091858893,
+        "allocated": 9951398,
+        "allocatedAfter": 2961408
+      }
+    ],
+    "reclaimed": 87169900,
+    "freeBytes": {
+      "C": 239841280,
+      "D": 148897792
+    },
+    "qualifiedCoreObjectsUnchanged": 42,
+    "qualifiedProgramsUnchanged": 5
+  },
+  "program-compaction.json": {
+    "passed": true,
+    "files": [
+      {
+        "path": "<development>\\post-body-retention-11.11\\release-native\\UDM.exe",
+        "sha256": "6614d2ef20dd9a87b7668a8dbb48cc0e48510f9ff39b7d478cccaca03d7c3ebf"
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\release-native\\Udm.NativeHost.exe",
+        "sha256": "da50662a2ea87f87306d7c6afac4b9bc1e763c5b6d69c46f4b44a59a64c2832c"
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\release-native\\Udm.Monitor.exe",
+        "sha256": "9f52d3514fec3eb3a91cf3a55aa8fe7461293489c78bd09f96663e397da52892"
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\release-native\\Udm.SetupHelper.exe",
+        "sha256": "a904f0fac1b6c5a2127fc094cae18c2243d44a6f3dce574035f4c6f0a705acf5"
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\release-native\\Udm.Automation.exe",
+        "sha256": "6b74c9f4cf6cd2e6816482a42235419f3229cf49ffde99205f9945f02fa4d08d"
+      }
+    ],
+    "deletedFiles": 0,
+    "freeBytes": {
+      "C": 248352768,
+      "D": 148897792
+    }
+  },
+  "fixture-compaction.json": {
+    "passed": true,
+    "deletedFiles": 0,
+    "files": [
+      {
+        "path": "<development>\\post-body-retention-11.11\\checks\\prepared-get\\retained-transactions\\capture-post-boundary\\state.json",
+        "sha256": "bd7525756ce47c9637f5aa71e856bc4b245264c3e7f4539ee2da1d91d7042892",
+        "logicalBytes": 14918915
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\checks\\prepared-get\\retained-transactions\\capture-post-boundary\\state.json.bak",
+        "sha256": "7a6ec78943ba46bc380a208f2cfe89749454c23c5860b154bc6cae1c152b9eca",
+        "logicalBytes": 14918180
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\checks\\prepared-get\\retained-transactions\\capture-post-boundary\\state.before-native.json",
+        "sha256": "a7db2c4e8a0fe35851e086a6d5e838b75376b934cd2a9dea77b5204bb9719a83",
+        "logicalBytes": 14917456
+      }
+    ],
+    "freeBytes": {
+      "C": 218132480,
+      "D": 148504576
+    }
+  },
+  "old-test-program-compaction.json": {
+    "passed": true,
+    "deletedFiles": 0,
+    "files": [
+      {
+        "path": "<development>\\post-body-retention-11.11\\release-native\\Udm.CatalogAdmissionRegistryTests.exe",
+        "sha256": "72b1ab86bc5ff9d3baf2636b8553deaaf9f178a8628b188bc17225138d090edd",
+        "logicalBytes": 1387520
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\release-native\\Udm.CatalogAdmissionReservationTests.exe",
+        "sha256": "a0e811f2e0e319f414c00b6c823bfc6688930d6906db5ab0482059f4a2a56d41",
+        "logicalBytes": 3064832
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\release-native\\Udm.LegacyRefreshCaptureTests.exe",
+        "sha256": "e07b15162b694918b202e7c8ce47100eaf268dad853992a7b4d222a31cf62a0d",
+        "logicalBytes": 3292160
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\release-native\\Udm.PeriodicSyncLiveTests.exe",
+        "sha256": "6387584130f4b6be41692e1c1540299f1bcc049c50129e41c896662139bc8c57",
+        "logicalBytes": 5490176
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\release-native\\Udm.PreparedCaptureAdmissionTests.exe",
+        "sha256": "ad9ee62d3f04c624c9f3c3c6dc8acf9ca304039d0c069010bae2f43adfb77cc7",
+        "logicalBytes": 3470336
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\release-native\\Udm.PreparedPostAdmissionTests.exe",
+        "sha256": "d23ce5c948abf56db626afd6008ff0611af74b16423b315a2034d3f1f2711270",
+        "logicalBytes": 6243328
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\release-native\\Udm.StagedPostBodyRetentionTests.exe",
+        "sha256": "946495debedf211a618c6a15cfc161f4be80f331d6b5a7da8ae88c72597551bc",
+        "logicalBytes": 5993472
+      }
+    ],
+    "freeBytes": {
+      "C": 217382912,
+      "D": 148504576
+    }
+  },
+  "lzx-pilot.json": {
+    "passed": true,
+    "path": "<development>\\post-body-retention-11.11\\objects\\Core.obj",
+    "sha256": "56cd0a9e9865d3cfcf479530cf60f7b45fef2e4c5febbcb3e09b0e69a05a875b",
+    "deletedFiles": 0,
+    "freeC": 222912512
+  },
+  "lzx-core-results.json": {
+    "passed": true,
+    "files": [
+      {
+        "path": "<development>\\post-body-retention-11.11\\objects\\FileWorkflows.obj",
+        "sha256": "702a6ef29b6508b297f568d83ef33e870e8c3e6fd90d796b38b6e7173ea4de2d"
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\objects\\Duplicates.obj",
+        "sha256": "badc53e6b805425fcd7ed00879ae2b5c100e6398b8a91f0702f995f263e453b3"
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\objects\\Transfer.obj",
+        "sha256": "ff1aeec13aaddd5be3e8186ed13f71131de96cb9c0fcf63f5d206de7b8b438ac"
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\objects\\DashManifest.obj",
+        "sha256": "45c888b2717f0320babd8844e06aa60058d67c3b21d77d4823f7a23c1acd0809"
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\objects\\Bridge.obj",
+        "sha256": "31a37c7a4938623ea042572cc5ef686ddc98d39d9282029f5131c5da5aa0ec0f"
+      },
+      {
+        "path": "<development>\\post-body-retention-11.11\\objects\\CaptureAdmission.obj",
+        "sha256": "b1300faaa0075497c75f4104a7c68903dcfd92de62702dd6290e4e64bdf31c29"
+      }
+    ],
+    "deletedFiles": 0,
+    "freeBytes": {
+      "C": 231931904,
+      "D": 148504576
+    }
+  }
+}

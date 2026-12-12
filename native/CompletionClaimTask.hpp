@@ -20,8 +20,11 @@ public:
    CompletionClaimResult result;
    try{if(observe)observe("accepted");for(;;){
     std::unique_lock lock(manager.mutex,std::try_to_lock);
-    if(lock.owns_lock()&&!manager.fileInfoDecisionPending){if(observe)observe("before-claim");result.action=manager.takeDownloadCompletion(job);result.saved=true;break;}
-    if(lock.owns_lock())lock.unlock();if(observe)observe("waiting-model");Sleep(10);
+    if(!lock.owns_lock()){if(observe)observe("waiting-model");lock.lock();}
+    if(!manager.fileInfoDecisionPending){if(observe)observe("before-claim");result.action=manager.takeDownloadCompletion(job);result.saved=true;break;}
+    lock.unlock();if(observe)observe("waiting-model");
+    const auto ticket=manager.fileInfoDecisionPending.waitTicket();
+    if(manager.fileInfoDecisionPending)manager.fileInfoDecisionPending.waitForChange(ticket,[]{return false;});
    }}
    catch(const std::exception& error){result.error=error.what();}catch(...){result.error="The completion action could not be prepared.";}
    // takeDownloadCompletion has released the catalog before result publication.

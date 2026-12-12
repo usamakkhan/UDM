@@ -1,0 +1,175 @@
+{
+  "version": "10.71",
+  "extensionSourceVersion": "0.74.35",
+  "passed": true,
+  "sourceInputsVerified": 317,
+  "nativeProgramsBuilt": 5,
+  "coreObjectsVerified": 42,
+  "frozenControlAssertions": 2,
+  "currentAssertions": 235,
+  "cases": [
+    {
+      "case": "frozen-results",
+      "assertions": 2,
+      "observations": null,
+      "passed": true
+    },
+    {
+      "case": "current-results",
+      "assertions": 9,
+      "observations": null,
+      "passed": true
+    },
+    {
+      "case": "prefetch-results",
+      "assertions": 43,
+      "observations": null,
+      "passed": true
+    },
+    {
+      "case": "zip-results",
+      "assertions": 101,
+      "observations": null,
+      "passed": true
+    },
+    {
+      "case": "signal-results",
+      "assertions": 21,
+      "observations": null,
+      "passed": true
+    },
+    {
+      "case": "display-task-results",
+      "assertions": 35,
+      "observations": null,
+      "passed": true
+    },
+    {
+      "case": "ui-light",
+      "assertions": 13,
+      "observations": {
+        "darkMode": false,
+        "finalFileSize": 4096,
+        "headRequests": 0,
+        "headerReleaseToRenderedSizeMs": 15,
+        "shownSizeBeforeStart": 4096,
+        "wireRequests": 1
+      },
+      "passed": true
+    },
+    {
+      "case": "ui-dark",
+      "assertions": 13,
+      "observations": {
+        "darkMode": true,
+        "finalFileSize": 4096,
+        "headRequests": 0,
+        "headerReleaseToRenderedSizeMs": 16,
+        "shownSizeBeforeStart": 4096,
+        "wireRequests": 1
+      },
+      "passed": true
+    }
+  ],
+  "installed": false,
+  "installerCreated": false,
+  "idmCompared": false,
+  "finishingDelaySolved": false,
+  "nativeProductVersions": [
+    {
+      "name": "Udm.Automation.exe",
+      "version": "10.71"
+    },
+    {
+      "name": "UDM.exe",
+      "version": "10.71"
+    },
+    {
+      "name": "Udm.Monitor.exe",
+      "version": "10.71"
+    },
+    {
+      "name": "Udm.NativeHost.exe",
+      "version": "10.71"
+    },
+    {
+      "name": "Udm.SetupHelper.exe",
+      "version": "10.71"
+    }
+  ],
+  "artifactHashes": {
+    "UDM.exe": "4C32F104A662FCACABC1DE178B64B7B4F995BB2BE306FD425A5D181B642AAE5B",
+    "Udm.NativeHost.exe": "5D1A74ACFAED8E502461C68DE42079CA2171E735015E9003CBFEFD4EB6D48E4A",
+    "Udm.Monitor.exe": "F37891798CEDC8E27B9081CEFE52412DEBF33C6EF14348C7D871EAE3AE022281",
+    "Udm.SetupHelper.exe": "E77696161369DE1D689AADF02F04495167D2800EEB0BC2CBB14D71D0266A3CB4",
+    "Udm.Automation.exe": "BB8BDACB92DDF3450830A2588B90E0894196FF9E63C4A30C5618B9AB84F4F058"
+  },
+  "installedFilesUnchanged": 9,
+  "inventoriedFixturePayloadBytes": 5255545,
+  "payloadFilesDeleted": 0,
+  "decisionControls": {
+    "frozen-results": {
+      "checks": [
+        {
+          "name": "One admission reaches the actual pending-decision boundary",
+          "passed": true
+        },
+        {
+          "name": "Frozen admission requires an external timer retry after a decision",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "frozen": true,
+      "networkRequests": 0,
+      "passed": true,
+      "responsePayloadBytes": 0
+    },
+    "current-results": {
+      "checks": [
+        {
+          "name": "One admission reaches the actual pending-decision boundary",
+          "passed": true
+        },
+        {
+          "name": "The owned admission retains its request while the decision is pending",
+          "passed": true
+        },
+        {
+          "name": "The same attempt resumes on decision release without another start call",
+          "passed": true
+        },
+        {
+          "name": "Disabled prefetch remains unavailable rather than starting unwanted traffic",
+          "passed": true
+        },
+        {
+          "name": "Cancellation reaches a real pending-decision wait",
+          "passed": true
+        },
+        {
+          "name": "Cancellation joins the waiting admission before releasing its decision",
+          "passed": true
+        },
+        {
+          "name": "A real unrelated writer holds the model",
+          "passed": true
+        },
+        {
+          "name": "Admission reaches the held-model boundary",
+          "passed": true
+        },
+        {
+          "name": "Unaccepted admission joins before an unrelated catalog writer releases",
+          "passed": true
+        }
+      ],
+      "error": "",
+      "frozen": false,
+      "networkRequests": 0,
+      "passed": true,
+      "responsePayloadBytes": 0
+    }
+  },
+  "scope": "One owned prefetch attempt resumes after decision completion; pre-admission cancellation, selection guards, durable failure, Start/Later, ZIP restoration and own event-only 4 KiB File Info controls. Not installed/browser/IDM or finishing-delay qualification."
+}

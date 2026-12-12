@@ -56,7 +56,7 @@ int wmain(int argc,wchar_t** argv){
    check(server.waitingForBody()&&fs::is_directory(manager.root/L"publications")&&!fs::exists(manager.root/L"publications"/(wide(job->id())+L".json")),"Actual HTTP worker prepares publication storage before the first body byte without publishing a premature intent");
    CatalogCheckpointTestAccess::observe(manager,[gate,&workerCompleteWrites,&job,&manager](const char* stage){if(std::string_view(stage)=="temporary-flushed"&&GetCurrentThreadId()==gate->worker){Lock lock(manager.mutex);if(str(job->data,"Status")=="Complete")++workerCompleteWrites;}gate->observe(stage);});server.allowBody();
    check(gate->ready.wait_for(std::chrono::seconds(15))==std::future_status::ready,"Actual Manager HTTP worker reaches the held completed-checkpoint phase");
-   std::unique_lock<std::recursive_mutex> lease(manager.mutex,std::try_to_lock);check(lease.owns_lock(),"Completed checkpoint serialization boundary and durable flush do not retain the model mutex");
+   std::unique_lock<ModelMutex> lease(manager.mutex,std::try_to_lock);check(lease.owns_lock(),"Completed checkpoint serialization boundary and durable flush do not retain the model mutex");
    check(str(job->data,"Status")=="Complete"&&manager.isActive(job)&&finished==0,"Published completion retains active ownership until checkpoint settles and emits no early Finished event");
    auto owner=CatalogCheckpointTestAccess::owner(manager,job);check(bool(owner)&&published==0,"Held first completion checkpoint belongs to its actual worker and emits no early published notification");
    manager.resume(job);check(CatalogCheckpointTestAccess::owner(manager,job)==owner,"Resume during a completed checkpoint cannot start a duplicate worker or replace ownership");
@@ -75,7 +75,7 @@ int wmain(int argc,wchar_t** argv){
    if(mode=="stop"){
     stopped=std::async(std::launch::async,[&]{manager.stop();});auto end=GetTickCount64()+3000;while(!CatalogCheckpointTestAccess::stopping(manager)&&GetTickCount64()<end)Sleep(1);
     check(CatalogCheckpointTestAccess::stopping(manager)&&stopped.wait_for(std::chrono::seconds(0))!=std::future_status::ready,"Shutdown waits for the owned completed checkpoint instead of abandoning its worker");
-    std::unique_lock<std::recursive_mutex> stopLease(manager.mutex,std::try_to_lock);check(stopLease.owns_lock(),"Shutdown join does not retain the model mutex while the completed checkpoint is held");
+    std::unique_lock<ModelMutex> stopLease(manager.mutex,std::try_to_lock);check(stopLease.owns_lock(),"Shutdown join does not retain the model mutex while the completed checkpoint is held");
    }
    gate->release();auto end=GetTickCount64()+10000;while((manager.isActive(job)||(mode!="failure"&&finished==0))&&GetTickCount64()<end)Sleep(1);
    check(!manager.isActive(job)&&finished==(mode=="failure"?0:1),"Checkpoint completion or failure retires ownership without a false successful event");
@@ -133,7 +133,7 @@ int wmain(int argc,wchar_t** argv){
    struct Unblock {ReleaseValidation& release;~Unblock(){release.now();}} unblock{release};
    work=std::async(std::launch::async,[&]{return finishSettlementSnapshot(model,job,1.25,phases,[&](const Json& value){entered.set_value();if(wait.wait_for(std::chrono::seconds(5))!=std::future_status::ready)throw std::runtime_error("Settlement validator deadline");if(str(value,"Folder")!="original")throw std::runtime_error("Validation snapshot changed");});});
    check(ready.wait_for(std::chrono::seconds(5))==std::future_status::ready,"Settlement reaches its held filesystem validator");
-   std::unique_lock<std::recursive_mutex> lease(model.mutex,std::try_to_lock);check(lease.owns_lock(),"A blocked destination validation does not retain the shared Manager mutex");
+   std::unique_lock<ModelMutex> lease(model.mutex,std::try_to_lock);check(lease.owns_lock(),"A blocked destination validation does not retain the shared Manager mutex");
    check(str(job->data,"Status")=="Verifying"&&!job->data.contains("PrefetchedFinalSize")&&real(job->data,"TransferSeconds")==1.25,"Settlement model transition and elapsed time commit before detached validation");
    job->data["Folder"]="newer destination";lease.unlock();Sleep(20);release.now();const auto captured=work.get();
    check(str(captured,"Folder")=="original"&&str(job->data,"Folder")=="newer destination","Filesystem validation owns a stable snapshot without overwriting newer model state");

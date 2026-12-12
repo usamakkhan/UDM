@@ -1,0 +1,565 @@
+{
+  "accountedBytes": 30720,
+  "bodyObservations": 15,
+  "checks": [
+    {
+      "name": "Fixture worker count is bounded",
+      "passed": true
+    },
+    {
+      "name": "Fixture selects bounded actual manifest tracks",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Strong response identity is checkpointed before body accounting",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    },
+    {
+      "name": "Recovery verifies the accepted resource receipt",
+      "passed": true
+    },
+    {
+      "name": "Stored bytes and SHA-256 match the durable receipt",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "index": {
+    "captureEnd": 1.0,
+    "captureStart": 0.0,
+    "schema": 2,
+    "selection": "817f0588e7c92c30c208a0d88c066f97931e91dc5f46e21ed67132316ed840fb",
+    "staticPresentation": true,
+    "tracks": [
+      {
+        "identity": {
+          "adaptation": "a0",
+          "format": {
+            "audioSamplingRate": "",
+            "codecs": "mp4a.40.2",
+            "contentType": "",
+            "descriptors": [],
+            "frameRate": "",
+            "height": "",
+            "lang": "",
+            "mimeType": "audio/mp4",
+            "sar": "",
+            "scanType": "",
+            "width": ""
+          },
+          "period": "p",
+          "periodStart": 0.0,
+          "presentation": "c718b89760b954087a36703099415fc08a5912733fa95213beab77bbe5bf0360",
+          "presentationTimeOffset": 0,
+          "representation": "r0",
+          "schema": 1,
+          "timescale": 1000
+        },
+        "initialization": {
+          "binding": "3a243d3409f8bb8c2c968317844dee8a60302d82bd0ca9164a8ebcfb6f9e75cd",
+          "bytes": 2048,
+          "file": "3a243d3409f8bb8c2c968317844dee8a60302d82bd0ca9164a8ebcfb6f9e75cd.part",
+          "resourceVersion": {
+            "etag": "\"init-0.bin\"",
+            "total": 2048,
+            "url": "http://files.example.test/curl-parallel/init-0.bin"
+          },
+          "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08",
+          "urls": [
+            "http://files.example.test/curl-parallel/init-0.bin"
+          ],
+          "versionRequired": true
+        },
+        "initializationVerified": true,
+        "periodDuration": 1.0,
+        "segments": {
+          "1": {
+            "binding": "21d622bc15c225fcac56ef5f10c73cf2621a223544556c60b81229208531893c",
+            "committed": true,
+            "duration": 250,
+            "number": 1,
+            "resource": {
+              "bytes": 2048,
+              "file": "21d622bc15c225fcac56ef5f10c73cf2621a223544556c60b81229208531893c.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s0-0.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/curl-parallel/s0-0.bin"
+            },
+            "time": 0,
+            "urls": [
+              "http://files.example.test/curl-parallel/s0-0.bin"
+            ],
+            "versionRequired": true
+          },
+          "2": {
+            "binding": "89c8206249872f23260372ced0839bccf4a7fb1bc4d658f53aab913fd06fed70",
+            "committed": true,
+            "duration": 250,
+            "number": 2,
+            "resource": {
+              "bytes": 2048,
+              "file": "89c8206249872f23260372ced0839bccf4a7fb1bc4d658f53aab913fd06fed70.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s1-0.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/curl-parallel/s1-0.bin"
+            },
+            "time": 250,
+            "urls": [
+              "http://files.example.test/curl-parallel/s1-0.bin"
+            ],
+            "versionRequired": true
+          },
+          "3": {
+            "binding": "6cef88f453066b5b5a08785977d271a79a37aaa70f5b3fcd55395c01ece613b1",
+            "committed": true,
+            "duration": 250,
+            "number": 3,
+            "resource": {
+              "bytes": 2048,
+              "file": "6cef88f453066b5b5a08785977d271a79a37aaa70f5b3fcd55395c01ece613b1.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s2-0.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/curl-parallel/s2-0.bin"
+            },
+            "time": 500,
+            "urls": [
+              "http://files.example.test/curl-parallel/s2-0.bin"
+            ],
+            "versionRequired": true
+          },
+          "4": {
+            "binding": "32d16982e2c67bcb397779bbcc3da8675414d7668759740f9a7d1ed2c83bda14",
+            "committed": true,
+            "duration": 250,
+            "number": 4,
+            "resource": {
+              "bytes": 2048,
+              "file": "32d16982e2c67bcb397779bbcc3da8675414d7668759740f9a7d1ed2c83bda14.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s3-0.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/curl-parallel/s3-0.bin"
+            },
+            "time": 750,
+            "urls": [
+              "http://files.example.test/curl-parallel/s3-0.bin"
+            ],
+            "versionRequired": true
+          }
+        }
+      },
+      {
+        "identity": {
+          "adaptation": "a1",
+          "format": {
+            "audioSamplingRate": "",
+            "codecs": "mp4a.40.2",
+            "contentType": "",
+            "descriptors": [],
+            "frameRate": "",
+            "height": "",
+            "lang": "",
+            "mimeType": "audio/mp4",
+            "sar": "",
+            "scanType": "",
+            "width": ""
+          },
+          "period": "p",
+          "periodStart": 0.0,
+          "presentation": "c718b89760b954087a36703099415fc08a5912733fa95213beab77bbe5bf0360",
+          "presentationTimeOffset": 0,
+          "representation": "r1",
+          "schema": 1,
+          "timescale": 1000
+        },
+        "initialization": {
+          "binding": "aed7afc746d0260d8ac700ec0f81d29e316dbf9e8a97beb2988302e79ae04f42",
+          "bytes": 2048,
+          "file": "aed7afc746d0260d8ac700ec0f81d29e316dbf9e8a97beb2988302e79ae04f42.part",
+          "resourceVersion": {
+            "etag": "\"init-1.bin\"",
+            "total": 2048,
+            "url": "http://files.example.test/curl-parallel/init-1.bin"
+          },
+          "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08",
+          "urls": [
+            "http://files.example.test/curl-parallel/init-1.bin"
+          ],
+          "versionRequired": true
+        },
+        "initializationVerified": true,
+        "periodDuration": 1.0,
+        "segments": {
+          "1": {
+            "binding": "99a2d0a85fa44522affac559e714b9a499340e0852a2e52b4fcf09871cecb362",
+            "committed": true,
+            "duration": 250,
+            "number": 1,
+            "resource": {
+              "bytes": 2048,
+              "file": "99a2d0a85fa44522affac559e714b9a499340e0852a2e52b4fcf09871cecb362.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s0-1.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/curl-parallel/s0-1.bin"
+            },
+            "time": 0,
+            "urls": [
+              "http://files.example.test/curl-parallel/s0-1.bin"
+            ],
+            "versionRequired": true
+          },
+          "2": {
+            "binding": "9e76aa75c0236b8a9cde7672692f4d8f18b5d5abad4fac1d2cdbd3aa5f46e005",
+            "committed": true,
+            "duration": 250,
+            "number": 2,
+            "resource": {
+              "bytes": 2048,
+              "file": "9e76aa75c0236b8a9cde7672692f4d8f18b5d5abad4fac1d2cdbd3aa5f46e005.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s1-1.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/curl-parallel/s1-1.bin"
+            },
+            "time": 250,
+            "urls": [
+              "http://files.example.test/curl-parallel/s1-1.bin"
+            ],
+            "versionRequired": true
+          },
+          "3": {
+            "binding": "c679268b0563287eba139400261358325d1414bd33b8459509e72eeb11f2fa46",
+            "committed": true,
+            "duration": 250,
+            "number": 3,
+            "resource": {
+              "bytes": 2048,
+              "file": "c679268b0563287eba139400261358325d1414bd33b8459509e72eeb11f2fa46.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s2-1.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/curl-parallel/s2-1.bin"
+            },
+            "time": 500,
+            "urls": [
+              "http://files.example.test/curl-parallel/s2-1.bin"
+            ],
+            "versionRequired": true
+          },
+          "4": {
+            "binding": "caf8164c2b9bc309042406a35c4be4286f8dd87c4b779c09b31aaf8bfbe7c5fb",
+            "committed": true,
+            "duration": 250,
+            "number": 4,
+            "resource": {
+              "bytes": 2048,
+              "file": "caf8164c2b9bc309042406a35c4be4286f8dd87c4b779c09b31aaf8bfbe7c5fb.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s3-1.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/curl-parallel/s3-1.bin"
+            },
+            "time": 750,
+            "urls": [
+              "http://files.example.test/curl-parallel/s3-1.bin"
+            ],
+            "versionRequired": true
+          }
+        }
+      },
+      {
+        "identity": {
+          "adaptation": "a2",
+          "format": {
+            "audioSamplingRate": "",
+            "codecs": "mp4a.40.2",
+            "contentType": "",
+            "descriptors": [],
+            "frameRate": "",
+            "height": "",
+            "lang": "",
+            "mimeType": "audio/mp4",
+            "sar": "",
+            "scanType": "",
+            "width": ""
+          },
+          "period": "p",
+          "periodStart": 0.0,
+          "presentation": "c718b89760b954087a36703099415fc08a5912733fa95213beab77bbe5bf0360",
+          "presentationTimeOffset": 0,
+          "representation": "r2",
+          "schema": 1,
+          "timescale": 1000
+        },
+        "initialization": {
+          "binding": "30db5c81c1517974dc4a9b05e82c1519ce383367e45e3bf47858643eef7ae673",
+          "bytes": 2048,
+          "file": "30db5c81c1517974dc4a9b05e82c1519ce383367e45e3bf47858643eef7ae673.part",
+          "resourceVersion": {
+            "etag": "\"init-2.bin\"",
+            "total": 2048,
+            "url": "http://files.example.test/curl-parallel/init-2.bin"
+          },
+          "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08",
+          "urls": [
+            "http://files.example.test/curl-parallel/init-2.bin"
+          ],
+          "versionRequired": true
+        },
+        "initializationVerified": true,
+        "periodDuration": 1.0,
+        "segments": {
+          "1": {
+            "binding": "3f22e87e7278ce417262823db6d2c346d4c1ac1876f0a26a1abf0a62a5149358",
+            "committed": true,
+            "duration": 250,
+            "number": 1,
+            "resource": {
+              "bytes": 2048,
+              "file": "3f22e87e7278ce417262823db6d2c346d4c1ac1876f0a26a1abf0a62a5149358.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s0-2.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/curl-parallel/s0-2.bin"
+            },
+            "time": 0,
+            "urls": [
+              "http://files.example.test/curl-parallel/s0-2.bin"
+            ],
+            "versionRequired": true
+          },
+          "2": {
+            "binding": "42bdd9e796aab2710531f7b759315d380c0b36f84232c52741418d64cdcc2798",
+            "committed": true,
+            "duration": 250,
+            "number": 2,
+            "resource": {
+              "bytes": 2048,
+              "file": "42bdd9e796aab2710531f7b759315d380c0b36f84232c52741418d64cdcc2798.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s1-2.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/curl-parallel/s1-2.bin"
+            },
+            "time": 250,
+            "urls": [
+              "http://files.example.test/curl-parallel/s1-2.bin"
+            ],
+            "versionRequired": true
+          },
+          "3": {
+            "binding": "d8349d7e1a8b475ea6c5343e289cddeb8cce8206093b348a1c0988503ebcdb03",
+            "committed": true,
+            "duration": 250,
+            "number": 3,
+            "resource": {
+              "bytes": 2048,
+              "file": "d8349d7e1a8b475ea6c5343e289cddeb8cce8206093b348a1c0988503ebcdb03.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s2-2.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/curl-parallel/s2-2.bin"
+            },
+            "time": 500,
+            "urls": [
+              "http://files.example.test/curl-parallel/s2-2.bin"
+            ],
+            "versionRequired": true
+          },
+          "4": {
+            "binding": "15a675af793c4f2c4ba930f7c5df9065295d335df86aca228fc7ff357017af2e",
+            "committed": true,
+            "duration": 250,
+            "number": 4,
+            "resource": {
+              "bytes": 2048,
+              "file": "15a675af793c4f2c4ba930f7c5df9065295d335df86aca228fc7ff357017af2e.part",
+              "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+            },
+            "resourceVersion": {
+              "etag": "\"s3-2.bin\"",
+              "total": 2048,
+              "url": "http://files.example.test/curl-parallel/s3-2.bin"
+            },
+            "time": 750,
+            "urls": [
+              "http://files.example.test/curl-parallel/s3-2.bin"
+            ],
+            "versionRequired": true
+          }
+        }
+      }
+    ]
+  },
+  "passed": true
+}

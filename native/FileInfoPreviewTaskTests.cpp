@@ -33,6 +33,31 @@ int wmain(int argc,wchar_t** argv){
    check(ready.wait_for(std::chrono::seconds(3))==std::future_status::ready,"A real catalog writer holds Manager before metadata preparation");task.start(manager,request(),{},[&](const char* stage){if(std::string(stage)=="waiting-model")waiting=true;},[&](Json,Json,int,Manager*,JobPtr){++launches;return std::shared_ptr<DownloadPreview>{};});
    check(until([&]{return waiting.load();})&&held&&!task.ready(),"Requesting file details returns while its reader waits for the model");auto stopped=std::async(std::launch::async,[&]{task.finish();});auto status=stopped.wait_for(std::chrono::seconds(1));release.set_value();writer.join();stopped.get();check(status==std::future_status::ready&&launches==0&&!task.valid(),"Cancelling a model-waiting request joins it before release and never launches a later probe");
   }
+  for(const bool cancel:{false,true})for(const bool afterCapture:{false,true}){
+   FileInfoPreviewTask task;std::atomic_bool waiting=false;std::atomic_int launches=0;const auto requests=origin.requests.load();
+   manager.fileInfoDecisionPending=!afterCapture;
+   struct Decision{Manager& manager;~Decision(){manager.fileInfoDecisionPending=false;}} decision{manager};
+   task.start(manager,request(),{},[&](const char* stage){
+    if(afterCapture&&std::string(stage)=="captured")manager.fileInfoDecisionPending=true;
+    if(std::string(stage)=="waiting-model")waiting=true;
+   },[&](Json,Json,int,Manager*,JobPtr){++launches;return std::shared_ptr<DownloadPreview>{};});
+   check(until([&]{return waiting.load();})&&!task.ready()&&launches==0,"Both snapshot and launch authorization wait behind a foreign decision without probing");
+   if(cancel)task.cancel();else manager.fileInfoDecisionPending=false;
+   check(until([&]{return task.ready();}),"Decision release or cancellation wakes preview preparation without a UI timer");auto result=task.take();
+   check(result.cancelled==cancel&&!result.skipped&&launches==(cancel?0:1)&&origin.requests==requests,"Only an uncancelled decision release authorizes one probe factory");
+   check(manager.fileInfoDecisionPending.load()==cancel,"Preview cancellation leaves the foreign decision flag unchanged");
+  }
+  for(int attempt=0;attempt<30;++attempt){
+   FileInfoPreviewTask task;std::atomic_bool waiting=false;std::promise<void> release;auto gate=release.get_future().share();manager.fileInfoDecisionPending=true;
+   struct Decision{Manager& manager;std::promise<void>& release;~Decision(){manager.fileInfoDecisionPending=false;try{release.set_value();}catch(...){}}} decision{manager,release};
+   task.start(manager,request(),{},[&](const char* stage){if(std::string(stage)=="waiting-model"){waiting=true;gate.wait();}},[](Json,Json,int,Manager*,JobPtr)->std::shared_ptr<DownloadPreview>{throw std::runtime_error("Cancelled probe must not launch");});
+   const bool reached=until([&]{return waiting.load();});task.cancel();release.set_value();
+   check(reached&&until([&]{return task.ready();})&&task.take().cancelled,"Cancellation immediately before the decision wait cannot lose its wake-up");
+  }
+  {
+   FileInfoPreviewTask task;{Manager other(root/L"retired-owner");auto r=request();r.job=other.add(origin.url("/basic"),utf8((root/L"other-files").native()),"other.bin","Main queue",true);task.start(other,r,{}, {},[](Json,Json,int,Manager*,JobPtr){return std::shared_ptr<DownloadPreview>{};});check(until([&]{return task.ready();})&&!task.take().cancelled,"A consumed preview releases its temporary Manager wake owner");other.stop();}
+   task.cancel();task.finish();check(task.start(manager,request(),{}, {},[](Json,Json,int,Manager*,JobPtr){return std::shared_ptr<DownloadPreview>{};})&&until([&]{return task.ready();})&&!task.take().cancelled,"An idle reader survives its previous Manager and can be reused with another one");
+  }
   for(const std::string blocked:{"verification","authentication","http-error","replacement","reported-hint","post"}){
    const auto before=job->data;auto r=request();r.automatic=true;bool called=false;
    if(blocked=="verification")job->data["BrowserVerificationRequired"]=true;if(blocked=="authentication")job->data["AuthenticationPromptPending"]=true;if(blocked=="http-error")job->data["LastHttpStatus"]=403;if(blocked=="replacement")job->data["RefreshPendingValidation"]=true;if(blocked=="reported-hint"){job->data["BrowserReportedDirectSize"]=1234;job->data["BrowserReportedFileName"]="hint.bin";}if(blocked=="post")job->data["ProtectedRequest"]="present";

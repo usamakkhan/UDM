@@ -5,7 +5,12 @@
 #include "RecoveryAvailability.hpp"
 #include "BrowserProxy.hpp"
 #include "Core.hpp"
+#include "CatalogRootOrigin.hpp"
+#include "ControlCatalogSave.hpp"
+#include "CanonicalAdmission.hpp"
 #include "BrowserAdmissionContext.hpp"
+#include "ExistingCaptureTarget.hpp"
+#include "DuplicateChoicePersistence.hpp"
 #include "PendingFileInfoInbox.hpp"
 #ifdef UDM_PRODUCTION_UI_TIMING_TEST
 #include "ProductionUiTiming.hpp"
@@ -331,6 +336,11 @@ static JobPtr receiveStreamingAudio(Manager& m,const Json& message){
  }catch(...){m.jobs.erase(std::remove(m.jobs.begin(),m.jobs.end(),job),m.jobs.end());m.save();throw;}
 }
 JobPtr Manager::receive(const Json& message){
+ const auto fallbackAction=str(message,"action");
+ if(!message.contains("mediaToken")&&!message.contains("captureToken")&&(fallbackAction=="add"||fallbackAction=="media"||fallbackAction=="sabr"||fallbackAction=="adaptive")){
+  Lock admissionLock(mutex);if(!catalogTransaction){CanonicalAdmission admission(*this,{catalogTransaction,pendingOffers,existingOffers,refreshId,refreshUntil,streamRefreshToken});auto result=receive(message);admission.commit(result);return result;}
+ }
+
 #ifdef UDM_PRODUCTION_UI_TIMING_TEST
  if(message.contains("mediaToken")){
   nativeUiTraceRecord("admission-enter");
@@ -350,30 +360,43 @@ JobPtr Manager::receive(const Json& message){
   // Automatic overwrite can replace an existing record and retire its parts.
   // Its restart journal still owns that transition.
   const bool canOverwrite=str(state["Settings"],"DuplicatePolicy")=="Replace";
-  const bool stage=!catalogTransaction&&!canOverwrite;
+  const bool canonical=!catalogTransaction;
+  const bool stage=canonical&&!canOverwrite;
   std::map<std::string,std::string> attempts;
   if(canOverwrite)for(const auto& old:previous)attempts.emplace(old->id(),str(old->data,"RestartAttempt"));
   const auto priorOfferCount=pendingOffers.size();
   auto priorExisting=stage?existingOffers:decltype(existingOffers){};
   if(stage)catalogTransaction=true;
-  JobPtr job;
+  JobPtr job;Json offeredData;size_t offeredCount=priorOfferCount;bool offered=false;
   try{
-   job=offerDownload(str(message,"url"),str(message,"folder"),str(message,"filename"),"Main queue",true);
+   if(canonical&&canOverwrite){
+    BatchDownloadEntry entry{str(message,"url"),str(message,"folder"),str(message,"filename"),"",{}};
+    auto offeredJobs=offerDownloadBatch({entry},"Main queue",true,"",nullptr);
+    if(offeredJobs.size()!=1)throw std::runtime_error("The command-line offer was not saved.");
+    job=offeredJobs.front();
+   }else job=offerDownload(str(message,"url"),str(message,"folder"),str(message,"filename"),"Main queue",true);
+   if(canonical&&!stage){offeredData=job->data;offeredCount=pendingOffers.size();offered=true;}
    const bool existing=std::find(previous.begin(),previous.end(),job)!=previous.end()&&
     (!canOverwrite||attempts.at(job->id())==str(job->data,"RestartAttempt"));
    if(str(job->data,"DuplicateOf").empty()){
     if(existing)pendingOffers.push_back(job); // Never reset an active or completed record.
     else job->data["Status"]=yes(message,"paused")?"Paused":yes(message,"silent")?"Queued":"Awaiting confirmation";
    }
-   if(stage)catalogTransaction=false;
-   save();
+   if(canonical){
+    // A Replace offer may already have committed its new generation. The final
+    // presentation owns only its later delta, not that earlier accepted work.
+    const auto record=job->snapshot();const Json identity={{"Id",job->id()}};
+    if(stage)catalogTransaction=false;
+    const auto& before=stage?(existing?record:identity):offeredData;
+    saveControlCatalog(*this,{{before,record,true}});
+   }else save();
   }catch(...){
    if(stage){
     catalogTransaction=false;
     jobs.swap(previous);
     pendingOffers.resize(priorOfferCount);
     existingOffers.swap(priorExisting);
-   }
+   }else if(offered){job->data.swap(offeredData);pendingOffers.resize(offeredCount);}
    throw;
   }
   if(yes(message,"hangup"))armCliHangup(*this,job);
@@ -382,6 +405,7 @@ JobPtr Manager::receive(const Json& message){
 if(str(message,"action")=="adaptive")return receiveAdaptive(*this,message);auto action=str(message,"action"),address=str(message,"url");if(action!="add"&&action!="media"&&action!="sabr"&&action!="capture-reconcile"&&action!="capture-prepare"&&action!="capture-status"&&action!="capture-release"&&action!="capture-commit"&&action!="capture-review-open")throw std::runtime_error("Unknown UDM command.");auto h=browserHeaders(message);if(action=="add"){const auto importProperties=browserImportProperties(message);if(importProperties.contains("referer")){for(auto it=h.begin();it!=h.end();)if(lower(it->first)=="referer")it=h.erase(it);else ++it;auto referer=str(importProperties,"referer");if(!referer.empty())h["Referer"]=referer;validateHeaders(h);}auto session=browserDownloadSession(message.value("browserSession",Json::object()),address,h);auto proxy=validateBrowserProxy(message.value("browserProxy",Json::object()),address);Lock routeLock(mutex);auto request=validatePostRequest(message.value("request",Json::object()),address);const auto sourcePage=browserSourcePage(message);auto replacement=request.empty()?captureAddressRefresh(address,h,str(message,"filename"),sourcePage.empty()?str(message,"referrer"):sourcePage,str(message,"reportedServerName"),!sourcePage.empty()):JobPtr{};if(replacement){auto before=replacement->data;try{auto offer=addressRefreshCandidate(replacement);if(message.contains("browserProxy"))offer["browserProxy"]=proxy;offer["browserSession"]=session;replacement->data["ProtectedRefreshOffer"]=protect(offer.dump());save();return replacement;}catch(...){replacement->data=before;throw;}}
 auto prior=findDuplicate(address,h,{},request);auto previousAttempt=prior?str(prior->data,"RestartAttempt"):"";if(prior&&(readBrowserProxy(prior->data)!=proxy||readBrowserSession(prior->data)!=session)&&(isActive(prior)||str(prior->data,"Status")=="Queued"||str(prior->data,"Status")=="Awaiting confirmation"||!str(prior->data,"DuplicateOf").empty()||str(state["Settings"],"DuplicatePolicy")=="Existing"))throw std::runtime_error("The existing download uses another browser proxy route or website session. Pause it and capture a numbered copy.");
 // The route lock covers the duplicate lookup, route check, and admission.
+observeKnownExistingCaptureTarget(*this,prior);
 auto job=offerDownload(address,str(importProperties,"folder"),str(message,"filename"),"Main queue",true,h,request,proxy,session,&prior);
 const bool existing=job==prior&&str(job->data,"RestartAttempt")==previousAttempt;
 if(!existing&&request.empty()){
@@ -403,7 +427,8 @@ if(!existing&&importProperties.contains("description"))job->data["Description"]=
   const auto status=str(existing->data,"Status");
   if(str(existing->data,"Url")==address&&(status=="Queued"||status=="Awaiting confirmation"||isActive(existing))&&
      !str(existing->data,"SourceUrl").empty()&&num(existing->data,"MediaHeight")==height&&
-     yes(existing->data,"ExactMediaQuality")==yes(message,"exactQuality")&&str(existing->data,"MediaFormatId")==format)
+     yes(existing->data,"ExactMediaQuality")==yes(message,"exactQuality")&&str(existing->data,"MediaFormatId")==format&&
+     !DuplicateChoicePersistence::retiring(*this,existing)&&!PublicationCatalogProof::historyRemovalBusy(*this,existing))
    return existing;
  }
  auto job=add(address,"",youTubeVideoCaptureName(str(message,"filename")),"Main queue",true,h);
@@ -430,7 +455,23 @@ else if(action=="post-body-begin")reply=beginStagedPostBody(manager,message);els
  else if(action=="grabber-rendered-status"){Lock lock(manager.mutex);auto id=str(message,"projectId");grabberProject(manager,id);auto records=manager.state.value("RenderedGrabber",Json::object());auto record=records.value(id,Json::object());auto ticket=str(message,"ticket");if(ticket.empty())throw std::runtime_error("Missing rendered request ticket.");auto receipt=record.value("receipt",Json::object());auto pending=record.value("pending",Json::object());reply={{"ok",true},{"status",str(receipt,"ticket")==ticket?"saved":str(pending,"ticket")==ticket&&num(pending,"expires")>epoch()?"pending":"unavailable"}};}
  else if(action=="media-status")reply=mediaAdmissionStatus(manager,str(message,"mediaToken"));else if(action=="grabber-login-pending")reply=pendingGrabberBrowserLogins(manager,str(message,"url"));else if(action=="grabber-login-complete"){reply=completeGrabberBrowserLogin(manager,message);show();}else if(action=="capture-prepare")reply=prepareCapture(manager,message);else if(action=="capture-status")reply=captureTransactionStatus(manager,str(message,"captureToken"),yes(message,"details"));else if(action=="capture-release")reply=releasePreparedCapture(manager,str(message,"captureToken"));
  else if(action=="capture-commit"){
+  PendingFileInfoInbox::Ticket preparedOperation;
+  std::shared_ptr<const PendingFileInfoInbox::RetryHandler> retry;
+  const auto captureToken=str(message,"captureToken");
+  const PreparedFileInfoSink preparedSink=[&](std::shared_ptr<const FileInfoInitialView> view){
+   if(!retry)retry=std::make_shared<const PendingFileInfoInbox::RetryHandler>([source=&manager,captureToken](const PreparedFileInfoSink& prepared,const RejectedFileInfoSink& rejected){
+    BrowserAdmissionContext context(true,&prepared,&rejected,true);const auto result=source->commitBrowserCapture(captureToken);if(str(result,"status")!="accepted")throw std::runtime_error("The browser capture was not accepted. Check download history.");
+    Lock lock(source->mutex);for(const auto& job:source->jobs)if(job->id()==str(result,"id"))return captureFileInfoInitialView(*source,*job,{},2);throw std::runtime_error("The accepted browser download is no longer present.");
+   });
+   preparedOperation=preparedInbox->publish(std::move(view),preparedNotify,captureToken,retry);
+#ifdef UDM_PRODUCTION_UI_TIMING_TEST
+   nativeUiTraceRecord("prepared-view-posted");
+#endif
+  };
+  const RejectedFileInfoSink rejectedSink=[&](const std::string& id){preparedOperation.rejected(id);};
+  BrowserAdmissionContext admissionContext(true,preparedInbox&&preparedNotify?&preparedSink:nullptr,&rejectedSink);
   reply=commitPreparedCapture(manager,str(message,"captureToken"));
+  if(str(reply,"status")=="accepted")preparedOperation.accepted(str(reply,"id"));
   const auto status=str(reply,"status");
   if(status=="accepted"&&dispatchQueue){
    Lock lock(manager.mutex);
@@ -474,13 +515,13 @@ static Json nativeCommand(const Json& request){
  if(recoveryInProgress())return recoveryBusyReply();
  if(action=="dash-live-period"){
   const auto address=str(request,"url");const Url source(address);if(source.scheme!="http"&&source.scheme!="https")throw std::runtime_error("DASH Period selection requires HTTP.");
-  Json preferences=defaultSettings();const auto stateFile=defaultData()/L"state.json";if(fs::exists(stateFile)){const auto stored=Json::parse(readText(stateFile));if(stored.contains("Settings")&&stored["Settings"].is_object())preferences=stored["Settings"];}
+  Json preferences=defaultSettings();const auto stateFile=defaultData()/L"state.json";if(fs::exists(stateFile)){const auto stored=parseCatalogDocument(readText(stateFile));validateCatalogFormat(stored);auto origin=CatalogRootOrigin::inspect(stateFile.parent_path(),stored);if(stored.contains("Settings")&&stored["Settings"].is_object())preferences=stored["Settings"];}else CatalogRootOrigin::checkUninitialized(stateFile.parent_path());
   auto cancel=std::make_shared<Cancel>();cancel->deadline=GetTickCount64()+30000;return selectDashLivePeriod(address,browserHeaders(request),preferences,cancel);
  }
  if(action=="cli-add"||action=="cli-start-queue")throw std::runtime_error("Command-line requests must come from the local UDM executable.");
  if(action=="youtube-player"){
   youtubePlayerRequest(request);Json preferences=defaultSettings();auto stateFile=defaultData()/L"state.json";
-  if(fs::exists(stateFile)){auto stored=Json::parse(readText(stateFile));if(stored.contains("Settings")&&stored["Settings"].is_object())preferences=stored["Settings"];}
+  if(fs::exists(stateFile)){auto stored=parseCatalogDocument(readText(stateFile));validateCatalogFormat(stored);auto origin=CatalogRootOrigin::inspect(stateFile.parent_path(),stored);if(stored.contains("Settings")&&stored["Settings"].is_object())preferences=stored["Settings"];}else CatalogRootOrigin::checkUninitialized(stateFile.parent_path());
   try{return retrieveYouTubePlayer(request,preferences);}
   catch(const Cancelled&){return {{"ok",false},{"error","Player retrieval timed out; browser capture remains available."}};}
   catch(const Json::exception&){return {{"ok",false},{"error","Player response format is unsupported."}};}

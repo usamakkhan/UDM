@@ -1,6 +1,45 @@
 // Included inside MainWindow.
 #define UDM_TOOLBAR_SETTINGS_COMMAND_AVAILABLE
  const AppearanceResult* toolbarPreparedRead=nullptr;
+ ToolbarSkinReadTask toolbarSkinRead;std::string toolbarSkinCachePath,toolbarSkinCacheError;std::shared_ptr<const ToolbarSkin> toolbarSkinCache;
+ bool toolbarSkinResolved=false,toolbarSkinNeedsRender=false,toolbarSkinClosePending=false,toolbarSkinReadRequested=false;
+ void requestToolbarSkinRead(){
+  if(toolbarSkinCachePath.empty()||toolbarSkinResolved||toolbarSkinRead.valid()||!toolbarSkinReadRequested||quitting||toolbarSkinClosePending)return;
+  try{toolbarSkinRead.start(toolbarSkinCachePath,maintenanceSignal->notifier()
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+   ,toolbarSkinReadTestObserver
+#endif
+  );toolbarSkinReadRequested=false;}catch(const std::exception& error){toolbarSkinReadRequested=false;toolbarSkinCacheError=error.what();toolbarSkinResolved=true;toolbarSkinNeedsRender=true;}catch(...){toolbarSkinReadRequested=false;toolbarSkinCacheError="Toolbar images could not be prepared.";toolbarSkinResolved=true;toolbarSkinNeedsRender=true;}
+ }
+ std::shared_ptr<const ToolbarSkin> preparedToolbarSkin(const Json& settings){
+  const auto path=str(settings,"ToolbarSkin");
+  if(path!=toolbarSkinCachePath){toolbarSkinRead.cancelRead();toolbarSkinCachePath=path;toolbarSkinCache.reset();toolbarSkinCacheError.clear();toolbarSkinResolved=path.empty();toolbarSkinReadRequested=!path.empty();toolbarSkinNeedsRender=false;}
+  if(path.empty())return {};
+  if(toolbarPreparedRead&&str(toolbarPreparedRead->settings,"ToolbarSkin")==path){
+   // An explicit, acknowledged appearance read supersedes any older startup
+   // read, even when Reload uses the identical path.
+   toolbarSkinRead.cancelRead();toolbarSkinCache=toolbarPreparedRead->toolbarSkin;toolbarSkinCacheError=toolbarPreparedRead->toolbarSkinError;toolbarSkinResolved=true;toolbarSkinReadRequested=false;toolbarSkinNeedsRender=false;
+  }
+  if(!toolbarSkinResolved){if(!toolbarSkinRead.valid())toolbarSkinReadRequested=true;requestToolbarSkinRead();return {};}
+  if(!toolbarSkinCache)throw std::runtime_error(toolbarSkinCacheError.empty()?"Cannot prepare the saved toolbar skin.":toolbarSkinCacheError);
+  return toolbarSkinCache;
+ }
+ void pollToolbarSkinRead(){
+  if(toolbarSkinRead.ready()){
+   auto result=toolbarSkinRead.take();
+   if(!toolbarSkinClosePending&&!result.cancelled&&!toolbarSkinResolved&&result.path==toolbarSkinCachePath){toolbarSkinCache=std::move(result.skin);toolbarSkinCacheError=std::move(result.error);toolbarSkinResolved=true;toolbarSkinNeedsRender=true;}
+  }
+  if(toolbarSkinClosePending&&!toolbarSkinRead.valid()){PostMessage(WM_CLOSE);return;}
+  requestToolbarSkinRead();
+  if(!toolbarSkinNeedsRender||quitting||toolbarBuilding||toolbarAdjusting||appearanceCommandTask.valid()||optionsUiActive||optionsRefreshPending||optionsAppearanceSnapshot||!GetSafeHwnd()||!IsWindowEnabled()||completionModalFence.blocked())return;
+  GUITHREADINFO gui{sizeof(gui)};if(!GetGUIThreadInfo(GetCurrentThreadId(),&gui)||(gui.flags&(GUI_INMENUMODE|GUI_INMOVESIZE)))return;
+  // Render only the already displayed settings, never a newer unacknowledged
+  // catalog snapshot. Source pixels are DPI-independent; raster at current DPI.
+  if(str(renderedAppearance,"ToolbarSkin")!=toolbarSkinCachePath){toolbarSkinNeedsRender=false;return;}
+  struct Restore{const Json*& slot;const Json* before;~Restore(){slot=before;}} restore{appearanceReadSnapshot,appearanceReadSnapshot};appearanceReadSnapshot=&renderedAppearance;
+  rebuildToolbar();CRect area;GetClientRect(&area);layout(area.Width(),area.Height());toolbarSkinNeedsRender=false;
+ }
+
  static int toolbarCommand(int index){return index==11?CMD_SHARE:CMD_ADD+index;}
  static int toolbarIndex(int command){return command==CMD_SHARE?11:(command>=CMD_ADD&&command<=CMD_GRABBER?command-CMD_ADD:-2);}
  ToolbarSourceCache toolbarSources;ToolbarRasterCache toolbarRasters;std::optional<ToolbarRasterKey> toolbarImageKey;
@@ -14,12 +53,13 @@
 #endif
   return loadBuiltInToolbarPng(appDir()/L"assets",value);});}
  CToolBarCtrl toolbar;CMenu toolbarMenu;CImageList toolbarNormal,toolbarHot,toolbarDisabled;
+#include "ToolbarTooltipUi.hpp"
  bool toolbarReferenceHeight=false;
  bool toolbarBuilding=false,toolbarAdjusting=false;std::vector<int> toolbarBefore;std::vector<fs::path> toolbarSkins;std::string toolbarSkinError,toolbarSkinName;int toolbarButtonHeight=60,toolbarButtonWidth=67;
  TBBUTTON toolbarDefinition(int index) {
   TBBUTTON button{};if(index<0){button.iBitmap=px(8);button.fsStyle=BTNS_SEP;return button;}
   auto p=repaintAppearancePreferences();button.idCommand=toolbarCommand(index);button.iBitmap=str(p,"ToolbarStyle","Icons and text")=="Text only"?I_IMAGENONE:index;button.fsState=TBSTATE_ENABLED;
-  button.fsStyle=BTNS_BUTTON|BTNS_SHOWTEXT|((index==8||index==9)?BTNS_DROPDOWN:0);button.dwData=(DWORD_PTR)index;button.iString=(INT_PTR)toolbarLabel(index);return button;
+  button.fsStyle=BTNS_BUTTON|BTNS_SHOWTEXT|((index==8||index==9)?BTNS_DROPDOWN:0);button.dwData=(DWORD_PTR)index;button.iString=(INT_PTR)localizedToolbarLabel(index);return button;
  }
  std::vector<int> currentToolbarLayout(){
   std::vector<int> values;for(int i=0;i<toolbar.GetButtonCount();++i){TBBUTTON b{};if(!toolbar.GetButton(i,&b))throw std::runtime_error("Cannot read toolbar layout.");values.push_back(b.fsStyle&BTNS_SEP?-1:toolbarIndex(b.idCommand));}
@@ -44,7 +84,8 @@
  void loadToolbarImages(){
   auto prefs=appearancePreferences();auto size=str(prefs,"ToolbarSize","Large");int dpi=windowDpi(),w=MulDiv(size=="Small"?16:size=="Medium"?24:32,dpi,96),h=w;
   std::shared_ptr<const ToolbarSkin> skin;std::string group;toolbarSkinError.clear();toolbarSkinName.clear();
-  if(!str(prefs,"ToolbarSkin").empty())try{if(toolbarPreparedRead&&str(toolbarPreparedRead->settings,"ToolbarSkin")==str(prefs,"ToolbarSkin")){skin=toolbarPreparedRead->toolbarSkin;if(!skin)throw std::runtime_error(toolbarPreparedRead->toolbarSkinError.empty()?"Cannot prepare the saved toolbar skin.":toolbarPreparedRead->toolbarSkinError);}else skin=std::make_shared<const ToolbarSkin>(loadToolbarSkin(fs::path(wide(str(prefs,"ToolbarSkin")))));toolbarSkinName=skin->name;group=toolbarSkinGroup(*skin,size,dpi);
+  if(str(prefs,"ToolbarSkin").empty())preparedToolbarSkin(prefs);
+  else try{skin=preparedToolbarSkin(prefs);if(skin){toolbarSkinName=skin->name;group=toolbarSkinGroup(*skin,size,dpi);}
    if(!group.empty()){
     const auto& base=skin->images.at(group=="small"?"small":"large");double factor=size=="Medium"?0.75:1.0;
     w=std::clamp((int)std::lround(base.width/ToolbarSkinColumns*factor*dpi/96.0),1,512);h=std::clamp((int)std::lround(base.height*factor*dpi/96.0),1,512);
@@ -89,7 +130,7 @@
  }
  void rebuildToolbar(){
   if(!toolbar.GetSafeHwnd())return;toolbarBuilding=true;
-  try{themeTooltip((HWND)toolbar.SendMessage(TB_GETTOOLTIPS));if(reinterpret_cast<HFONT>(toolbar.SendMessage(WM_GETFONT))!=font.GetSafeHandle())toolbar.SetFont(&font);loadToolbarImages();setToolbarButtons(toolbarLayout(appearancePreferences()));toolbarBuilding=false;}catch(...){toolbarBuilding=false;throw;}
+  try{refreshToolbarTooltipIfCreated();if(reinterpret_cast<HFONT>(toolbar.SendMessage(WM_GETFONT))!=font.GetSafeHandle())toolbar.SetFont(&font);loadToolbarImages();setToolbarButtons(toolbarLayout(appearancePreferences()));toolbarBuilding=false;}catch(...){toolbarBuilding=false;throw;}
  }
  int layoutToolbar(int width,const Json& settings){
   if(!toolbar.GetSafeHwnd())return 0;const bool shown=!yes(settings,"HideToolbar")&&toolbar.GetButtonCount()>0;::ShowWindow(toolbar.GetSafeHwnd(),shown?SW_SHOW:SW_HIDE);
@@ -103,10 +144,11 @@
  void createToolbar(){
   if(!toolbar.Create(WS_CHILD|WS_VISIBLE|WS_TABSTOP|TBSTYLE_FLAT|TBSTYLE_TOOLTIPS|CCS_ADJUSTABLE|CCS_NORESIZE|CCS_NOPARENTALIGN|CCS_NODIVIDER,CRect(0,0,1,1),this,506))throw std::runtime_error("Cannot create the download toolbar.");
   toolbar.SetButtonStructSize(sizeof(TBBUTTON));toolbar.SendMessage(CCM_SETUNICODEFORMAT,TRUE);toolbar.SetExtendedStyle(TBSTYLE_EX_DRAWDDARROWS|TBSTYLE_EX_MIXEDBUTTONS);
-  toolbarMenu.CreatePopupMenu();auto view=menu.GetSubMenu(3);view->DeleteMenu(CMD_TOOLBAR,MF_BYCOMMAND);view->InsertMenuW(2,MF_BYPOSITION|MF_POPUP,(UINT_PTR)toolbarMenu.GetSafeHmenu(),L"&Toolbar");
+  // Main-menu construction binds and owns the popup, including language replacements.
  }
+#include "ToolbarCatalogUi.hpp"
  void fillToolbarMenu(CMenu& target){
-  while(target.GetMenuItemCount()>0)target.DeleteMenu(0,MF_BYPOSITION);auto p=repaintAppearancePreferences();
+  pollToolbarCatalog();while(target.GetMenuItemCount()>0)target.DeleteMenu(0,MF_BYPOSITION);const auto p=renderedAppearance;requestToolbarCatalog(p);
   auto item=[&](UINT id,const wchar_t* title,bool checked=false){target.AppendMenuW(MF_STRING|(checked?MF_CHECKED:0),id,title);};
   // IDM's order: Customize, sizes, Look for new toolbars, then the looks; UDM's own entries follow.
   item(CMD_TOOLBAR,L"&Customize...");target.AppendMenuW(MF_SEPARATOR);
@@ -114,13 +156,11 @@
   item(CMD_TOOLBAR_DISCOVER,L"Look for &new toolbars (IDM gallery)");target.AppendMenuW(MF_SEPARATOR);
   const bool ownIcons=str(p,"ToolbarSkin").empty();item(CMD_TOOLBAR_NEON,L"Neon",ownIcons&&str(p,"ToolbarLook","Neon")!="3D Style");item(CMD_TOOLBAR_3D,L"3D Style",ownIcons&&str(p,"ToolbarLook","Neon")=="3D Style");target.AppendMenuW(MF_SEPARATOR);
   item(CMD_TOOLBAR_ICONSTEXT,L"Icons and text",str(p,"ToolbarStyle","Icons and text")=="Icons and text");item(CMD_TOOLBAR_ICONSONLY,L"Icons only",str(p,"ToolbarStyle","Icons and text")=="Icons only");item(CMD_TOOLBAR_TEXTONLY,L"Text only",str(p,"ToolbarStyle","Icons and text")=="Text only");target.AppendMenuW(MF_SEPARATOR);
-  toolbarSkins=toolbarSkinFiles({appDir()/L"Toolbar",manager.root/L"Toolbar"});auto current=fs::path(wide(str(p,"ToolbarSkin")));
-  if(!current.empty()&&std::find(toolbarSkins.begin(),toolbarSkins.end(),current)==toolbarSkins.end()&&toolbarSkins.size()<64)toolbarSkins.push_back(current);
-  for(size_t i=0;i<toolbarSkins.size();++i){
-   auto label=utf8(toolbarSkins[i].stem().wstring());
-   try{label=toolbarInformation(toolbarSkins[i]).at("name");}catch(const std::exception&){if(toolbarSkins[i]==current&&!toolbarSkinName.empty())label=toolbarSkinName;}
-   item(31000+(UINT)i,menuLabel(label).c_str(),toolbarSkins[i]==current);
-  }
+  const auto current=fs::path(wide(str(p,"ToolbarSkin")));auto entries=toolbarCatalog.entries;
+  if(!current.empty()&&std::none_of(entries.begin(),entries.end(),[&](const auto& item){return item.path==current;})&&entries.size()<64)entries.push_back({current,toolbarSkinName.empty()?utf8(current.stem().wstring()):toolbarSkinName});
+  toolbarSkins.clear();for(const auto& entry:entries){toolbarSkins.push_back(entry.path);target.AppendMenuW(MF_STRING|(entry.path==current?MF_CHECKED:0),31000+(UINT)toolbarSkins.size()-1,menuLabel(entry.label).c_str());}
+  if(!toolbarCatalog.error.empty())target.AppendMenuW(MF_STRING|MF_GRAYED,0,uiText("toolbar.catalog.error",L"Toolbar skins unavailable; reopen to retry"));
+  else if(!toolbarCatalogLoaded&&entries.empty()&&toolbarCatalogTask.valid())target.AppendMenuW(MF_STRING|MF_GRAYED,0,uiText("toolbar.catalog.loading",L"Reading toolbar skins..."));
   if(!toolbarSkinError.empty())target.AppendMenuW(MF_STRING|MF_GRAYED,0,L"Saved skin unavailable; using UDM icons");
   item(CMD_TOOLBAR_LOAD,L"Load toolbar skin...");item(CMD_TOOLBAR_FOLDER,L"Open toolbar folder");item(CMD_TOOLBAR_RELOAD,L"Reload toolbar skins");target.AppendMenuW(MF_SEPARATOR);
   item(CMD_TOOLBAR_HIDE,L"Hide toolbar",yes(p,"HideToolbar"));
@@ -148,8 +188,8 @@
    case CMD_TOOLBAR_HIDE:draft.change=AppearanceChange::ToggleToolbar;break;
    case CMD_TOOLBAR_BUILTIN:draft.change=AppearanceChange::ToolbarSkin;break;
    case CMD_TOOLBAR_NEON:case CMD_TOOLBAR_3D:draft.change=AppearanceChange::ToolbarLook;draft.toolbarValue=id==CMD_TOOLBAR_NEON?"Neon":"3D Style";break;
-   case CMD_TOOLBAR_FOLDER:{auto path=manager.root/L"Toolbar";fs::create_directories(path);openFile(this,path);return true;}
-   case CMD_TOOLBAR_DISCOVER:openProductLink(m_hWnd,toolbarGallery);return true;
+   case CMD_TOOLBAR_FOLDER:requestShellFolder(manager.root/L"Toolbar",true);return true;
+   case CMD_TOOLBAR_DISCOVER:requestProductLink(toolbarGallery);return true;
    case CMD_TOOLBAR_RELOAD:draft.change=AppearanceChange::ToolbarReload;break;
    case CMD_TOOLBAR_LOAD:{CFileDialog chooser(TRUE,L"tbi",nullptr,OFN_FILEMUSTEXIST|OFN_PATHMUSTEXIST,L"Toolbar information|*.tbi||",this);if(chooser.DoModal()!=IDOK)return true;draft.change=AppearanceChange::ToolbarSkin;draft.toolbarValue=utf8(std::wstring((LPCWSTR)chooser.GetPathName()));break;}
   }
@@ -158,18 +198,18 @@
 
  BOOL toolbarNotification(NMHDR* header,LRESULT* result){
   if(header->hwndFrom!=toolbar.GetSafeHwnd())return FALSE;*result=0;
-  if(appearanceCommandTask.valid()&&!toolbarBuilding&&header->code!=NM_CUSTOMDRAW){if(header->code==TBN_ENDADJUST)toolbarAdjusting=false;return TRUE;}
+  if(appearanceCommandTask.valid()&&!toolbarBuilding&&header->code!=NM_CUSTOMDRAW&&header->code!=TBN_GETINFOTIPW){if(header->code==TBN_ENDADJUST)toolbarAdjusting=false;return TRUE;}
   try{switch(header->code){
    case TBN_BEGINADJUST:toolbarAdjusting=true;toolbarBefore=currentToolbarLayout();return TRUE;
    case TBN_INITCUSTOMIZE:*result=TBNRF_HIDEHELP;return TRUE;
    case TBN_QUERYINSERT:*result=TRUE;return TRUE;
    case TBN_QUERYDELETE:*result=TRUE;return TRUE;
-   case TBN_GETBUTTONINFOW:{auto info=(NMTOOLBARW*)header;if(info->iItem>=0&&info->iItem<ToolbarCommandCount){info->tbButton=toolbarDefinition(info->iItem);if(info->pszText&&info->cchText>0)wcsncpy_s(info->pszText,info->cchText,toolbarLabel(info->iItem),_TRUNCATE);*result=TRUE;}return TRUE;}
+   case TBN_GETBUTTONINFOW:{auto info=(NMTOOLBARW*)header;if(info->iItem>=0&&info->iItem<ToolbarCommandCount){info->tbButton=toolbarDefinition(info->iItem);if(info->pszText&&info->cchText>0)wcsncpy_s(info->pszText,info->cchText,localizedToolbarTip(info->iItem),_TRUNCATE);*result=TRUE;}return TRUE;}
    case TBN_TOOLBARCHANGE:if(!toolbarBuilding){if(!toolbarAdjusting)saveToolbarButtons();else{CRect area;GetClientRect(&area);layout(area.Width(),area.Height());}}return TRUE;
    case TBN_RESET:setToolbarButtons(defaultToolbarLayout());{CRect area;GetClientRect(&area);layout(area.Width(),area.Height());}return TRUE;
    case TBN_ENDADJUST:toolbarAdjusting=false;saveToolbarButtons();toolbarBefore.clear();return TRUE;
    case TBN_DROPDOWN:{auto info=(NMTOOLBARW*)header;if(info->iItem==CMD_STARTQUEUE||info->iItem==CMD_STOPQUEUE){CRect r;toolbar.GetRect(info->iItem,&r);CPoint point(r.left,r.bottom);toolbar.ClientToScreen(&point);queuePopup(info->iItem==CMD_STARTQUEUE,point);}*result=TBDDRET_DEFAULT;return TRUE;}
-   case TBN_GETINFOTIPW:{auto info=(NMTBGETINFOTIPW*)header;auto index=toolbarIndex(info->iItem);if(index>=0&&index<ToolbarCommandCount&&info->pszText&&info->cchTextMax>0)wcsncpy_s(info->pszText,info->cchTextMax,toolbarLabel(index),_TRUNCATE);return TRUE;}
+   case TBN_GETINFOTIPW:{auto info=(NMTBGETINFOTIPW*)header;auto index=toolbarIndex(info->iItem);if(index>=0&&index<ToolbarCommandCount&&info->pszText&&info->cchTextMax>0){prepareToolbarTooltip();wcsncpy_s(info->pszText,info->cchTextMax,localizedToolbarTip(index),_TRUNCATE);}return TRUE;}
    case NM_CUSTOMDRAW:{auto draw=(NMTBCUSTOMDRAW*)header;if(uiDark){if(draw->nmcd.dwDrawStage==CDDS_PREPAINT){CDC dc;dc.Attach(draw->nmcd.hdc);CRect r;toolbar.GetClientRect(&r);dc.FillSolidRect(r,mainDarkSurface);dc.Detach();*result=CDRF_NOTIFYITEMDRAW;}else if(draw->nmcd.dwDrawStage==CDDS_ITEMPREPAINT){draw->clrText=uiForeground();draw->clrBtnFace=mainDarkSurface;draw->clrBtnHighlight=RGB(64,71,80);draw->clrHighlightHotTrack=RGB(64,71,80);*result=TBCDRF_USECDCOLORS|TBCDRF_HILITEHOTTRACK|CDRF_NOTIFYPOSTPAINT;}else if(draw->nmcd.dwDrawStage==CDDS_ITEMPOSTPAINT)drawDarkToolbarArrow(draw);}return TRUE;}
   }}catch(const std::exception& e){toolbarAdjusting=false;error(this,e);return TRUE;}
   return FALSE;

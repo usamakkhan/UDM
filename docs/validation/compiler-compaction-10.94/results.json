@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "reclaimedStoredBytes": 1431289097,
+  "fileCount": 69,
+  "deletedFiles": 0,
+  "protectedPriorBuildVersion": "10.93",
+  "protectedCoreObjects": 42,
+  "protectedProducts": 5,
+  "protectedHashesUnchanged": true,
+  "batches": [
+    {
+      "batch": "batch-01",
+      "files": 6,
+      "reclaimedStoredBytes": 377304824
+    },
+    {
+      "batch": "batch-02",
+      "files": 10,
+      "reclaimedStoredBytes": 370238561
+    },
+    {
+      "batch": "batch-03",
+      "files": 14,
+      "reclaimedStoredBytes": 363736115
+    },
+    {
+      "batch": "batch-04",
+      "files": 39,
+      "reclaimedStoredBytes": 320009597
+    }
+  ],
+  "checks": [
+    "Only reviewed inactive single-link ordinary object files were compressed",
+    "Latest build folder and every borrowed current core path were excluded",
+    "SHA-256, logical size, file identity, link count and modification time were preserved",
+    "No source, executable, installed file, media tool or user download was removed"
+  ]
+}

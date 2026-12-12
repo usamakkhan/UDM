@@ -1,0 +1,79 @@
+{
+  "nativeVersion": "10.84",
+  "extensionSourceVersion": "0.74.48",
+  "functionalChange": false,
+  "diagnosticReproduced": true,
+  "productAcceptancePassed": false,
+  "report": {
+    "checks": [
+      {
+        "name": "The controlled model hold is active before the UI presentation call",
+        "passed": true
+      },
+      {
+        "name": "The existing route preserves the original completed job identity",
+        "passed": true
+      },
+      {
+        "name": "Acknowledgement is bound to only the displayed existing receipt tokens",
+        "passed": true
+      },
+      {
+        "name": "The existing browser route selects completion once without creating another job",
+        "passed": true
+      },
+      {
+        "name": "The current UI route synchronously waits behind the controlled model hold",
+        "passed": true
+      },
+      {
+        "name": "The diagnostic creates no transfer body or replacement file",
+        "passed": true
+      }
+    ],
+    "controlledHoldMilliseconds": 450,
+    "diagnosticReproduced": true,
+    "error": "",
+    "productAcceptancePassed": false,
+    "uiCallMilliseconds": 473.1491
+  },
+  "qualification": {
+    "sourceInputs": 379,
+    "coreObjects": 42,
+    "productsUnchanged": 5,
+    "resourceVerified": true,
+    "actorSource": "native/ExistingHandoffProbe.cpp",
+    "actorSha256": "448AC908FC4ED567A4137CF308447BD811BD6E81940394CDE0A5F61736B31F9A",
+    "quotedDependencies": 107,
+    "allDeclaredActorInputsVerified": true,
+    "installedFilesUnchanged": 9,
+    "browserPinsUnchanged": 4
+  },
+  "products": [
+    {
+      "name": "UDM.exe",
+      "sha256": "C5679B3A218FBA9D02D839FEACA156AD47976E27E0F458D6805A0CEB316942E0"
+    },
+    {
+      "name": "Udm.NativeHost.exe",
+      "sha256": "E83537E60CEF42C60B1FA813403A2388202C05D4754734AE42DCEDC9046FCAE8"
+    },
+    {
+      "name": "Udm.Monitor.exe",
+      "sha256": "29F2FF98ED8C525A7DB3AAE8319531B9E02B7D21D52CDD79390312D04F904441"
+    },
+    {
+      "name": "Udm.SetupHelper.exe",
+      "sha256": "46CBE79BA99F0F98DE8D3DC33F0565458E47BE3CFC02DB6F3866430D7E8F6CA2"
+    },
+    {
+      "name": "Udm.Automation.exe",
+      "sha256": "1EDFAF9774017BB04944114376C742DA2A3AFCD32306CC091C853D0C880387A0"
+    }
+  ],
+  "limits": [
+    "Injected 450 ms model hold; not normal latency, a disk trace or an IDM comparison.",
+    "Completion/acknowledgement are fixture callbacks. No actual completion modal or transfer body is created.",
+    "Existing/refresh functionality is not completed by this diagnosis or architecture plan. No production version, installation, extension activation, Git publication or release changed."
+  ]
+}

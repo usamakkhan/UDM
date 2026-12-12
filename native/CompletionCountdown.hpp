@@ -40,18 +40,29 @@ enum class CompletionCountdownState { Busy, Obsolete, WaitingForOthers, Ready };
 struct CompletionCountdownView {
  CompletionCountdownState state=CompletionCountdownState::Busy;
  std::string fileName;
+ fs::path target;
 };
+// Caller owns Manager::mutex. Generation-bearing claims cannot outlive a
+// replacement plan or a restarted transfer, even if the same Job becomes
+// Complete again before a slow physical inspection returns.
+inline CompletionCountdownView fileCompletionCountdownLocked(Manager& manager,const JobPtr& job,const Json& action){
+ if(!job||std::find(manager.jobs.begin(),manager.jobs.end(),job)==manager.jobs.end()
+    ||str(job->data,"Status")!="Complete"||manager.isActive(job)||!scannerAllowsCompletion(job->data))
+  return {CompletionCountdownState::Obsolete,{}};
+ if((action.contains("Id")&&str(action,"Id")!=job->id())||
+    (action.contains("Generation")&&(str(action,"Generation").empty()||str(action,"Generation")!=str(job->data,"CompletionPlanGeneration")||yes(job->data,"CompletionActionArmed"))))
+  return {CompletionCountdownState::Obsolete,{}};
+ if(manager.isRelocating(job))return {};
+ if(yes(action,"WaitForOthers",true))for(const auto& other:manager.jobs)
+  if(other!=job&&(manager.isActive(other)||str(other->data,"Status")=="Queued"))
+   return {CompletionCountdownState::WaitingForOthers,{}};
+ return {CompletionCountdownState::Ready,str(job->data,"FileName"),job->target()};
+}
 // Read-only UI admission. Busy keeps the accepted action and its Cancel button
 // alive; it never waits for a scheduler/checkpoint or borrows another decision.
 inline CompletionCountdownView tryFileCompletionCountdown(Manager& manager,const JobPtr& job,const Json& action){
  std::unique_lock lock(manager.mutex,std::try_to_lock);
  if(!lock.owns_lock()||manager.fileInfoDecisionPending)return {};
- if(!job||std::find(manager.jobs.begin(),manager.jobs.end(),job)==manager.jobs.end()
-    ||str(job->data,"Status")!="Complete"||manager.isActive(job)||!scannerAllowsCompletion(job->data))
-  return {CompletionCountdownState::Obsolete,{}};
- if(yes(action,"WaitForOthers",true))for(const auto& other:manager.jobs)
-  if(other!=job&&(manager.isActive(other)||str(other->data,"Status")=="Queued"))
-   return {CompletionCountdownState::WaitingForOthers,{}};
- return {CompletionCountdownState::Ready,str(job->data,"FileName")};
+ return fileCompletionCountdownLocked(manager,job,action);
 }
 }

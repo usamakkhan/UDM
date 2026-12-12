@@ -1,0 +1,93 @@
+PASS chromium: Paused in_progress retains exact POST after request abort
+PASS chromium: Paused interrupted retains exact POST after request abort
+PASS chromium: Download announced before webRequest waits for the matching POST
+PASS chromium: Unknown request is never guessed to be GET
+PASS chromium: Unsupported multipart never pauses or replays
+PASS chromium: Oversized request keeps the original browser transfer
+PASS chromium: Native refusal releases paused browser download
+PASS chromium: Desktop capture disabled leaves the browser running
+PASS chromium: Unavailable native host releases paused download
+PASS chromium: Older desktop cannot turn larger POST into GET
+PASS chromium: Unpaused browser download is not duplicated
+PASS chromium: Firefox with an older desktop preserves the original response
+PASS chromium: Chromium browser API alias is not mistaken for Firefox zero-byte pause
+PASS chromium: Removed browser download is not handed off
+PASS chromium: Unexpected paused state is released
+PASS chromium: Authenticated POST stays in browser when credential sharing is disabled
+PASS chromium: Authenticated POST stays in browser when credential permission is denied
+PASS chromium: Permitted credentials survive aborted browser request
+PASS chromium: Failed browser cancel does not replay an accepted job
+PASS chromium: Request body is never written into extension storage
+PASS firefox: Paused in_progress retains exact POST after request abort
+PASS firefox: Paused interrupted retains exact POST after request abort
+PASS firefox: Download announced before webRequest waits for the matching POST
+PASS firefox: Unknown request is never guessed to be GET
+PASS firefox: Unsupported multipart never pauses or replays
+PASS firefox: Oversized request keeps the original browser transfer
+PASS firefox: Native refusal releases paused browser download
+PASS firefox: Desktop capture disabled leaves the browser running
+PASS firefox: Unavailable native host releases paused download
+PASS firefox: Older desktop cannot turn larger POST into GET
+PASS firefox: Unpaused browser download is not duplicated
+PASS firefox: Firefox with an older desktop preserves the original response
+PASS firefox: Chromium browser API alias is not mistaken for Firefox zero-byte pause
+PASS firefox: Removed browser download is not handed off
+PASS firefox: Unexpected paused state is released
+PASS firefox: Authenticated POST stays in browser when credential sharing is disabled
+PASS firefox: Authenticated POST stays in browser when credential permission is denied
+PASS firefox: Permitted credentials survive aborted browser request
+PASS firefox: Failed browser cancel does not replay an accepted job
+PASS firefox: Request body is never written into extension storage
+ALL 40 AUTOMATIC CAPTURE CHECKS PASSED
+✔ tests\post-auto-capture.test.cjs (1936.99ms)
+PASS Raw binary POST is reconstructed exactly and transport metadata is separate from credentials
+PASS Repeated UTF-8 URL-encoded fields retain all values
+PASS Multipart form dictionaries are not reconstructed as urlencoded data
+PASS Multi-chunk raw bodies preserve exact ordering and bytes
+PASS Unavailable, file-backed and oversized bodies remain in the browser
+PASS Zero-byte POST bodies remain explicit POST requests
+PASS Only successful attachment responses offer replay
+PASS Empty form dictionaries with a nonzero upload length cannot become empty native POSTs
+PASS Truncated raw and form bodies fail the request Content-Length check
+PASS An explicitly empty request needs a verified zero upload length
+PASS Matching upload length preserves raw bytes without forwarding Content-Length
+PASS Context-menu URL clicks never replay a prior form submission
+PASS Different POST bodies in one live document are rejected rather than guessed
+PASS Ambiguous request identity cannot silently turn POST into GET
+PASS Same-origin 307 continuation retains a body omitted by the browser
+PASS Cross-origin continuation never inherits a missing request body
+PASS 303 GET continuation discards previous POST metadata
+PASS Tab closure erases sensitive request bodies
+PASS CORS preflight cannot obscure the actual authenticated GET
+PASS Large raw bodies preserve every byte through the 4 MiB boundary
+PASS Percent-encoded Unicode crosses the inline boundary into exact staged bytes
+PASS Raw multipart envelopes remain in the browser because file/blob bytes may be omitted
+PASS Cached POST bodies stay within 128 MiB and evicted records cannot become GET
+PASS An explicitly unavailable redirected body never falls back to an earlier submission
+PASS Large conflicting submissions are rejected by byte identity
+PASS Refreshing an existing request keeps only its current body in the cache budget
+PASS Request contexts expire without persisting bodies
+PASS Firefox and Chromium use the identical request-capture implementation
+ALL 28 POST CONTEXT CHECKS PASSED
+✔ tests\post-context.test.cjs (1584.4046ms)
+PASS Desktop byte limit 0 accepts matching form body
+PASS Desktop byte limit 65536 accepts matching form body
+PASS Desktop byte limit 1048576 accepts matching form body
+PASS Desktop byte limit 4194304 accepts matching form body
+PASS Legacy desktop still accepts small form downloads
+PASS Unsupported desktop versions reject larger bodies before submitting a native download
+PASS Limit uses decoded body bytes rather than base64 characters
+PASS Staged body streams in six ordered chunks and the add references the sealed body
+PASS A body above the staged limit never starts staging
+PASS A desktop without staging support keeps large bodies in the browser
+PASS A refused staging never submits the download
+ALL 11 POST HANDOFF CHECKS PASSED
+✔ tests\post-handoff.test.cjs (439.4605ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3972.664

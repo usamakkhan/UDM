@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "fullSchemaQualificationPassed": false,
+  "kernelCauseVerified": false,
+  "extensionBytesInterpreted": false,
+  "payloadIntegrityReverified": false,
+  "performanceComparison": false,
+  "scope": "selected thread-ID/state/wait-reason prefix fields and native-flush overlap only",
+  "failures": [],
+  "selectedPrefixRecords": 149,
+  "targetThreadFilter": true,
+  "nativeThreadRecords": 139,
+  "flushes": [
+    {
+      "nativeMs": 33.4927,
+      "observedOffCpuMs": 33.215,
+      "notClassifiedOffCpuMs": 0.2777,
+      "intervals": [
+        {
+          "beginAfterNativeStartMs": 0.0814,
+          "offCpuMs": 0.1841,
+          "oldStateByte": 5,
+          "oldWaitReasonByte": 0,
+          "afterFirstReadyNotificationMs": 0.0067
+        },
+        {
+          "beginAfterNativeStartMs": 0.2937,
+          "offCpuMs": 0.1613,
+          "oldStateByte": 5,
+          "oldWaitReasonByte": 0,
+          "afterFirstReadyNotificationMs": 0.006
+        },
+        {
+          "beginAfterNativeStartMs": 0.4738,
+          "offCpuMs": 0.0236,
+          "oldStateByte": 5,
+          "oldWaitReasonByte": 27,
+          "afterFirstReadyNotificationMs": 0.0068000000000000005
+        },
+        {
+          "beginAfterNativeStartMs": 0.551,
+          "offCpuMs": 0.16970000000000002,
+          "oldStateByte": 5,
+          "oldWaitReasonByte": 0,
+          "afterFirstReadyNotificationMs": 0.0068000000000000005
+        },
+        {
+          "beginAfterNativeStartMs": 0.7432000000000001,
+          "offCpuMs": 32.510400000000004,
+          "oldStateByte": 5,
+          "oldWaitReasonByte": 0,
+          "afterFirstReadyNotificationMs": 0.055900000000000005
+        },
+        {
+          "beginAfterNativeStartMs": 33.294200000000004,
+          "offCpuMs": 0.1597,
+          "oldStateByte": 5,
+          "oldWaitReasonByte": 0,
+          "afterFirstReadyNotificationMs": 0.0031000000000000003
+        },
+        {
+          "beginAfterNativeStartMs": 33.475300000000004,
+          "offCpuMs": 0.006200000000000001,
+          "oldStateByte": 1,
+          "oldWaitReasonByte": 31
+        }
+      ]
+    },
+    {
+      "nativeMs": 13.5061,
+      "observedOffCpuMs": 13.2482,
+      "notClassifiedOffCpuMs": 0.2579,
+      "intervals": [
+        {
+          "beginAfterNativeStartMs": 0.058600000000000006,
+          "offCpuMs": 0.1907,
+          "oldStateByte": 5,
+          "oldWaitReasonByte": 0,
+          "afterFirstReadyNotificationMs": 0.0105
+        },
+        {
+          "beginAfterNativeStartMs": 0.3438,
+          "offCpuMs": 0.1834,
+          "oldStateByte": 5,
+          "oldWaitReasonByte": 0,
+          "afterFirstReadyNotificationMs": 0.0161
+        },
+        {
+          "beginAfterNativeStartMs": 0.5527000000000001,
+          "offCpuMs": 12.449900000000001,
+          "oldStateByte": 5,
+          "oldWaitReasonByte": 0,
+          "afterFirstReadyNotificationMs": 0.0043
+        },
+        {
+          "beginAfterNativeStartMs": 13.040000000000001,
+          "offCpuMs": 0.3784,
+          "oldStateByte": 5,
+          "oldWaitReasonByte": 0,
+          "afterFirstReadyNotificationMs": 0.2132
+        },
+        {
+          "beginAfterNativeStartMs": 13.446200000000001,
+          "offCpuMs": 0.0458,
+          "oldStateByte": 1,
+          "oldWaitReasonByte": 31
+        }
+      ]
+    }
+  ],
+  "terminalBoundary": "tdh-thread-end-after-post-call-switch-in",
+  "limitations": "Offsets follow the Microsoft version-tolerant parser and known-schema TDH controls. Version-5 full TDH schema remains unavailable. Off-CPU time, state/reason bytes and ReadyThread overlap do not identify disk queueing, filesystem/filter work, exact CPU time or an IDM difference."
+}

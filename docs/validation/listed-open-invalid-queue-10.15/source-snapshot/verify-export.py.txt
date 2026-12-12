@@ -1,0 +1,38 @@
+from pathlib import Path
+import os,json,hashlib,shutil
+repo=Path('D:/UDM');area=Path(__file__).parent;prior=area.parent/'listed-open-fast-build-10.15'
+read=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest().upper()
+b=read(prior/'build-result.json');actor=read(area/'actor-build.json');q=read(area/'qualified/results.json')
+assert b['passed'] and b['version']=='10.15' and len(b['coreObjects'])==42
+assert all(sha(repo/e['path'])==e['sha256'] for e in b['sources'])
+assert all(sha(Path(e['path']))==e['sha256'] for e in b['coreObjects']+b['outputs'])
+assert actor['passed'] and actor['sourceSha256']==sha(repo/'benchmarks/speed/listed_open_invalid_queue_workflow.cpp') and all(sha(Path(e['path']))==e['sha256'] for e in actor['outputs'])
+assert q['passed'] and len(q['checks'])==40 and all(e['passed'] for e in q['checks']) and len(q['cases'])==8
+assert {(e['mode'],e['dark']) for e in q['cases']}=={(mode,dark) for mode in ['scanner','removed','paused','relocated'] for dark in [False,True]}
+assert all(e['passed'] and e['acceptedIntents']==3 and e['actualHandoffs']==(3 if e['mode']=='relocated' else 2) and e['mainTimerDisabled'] and e['admissionMs']<250 for e in q['cases'])
+protected=read(repo/'docs/validation/completion-claim-9.92/host-protection.json')['files'];assert all(sha(Path(e['path'].replace('<host-install>',r'C:\Program Files\UDM')))==e['sha256'] for e in protected)
+assert shutil.disk_usage(area).free>1024**3
+public=repo/'docs/validation/listed-open-invalid-queue-10.15';public.mkdir(exist_ok=True);snap=public/'source-snapshot';snap.mkdir(exist_ok=True)
+def clean(v):
+ if isinstance(v,str):
+  for x,y in [(str(area),'<candidate>'),(str(repo),'<repository>'),(os.environ['USERPROFILE'],'<profile>')]:v=v.replace(x,y).replace(x.replace('\\','/'),y)
+  return v
+ if isinstance(v,list):return [clean(e) for e in v]
+ if isinstance(v,dict):return {k:clean(e) for k,e in v.items()}
+ return v
+def emit(name,v):(public/name).write_text(json.dumps(clean(v),indent=2)+'\n',encoding='utf-8')
+emit('results.json',q);emit('actor-build.json',actor)
+emit('verification.json',dict(technicalChecksPassed=True,releaseQualified=False,version='10.15',extensionVersion='0.73.79',productChanges=False,verifiedSourceInputs=len(b['sources']),verifiedCoreObjects=42,mainBuildSha256=sha(prior/'build-result.json'),uiAssertions=40,scenarioCases=8,themeConfigurations=2,queuedIntentsPerCase=3,ineligibleMiddleEntriesSkipped=True,eligibleFollowerPreserved=True,queuedRelocationUsesCurrentPath=True,physicalInspectionErrorsCovered=False,realShellInvoked=False,protectedInstalledFilesUnchanged=len(protected),buildVolumeReservePassed=True,workspaceReservePassed=shutil.disk_usage(repo).free>1024**3,actualIdmComparison=False,actualBrowserTest=False,installed=False,installerCreated=False,explicitArtifactDeletion=False))
+sources=[]
+for name in ['native/App.cpp','native/Ui.hpp','native/DownloadMenuTask.hpp','benchmarks/speed/listed_open_invalid_queue_workflow.cpp']:
+ target=snap/(name.replace('/','__')+'.txt');target.write_bytes((repo/name).read_bytes());sources.append(dict(path=name,snapshot=target.relative_to(public).as_posix(),sha256=sha(target)))
+for name in ['build.py','verify-export.py']:
+ target=snap/(name+'.txt');target.write_bytes((area/name).read_bytes());sources.append(dict(recipe=name,snapshot=target.relative_to(public).as_posix(),sha256=sha(target)))
+emit('source-provenance.json',dict(sources=sources,mainProductionInputsUnchanged=True,mainTimerDisabledDuringQueueDrain=True,ownedWindowsBoundaryObservers=True))
+files=[dict(path=p.relative_to(public).as_posix(),sha256=sha(p),bytes=p.stat().st_size) for p in sorted(public.rglob('*')) if p.is_file() and p.name!='manifest.json']
+emit('manifest.json',dict(records=files,binariesIncluded=False,mediaIncluded=False,technicalChecksPassed=True,releaseQualified=False))
+for e in files:assert sha(public/e['path'])==e['sha256']
+for p in public.rglob('*'):
+ if p.is_file() and p.parent!=snap:assert os.environ['USERPROFILE'].encode() not in p.read_bytes(),p
+print('Verified 40 assertions across eight queued-eligibility cases and '+str(len(files))+' source/evidence records')

@@ -1,0 +1,5 @@
+from pathlib import Path
+import subprocess
+area=Path(__file__).parent
+for name in ['build-http-units.py','build-alias.py','build-cancellation.py','build-browser-identity.py']:
+ subprocess.run(['python',str(area/name)],check=True);print('Built '+name,flush=True)

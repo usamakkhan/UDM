@@ -7,6 +7,7 @@
  }
 // Included inside MainWindow: persisted desktop interaction preferences.
 #define UDM_APPEARANCE_REPAINT_AVAILABLE
+ std::string renderedUiLocale;
  Json renderedAppearance=Json::object();const Json* appearanceReadSnapshot=nullptr;
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
  std::function<void()> appearanceRenderObserver;
@@ -26,7 +27,7 @@
  static int logicalColumnWidth(int index,int pixels,int dpi){
   return isReferenceColumnWidth(index,pixels,dpi)?defaultColumnWidths[index]:MulDiv(pixels,96,dpi);
  }
- const wchar_t* columnName(int index)const{static const wchar_t* names[]={L"File Name",L"Q",L"Size",L"Status",L"Time left",L"Transfer rate",L"Last Try Date",L"Description",L"Date Added",L"Save To",L"Referer",L"Parent web page"};return names[index];}
+ const wchar_t* columnName(int index)const{static const wchar_t* names[]={L"File Name",L"Q",L"Size",L"Status",L"Time left",L"Transfer rate",L"Last Try Date",L"Description",L"Date Added",L"Save To",L"Referer",L"Parent web page"};return uiText("column."+std::to_string(index),names[index]);}
  Json preferences(){if(optionsAppearanceSnapshot)return *optionsAppearanceSnapshot;Lock lock(manager.mutex);return manager.state["Settings"];}
  // Render helpers may read a borrowed UI-owned snapshot. Ordinary preference
  // commands deliberately keep their separate live settings path.
@@ -147,7 +148,7 @@
  }
 #include "AppearanceCommandUi.hpp"
  void chooseFont(){LOGFONTW value{};font.GetLogFont(&value);CFontDialog d(&value,CF_SCREENFONTS|CF_INITTOLOGFONTSTRUCT|CF_LIMITSIZE,nullptr,this);d.m_cf.nSizeMin=6;d.m_cf.nSizeMax=18;if(d.DoModal()!=IDOK)return;d.GetCurrentFont(&value);startAppearanceCommand({AppearanceChange::Font,utf8(value.lfFaceName),std::clamp((int)(std::abs(value.lfHeight)/scale),8,24),(int)value.lfWeight});}
- void refreshSystemTheme(){const auto settings=repaintAppearancePreferences();uiDark=useDarkUi(yes(settings,"DarkMode"),windowsHighContrast());themeFrame(m_hWnd);menuTheme.apply(m_hWnd,menu.GetSafeHmenu(),uiDark,windowDpi());table.theme(true);themeScrollbars(tree.GetSafeHwnd());status.Invalidate();tree.SetBkColor(uiDark?CategoryPaneFrame::darkTree:uiBackground());tree.SetTextColor(uiDark?RGB(255,255,255):uiForeground());refreshOpenForms();if(basket&&basket->GetSafeHwnd())basket->refreshTheme();RedrawWindow(nullptr,nullptr,RDW_INVALIDATE|RDW_ALLCHILDREN|RDW_ERASE);renderedAppearance["DarkMode"]=yes(settings,"DarkMode");}
+ void refreshSystemTheme(){const auto settings=repaintAppearancePreferences();uiDark=useDarkUi(yes(settings,"DarkMode"),windowsHighContrast());themeFrame(m_hWnd);menuTheme.apply(m_hWnd,menu.GetSafeHmenu(),uiDark,windowDpi());refreshToolbarTooltipIfCreated();table.theme(true);themeScrollbars(tree.GetSafeHwnd());status.Invalidate();tree.SetBkColor(uiDark?CategoryPaneFrame::darkTree:uiBackground());tree.SetTextColor(uiDark?RGB(255,255,255):uiForeground());refreshOpenForms();if(basket&&basket->GetSafeHwnd())basket->refreshTheme();RedrawWindow(nullptr,nullptr,RDW_INVALIDATE|RDW_ALLCHILDREN|RDW_ERASE);renderedAppearance["DarkMode"]=yes(settings,"DarkMode");}
  afx_msg void OnSysColorChange(){CFrameWnd::OnSysColorChange();if(table.GetSafeHwnd())refreshSystemTheme();}
  afx_msg void OnSettingChange(UINT flags,LPCTSTR section){CFrameWnd::OnSettingChange(flags,section);listOrderCache.clear();invalidateDownloadStatusLocale();for(auto& row:rowSnapshots)row.reset();if(table.GetSafeHwnd())refreshSystemTheme();}
 #include "MainFont.hpp"
@@ -156,9 +157,12 @@
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
   if(appearanceRenderObserver)appearanceRenderObserver();
 #endif
+  applyUiLanguage(p);refreshShellLanguage();
   uiDark=useDarkUi(yes(p,"DarkMode"),windowsHighContrast());themeFrame(m_hWnd);menuTheme.apply(m_hWnd,menu.GetSafeHmenu(),uiDark,windowDpi());applyMainFont(p);rebuildToolbar();table.SetExtendedStyle(table.GetExtendedStyle()|LVS_EX_GRIDLINES);table.theme(true);themeScrollbars(tree.GetSafeHwnd());status.Invalidate();tree.SetBkColor(uiDark?CategoryPaneFrame::darkTree:uiBackground());tree.SetTextColor(uiDark?RGB(255,255,255):uiForeground());tree.SetItemHeight((SHORT)px(std::max(17,(int)num(p,"FontHeight",11)+5)));updateTray();CRect area;GetClientRect(&area);layout(area.Width(),area.Height());RedrawWindow(nullptr,nullptr,RDW_INVALIDATE|RDW_ALLCHILDREN|RDW_ERASE);refreshOpenForms();if(basket&&basket->GetSafeHwnd())basket->refreshTheme();renderedAppearance=std::move(p);}
  void applyAppearance(){applyAppearanceSnapshot(preferences());}
  void applyRenderedAppearance(){applyAppearanceSnapshot(repaintAppearancePreferences());}
- bool updateTray(){auto choice=str(appearancePreferences(),"TrayIcon","Color");tray.hIcon=classicTrayStyle(choice)?classicTrayIcon():AfxGetApp()->LoadIcon(1);if(!tray.hIcon)tray.hIcon=AfxGetApp()->LoadIcon(1);if(choice=="Hidden"){Shell_NotifyIconW(NIM_DELETE,&tray);return true;}const bool added=Shell_NotifyIconW(NIM_ADD,&tray)!=FALSE;const bool modified=Shell_NotifyIconW(NIM_MODIFY,&tray)!=FALSE;return added||modified;}
+ bool notifyTray(TrayOperation operation){return Shell_NotifyIconW(operation==TrayOperation::Add?NIM_ADD:operation==TrayOperation::Modify?NIM_MODIFY:NIM_DELETE,&tray)!=FALSE;}
+ void removeTray(){trayRegistration.hide([this](TrayOperation operation){return notifyTray(operation);});}
+ bool updateTray(){auto choice=str(appearancePreferences(),"TrayIcon","Color");tray.hIcon=classicTrayStyle(choice)?classicTrayIcon():AfxGetApp()->LoadIcon(1);if(!tray.hIcon)tray.hIcon=AfxGetApp()->LoadIcon(1);if(choice=="Hidden"){removeTray();return true;}return trayRegistration.show([this](TrayOperation operation){return notifyTray(operation);});}
  afx_msg BOOL OnEraseBkgnd(CDC* dc){CRect area;GetClientRect(&area);dc->FillSolidRect(area,uiDark?mainDarkSurface:GetSysColor(COLOR_BTNFACE));return TRUE;}
  afx_msg HBRUSH OnCtlColor(CDC* dc,CWnd* window,UINT type){if(uiDark&&window==&categoryHeading){static CBrush headingBrush(mainDarkSurface);dc->SetTextColor(RGB(255,255,255));dc->SetBkColor(mainDarkSurface);return (HBRUSH)headingBrush.GetSafeHandle();}if(uiDark&&(type==CTLCOLOR_STATIC||type==CTLCOLOR_EDIT)){dc->SetTextColor(uiForeground());dc->SetBkColor(uiBackground());return (HBRUSH)uiBrush().GetSafeHandle();}return CFrameWnd::OnCtlColor(dc,window,type);}

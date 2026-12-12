@@ -1,11 +1,14 @@
 #pragma once
 #include "Restore.hpp"
+#include "CatalogDirectoryLease.hpp"
 namespace udm {
 class RecoveryDataLease{
- Handle handle;bool owned=false;
 public:
  const fs::path root;
- explicit RecoveryDataLease(const fs::path& data):root(backupAbsolute(data)){
+private:
+ CatalogDirectoryLease directory;Handle handle;bool owned=false;
+public:
+ explicit RecoveryDataLease(const fs::path& data):root(backupAbsolute(data)),directory(root){
   auto key=lower(utf8(root.wstring()));BCRYPT_ALG_HANDLE algorithm=nullptr;BYTE hash[32];
   if(BCryptOpenAlgorithmProvider(&algorithm,BCRYPT_SHA256_ALGORITHM,nullptr,0)<0)throw std::runtime_error("Cannot initialize data lock.");
   auto status=BCryptHash(algorithm,nullptr,0,reinterpret_cast<PUCHAR>(key.data()),(ULONG)key.size(),hash,sizeof(hash));

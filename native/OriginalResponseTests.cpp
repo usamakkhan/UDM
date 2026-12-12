@@ -5,6 +5,7 @@
 #include "../drivers/signed-network/CaptureObservationsJson.hpp"
 #include <iostream>
 #include "CapturedResponseTestAccess.hpp"
+#include "OriginalResponseResumeContext.hpp"
 using namespace udm;
 int main(int argc,char** argv){int passed=0,failed=0;auto root=fs::temp_directory_path()/wide("udm-response-catalog-"+guid());
  auto check=[&](bool ok,const char* message){(ok?++passed:++failed);std::cout<<(ok?"PASS ":"FAIL ")<<message<<std::endl;};
@@ -144,8 +145,12 @@ int main(int argc,char** argv){int passed=0,failed=0;auto root=fs::temp_director
    job->sessionLimit=0;
    check(m.scheduledOriginalResponseCredits(job,512)==0,"Removing the local limit does not bypass an unpaid global allowance");
    check(m.captureCreditSchedules.at(job->id()).localNext==std::chrono::steady_clock::time_point{},"Disabled local limit drops its obsolete reservation timeline");
-   Cancel wait;wait.wait(550);
-   check(m.scheduledOriginalResponseCredits(job,512)==512,"Remaining global limit releases paid bytes without waiting for the disabled local queue");
+   const auto began=std::chrono::steady_clock::now();Cancel wait;wait.wait(550);
+   const auto released=m.scheduledOriginalResponseCredits(job,512);const auto elapsed=std::chrono::duration<double>(std::chrono::steady_clock::now()-began).count();
+   // A delayed durable save can also pay the next reservation. Require the
+   // promised paid prefix, rather than an exact polling-time snapshot.
+   check(released>=512&&released<=static_cast<uint64_t>(num(job->data["OriginalResponse"],"GrantedBytes"))&&elapsed<5.0,"Remaining global limit releases paid bytes without waiting for the disabled local queue");
+   std::cout<<"TIMING disabled local queue: released "<<released<<", elapsed "<<elapsed<<std::endl;
   }
   {Manager m(root/L"disable-capture-limit");auto reserved=m.reserveOriginalResponse(capture,offer);auto job=reserved.job;
    job->data["OriginalResponse"]["FlowControlled"]=true;job->data["OriginalResponse"]["State"]="Receiving";job->data["OriginalResponse"]["GrantedBytes"]=0;
@@ -256,7 +261,7 @@ int main(int argc,char** argv){int passed=0,failed=0;auto root=fs::temp_director
    reservation.job->data["OriginalResponse"]["State"]="Receiving";
    check(!m.canStopQueue("Main queue")&&!m.completionReady("Main queue"),"Browser reservation is outside queue controls but blocks completion actions");
    m.queueRun("Main queue",false);m.tick();
-   check(m.activeTransferCount()==0&&str(reservation.job->data,"Status")=="Downloading"&&str(reservation.job->data["OriginalResponse"],"State")=="Receiving","Queue stop leaves the browser reservation with its original owner");
+   check(CapturedResponseTestAccess::activeTransferCount(m)==0&&str(reservation.job->data,"Status")=="Downloading"&&str(reservation.job->data["OriginalResponse"],"State")=="Receiving","Queue stop leaves the browser reservation with its original owner");
    named["ContentDisposition"]="attachment; filename=old.zip; filename*=ISO-8859-1''caf%E9.iso";
    check(originalResponseAllowed(defaultSettings(),"msedge.exe",named)&&originalResponseName(named)==u8"caf\u00e9.iso","Latin-1 filename enables capture with the correct decoded name");
    cap["PendingResponses"]=Json::array({named});Manager latin(root/L"latin-server-name");auto latinReservation=latin.reserveOriginalResponse(cap,named);
@@ -282,8 +287,9 @@ int main(int argc,char** argv){int passed=0,failed=0;auto root=fs::temp_director
     check(state==(mode==0?"Ready":mode==2?"Unaccepted":mode>=4?"Recovery required":"Interrupted"),"Restart distinguishes received, interrupted and unaccepted response ownership");
     check(str(job->data,"Status")=="Paused"&&!yes(job->data,"QueueMember"),"Recovered original response cannot start through the queue");
     check(num(job->data,"Received")== (mode==1?2:mode==2?0:4),"Recovery preserves the actual received byte count");
-    rejects([&]{m.resume(job);},"Resume cannot replay the original browser request");
-    check(readText(data/L"responses"/wide(id)/L"body")== (mode==1?"ab":mode==2?"":"abcd"),"Recovery preserves every received body byte");
+    if(mode==0){m.resume(job);const auto deadline=GetTickCount64()+5000;while(m.isActive(job)&&GetTickCount64()<deadline)Sleep(1);check(!m.isActive(job)&&str(job->data,"Status")=="Complete"&&readText(job->target())=="abcd","Resume publishes a complete recovered receipt without a network replay");}
+    else rejects([&]{m.resume(job);},"An incomplete response without valid resume identity cannot replay the original request");
+    check(readText(mode==0?job->target():data/L"responses"/wide(id)/L"body")== (mode==1?"ab":mode==2?"":"abcd"),"Recovery preserves every received body byte");
    }
   }
   for(unsigned mode=0;mode<5;++mode){auto data=root/(L"publication-"+std::to_wstring(mode));fs::path target;
@@ -298,16 +304,16 @@ int main(int argc,char** argv){int passed=0,failed=0;auto root=fs::temp_director
    }
    {Manager reopened(data);auto job=reopened.jobs.at(0);if(mode<=1||mode==4)check(str(job->data,"Status")=="Complete"&&str(job->data["OriginalResponse"],"State")=="Published"&&readText(target)=="abcd","Restart reconciles completed publication without a second request");else check(str(job->data,"Status")!="Complete"&&(mode==2?readText(target)=="existing":!fs::exists(target)),"Failed publication preserves existing destination and incomplete history");}
   }
-  if(argc>1)for(unsigned mode=0;mode<7;++mode){auto data=root/(L"resume-"+std::to_wstring(mode));Manager m(data);auto settings=m.state["Settings"];settings["DownloadFolder"]=utf8((data/L"files").wstring());settings["CategoryFolders"]=false;m.setSettings(settings);auto candidate=offer;candidate["Host"]=argv[1];candidate["Target"]="/resume-"+std::to_string(mode);candidate["ETag"]="\"v1\"";candidate["Length"]=uint64_t(8);
+  if(argc>1)for(bool detached:{false,true})for(unsigned mode=0;mode<7;++mode){auto data=root/((detached?L"owned-resume-":L"resume-")+std::to_wstring(mode));Manager m(data);auto settings=m.state["Settings"];settings["DownloadFolder"]=utf8((data/L"files").wstring());settings["CategoryFolders"]=false;m.setSettings(settings);auto candidate=offer;candidate["Host"]=argv[1];candidate["Target"]="/resume-"+std::to_string(mode);candidate["ETag"]="\"v1\"";candidate["Length"]=uint64_t(8);
    if(mode>=4){udmnet::HttpRequest request;request.host=argv[1];request.target="/resume-"+std::to_string(mode);request.replayHeaders={{"cookie","fixture_session=allowed"},{"authorization","Bearer fixture-secret"}};candidate["ProtectedRequestHeaders"]=udmnet::protectedReplayHeaders(request);}
    auto cap=capture;cap["PendingResponses"]=Json::array({candidate});JobPtr job;
    {auto reserved=m.reserveOriginalResponse(cap,candidate);job=reserved.job;auto body=reserved.body.h,receipt=reserved.receipt.h;reserved.body.h=reserved.receipt.h=INVALID_HANDLE_VALUE;udmnet::DurableResponseSink sink(body,receipt,true,8);sink.write("abcd");}
    if(mode>=4){check(readHeaders(job->data).at("cookie")=="fixture_session=allowed","Native admission decrypts captured replay headers");check(readText(data/L"state.json").find("fixture_session")==std::string::npos,"Captured credentials are encrypted in the persisted catalog");Manager reopened(data);check(readHeaders(reopened.jobs.at(0)->data).at("authorization")=="Bearer fixture-secret","Captured replay credentials survive catalog reopen");}
    auto orphan=data/L"responses"/wide(job->id())/L"continuation"/L".seed-interrupted.tmp";fs::create_directories(orphan.parent_path());atomicText(orphan,"a",false);
-   m.recoverOriginalResponses();m.resume(job);check(readText(orphan)=="a","An interrupted staging attempt does not block resume or get mistaken for the prefix");auto original=data/L"responses"/wide(job->id())/L"body";auto part=fs::path(wide(str(job->data,"PartsFolder")))/L"0000.part";
+   m.recoverOriginalResponses();if(detached){OriginalResponseResumeContext context;m.resume(job);}else m.resume(job);check(readText(orphan)=="a","An interrupted staging attempt does not block resume or get mistaken for the prefix");auto original=data/L"responses"/wide(job->id())/L"body";auto part=fs::path(wide(str(job->data,"PartsFolder")))/L"0000.part";
    check(!job->data.contains("OriginalResponse")&&yes(job->data,"PreserveResumeIdentity")&&readText(part)=="abcd"&&readText(original)=="abcd","Resume durably stages captured prefix without deleting original bytes");
    {Manager reopened(data);auto restored=reopened.jobs.at(0);check(yes(restored->data,"PreserveResumeIdentity")&&!restored->data.contains("OriginalResponse")&&num(restored->data["Segments"][0],"Done")==4&&readText(fs::path(wide(str(restored->data,"PartsFolder")))/L"0000.part")=="abcd","Restart retains staged captured prefix and strict identity validation");}
-   if(mode==0||mode>=4){transfer(m,job,std::make_shared<Cancel>());check(str(job->data,"Status")=="Complete"&&readText(job->target())=="abcdefgh","Captured prefix and resumed suffix produce exact completed file");check(num(m.state,"QuotaBytes")==8,"Resumed capture charges the prefix and suffix exactly once");Manager completed(data);check(str(completed.jobs.at(0)->data,"Status")=="Complete"&&readText(completed.jobs.at(0)->target())=="abcdefgh","Resumed completion remains complete after reopening the catalog");}
+   if(mode==0||mode>=4){transfer(m,job,std::make_shared<Cancel>());check(str(job->data,"Status")=="Complete"&&readText(job->target())=="abcdefgh","Captured prefix and resumed suffix produce exact completed file");check(num(m.state,"QuotaBytes")==12&&num(job->data,"TransferredBytes")==8,"Resumed capture charges four original bytes plus eight actual overlap-and-suffix bytes once");Manager completed(data);check(str(completed.jobs.at(0)->data,"Status")=="Complete"&&readText(completed.jobs.at(0)->target())=="abcdefgh","Resumed completion remains complete after reopening the catalog");}
    else{rejects([&]{transfer(m,job,std::make_shared<Cancel>());},"Changed or non-ranged server cannot replace captured prefix");check(readText(part)=="abcd"&&readText(original)=="abcd"&&!fs::exists(job->target()),"Failed range validation preserves both prefixes and publishes nothing");}
   }
   for(bool complete:{false,true}){Manager m(root/(complete?L"stopped-helper-complete":L"stopped-helper-partial"));JobPtr job;

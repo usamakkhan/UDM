@@ -1,7 +1,6 @@
 #pragma once
 #include "Core.hpp"
 #include <future>
-#include <condition_variable>
 #define UDM_COLUMN_SETTINGS_TASK_AVAILABLE
 namespace udm {
 inline constexpr int ColumnSettingsCount=12;
@@ -18,7 +17,8 @@ inline void validateColumnSettings(const ColumnSettingsDraft& draft){
 // Own a cancellable read or an accepted, joined settings save. Never capture a
 // window/control; merge only the column fields into current settings on Save.
 class ColumnSettingsTask {
- std::future<ColumnSettingsResult> future;std::thread worker;Manager* guard=nullptr;std::atomic_bool cancelled=false;std::mutex mutex;std::condition_variable wake;
+ std::future<ColumnSettingsResult> future;std::thread worker;Manager* guard=nullptr;std::atomic_bool cancelled=false;std::mutex mutex;Manager* owner=nullptr;
+ void releaseOwner()noexcept{std::lock_guard lock(mutex);owner=nullptr;}
  void releaseGuard()noexcept{if(guard){guard->fileInfoDecisionPending=false;guard=nullptr;}}
 public:
  ColumnSettingsTask()=default;ColumnSettingsTask(const ColumnSettingsTask&)=delete;ColumnSettingsTask& operator=(const ColumnSettingsTask&)=delete;~ColumnSettingsTask(){finish();}
@@ -26,23 +26,30 @@ public:
  void start(Manager& manager,std::optional<ColumnSettingsDraft> draft={},std::function<void()> notify={},std::function<void(const char*)> observe={}){
   if(valid()||worker.joinable())throw std::runtime_error("Column settings are already pending.");
   if(draft){validateColumnSettings(*draft);bool expected=false;if(!manager.fileInfoDecisionPending.compare_exchange_strong(expected,true))throw std::runtime_error("Another change is being saved. Try again shortly.");guard=&manager;}
-  cancelled=false;try{std::promise<ColumnSettingsResult> promise;future=promise.get_future();worker=std::thread([this,&manager,draft=std::move(draft),notify=std::move(notify),observe=std::move(observe),promise=std::move(promise)]()mutable{
+  cancelled=false;try{{std::lock_guard lock(mutex);owner=&manager;}std::promise<ColumnSettingsResult> promise;future=promise.get_future();worker=std::thread([this,&manager,draft=std::move(draft),notify=std::move(notify),observe=std::move(observe),promise=std::move(promise)]()mutable{
    ColumnSettingsResult result;
    try{for(;;){if(!draft&&cancelled){result.cancelled=true;break;}std::unique_lock lock(manager.mutex,std::try_to_lock);
-    if(lock.owns_lock()&&(draft||!manager.fileInfoDecisionPending)){
+    const auto stopped=[&]{return !draft&&cancelled.load();};
+    if(!lock.owns_lock()){
+     if(observe)observe(draft?"waiting-save":"waiting-read");
+     if(draft)manager.mutex.lock();else if(!manager.mutex.lockUnless(stopped)){result.cancelled=true;break;}
+     lock=std::unique_lock<ModelMutex>(manager.mutex,std::adopt_lock);
+    }
+    if(draft||!manager.fileInfoDecisionPending){
      if(!draft&&cancelled){result.cancelled=true;break;}if(observe)observe(draft?"before-save":"before-read");
      if(draft){result.widths=draft->widths;result.layout=draft->layout;auto next=manager.state["Settings"];next["ColumnWidths"]=result.widths;next["ListLayout"]=result.layout;manager.setSettings(next);result.saved=true;}
      else{result.widths=manager.state["Settings"].value("ColumnWidths",Json());result.layout=manager.state["Settings"].value("ListLayout",Json());}lock.unlock();if(observe)try{observe("captured");}catch(...){}break;
     }
-    if(lock.owns_lock())lock.unlock();if(observe)observe(draft?"waiting-save":"waiting-read");std::unique_lock waiting(mutex);wake.wait_for(waiting,std::chrono::milliseconds(10),[&]{return !draft&&cancelled.load();});
+    lock.unlock();if(observe)observe("waiting-read");const auto ticket=manager.fileInfoDecisionPending.waitTicket();
+    if(manager.fileInfoDecisionPending&&!manager.fileInfoDecisionPending.waitForChange(ticket,stopped)){result.cancelled=true;break;}
    }}catch(const std::exception& error){result.error=error.what();}catch(...){result.error="Column settings could not be processed.";}
    if(!draft&&cancelled)result.cancelled=true;promise.set_value(std::move(result));if(notify)try{notify();}catch(...){}
-  });}catch(...){future={};releaseGuard();throw;}
+  });}catch(...){future={};releaseOwner();releaseGuard();throw;}
  }
- void cancelRead()noexcept{cancelled=true;wake.notify_all();}
- ColumnSettingsResult take(){if(!ready())throw std::runtime_error("Column settings are not ready.");auto result=future.get();if(worker.joinable())worker.join();releaseGuard();return result;}
+ void cancelRead()noexcept{cancelled=true;std::lock_guard lock(mutex);if(owner){owner->mutex.wakeWaiters();owner->fileInfoDecisionPending.wakeWaiters();}}
+ ColumnSettingsResult take(){if(!ready())throw std::runtime_error("Column settings are not ready.");auto result=future.get();if(worker.joinable())worker.join();releaseOwner();releaseGuard();return result;}
  ColumnSettingsResult finish()noexcept{
-  cancelRead();if(worker.joinable())worker.join();ColumnSettingsResult result;if(future.valid())try{result=future.get();}catch(...){/* No accepted result is acknowledged on an unexpected future failure. */}future={};releaseGuard();return result;
+  cancelRead();if(worker.joinable())worker.join();ColumnSettingsResult result;if(future.valid())try{result=future.get();}catch(...){/* No accepted result is acknowledged on an unexpected future failure. */}future={};releaseOwner();releaseGuard();return result;
  }
 };
 }

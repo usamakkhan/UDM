@@ -31,7 +31,8 @@ inline DROPEFFECT dragSavedFiles(const std::vector<fs::path>& paths){
 }
 class FileDragIcon:public CStatic {
  DECLARE_MESSAGE_MAP()
- HICON typeIcon=nullptr;bool typeIconLoaded=false,typeIconRequested=false;
+ HICON typeIcon=nullptr;bool typeIconLoaded=false;
+ AsyncFileIcons::Watch iconWatch;std::function<void()> iconReady;
  std::string extension;
  static AsyncFileIcons& iconLoader(){static AsyncFileIcons loader(FileIconMode::LargeWithType);return loader;}
  void drawIcon(CDC& dc){CRect r;GetClientRect(&r);dc.FillSolidRect(r,uiDark?uiBackground():GetSysColor(COLOR_BTNFACE));DrawIconEx(dc.m_hDC,0,0,typeIcon?typeIcon:AfxGetApp()->LoadIcon(1),r.Width(),r.Height(),0,nullptr,DI_NORMAL);}
@@ -51,7 +52,7 @@ public:
  ~FileDragIcon(){if(typeIcon)DestroyIcon(typeIcon);}
  BOOL Create(DWORD style,const RECT& rect,CWnd* owner,UINT id){return CStatic::Create(L"Drag downloaded file",style|SS_ICON|SS_NOTIFY,rect,owner,id);}
  void refreshIcon(){
-  // All completion dialogs share one Shell worker. First paint uses the app icon.
+  // All completion dialogs share one Shell worker. Cold first paint uses the app icon.
   static std::deque<FileIconResult> recent;
   for(auto& result:iconLoader().take()){
    recent.push_back(std::move(result));
@@ -60,19 +61,23 @@ public:
   if(typeIconLoaded||path.empty())return;
   const auto entry=std::find_if(recent.rbegin(),recent.rend(),[this](const auto& result){return result.extension==extension;});
   if(entry==recent.rend()){
-   if(!typeIconRequested){iconLoader().request(extension);typeIconRequested=true;}
+   if(!iconWatch.pending()&&iconReady)iconWatch=iconLoader().watch(extension,iconReady);
+   iconLoader().request(extension);
    return;
   }
-  typeIconLoaded=true;
+  iconWatch.reset();typeIconLoaded=true;
   if(entry->icon){typeIcon=CopyIcon(entry->icon);Invalidate();}
  }
+ void setReadyNotification(std::function<void()> wake){iconReady=std::move(wake);}
  void setPath(const fs::path& value){
-  const bool typeChanged=path.empty()||path.extension()!=value.extension();
+  const auto next=lower(utf8(value.extension().wstring()));
+  const bool typeChanged=path.empty()||extension!=next;
   path=value;
   if(!typeChanged)return;
   if(typeIcon)DestroyIcon(typeIcon);
-  typeIcon=nullptr;typeIconLoaded=false;typeIconRequested=false;
-  extension=lower(utf8(path.extension().wstring()));
+  typeIcon=nullptr;typeIconLoaded=false;iconWatch.reset();
+  extension=next;
+  refreshIcon();
   Invalidate();
  }
 };

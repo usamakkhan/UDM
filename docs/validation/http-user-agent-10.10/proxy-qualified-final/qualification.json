@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "winhttp",
+      "passed": true,
+      "acceptedRequests": 6,
+      "proxyChallenges": 0,
+      "mediaConnections": 1,
+      "resources": 5,
+      "exactOriginIdentity": true,
+      "exactProxyIdentity": true,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-loopback",
+      "passed": true,
+      "acceptedRequests": 6,
+      "proxyChallenges": 0,
+      "mediaConnections": 1,
+      "resources": 5,
+      "exactOriginIdentity": true,
+      "exactProxyIdentity": true,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-auth",
+      "passed": true,
+      "acceptedRequests": 6,
+      "proxyChallenges": 6,
+      "mediaConnections": 1,
+      "resources": 5,
+      "exactOriginIdentity": true,
+      "exactProxyIdentity": true,
+      "bytesAndHashesExact": true
+    }
+  ],
+  "actorSha256": "e830f3039b76e356d73db39c4294093880851a8fa5bd55d4ba01dd06dd704ff5",
+  "recipeSha256": "356b8a84b4e0a125eda4609680061f2dbf3a1466354cf0974a73a72246b98a52",
+  "proxyServesOwnedOrigin": true,
+  "tlsConnectCovered": false,
+  "externalNetwork": false,
+  "installed": false,
+  "actualIdmComparison": false
+}

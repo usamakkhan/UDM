@@ -1,0 +1,358 @@
+{
+  "passed": true,
+  "researchOnly": true,
+  "nativeVersion": "10.79",
+  "extensionSourceVersion": "0.74.43",
+  "newVersionRequired": false,
+  "productSourceChanged": false,
+  "normalAppSha256": "320A3AF608FD73925177272642667619F77E93D7905D29CF8E2A1BF353839013",
+  "observerSha256": "EACA793C7FEA8D8FCFE78E4459DB3733C400C717B4B9116BD84F2F846DA9000E",
+  "appEntrySha256": "4AC25960F07B8792B11AAC73F250203DADFEB521EBFB9DD5EB5BD7964022E53F",
+  "linkMapSha256": "841E5E609448E9E7EB6254EFF58540CF3C2BC1C5481E095AA90DB8C2E52243B8",
+  "observerSource": "benchmarks/speed/finish_app_flush_observer.cpp",
+  "observerSourceSha256": "065A7CC92379C3289DEE724F947817D105F15926C882A3563D6EDA7E277AF2BA",
+  "analyzerSource": "benchmarks/speed/analyze_app_flush_stacks.py",
+  "analyzerSourceSha256": "CB5AAD1F0B68D7EFCE22F2C167ED75915BAD8A3AB67316DFF0F8D94A1C0EF552",
+  "admissionHarnessSource": "benchmarks/speed/check_current_flush_admission.py",
+  "admissionHarnessSourceSha256": "C7EF91F207F525BA5BBC4509A3D34728E115D12A21A99CE7A2D5E55E8DC3A93F",
+  "nativeBuildInputsVerified": 330,
+  "coreObjectsUnchanged": 42,
+  "normalProductsUnchanged": 5,
+  "installedFilesUnchanged": 9,
+  "tinyControl": {
+    "passed": true,
+    "bytes": 4096,
+    "normalProcessExit": true,
+    "hashMatches": true,
+    "sha256": "74E76C93E03E1BD5DE3A7A86DC032C6C92BE815F7F19073CAA1841F822E05FFC",
+    "nativeReportSha256": "8AFC174E2ED614B8E803AF1883CA940BC4C0926647200AEDF2492D535E34255E",
+    "controlSourceSha256": "0E454F1BA58B5129AF6F55BC932E180BBE50A437E775692225E6E6BC45B67D0E",
+    "bodyFlushCalls": 1,
+    "totalOwnedFlushCalls": 6,
+    "hookRestored": true,
+    "dropped": 0,
+    "activeCalls": 0
+  },
+  "stackAttribution": {
+    "passed": true,
+    "nativeVersion": "10.79",
+    "sourceBinarySha256": "EACA793C7FEA8D8FCFE78E4459DB3733C400C717B4B9116BD84F2F846DA9000E",
+    "normalAppSha256": "320A3AF608FD73925177272642667619F77E93D7905D29CF8E2A1BF353839013",
+    "mapSha256": "841E5E609448E9E7EB6254EFF58540CF3C2BC1C5481E095AA90DB8C2E52243B8",
+    "allFramesBoundToExactUnwindRoot": true,
+    "ownFrames": 7,
+    "calls": [
+      {
+        "seconds": 0.0200416,
+        "caller": "PublishedWriteback",
+        "frames": [
+          {
+            "returnRva": 61490,
+            "runtimeFunctionBegin": 61168,
+            "unwindRootBegin": 61168,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "`anonymous namespace'::observedFlush",
+                "object": "flush-iat-observer.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 4588926,
+            "runtimeFunctionBegin": 4588789,
+            "unwindRootBegin": 4588592,
+            "chainedRegions": 1,
+            "symbolAliases": [
+              {
+                "symbol": "udm::publishedWriteback<udm::PublishedWritebackOps>",
+                "object": "i Transfer.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 4924307,
+            "runtimeFunctionBegin": 4924288,
+            "unwindRootBegin": 4924288,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "udm::publishedWriteback",
+                "object": "i Transfer.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 5007098,
+            "runtimeFunctionBegin": 4985440,
+            "unwindRootBegin": 4985440,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "udm::transfer",
+                "object": "Transfer.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 3489948,
+            "runtimeFunctionBegin": 3489008,
+            "unwindRootBegin": 3489008,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "`udm::Manager::start'::`2'::<lambda_1>::operator()",
+                "object": "Core.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 3432510,
+            "runtimeFunctionBegin": 3432496,
+            "unwindRootBegin": 3432496,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "std::thread::_Invoke<std::tuple<`udm::Manager::start'::`2'::<lambda_1> >,0>",
+                "object": "Core.obj"
+              }
+            ]
+          },
+          {
+            "returnRva": 9389475,
+            "runtimeFunctionBegin": 9389396,
+            "unwindRootBegin": 9389396,
+            "chainedRegions": 0,
+            "symbolAliases": [
+              {
+                "symbol": "thread_start<unsigned int (__cdecl*)(void * __ptr64),1>",
+                "object": "libucrt:thread.obj"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "negativeControls": [
+      {
+        "name": "Wrong final volume",
+        "passed": true
+      },
+      {
+        "name": "Wrong final file index",
+        "passed": true
+      },
+      {
+        "name": "Dropped events",
+        "passed": true
+      },
+      {
+        "name": "Unrestored hook",
+        "passed": true
+      },
+      {
+        "name": "Unknown file identity",
+        "passed": true
+      },
+      {
+        "name": "Out-of-image frame",
+        "passed": true
+      },
+      {
+        "name": "Header address without unwind coverage",
+        "passed": true
+      }
+    ],
+    "kernelCauseVerified": false,
+    "performanceComparison": false,
+    "scope": "Exact own-image PE64 unwind roots and release-map aliases; no PDB source lines or kernel caller claim"
+  },
+  "admissionChecks": [
+    {
+      "name": "failed-integrity-control",
+      "passed": true,
+      "rejection": "Fresh tiny normal-exit integrity control required"
+    },
+    {
+      "name": "unconfirmed-process-exit",
+      "passed": true,
+      "rejection": "Fresh tiny normal-exit integrity control required"
+    },
+    {
+      "name": "changed-native-report",
+      "passed": true,
+      "rejection": "Tiny native report changed"
+    },
+    {
+      "name": "wrong-observer-binary",
+      "passed": true,
+      "rejection": "Observer input changed:"
+    },
+    {
+      "name": "wrong-link-map",
+      "passed": true,
+      "rejection": "Observer input changed:"
+    },
+    {
+      "name": "changed-production-input",
+      "passed": true,
+      "rejection": "Production source changed:"
+    },
+    {
+      "name": "changed-core-object",
+      "passed": true,
+      "rejection": "Core object changed"
+    },
+    {
+      "name": "changed-worker-script",
+      "passed": true,
+      "rejection": "Worker script changed"
+    },
+    {
+      "name": "changed-recorder",
+      "passed": true,
+      "rejection": "Recorder binary changed"
+    },
+    {
+      "name": "expanded-trace-deadline",
+      "passed": true,
+      "rejection": "Bounded session contract differs"
+    },
+    {
+      "name": "live-unrelated-process",
+      "passed": true,
+      "rejection": "Worker is not a PowerShell session"
+    },
+    {
+      "name": "actual-worker-gate",
+      "passed": true,
+      "gate": {
+        "liveReady": false,
+        "reason": "Prepared worker has no ready record",
+        "workerInspected": false
+      }
+    },
+    {
+      "name": "missing-report-fingerprint",
+      "passed": true,
+      "rejection": "native report identity"
+    },
+    {
+      "name": "invalid-frequency",
+      "passed": true,
+      "rejection": "positive QPC frequency"
+    },
+    {
+      "name": "altered-report-file",
+      "passed": true,
+      "rejection": "native report identity"
+    },
+    {
+      "name": "wrong-published-count",
+      "passed": true,
+      "rejection": "expected published caller count"
+    }
+  ],
+  "liveGate": {
+    "inputsValid": true,
+    "nativeVersion": "10.79",
+    "processesStarted": false,
+    "traceQueued": false,
+    "elevationRequested": false,
+    "liveReady": false,
+    "reason": "Prepared worker has no ready record",
+    "workerInspected": false
+  },
+  "expectedLiveGateExitCode": 75,
+  "recorderContract": {
+    "sessionMinutes": 60,
+    "traceDeadlineSeconds": 35,
+    "inventoryRecordLimit": 65536,
+    "noService": true,
+    "noScheduledTask": true,
+    "noUacPolicyChanges": true
+  },
+  "retainedArchiveRegression": {
+    "passed": true,
+    "nativeVersion": "10.72",
+    "ownFrames": 18,
+    "callers": [
+      "PrefinishWriteback",
+      "PrefinishWriteback",
+      "PreparedTransferCommit"
+    ],
+    "negativeControls": [
+      {
+        "name": "Wrong final volume",
+        "passed": true
+      },
+      {
+        "name": "Wrong final file index",
+        "passed": true
+      },
+      {
+        "name": "Dropped events",
+        "passed": true
+      },
+      {
+        "name": "Unrestored hook",
+        "passed": true
+      },
+      {
+        "name": "Unknown file identity",
+        "passed": true
+      },
+      {
+        "name": "Out-of-image frame",
+        "passed": true
+      },
+      {
+        "name": "Header address without unwind coverage",
+        "passed": true
+      }
+    ],
+    "priorTrackedFrameAndDurationComparison": true,
+    "originalControlLackedNativeReportFingerprint": true,
+    "currentArchiveReportSha256": "347AD7D8286D4365C26681EDD70EC715CF69420EFE62C5690F7EA90795FCDF0F",
+    "scope": "Present archive digest after exact tracked frame/duration comparison; not a claim that the original controller pinned its report."
+  },
+  "reference": {
+    "binaries": [
+      {
+        "binarySha256": "03CC62E9ADB77A380F9DC12F67CCAAEE5106F12844AA73CE32C914DDD16D607C",
+        "matchesRetainedWritebackAnalysis": true
+      }
+    ],
+    "desktopInputSent": false,
+    "performanceCompared": false
+  },
+  "temporaryPayloadBytesInventoried": 4096,
+  "temporaryPayloadFilesDeleted": false,
+  "kernelCauseVerified": false,
+  "installed": false,
+  "traceStarted": false,
+  "elevationRequested": false,
+  "idmPerformanceCompared": false,
+  "limits": [
+    "The diagnostic wrapper uses unchanged current App/core/resource inputs, but is not the ordinary product binary.",
+    "One 4 KiB D: sequential control does not reproduce the large-file or split stalls.",
+    "API intervals exclude some wrapper work, and own imports do not cover CRT/system background work after the MFC entry returns.",
+    "PublishedWriteback attribution identifies the own code path, not the filesystem, driver, filter, scheduling or disk owner.",
+    "No ready record establishes no qualified recorder admission; it does not independently prove that every possible worker process is stopped.",
+    "The 10.72 archive is a compatibility regression only, after present-day frame/duration comparison and explicit report rebinding.",
+    "The retained 4 KiB payload is still required for read-only recorder admission."
+  ],
+  "diagnosticProcesses": {
+    "observerControls": 1,
+    "appOrRecorderProcessesStartedByAdmission": 0,
+    "ownedPythonAnalyzerProcessesStarted": 5
+  },
+  "tinyOriginAccounting": {
+    "connections": 1,
+    "requests": 1,
+    "bytes_sent": 4096,
+    "rejected_connections": 0,
+    "drops": 0,
+    "sourceReportSha256": "05FFA71BBF0B314D23BCCDFAFCDB49951515908E07DAF51AC202E364B4A7A0EF"
+  }
+}

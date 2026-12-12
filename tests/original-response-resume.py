@@ -53,7 +53,7 @@ def main():
                 self.end_headers()
                 self.wfile.write(payload)
                 return
-            if requested not in ('bytes=0-0', 'bytes=4-7'):
+            if requested != 'bytes=0-7':
                 self.send_response(400)
                 self.send_header('Content-Length', '0')
                 self.end_headers()
@@ -83,25 +83,19 @@ def main():
         other_worker.join()
     if result.returncode:
         raise SystemExit(result.returncode)
-    expected = [
-        ('/resume-0', 'bytes=0-0', ''),
-        ('/resume-0', 'bytes=4-7', '"v1"'),
-        ('/resume-1', 'bytes=0-0', ''),
-        ('/resume-2', 'bytes=0-0', ''),
-        ('/resume-3', 'bytes=0-0', ''),
-        ('/resume-3', 'bytes=4-7', '"v1"'),
-        ('/resume-4', 'bytes=0-0', ''),
-        ('/resume-4', 'bytes=4-7', '"v1"'),
-    ]
+    # The validated continuation reuses its response, including a four-byte
+    # identity overlap. A separate one-byte probe would be an extra request.
+    expected = [(f'/resume-{mode}', 'bytes=0-7', '"v1"') for mode in range(5)]
     for mode in (5, 6):
-        for requested, validator in (('bytes=0-0', ''), ('bytes=4-7', '"v1"')):
-            expected.extend([(f'/resume-{mode}', requested, validator), (f'/target-{mode}', requested, validator)])
+        expected.extend([(f'/resume-{mode}', 'bytes=0-7', '"v1"'), (f'/target-{mode}', 'bytes=0-7', '"v1"')])
     if leaks:
         raise SystemExit('Captured credentials leaked across origins')
-    if requests != expected:
-        raise SystemExit(f'Unexpected HTTP requests; no restart-from-zero is allowed: {requests!r}')
+    # Both the canonical nested caller and the audited lock-free preparation
+    # entry point must issue the exact same requests, in that order.
+    if requests != expected * 2:
+        raise SystemExit(f'Unexpected HTTP requests; only the validated overlap continuation is allowed: {requests!r}')
     print('PASS Same-origin credentials retained and cross-origin credentials omitted')
-    print('PASS Exact range requests and validators; no replay from byte zero')
+    print('PASS Both recovery paths reuse the validated overlap response without a separate probe')
 
 
 if __name__ == '__main__':

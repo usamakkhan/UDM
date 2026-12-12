@@ -264,6 +264,13 @@ auto job=manager.add("https://example.invalid/completed.bin","","completed.bin",
   const auto count=frame.completions.size();frame.complete(unreadable,true);
   expect(frame.completions.size()==count+1&&frame.completions.back()->GetSafeHwnd(),"Unreadable saved address context cannot prevent completion from opening");
   const auto window=frame.completions.back()->GetSafeHwnd();
+  // Protected source metadata now resolves after the visible dialog opens.
+  // Dispatch its owned wake rather than relying on the periodic dialog timer.
+  const auto addressDeadline=GetTickCount64()+5000;bool addressSettled=false;
+  while(!addressSettled&&GetTickCount64()<addressDeadline){
+   for(auto child=GetWindow(window,GW_CHILD);child;child=GetWindow(child,GW_HWNDNEXT))if(caption(child)==L"Address (unavailable)")addressSettled=true;
+   if(addressSettled)break;MSG message{};while(PeekMessageW(&message,window,UiTaskSignal::message,UiTaskSignal::message,PM_REMOVE))DispatchMessageW(&message);Sleep(1);
+  }
   expect(named(window,L"Address (unavailable)")&&named(window,unreadable->target().c_str()),"Unreadable address is identified without hiding the verified destination");
   HWND addressField=nullptr;
   for(auto child=GetWindow(window,GW_CHILD);child;child=GetWindow(child,GW_HWNDNEXT)){

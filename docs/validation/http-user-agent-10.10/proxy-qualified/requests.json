@@ -1,0 +1,182 @@
+[
+  {
+    "case": "winhttp",
+    "leaf": "manifest.mpd",
+    "request": "http://files.example.test/winhttp/manifest.mpd",
+    "port": 49663,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  },
+  {
+    "case": "winhttp",
+    "leaf": "init.bin",
+    "request": "http://files.example.test/winhttp/init.bin",
+    "port": 49668,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  },
+  {
+    "case": "winhttp",
+    "leaf": "s0.bin",
+    "request": "http://files.example.test/winhttp/s0.bin",
+    "port": 49668,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  },
+  {
+    "case": "winhttp",
+    "leaf": "s1.bin",
+    "request": "http://files.example.test/winhttp/s1.bin",
+    "port": 49668,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  },
+  {
+    "case": "winhttp",
+    "leaf": "s2.bin",
+    "request": "http://files.example.test/winhttp/s2.bin",
+    "port": 49668,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  },
+  {
+    "case": "winhttp",
+    "leaf": "s3.bin",
+    "request": "http://files.example.test/winhttp/s3.bin",
+    "port": 49668,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  },
+  {
+    "case": "curl-loopback",
+    "leaf": "manifest.mpd",
+    "request": "http://127.0.0.1:1/curl-loopback/manifest.mpd",
+    "port": 49670,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  },
+  {
+    "case": "curl-loopback",
+    "leaf": "init.bin",
+    "request": "http://127.0.0.1:1/curl-loopback/init.bin",
+    "port": 49671,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  },
+  {
+    "case": "curl-loopback",
+    "leaf": "s0.bin",
+    "request": "http://127.0.0.1:1/curl-loopback/s0.bin",
+    "port": 49671,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  },
+  {
+    "case": "curl-loopback",
+    "leaf": "s1.bin",
+    "request": "http://127.0.0.1:1/curl-loopback/s1.bin",
+    "port": 49671,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  },
+  {
+    "case": "curl-loopback",
+    "leaf": "s2.bin",
+    "request": "http://127.0.0.1:1/curl-loopback/s2.bin",
+    "port": 49671,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  },
+  {
+    "case": "curl-loopback",
+    "leaf": "s3.bin",
+    "request": "http://127.0.0.1:1/curl-loopback/s3.bin",
+    "port": 49671,
+    "proxyAuthorization": null,
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  },
+  {
+    "case": "curl-auth",
+    "leaf": "manifest.mpd",
+    "request": "http://files.example.test/curl-auth/manifest.mpd",
+    "port": 49672,
+    "proxyAuthorization": "Basic b3duZWQtcHJveHk6",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  },
+  {
+    "case": "curl-auth",
+    "leaf": "init.bin",
+    "request": "http://files.example.test/curl-auth/init.bin",
+    "port": 49673,
+    "proxyAuthorization": "Basic b3duZWQtcHJveHk6",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  },
+  {
+    "case": "curl-auth",
+    "leaf": "s0.bin",
+    "request": "http://files.example.test/curl-auth/s0.bin",
+    "port": 49673,
+    "proxyAuthorization": "Basic b3duZWQtcHJveHk6",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  },
+  {
+    "case": "curl-auth",
+    "leaf": "s1.bin",
+    "request": "http://files.example.test/curl-auth/s1.bin",
+    "port": 49673,
+    "proxyAuthorization": "Basic b3duZWQtcHJveHk6",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  },
+  {
+    "case": "curl-auth",
+    "leaf": "s2.bin",
+    "request": "http://files.example.test/curl-auth/s2.bin",
+    "port": 49673,
+    "proxyAuthorization": "Basic b3duZWQtcHJveHk6",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  },
+  {
+    "case": "curl-auth",
+    "leaf": "s3.bin",
+    "request": "http://files.example.test/curl-auth/s3.bin",
+    "port": 49673,
+    "proxyAuthorization": "Basic b3duZWQtcHJveHk6",
+    "authorization": "Bearer owned-origin",
+    "cookie": "owned=origin",
+    "accepted": true
+  }
+]

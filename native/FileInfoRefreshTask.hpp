@@ -2,7 +2,6 @@
 #include "FileInfoInitialView.hpp"
 #include "SiteLogins.hpp"
 #include <future>
-#include <condition_variable>
 namespace udm {
 struct FileInfoRefreshResult {
  Json data=Json::object(),preferences=Json::object(),selection=Json::object();
@@ -13,10 +12,21 @@ using FileInfoRefreshObserver=std::function<void(const char*)>;
 // One continuation after an accepted recovery. Only advisory acquisition is
 // cancellable: an already accepted endPrefetch must drain before owner release.
 class FileInfoRefreshTask {
- std::atomic_bool stopping=false;std::mutex mutex;std::condition_variable wake;
+ std::atomic_bool stopping=false;std::mutex mutex;Manager* owner=nullptr;
  std::future<FileInfoRefreshResult> future;std::thread worker;
- std::unique_lock<std::recursive_mutex> acquire(Manager& manager,const FileInfoRefreshObserver& observe){
-  while(!stopping){std::unique_lock lock(manager.mutex,std::try_to_lock);if(lock.owns_lock()&&!manager.fileInfoDecisionPending)return lock;if(lock.owns_lock())lock.unlock();if(observe)observe("waiting-model");std::unique_lock waiting(mutex);wake.wait_for(waiting,std::chrono::milliseconds(10),[&]{return stopping.load();});}return {};
+ std::unique_lock<ModelMutex> acquire(Manager& manager,const FileInfoRefreshObserver& observe){
+  const auto cancelled=[this]{return stopping.load();};
+  while(!stopping){
+   std::unique_lock lock(manager.mutex,std::try_to_lock);
+   if(!lock.owns_lock()){
+    if(observe)observe("waiting-model");if(!manager.mutex.lockUnless(cancelled))return {};
+    lock=std::unique_lock<ModelMutex>(manager.mutex,std::adopt_lock);
+   }
+   if(stopping)return {};
+   if(!manager.fileInfoDecisionPending)return lock;
+   lock.unlock();if(observe)observe("waiting-model");const auto ticket=manager.fileInfoDecisionPending.waitTicket();
+   if(manager.fileInfoDecisionPending&&!manager.fileInfoDecisionPending.waitForChange(ticket,cancelled))return {};
+  }return {};
  }
  FileInfoRefreshResult prepare(Manager& manager,const JobPtr& job,const Json& expected,const FileInfoRefreshObserver& observe){
   FileInfoRefreshResult result;
@@ -47,12 +57,12 @@ public:
  bool valid()const noexcept{return future.valid();}
  bool ready()const{return future.valid()&&future.wait_for(std::chrono::seconds(0))==std::future_status::ready;}
  bool start(Manager& manager,JobPtr job,Json expected,std::function<void()> notify={},FileInfoRefreshObserver observe={}){
-  if(valid())return false;stopping=false;std::promise<FileInfoRefreshResult> result;future=result.get_future();
-  try{worker=std::thread([this,&manager,job=std::move(job),expected=std::move(expected),notify=std::move(notify),observe=std::move(observe),result=std::move(result)]()mutable{try{result.set_value(prepare(manager,job,expected,observe));}catch(...){result.set_exception(std::current_exception());}if(notify)try{notify();}catch(...) {}});}catch(...){future={};throw;}return true;
+  if(valid())return false;stopping=false;std::promise<FileInfoRefreshResult> result;future=result.get_future();{std::lock_guard<std::mutex> lock(mutex);owner=&manager;}
+  try{worker=std::thread([this,&manager,job=std::move(job),expected=std::move(expected),notify=std::move(notify),observe=std::move(observe),result=std::move(result)]()mutable{try{result.set_value(prepare(manager,job,expected,observe));}catch(...){result.set_exception(std::current_exception());}if(notify)try{notify();}catch(...) {}});}catch(...){future={};std::lock_guard<std::mutex> lock(mutex);owner=nullptr;throw;}return true;
  }
- void cancel()noexcept{stopping=true;wake.notify_all();}
- FileInfoRefreshResult take(){if(!ready())throw std::runtime_error("Refreshed download details are still being prepared.");if(worker.joinable())worker.join();return future.get();}
- void finish()noexcept{cancel();if(worker.joinable())worker.join();future={};}
+ void cancel()noexcept{stopping=true;std::lock_guard<std::mutex> lock(mutex);if(owner){owner->mutex.wakeWaiters();owner->fileInfoDecisionPending.wakeWaiters();}}
+ FileInfoRefreshResult take(){if(!ready())throw std::runtime_error("Refreshed download details are still being prepared.");if(worker.joinable())worker.join();{std::lock_guard<std::mutex> lock(mutex);owner=nullptr;}return future.get();}
+ void finish()noexcept{cancel();if(worker.joinable())worker.join();future={};std::lock_guard<std::mutex> lock(mutex);owner=nullptr;}
 };
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
 inline FileInfoRefreshObserver fileInfoRefreshTestObserver;

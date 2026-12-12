@@ -1,6 +1,8 @@
 #pragma once
 #include "Core.hpp"
 #include "RecoveryIo.hpp"
+#include "CatalogFormat.hpp"
+#include "MediaPublication.hpp"
 #include <algorithm>
 #include <regex>
 namespace udm {
@@ -41,15 +43,20 @@ struct BackupInventory {
  }
 };
 inline BackupInventory backupInventory(Manager& manager){
+ if(readCatalogFormat(manager.snapshot())==CatalogFormat::OriginBound)throw std::runtime_error("Origin-bound recovery images need their own restore contract. No image was created.");
  BackupInventory result;
- auto visit=[&](auto&& self,JobPtr job)->void{
+ auto visit=[&](auto&& self,JobPtr job,bool retired=false)->void{
   if(manager.isActive(job)||job->liveCapture)throw std::runtime_error("Pause downloads and finish browser capture before backing up.");
   result.add(job->target(),str(job->data,"Status")=="Complete");
+  if(job->data.contains("RetainedMediaOutput")&&!job->data.at("RetainedMediaOutput").is_null()){const auto retained=retainedMediaOutputPath(job->data);if(retained.empty())throw std::runtime_error("A retained media file needs recovery before backup.");result.add(retained,true);}
   for(const char* field:{"PartsFolder","MediaFolder","PreviousPath"})
-   if(!str(job->data,field).empty())result.add(fs::path(wide(str(job->data,field))),std::string(field)=="PreviousPath");
-  if(job->video)self(self,job->video);if(job->audio)self(self,job->audio);
+   if(!str(job->data,field).empty())result.add(fs::path(wide(str(job->data,field))),retired||std::string(field)=="PreviousPath");
+  if(job->video)self(self,job->video,retired);if(job->audio)self(self,job->audio,retired);
  };
  for(auto job:manager.jobs)visit(visit,job);
+ const auto retiredInput=[&](const std::string& payload,const std::string& id){const auto retired=Json::parse(reveal(payload));if(str(retired,"Id")!=id)throw std::runtime_error("The retired backup identity does not match its native outcome.");std::vector<const Json*> pending{&retired};while(!pending.empty()){const auto* value=pending.back();pending.pop_back();const auto folder=str(*value,"Folder"),name=str(*value,"FileName");if(!value->is_object()||folder.empty()||!fs::path(wide(folder)).is_absolute()||name.empty()||safeName(name)!=name)throw std::runtime_error("A retired download needs recovery before backup.");for(const auto* field:{"Video","Audio"})if(value->contains(field)&&!value->at(field).is_null()){if(!value->at(field).is_object())throw std::runtime_error("A retired track needs recovery before backup.");pending.push_back(&value->at(field));}}visit(visit,std::make_shared<Job>(retired),true);};
+ const auto decisions=manager.state.find("DuplicateDecisions");if(decisions!=manager.state.end()&&decisions->is_object())for(auto row=decisions->begin();row!=decisions->end();++row)if(nativeDuplicateOutcomePending(row.value(),row.key())){if(!nativeRemovalOutcome(row.value(),row.key()))throw std::runtime_error("A native removal outcome needs recovery before backup.");retiredInput(str(row.value(),"RetiredCandidate"),row.key());}
+ const auto history=manager.state.find("HistoryRemovals");if(history!=manager.state.end()){if(!history->is_object())throw std::runtime_error("Pending history cleanup needs recovery before backup.");for(auto row=history->begin();row!=history->end();++row){if(nativeHistoryRemovalAcknowledged(row.value(),row.key()))continue;if(!nativeHistoryRemovalReceipt(row.value(),row.key()))throw std::runtime_error("Invalid history cleanup backup owner.");retiredInput(str(row.value(),"RetiredJob"),row.key());}}
  result.add(manager.root);return result;
 }
 inline std::set<std::string> recoveryDestinations(const Json& manifest){
@@ -60,7 +67,7 @@ inline std::set<std::string> recoveryDestinations(const Json& manifest){
 }
 inline Json verifyRecoveryImage(const fs::path& original,const Cancel& cancel=Cancel{}){
  auto root=backupAbsolute(original);backupPlain(root);auto manifestPath=root/L"manifest.json";backupPlain(manifestPath);
- auto manifest=Json::parse(readText(manifestPath,32*1024*1024));
+ auto manifest=parseCatalogDocument(readText(manifestPath,32*1024*1024));
  if(str(manifest,"Format")!="UDM recovery image"||num(manifest,"Version")!=1||
     !manifest.contains("Files")||!manifest["Files"].is_array()||manifest["Files"].empty()||manifest["Files"].size()>100001)
   throw std::runtime_error("Invalid recovery image.");
@@ -77,9 +84,9 @@ inline Json verifyRecoveryImage(const fs::path& original,const Cancel& cancel=Ca
    throw std::runtime_error("Recovery file is missing or damaged: "+name);
   if(yes(entry,"State")){
    if(stateFound)throw std::runtime_error("Duplicate recovery state.");
-   stateFound=true;auto state=Json::parse(readText(path));
-   if(num(state,"Schema")!=1||!state["Downloads"].is_array()||!state["Queues"].is_array()||!state["Settings"].is_object())
-    throw std::runtime_error("Invalid saved recovery state.");
+   stateFound=true;auto state=parseCatalogDocument(readText(path));
+   const auto required=validateCatalogFormat(state);if(required==CatalogFormat::OriginBound)throw std::runtime_error("Origin-bound recovery images cannot be restored by this image protocol. Original preserved.");
+   if(required!=readCatalogFormat(state))throw std::runtime_error("Recovery state requires catalog migration before restoration. Original image preserved.");
   }
  }
  if(!stateFound)throw std::runtime_error("Recovery state is missing.");

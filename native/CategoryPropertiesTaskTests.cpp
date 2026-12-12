@@ -20,6 +20,19 @@ int wmain(int argc,wchar_t** argv){
   check(str(manager.state["Settings"],"UserAgent")=="Concurrent choice"&&yes(manager.state["Settings"]["CategoryRememberLast"],draft.name.c_str()),"An accepted category save preserves concurrent unrelated preferences and remembers its path");
   before=manager.snapshot();task.start(manager,draft);check(until([&]{return task.ready();}),"A duplicate-category Save settles");auto invalid=task.take();check(!invalid.saved&&!invalid.error.empty()&&!manager.fileInfoDecisionPending&&manager.snapshot()==before,"Failed validation rolls back remember settings and retains all prior state");
   manager.fileInfoDecisionPending=true;task.start(manager);Sleep(30);check(!task.ready(),"A read waits for another accepted global decision");task.cancelRead();check(until([&]{return task.ready();})&&task.take().cancelled&&manager.fileInfoDecisionPending,"Cancelling the read never releases somebody else's decision guard");manager.fileInfoDecisionPending=false;
+  for(unsigned iteration=0;iteration<20;++iteration){
+   manager.fileInfoDecisionPending=true;unsigned waits=0;
+   task.start(manager,{}, {},[&](const char* stage){if(std::string(stage)=="waiting-read"){++waits;manager.fileInfoDecisionPending=false;}});
+   check(until([&]{return task.ready();}),"A category-editor decision release before registration still settles");auto released=task.take();
+   check(released.error.empty()&&!released.cancelled&&!released.saved&&waits==1,"The released editor read publishes its valid current category cohort");
+   manager.fileInfoDecisionPending=true;task.start(manager,{}, {},[&](const char* stage){if(std::string(stage)=="waiting-read")task.cancelRead();});
+   check(until([&]{return task.ready();})&&task.take().cancelled&&manager.fileInfoDecisionPending,"Pre-wait editor cancellation leaves another save guard untouched");manager.fileInfoDecisionPending=false;
+  }
+  {
+   CategoryPropertiesTask reusable;auto retired=std::make_unique<Manager>(root/L"retired-editor-owner");reusable.start(*retired);
+   check(until([&]{return reusable.ready();})&&reusable.take().error.empty(),"A separate editor read settles before manager retirement");retired.reset();reusable.cancelRead();reusable.finish();
+   reusable.start(manager);check(until([&]{return reusable.ready();})&&reusable.take().error.empty(),"A consumed editor owner can safely restart after its prior manager was destroyed");
+  }
   task.start(manager);check(until([&]{return task.ready();})&&task.take().error.empty(),"The owner can retry after a failed save or cancelled read");task.finish();manager.stop();
  }catch(const std::exception& failure){error=failure.what();}
  atomicText(root/L"results.json",Json{{"passed",error.empty()},{"checks",checks},{"error",error}}.dump(2),false);std::cout<<checks.size()<<" checks; "<<(error.empty()?"passed":error)<<"\n";return error.empty()?0:1;

@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "winhttp",
+      "passed": true,
+      "acceptedRequests": 6,
+      "proxyChallenges": 0,
+      "mediaConnections": 1,
+      "resources": 5,
+      "exactOriginIdentity": true,
+      "exactProxyIdentity": true,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-loopback",
+      "passed": true,
+      "acceptedRequests": 6,
+      "proxyChallenges": 0,
+      "mediaConnections": 1,
+      "resources": 5,
+      "exactOriginIdentity": true,
+      "exactProxyIdentity": true,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-auth",
+      "passed": true,
+      "acceptedRequests": 6,
+      "proxyChallenges": 2,
+      "mediaConnections": 1,
+      "resources": 5,
+      "exactOriginIdentity": true,
+      "exactProxyIdentity": true,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-rotate",
+      "passed": true,
+      "acceptedRequests": 6,
+      "proxyChallenges": 3,
+      "mediaConnections": 1,
+      "resources": 5,
+      "exactOriginIdentity": true,
+      "exactProxyIdentity": true,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-parallel",
+      "passed": true,
+      "acceptedRequests": 6,
+      "proxyChallenges": 2,
+      "mediaConnections": 1,
+      "resources": 5,
+      "exactOriginIdentity": true,
+      "exactProxyIdentity": true,
+      "bytesAndHashesExact": true
+    },
+    {
+      "case": "curl-rejected",
+      "passed": true,
+      "expectedNativeFailure": true,
+      "acceptedRequests": 0,
+      "rejectedRequests": 2,
+      "error": "The server rejected the download URL (HTTP 407). The proxy requires authentication. Check Options > Proxy."
+    }
+  ],
+  "actorSha256": "88c3e5485f2a50820634a32ccc6d25047974e0154278132d79593a913fdbd910",
+  "recipeSha256": "75a476062c3b47dfac82bf7fa238ea68f39047050957ae6388c687ba2e56009a",
+  "baseline": false,
+  "proxyServesOwnedOrigin": true,
+  "tlsConnectCovered": false,
+  "externalNetwork": false,
+  "installed": false,
+  "actualIdmComparison": false
+}

@@ -31,6 +31,22 @@ int wmain(int argc,wchar_t** argv){
   current.remember=true;current.rememberFolder=utf8((root/L"rule-draft").wstring());merged=mergeFileInfoCategory(archives,1,"Archives",captured,current);check(merged&&merged->remember==current.remember&&merged->rememberFolder==current.rememberFolder,"A later remember-path or rule-folder edit is retained exactly");
   check(!mergeFileInfoCategory(archives,2,"Archives",captured,current)&&!mergeFileInfoCategory(archives,1,"Other",captured,current),"An obsolete revision or category cannot update the current destination draft");
   auto cancelled=archives;cancelled.cancelled=true;check(!mergeFileInfoCategory(cancelled,1,"Archives",captured,current)&&!mergeFileInfoCategory(missing,4,"removed-category",captured,current),"Cancelled or failed reads cannot merge a partial destination result");
+  for(unsigned iteration=0;iteration<20;++iteration){
+   manager.fileInfoDecisionPending=true;unsigned waits=0;
+   task.start(&manager,{}, {},{100+iteration,"Other"},{},[&](const char* stage){if(std::string(stage)=="waiting-model"){++waits;manager.fileInfoDecisionPending=false;}});
+   check(until([&]{return task.ready();}),"A category-folder decision release before registration still settles");auto released=task.take();
+   check(released.error.empty()&&!released.cancelled&&waits==1&&!released.folder.empty(),"The released category reader returns its current destination once");
+   manager.fileInfoDecisionPending=true;task.start(&manager,{}, {},{200+iteration,"Other"},{},[&](const char* stage){if(std::string(stage)=="waiting-model")task.cancelRead();});
+   check(until([&]{return task.ready();})&&task.take().cancelled&&manager.fileInfoDecisionPending,"Pre-wait category cancellation preserves another accepted decision");manager.fileInfoDecisionPending=false;
+  }
+  {
+   auto retired=std::make_unique<Manager>(root/L"retired-category-owner");std::promise<void> release;auto gate=release.get_future().share();bool opened=false;
+   struct Drain{FileInfoCategoryTask& task;std::promise<void>& release;bool& opened;~Drain(){if(!opened){opened=true;release.set_value();}task.finish();}} drain{task,release,opened};
+   task.start(retired.get(),{}, {},{300,"Other"},[gate]{gate.wait();});
+   check(until([&]{return task.ready();})&&task.take().error.empty(),"A category result is consumable while its notification remains owned");
+   retired.reset();task.cancelRead();opened=true;release.set_value();task.finish();
+   check(task.start(&manager,{}, {},{301,"Other"})&&until([&]{return task.ready();})&&task.take().error.empty(),"Publication drops the borrowed manager before callback delivery and allows safe owner reuse");
+  }
   task.finish();check(task.start(&manager,{}, {},{13,"Other"})&&until([&]{return task.ready();})&&task.take().error.empty(),"The joined reader can restart after an exceptional parent cancellation leaves File Info open");manager.stop();
  }catch(const std::exception& failure){error=failure.what();}
  atomicText(root/L"results.json",Json{{"passed",error.empty()},{"checks",checks},{"error",error}}.dump(2),false);std::cout<<checks.size()<<" checks; "<<(error.empty()?"passed":error)<<"\n";return error.empty()?0:1;

@@ -1,0 +1,731 @@
+{
+  "actualBuffers": 32,
+  "ambiguous": false,
+  "bufferSizeKiB": 64,
+  "buffersLost": 0,
+  "callbackFailed": false,
+  "closeTraceStatus": 7007,
+  "counterFrequency": 10000000,
+  "elapsedMs": 3594,
+  "enabledFlags": 268438803,
+  "eventsLost": 0,
+  "fileOperationAttributionSupported": false,
+  "kernelCauseVerified": false,
+  "limit": false,
+  "normalWorkloadLaunchedByCollector": false,
+  "postStopQueryStatus": 4201,
+  "processTraceStatus": 0,
+  "processedEvents": 216554,
+  "reason": "owner-complete",
+  "sessionAbsent": true,
+  "started": true,
+  "stopStatus": 0,
+  "targets": [
+    {
+      "ambiguous": false,
+      "beginCounter": 731843352666,
+      "callbackFailed": false,
+      "diskEvents": [
+        {
+          "counter": 731872537938,
+          "issuingThread": 33508,
+          "linkedToTargetInit": false,
+          "opcode": "writeinit",
+          "relativePath": "",
+          "targetInitCounter": 731872537938,
+          "targetInitOpcode": "writeinit",
+          "targetInitThread": 33508,
+          "thread": 33508,
+          "irpToken": "irp-1"
+        },
+        {
+          "ByteOffset": 111919759360,
+          "DiskNumber": 1,
+          "HighResResponseTime": 5133,
+          "TransferSize": 131072,
+          "counter": 731872543063,
+          "issuingThread": 33508,
+          "linkedToTargetInit": true,
+          "opcode": "write",
+          "relativePath": "",
+          "targetInitCounter": 731872537938,
+          "targetInitOpcode": "writeinit",
+          "targetInitThread": 33508,
+          "thread": 4294967295,
+          "irpToken": "irp-1"
+        },
+        {
+          "counter": 731872545992,
+          "issuingThread": 33508,
+          "linkedToTargetInit": false,
+          "opcode": "writeinit",
+          "relativePath": "",
+          "targetInitCounter": 731872545992,
+          "targetInitOpcode": "writeinit",
+          "targetInitThread": 33508,
+          "thread": 33508,
+          "irpToken": "irp-2"
+        },
+        {
+          "ByteOffset": 110236409856,
+          "DiskNumber": 1,
+          "HighResResponseTime": 2037,
+          "TransferSize": 16384,
+          "counter": 731872548025,
+          "issuingThread": 33508,
+          "linkedToTargetInit": true,
+          "opcode": "write",
+          "relativePath": "",
+          "targetInitCounter": 731872545992,
+          "targetInitOpcode": "writeinit",
+          "targetInitThread": 33508,
+          "thread": 4294967295,
+          "irpToken": "irp-2"
+        },
+        {
+          "counter": 731872548270,
+          "issuingThread": 33508,
+          "linkedToTargetInit": false,
+          "opcode": "writeinit",
+          "relativePath": "",
+          "targetInitCounter": 731872548270,
+          "targetInitOpcode": "writeinit",
+          "targetInitThread": 33508,
+          "thread": 33508,
+          "irpToken": "irp-1"
+        },
+        {
+          "ByteOffset": 111920021504,
+          "DiskNumber": 1,
+          "HighResResponseTime": 1666,
+          "TransferSize": 4096,
+          "counter": 731872549935,
+          "issuingThread": 33508,
+          "linkedToTargetInit": true,
+          "opcode": "write",
+          "relativePath": "",
+          "targetInitCounter": 731872548270,
+          "targetInitOpcode": "writeinit",
+          "targetInitThread": 33508,
+          "thread": 4294967295,
+          "irpToken": "irp-1"
+        },
+        {
+          "counter": 731872550860,
+          "issuingThread": 33508,
+          "linkedToTargetInit": false,
+          "opcode": "writeinit",
+          "relativePath": "",
+          "targetInitCounter": 731872550860,
+          "targetInitOpcode": "writeinit",
+          "targetInitThread": 33508,
+          "thread": 33508,
+          "irpToken": "irp-3"
+        },
+        {
+          "ByteOffset": 110236487680,
+          "DiskNumber": 1,
+          "HighResResponseTime": 1723,
+          "TransferSize": 8192,
+          "counter": 731872552583,
+          "issuingThread": 33508,
+          "linkedToTargetInit": true,
+          "opcode": "write",
+          "relativePath": "",
+          "targetInitCounter": 731872550860,
+          "targetInitOpcode": "writeinit",
+          "targetInitThread": 33508,
+          "thread": 4294967295,
+          "irpToken": "irp-3"
+        },
+        {
+          "counter": 731872552788,
+          "issuingThread": 4294967295,
+          "linkedToTargetInit": false,
+          "opcode": "flushinit",
+          "relativePath": "",
+          "targetInitCounter": 731872552788,
+          "targetInitOpcode": "flushinit",
+          "targetInitThread": 33508,
+          "thread": 33508,
+          "irpToken": "irp-3"
+        },
+        {
+          "DiskNumber": 1,
+          "HighResResponseTime": 325433,
+          "counter": 731872878225,
+          "issuingThread": 4294967295,
+          "linkedToTargetInit": true,
+          "opcode": "flushbuffers",
+          "relativePath": "",
+          "targetInitCounter": 731872552788,
+          "targetInitOpcode": "flushinit",
+          "targetInitThread": 33508,
+          "thread": 4294967295,
+          "irpToken": "irp-3"
+        },
+        {
+          "counter": 731872878295,
+          "issuingThread": 4294967295,
+          "linkedToTargetInit": false,
+          "opcode": "flushinit",
+          "relativePath": "",
+          "targetInitCounter": 731872878295,
+          "targetInitOpcode": "flushinit",
+          "targetInitThread": 33508,
+          "thread": 33508,
+          "irpToken": "irp-4"
+        },
+        {
+          "DiskNumber": 1,
+          "HighResResponseTime": 1823,
+          "counter": 731872880117,
+          "issuingThread": 4294967295,
+          "linkedToTargetInit": true,
+          "opcode": "flushbuffers",
+          "relativePath": "",
+          "targetInitCounter": 731872878295,
+          "targetInitOpcode": "flushinit",
+          "targetInitThread": 33508,
+          "thread": 4294967295,
+          "irpToken": "irp-4"
+        },
+        {
+          "counter": 731872881510,
+          "issuingThread": 33508,
+          "linkedToTargetInit": false,
+          "opcode": "writeinit",
+          "relativePath": "",
+          "targetInitCounter": 731872881510,
+          "targetInitOpcode": "writeinit",
+          "targetInitThread": 33508,
+          "thread": 33508,
+          "irpToken": "irp-5"
+        },
+        {
+          "ByteOffset": 111920025600,
+          "DiskNumber": 1,
+          "HighResResponseTime": 1950,
+          "TransferSize": 4096,
+          "counter": 731872883461,
+          "issuingThread": 33508,
+          "linkedToTargetInit": true,
+          "opcode": "write",
+          "relativePath": "",
+          "targetInitCounter": 731872881510,
+          "targetInitOpcode": "writeinit",
+          "targetInitThread": 33508,
+          "thread": 4294967295,
+          "irpToken": "irp-5"
+        },
+        {
+          "counter": 731872884425,
+          "issuingThread": 33508,
+          "linkedToTargetInit": false,
+          "opcode": "writeinit",
+          "relativePath": "",
+          "targetInitCounter": 731872884425,
+          "targetInitOpcode": "writeinit",
+          "targetInitThread": 33508,
+          "thread": 33508,
+          "irpToken": "irp-5"
+        },
+        {
+          "ByteOffset": 110236426240,
+          "DiskNumber": 1,
+          "HighResResponseTime": 1697,
+          "TransferSize": 4096,
+          "counter": 731872886205,
+          "issuingThread": 33508,
+          "linkedToTargetInit": true,
+          "opcode": "write",
+          "relativePath": "",
+          "targetInitCounter": 731872884425,
+          "targetInitOpcode": "writeinit",
+          "targetInitThread": 33508,
+          "thread": 4294967295,
+          "irpToken": "irp-5"
+        },
+        {
+          "counter": 731872886542,
+          "issuingThread": 4294967295,
+          "linkedToTargetInit": false,
+          "opcode": "flushinit",
+          "relativePath": "",
+          "targetInitCounter": 731872886542,
+          "targetInitOpcode": "flushinit",
+          "targetInitThread": 33508,
+          "thread": 33508,
+          "irpToken": "irp-3"
+        },
+        {
+          "DiskNumber": 1,
+          "HighResResponseTime": 124816,
+          "counter": 731873011362,
+          "issuingThread": 4294967295,
+          "linkedToTargetInit": true,
+          "opcode": "flushbuffers",
+          "relativePath": "",
+          "targetInitCounter": 731872886542,
+          "targetInitOpcode": "flushinit",
+          "targetInitThread": 33508,
+          "thread": 4294967295,
+          "irpToken": "irp-3"
+        },
+        {
+          "counter": 731873011421,
+          "issuingThread": 4294967295,
+          "linkedToTargetInit": false,
+          "opcode": "flushinit",
+          "relativePath": "",
+          "targetInitCounter": 731873011421,
+          "targetInitOpcode": "flushinit",
+          "targetInitThread": 33508,
+          "thread": 33508,
+          "irpToken": "irp-3"
+        },
+        {
+          "DiskNumber": 1,
+          "HighResResponseTime": 4044,
+          "counter": 731873015470,
+          "issuingThread": 4294967295,
+          "linkedToTargetInit": true,
+          "opcode": "flushbuffers",
+          "relativePath": "",
+          "targetInitCounter": 731873011421,
+          "targetInitOpcode": "flushinit",
+          "targetInitThread": 33508,
+          "thread": 4294967295,
+          "irpToken": "irp-3"
+        },
+        {
+          "counter": 731873019740,
+          "issuingThread": 33508,
+          "linkedToTargetInit": false,
+          "opcode": "readinit",
+          "relativePath": "",
+          "targetInitCounter": 731873019740,
+          "targetInitOpcode": "readinit",
+          "targetInitThread": 33508,
+          "thread": 33508,
+          "irpToken": "irp-2"
+        },
+        {
+          "ByteOffset": 205641666560,
+          "DiskNumber": 1,
+          "HighResResponseTime": 1399,
+          "TransferSize": 4096,
+          "counter": 731873021137,
+          "issuingThread": 33508,
+          "linkedToTargetInit": true,
+          "opcode": "read",
+          "relativePath": "",
+          "targetInitCounter": 731873019740,
+          "targetInitOpcode": "readinit",
+          "targetInitThread": 33508,
+          "thread": 4294967295,
+          "irpToken": "irp-2"
+        }
+      ],
+      "endCounter": 731873108756,
+      "ends": 1,
+      "flushPairs": [],
+      "image": "uaf1bef00f.exe",
+      "imageMatches": true,
+      "lifecycle": [
+        {
+          "counter": 731843352666,
+          "opcode": "start"
+        },
+        {
+          "counter": 731873042554,
+          "opcode": "terminate"
+        },
+        {
+          "counter": 731873108756,
+          "opcode": "end"
+        },
+        {
+          "counter": 731874382400,
+          "opcode": "defunct"
+        }
+      ],
+      "limit": false,
+      "pendingDiskOperations": 0,
+      "pendingFlushes": 0,
+      "pid": 18096,
+      "starts": 1,
+      "targetSchemaErrors": 0,
+      "targetSchemaFailureInventory": {},
+      "targetTasks": {
+        "diskio/flushinit": 4,
+        "diskio/readinit": 1,
+        "diskio/writeinit": 6,
+        "process/end": 1,
+        "process/start": 1,
+        "thread/end": 3,
+        "thread/start": 3
+      },
+      "threadLifecycle": [
+        {
+          "counter": 731843394145,
+          "opcode": "start",
+          "thread": 33508
+        },
+        {
+          "counter": 731872089298,
+          "opcode": "start",
+          "thread": 33560
+        },
+        {
+          "counter": 731872102075,
+          "opcode": "start",
+          "thread": 5284
+        },
+        {
+          "counter": 731873042618,
+          "opcode": "end",
+          "thread": 33508
+        },
+        {
+          "counter": 731873103811,
+          "opcode": "end",
+          "thread": 5284
+        },
+        {
+          "counter": 731873104197,
+          "opcode": "end",
+          "thread": 33560
+        }
+      ],
+      "threadScheduling": [
+        {
+          "counter": 731843394203,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731843558508,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731843595060,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731843667640,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731844408541,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731844441420,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872059558,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872067973,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872078625,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872089376,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33560
+        },
+        {
+          "counter": 731872102150,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 5284
+        },
+        {
+          "counter": 731872114390,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872126803,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872131310,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872146618,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 5284
+        },
+        {
+          "counter": 731872164427,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33560
+        },
+        {
+          "counter": 731872179707,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872371513,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872531866,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872543121,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872548056,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872549958,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872550374,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872552607,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872877445,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872879976,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872883506,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731872886229,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731873011101,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731873013170,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731873021173,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33508
+        },
+        {
+          "counter": 731873035150,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 5284
+        },
+        {
+          "counter": 731873035179,
+          "newThread": 0,
+          "oldState": 0,
+          "oldThread": 0,
+          "oldWaitReason": 0,
+          "opcode": "readythread",
+          "readyThread": 33560
+        }
+      ],
+      "unmatchedOwnedDiskCompletions": 0
+    }
+  ],
+  "traceProfile": "disk-scheduling-target-threads-v3",
+  "unknownMetadataEvents": 130160,
+  "unknownSchemaInventory": {
+    "capped": false,
+    "payloadsFullyDecoded": false,
+    "retainedTargetThreadEvents": 149,
+    "schemas": {
+      "3d6fa8d1-fe05-11d0-9dda-00c04fd7ba7c:0:36:5:848:28": {
+        "count": 130160,
+        "eventId": 0,
+        "headerFlags": 848,
+        "metadataBytes": 0,
+        "opcode": 36,
+        "payloadBytes": 28,
+        "provider": "3d6fa8d1-fe05-11d0-9dda-00c04fd7ba7c",
+        "requeryStatus": 1168,
+        "version": 5
+      }
+    },
+    "selectedIdPrefixReadForFiltering": true,
+    "targetThreadFilter": true,
+    "threadWindowEvents": 110124,
+    "threadWindowRecords": [],
+    "unmatchedTargetThreadEvents": 109975,
+    "unsupportedTargetThreadForms": 0,
+    "rawRecordsRetainedPrivately": 110124
+  },
+  "privateTraceSha256": "2527D28FDC4E645FAE927565D57C0905AAE71CA1B0B464AA079A2A0E3253BE1B"
+}

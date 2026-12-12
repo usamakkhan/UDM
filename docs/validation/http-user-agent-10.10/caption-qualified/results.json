@@ -1,0 +1,273 @@
+{
+  "records": [
+    {
+      "case": "caption48",
+      "rate": 48000,
+      "samples": 48000,
+      "wanted": 48000,
+      "pcmExact": true,
+      "assembly": {
+        "bytes": 47664,
+        "checks": [
+          {
+            "name": "Assembly owns a verified complete file",
+            "passed": true
+          }
+        ],
+        "duration": 1.0,
+        "error": "",
+        "passed": true,
+        "path": "<candidate>\\caption-qualified\\caption48\\assembled-352fec1c257f4226b5ca1b1633fde49b.mp4",
+        "reused": false,
+        "sha256": "a6e0d4ed3dca105c30ee63e0b0f84a8ec94beb67442c18a180261227cba16867",
+        "start": 0.0,
+        "subtitleCues": 1,
+        "temporaryInputCount": 3
+      },
+      "videoExact": true,
+      "captionPreserved": true,
+      "noRedundantSessionConcat": true,
+      "selectedTrackMetadataPreserved": true,
+      "metadataChangeInvalidatesReceipt": true,
+      "publication": {
+        "bytes": 47664,
+        "checks": [
+          {
+            "name": "Assembly owns a verified complete file",
+            "passed": true
+          },
+          {
+            "name": "A new process reuses the verified assembly receipt",
+            "passed": true
+          },
+          {
+            "name": "Accepted final file matches the pre-publication size and checksum",
+            "passed": true
+          }
+        ],
+        "duration": 1.0,
+        "error": "",
+        "passed": true,
+        "path": "<candidate>\\caption-qualified\\downloads\\caption48\\owned-tail.mp4",
+        "reused": true,
+        "sha256": "a6e0d4ed3dca105c30ee63e0b0f84a8ec94beb67442c18a180261227cba16867",
+        "start": 0.0,
+        "subtitleCues": 1,
+        "temporaryInputCount": 3
+      },
+      "publishedPcmExact": true,
+      "noRefetch": true,
+      "sizeAndHashExact": true
+    },
+    {
+      "case": "caption44",
+      "rate": 44100,
+      "samples": 44100,
+      "wanted": 44100,
+      "pcmExact": true,
+      "assembly": {
+        "bytes": 47929,
+        "checks": [
+          {
+            "name": "Assembly owns a verified complete file",
+            "passed": true
+          }
+        ],
+        "duration": 1.0,
+        "error": "",
+        "passed": true,
+        "path": "<candidate>\\caption-qualified\\caption44\\assembled-4df31e04738f45639f9b93bf43ed1bcb.mp4",
+        "reused": true,
+        "sha256": "c30f54aec96bc87a58a9e26c480c6fde8e70f2fb3befea279f191df8048d6860",
+        "start": 0.0,
+        "subtitleCues": 1,
+        "temporaryInputCount": 3
+      },
+      "videoExact": true,
+      "captionPreserved": true,
+      "noRedundantSessionConcat": true,
+      "selectedTrackMetadataPreserved": true,
+      "publication": {
+        "bytes": 47929,
+        "checks": [
+          {
+            "name": "Assembly owns a verified complete file",
+            "passed": true
+          },
+          {
+            "name": "A new process reuses the verified assembly receipt",
+            "passed": true
+          },
+          {
+            "name": "Accepted final file matches the pre-publication size and checksum",
+            "passed": true
+          }
+        ],
+        "duration": 1.0,
+        "error": "",
+        "passed": true,
+        "path": "<candidate>\\caption-qualified\\downloads\\caption44\\owned-tail.mp4",
+        "reused": true,
+        "sha256": "c30f54aec96bc87a58a9e26c480c6fde8e70f2fb3befea279f191df8048d6860",
+        "start": 0.0,
+        "subtitleCues": 1,
+        "temporaryInputCount": 3
+      },
+      "publishedPcmExact": true,
+      "noRefetch": true,
+      "sizeAndHashExact": true
+    },
+    {
+      "case": "caption-empty",
+      "rate": 48000,
+      "samples": 48000,
+      "wanted": 48000,
+      "pcmExact": true,
+      "assembly": {
+        "bytes": 47089,
+        "checks": [
+          {
+            "name": "Assembly owns a verified complete file",
+            "passed": true
+          }
+        ],
+        "duration": 1.0,
+        "error": "",
+        "passed": true,
+        "path": "<candidate>\\caption-qualified\\caption-empty\\assembled-58de2a2f19b644fcab7dad935d415bb9.mp4",
+        "reused": true,
+        "sha256": "241ebd2277305c61e5d40c6cec217846a594c8dfe69672f8bb5e47ca011ee81c",
+        "start": 0.0,
+        "subtitleCues": 0,
+        "temporaryInputCount": 2
+      },
+      "videoExact": true,
+      "emptyCaptionsOmitted": true,
+      "noRedundantSessionConcat": true,
+      "selectedTrackMetadataPreserved": true,
+      "publication": {
+        "bytes": 47089,
+        "checks": [
+          {
+            "name": "Assembly owns a verified complete file",
+            "passed": true
+          },
+          {
+            "name": "A new process reuses the verified assembly receipt",
+            "passed": true
+          },
+          {
+            "name": "Accepted final file matches the pre-publication size and checksum",
+            "passed": true
+          }
+        ],
+        "duration": 1.0,
+        "error": "",
+        "passed": true,
+        "path": "<candidate>\\caption-qualified\\downloads\\caption-empty\\owned-tail.mp4",
+        "reused": true,
+        "sha256": "241ebd2277305c61e5d40c6cec217846a594c8dfe69672f8bb5e47ca011ee81c",
+        "start": 0.0,
+        "subtitleCues": 0,
+        "temporaryInputCount": 2
+      },
+      "publishedPcmExact": true,
+      "noRefetch": true,
+      "sizeAndHashExact": true
+    },
+    {
+      "case": "caption-offset",
+      "rate": 48000,
+      "samples": 48000,
+      "wanted": 48000,
+      "pcmExact": true,
+      "assembly": {
+        "bytes": 47672,
+        "checks": [
+          {
+            "name": "Assembly owns a verified complete file",
+            "passed": true
+          }
+        ],
+        "duration": 1.0,
+        "error": "",
+        "passed": true,
+        "path": "<candidate>\\caption-qualified\\caption-offset\\assembled-c7466162878c403fb12254f29589819f.mp4",
+        "reused": true,
+        "sha256": "b13cdedd948a3699d7b7008f45d59b47357b5df3a8dec2cff776590760ff8728",
+        "start": 5.0,
+        "subtitleCues": 1,
+        "temporaryInputCount": 3
+      },
+      "videoExact": true,
+      "captionPreserved": true,
+      "noRedundantSessionConcat": true,
+      "selectedTrackMetadataPreserved": true,
+      "publication": {
+        "bytes": 47672,
+        "checks": [
+          {
+            "name": "Assembly owns a verified complete file",
+            "passed": true
+          },
+          {
+            "name": "A new process reuses the verified assembly receipt",
+            "passed": true
+          },
+          {
+            "name": "Accepted final file matches the pre-publication size and checksum",
+            "passed": true
+          }
+        ],
+        "duration": 1.0,
+        "error": "",
+        "passed": true,
+        "path": "<candidate>\\caption-qualified\\downloads\\caption-offset\\owned-tail.mp4",
+        "reused": true,
+        "sha256": "b13cdedd948a3699d7b7008f45d59b47357b5df3a8dec2cff776590760ff8728",
+        "start": 5.0,
+        "subtitleCues": 1,
+        "temporaryInputCount": 3
+      },
+      "publishedPcmExact": true,
+      "noRefetch": true,
+      "sizeAndHashExact": true
+    }
+  ],
+  "requests": [
+    "/caption48.mpd",
+    "/v-init.mp4",
+    "/v-segment.m4s",
+    "/a48000-init.mp4",
+    "/a48000-segment.m4s",
+    "/s-init.mp4",
+    "/s-segment.m4s",
+    "/v-init.mp4",
+    "/v-segment.m4s",
+    "/a48000-init.mp4",
+    "/a48000-segment.m4s",
+    "/s-init.mp4",
+    "/s-segment.m4s",
+    "/caption44.mpd",
+    "/v-init.mp4",
+    "/v-segment.m4s",
+    "/a44100-init.mp4",
+    "/a44100-segment.m4s",
+    "/s-init.mp4",
+    "/s-segment.m4s",
+    "/caption-empty.mpd",
+    "/v-init.mp4",
+    "/v-segment.m4s",
+    "/a48000-init.mp4",
+    "/a48000-segment.m4s",
+    "/s-init.mp4",
+    "/s-empty-segment.m4s",
+    "/caption-offset.mpd",
+    "/v-init.mp4",
+    "/v-segment.m4s",
+    "/a48000-init.mp4",
+    "/a48000-segment.m4s",
+    "/s-init.mp4",
+    "/s-segment.m4s"
+  ]
+}

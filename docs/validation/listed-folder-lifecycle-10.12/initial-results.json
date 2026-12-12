@@ -1,0 +1,112 @@
+{
+  "actualIdmComparison": false,
+  "checks": [
+    {
+      "name": "The first owned handoff remains held",
+      "passed": true
+    },
+    {
+      "name": "Removed queued downloads return their validation failure without a stale path",
+      "passed": true
+    },
+    {
+      "name": "Queued relocation resolves the live destination and removed work never reaches the launcher",
+      "passed": true
+    },
+    {
+      "name": "A removed-target read retires while its error remains behind a new modal",
+      "passed": true
+    },
+    {
+      "name": "Removed queued downloads return their validation failure without a stale path",
+      "passed": true
+    },
+    {
+      "name": "Modal release presents the queued validation error once",
+      "passed": true
+    },
+    {
+      "name": "The sixty-fifth queued listed request is rejected without replacing accepted work",
+      "passed": true
+    },
+    {
+      "name": "All sixty-four accepted listed requests drain once in order",
+      "passed": true
+    },
+    {
+      "name": "The final listed request waits on the held model before Exit",
+      "passed": true
+    },
+    {
+      "name": "Explicit Exit returns without abandoning the waiting listed reader or stopping integration early",
+      "passed": true
+    },
+    {
+      "name": "Reader acknowledgement and one shell launch precede actual shutdown exactly once",
+      "passed": true
+    },
+    {
+      "name": "The first owned handoff remains held",
+      "passed": true
+    },
+    {
+      "name": "Removed queued downloads return their validation failure without a stale path",
+      "passed": true
+    },
+    {
+      "name": "Queued relocation resolves the live destination and removed work never reaches the launcher",
+      "passed": true
+    },
+    {
+      "name": "A removed-target read retires while its error remains behind a new modal",
+      "passed": true
+    },
+    {
+      "name": "Removed queued downloads return their validation failure without a stale path",
+      "passed": true
+    },
+    {
+      "name": "Modal release presents the queued validation error once",
+      "passed": true
+    },
+    {
+      "name": "The sixty-fifth queued listed request is rejected without replacing accepted work",
+      "passed": true
+    },
+    {
+      "name": "All sixty-four accepted listed requests drain once in order",
+      "passed": true
+    },
+    {
+      "name": "The final listed request waits on the held model before Exit",
+      "passed": true
+    },
+    {
+      "name": "Explicit Exit returns without abandoning the waiting listed reader or stopping integration early",
+      "passed": true
+    },
+    {
+      "name": "Reader acknowledgement and one shell launch precede actual shutdown exactly once",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "installed": false,
+  "observations": [
+    {
+      "actualExplorerTiming": false,
+      "dark": false,
+      "exitDispatchMs": 0,
+      "queuedRequestsDrained": 64,
+      "removedTargetErrors": 2
+    },
+    {
+      "actualExplorerTiming": false,
+      "dark": true,
+      "exitDispatchMs": 0,
+      "queuedRequestsDrained": 64,
+      "removedTargetErrors": 2
+    }
+  ],
+  "passed": true
+}

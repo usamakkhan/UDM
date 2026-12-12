@@ -20,7 +20,7 @@ using FileInfoCategoryObserver=std::function<void(const char*)>;
 // cancellation interrupts advisory lock acquisition and never writes settings.
 class FileInfoCategoryTask {
  struct Work {Manager* manager;Json settings;std::vector<std::string> categories;FileInfoCategoryRequest request;std::promise<FileInfoCategoryResult> result;std::function<void()> notify;FileInfoCategoryObserver observe;};
- std::mutex mutex;std::condition_variable wake;std::thread worker;std::optional<Work> queued;std::future<FileInfoCategoryResult> future;std::atomic_bool cancelWaiting=false;bool stopThread=false;
+ std::mutex mutex;std::condition_variable wake;std::thread worker;std::optional<Work> queued;std::future<FileInfoCategoryResult> future;std::atomic_bool cancelWaiting=false;bool stopThread=false;Manager* wakeOwner=nullptr;
  FileInfoCategoryResult read(Work& work){
   FileInfoCategoryResult result;result.request=work.request;
   try{
@@ -29,8 +29,14 @@ class FileInfoCategoryTask {
     for(;;){
      if(cancelWaiting){result.cancelled=true;return result;}
      std::unique_lock lock(work.manager->mutex,std::try_to_lock);
-     if(lock.owns_lock()&&!work.manager->fileInfoDecisionPending){work.settings=fileInfoCategoryPreferences(work.manager->state["Settings"]);work.categories=work.manager->categories();break;}
-     if(lock.owns_lock())lock.unlock();if(work.observe)work.observe("waiting-model");std::unique_lock waiting(mutex);wake.wait_for(waiting,std::chrono::milliseconds(10),[&]{return cancelWaiting.load();});
+     if(!lock.owns_lock()){
+      if(work.observe)work.observe("waiting-model");if(!work.manager->mutex.lockUnless([this]{return cancelWaiting.load();})){result.cancelled=true;return result;}
+      lock=std::unique_lock<ModelMutex>(work.manager->mutex,std::adopt_lock);
+     }
+     if(cancelWaiting){result.cancelled=true;return result;}
+     if(!work.manager->fileInfoDecisionPending){work.settings=fileInfoCategoryPreferences(work.manager->state["Settings"]);work.categories=work.manager->categories();break;}
+     lock.unlock();if(work.observe)work.observe("waiting-model");const auto ticket=work.manager->fileInfoDecisionPending.waitTicket();
+     if(work.manager->fileInfoDecisionPending&&!work.manager->fileInfoDecisionPending.waitForChange(ticket,[this]{return cancelWaiting.load();})){result.cancelled=true;return result;}
     }
    }
    if(cancelWaiting){result.cancelled=true;return result;}
@@ -43,7 +49,7 @@ class FileInfoCategoryTask {
  }
  void run()noexcept{
   for(;;){std::optional<Work> work;{std::unique_lock lock(mutex);wake.wait(lock,[&]{return stopThread||queued.has_value();});if(!queued)return;work=std::move(queued);queued.reset();}
-   try{work->result.set_value(read(*work));}catch(...){work->result.set_exception(std::current_exception());}if(work->notify)try{work->notify();}catch(...) {}
+   try{auto result=read(*work);{std::lock_guard lock(mutex);wakeOwner=nullptr;}work->result.set_value(std::move(result));}catch(...){auto error=std::current_exception();{std::lock_guard lock(mutex);wakeOwner=nullptr;}work->result.set_exception(error);}if(work->notify)try{work->notify();}catch(...) {}
   }
  }
 public:
@@ -52,14 +58,14 @@ public:
  bool valid()const noexcept{return future.valid();}
  bool ready()const{return future.valid()&&future.wait_for(std::chrono::seconds(0))==std::future_status::ready;}
  bool start(Manager* manager,Json settings,std::vector<std::string> categories,FileInfoCategoryRequest request,std::function<void()> notify={},FileInfoCategoryObserver observe={}){
-  if(valid())return false;std::lock_guard lock(mutex);cancelWaiting=false;stopThread=false;std::promise<FileInfoCategoryResult> result;future=result.get_future();
-  try{if(!worker.joinable())worker=std::thread([this]{run();});queued.emplace(Work{manager,std::move(settings),std::move(categories),std::move(request),std::move(result),std::move(notify),std::move(observe)});}catch(...){future={};throw;}wake.notify_one();return true;
+  if(valid())return false;std::lock_guard lock(mutex);cancelWaiting=false;stopThread=false;wakeOwner=manager;std::promise<FileInfoCategoryResult> result;future=result.get_future();
+  try{if(!worker.joinable())worker=std::thread([this]{run();});queued.emplace(Work{manager,std::move(settings),std::move(categories),std::move(request),std::move(result),std::move(notify),std::move(observe)});}catch(...){future={};wakeOwner=nullptr;throw;}wake.notify_one();return true;
  }
- void cancelRead()noexcept{cancelWaiting=true;wake.notify_all();}
+ void cancelRead()noexcept{cancelWaiting=true;{std::lock_guard lock(mutex);if(wakeOwner){wakeOwner->mutex.wakeWaiters();wakeOwner->fileInfoDecisionPending.wakeWaiters();}}wake.notify_all();}
  FileInfoCategoryResult take(){if(!ready())throw std::runtime_error("The category folder is still being read.");return future.get();}
  // Called only after this owner stops reading results; reusable after an
  // exceptional File Info cancellation leaves its dialog open for recovery.
- void finish()noexcept{cancelRead();{std::lock_guard lock(mutex);stopThread=true;}wake.notify_all();if(worker.joinable())worker.join();future={};{std::lock_guard lock(mutex);stopThread=false;}}
+ void finish()noexcept{cancelRead();{std::lock_guard lock(mutex);stopThread=true;}wake.notify_all();if(worker.joinable())worker.join();future={};{std::lock_guard lock(mutex);stopThread=false;wakeOwner=nullptr;}}
 };
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
 inline FileInfoCategoryObserver fileInfoCategoryTestObserver;

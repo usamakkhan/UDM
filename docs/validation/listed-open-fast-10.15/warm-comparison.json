@@ -1,0 +1,131 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "index": 0,
+      "role": "Original12",
+      "actorSha256": "DE822EE09154FBDC3BE3F28450F791B49D04C514A6563002C11DF9A26F319E50",
+      "results": "<candidate>\\timing-final\\warm-0-Original12\\results.json",
+      "resultsSha256": "39E02F95E3128E81143279C8BFEE7E87FA143E8AC8F5811007A44F8748936E37"
+    },
+    {
+      "index": 1,
+      "role": "Hybrid15",
+      "actorSha256": "FEE11F631C46D1E3FB19756A316AE88DAC72804C5F5D469D4145CC4DDCC0D40D",
+      "results": "<candidate>\\timing-final\\warm-1-Hybrid15\\results.json",
+      "resultsSha256": "E14E71AF8B664F81B6CD4874A35F2B06C4DE68328C9F72C4F8560ED4A7EADBA1"
+    },
+    {
+      "index": 2,
+      "role": "Async14",
+      "actorSha256": "AA28E45017CA8AC280FEBF181B6AFF12ED88265684FC2C1789DC5A696FEA33CC",
+      "results": "<candidate>\\timing-final\\warm-2-Async14\\results.json",
+      "resultsSha256": "3EF4C496751D43E7DD58C99CD071E036FBA66B0C04F2838C7C574FCBDF3984E4"
+    },
+    {
+      "index": 3,
+      "role": "Async14",
+      "actorSha256": "AA28E45017CA8AC280FEBF181B6AFF12ED88265684FC2C1789DC5A696FEA33CC",
+      "results": "<candidate>\\timing-final\\warm-3-Async14\\results.json",
+      "resultsSha256": "4768648935DB59223100E20791A1D441389966FE8FC0B8999F52A3C4D557777F"
+    },
+    {
+      "index": 4,
+      "role": "Hybrid15",
+      "actorSha256": "FEE11F631C46D1E3FB19756A316AE88DAC72804C5F5D469D4145CC4DDCC0D40D",
+      "results": "<candidate>\\timing-final\\warm-4-Hybrid15\\results.json",
+      "resultsSha256": "E1208B5DBC52448F406CB7FA534A33B14D7748CE3BE80997FB2418972BA50FF9"
+    },
+    {
+      "index": 5,
+      "role": "Original12",
+      "actorSha256": "DE822EE09154FBDC3BE3F28450F791B49D04C514A6563002C11DF9A26F319E50",
+      "results": "<candidate>\\timing-final\\warm-5-Original12\\results.json",
+      "resultsSha256": "75AAC193965460AF7C2AA1D7390BA08BA8455812E7F834643FE11F12F7A19189"
+    },
+    {
+      "index": 6,
+      "role": "Original12",
+      "actorSha256": "DE822EE09154FBDC3BE3F28450F791B49D04C514A6563002C11DF9A26F319E50",
+      "results": "<candidate>\\timing-final\\warm-6-Original12\\results.json",
+      "resultsSha256": "BBFD3C762FEE90D09EC06DAA0868B1191C558722284C9EAFDE68F9A642EBF91B"
+    },
+    {
+      "index": 7,
+      "role": "Async14",
+      "actorSha256": "AA28E45017CA8AC280FEBF181B6AFF12ED88265684FC2C1789DC5A696FEA33CC",
+      "results": "<candidate>\\timing-final\\warm-7-Async14\\results.json",
+      "resultsSha256": "8F85E33446F53A95C9A069989A03EFFF030F36D1B7907DBB92F8A3AC57567ECE"
+    },
+    {
+      "index": 8,
+      "role": "Hybrid15",
+      "actorSha256": "FEE11F631C46D1E3FB19756A316AE88DAC72804C5F5D469D4145CC4DDCC0D40D",
+      "results": "<candidate>\\timing-final\\warm-8-Hybrid15\\results.json",
+      "resultsSha256": "D01038FB2021B0A99060B11F196F2D91A7C8B58721206C7B0E1F0283BB52E493"
+    }
+  ],
+  "summary": [
+    {
+      "role": "Original12",
+      "command": "Open",
+      "samples": 300,
+      "medianMs": 0.0887,
+      "p95Ms": 0.1215,
+      "minMs": 0.0823,
+      "maxMs": 0.2641
+    },
+    {
+      "role": "Original12",
+      "command": "Open with",
+      "samples": 300,
+      "medianMs": 0.1264,
+      "p95Ms": 0.168,
+      "minMs": 0.1182,
+      "maxMs": 0.2944
+    },
+    {
+      "role": "Async14",
+      "command": "Open",
+      "samples": 300,
+      "medianMs": 0.60145,
+      "p95Ms": 0.74,
+      "minMs": 0.5087,
+      "maxMs": 1.1815
+    },
+    {
+      "role": "Async14",
+      "command": "Open with",
+      "samples": 300,
+      "medianMs": 0.6333,
+      "p95Ms": 0.8333,
+      "minMs": 0.5448,
+      "maxMs": 1.1341
+    },
+    {
+      "role": "Hybrid15",
+      "command": "Open",
+      "samples": 300,
+      "medianMs": 0.08615,
+      "p95Ms": 0.1256,
+      "minMs": 0.0779,
+      "maxMs": 0.2932
+    },
+    {
+      "role": "Hybrid15",
+      "command": "Open with",
+      "samples": 300,
+      "medianMs": 0.12025,
+      "p95Ms": 0.167,
+      "minMs": 0.1113,
+      "maxMs": 0.5127
+    }
+  ],
+  "sourceSha256": "AACA5DC41EE7D377A96DFF61CBB046EB39D61709FFB6F95E508D9AE0A26E2C3F",
+  "recipeSha256": "3CEBA1BD53EAAE8F9F911A3DA0774EC3946D8F7CF8E9F376037243329AFB5EC9",
+  "metric": "Command start to owned Windows API entry, including unchanged physical-file checks",
+  "actualApplicationLaunchMeasured": false,
+  "allOutliersRetained": true,
+  "installed": false,
+  "actualIdmComparison": false
+}

@@ -1,0 +1,670 @@
+{
+  "passed": true,
+  "scope": "Research follow-up on unchanged UDM 11.67 / extension sources 0.75.31; diagnostic prototype only.",
+  "assertions": 26,
+  "actualProcessLossCases": 2,
+  "productionVersion": "11.67",
+  "extensionSourceVersion": "0.75.31",
+  "prototypeInitialCatalogSchema": 1,
+  "productionCatalogFormatsSupported": [
+    1,
+    2,
+    3
+  ],
+  "rootInitializerEnabled": false,
+  "newMarkerProtocolEnabled": false,
+  "olderWriterDeploymentGateComplete": false,
+  "productionSourcesUnchanged": 431,
+  "productionProgramsUnchanged": 5,
+  "coreObjectsUnchanged": 42,
+  "installedFilesUnchanged": 91,
+  "previousQualification": {
+    "path": "docs/validation/catalog-boundaries-11.67/results.json",
+    "sha256": "78711cb3f95b2e49d8be6b377886b58e102c6794d039b589db6a91eae1a935be",
+    "assertionsPreviouslyPassed": 4111,
+    "fullSuitesRerunThisResearch": false
+  },
+  "actor": {
+    "path": "<development>\\fresh-root-probe-11.67\\RootPublicationProtocolProbe.exe",
+    "sha256": "265B466AA3B255D4B516F42D078A536198DE7FAA1EA88988EB598A3C6E5857E8",
+    "source": "<repository>\\benchmarks\\speed\\root_publication_probe.cpp",
+    "sourceSha256": "6FA67172DA0939108AFB1B3E96DF02669EAC5EC166FE81FF96AE997D3E8F44A2",
+    "compiler": "<repository>\\.media-cache\\driver-toolchain\\Microsoft.VC.14.44.17.14.Tools.HostX64.TargetX64.base\\Contents\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+    "arguments": [
+      "<repository>\\.media-cache\\driver-toolchain\\Microsoft.VC.14.44.17.14.Tools.HostX64.TargetX64.base\\Contents\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+      "/nologo",
+      "/bigobj",
+      "/std:c++17",
+      "/EHsc",
+      "/MT",
+      "/O2",
+      "/W4",
+      "/utf-8",
+      "/permissive-",
+      "/DUNICODE",
+      "/D_UNICODE",
+      "/DNOMINMAX",
+      "/D_WIN32_WINNT=0x0A00",
+      "/DWINVER=0x0A00",
+      "/D_CRT_SECURE_NO_WARNINGS",
+      "/Zc:__cplusplus",
+      "/DCURL_STATICLIB",
+      "/I<repository>\\native\\vendor\\curl\\include",
+      "/I<development>\\native-work\\out-nosymbols",
+      "/I<repository>\\native",
+      "/I<repository>\\native\\vendor\\brotli\\c\\include",
+      "/I<repository>\\native",
+      "<repository>\\benchmarks\\speed\\root_publication_probe.cpp",
+      "<development>\\catalog-boundaries-11.67\\objects\\Core.obj",
+      "<development>\\history-retirement-11.45\\objects\\PacProxy.obj",
+      "<development>\\catalog-unambiguous-11.66\\objects\\Queue.obj",
+      "<development>\\catalog-unambiguous-11.66\\objects\\FileWorkflows.obj",
+      "<development>\\catalog-unambiguous-11.66\\objects\\Duplicates.obj",
+      "<development>\\catalog-boundaries-11.67\\objects\\Transfer.obj",
+      "<development>\\history-retirement-11.45\\objects\\Grabber.obj",
+      "<development>\\history-retirement-11.45\\objects\\GrabberLinks.obj",
+      "<development>\\history-retirement-11.45\\objects\\Streaming.obj",
+      "<development>\\catalog-unambiguous-11.66\\objects\\Adaptive.obj",
+      "<development>\\catalog-boundaries-11.67\\objects\\DashManifest.obj",
+      "<development>\\history-retirement-11.45\\objects\\YouTubePlayer.obj",
+      "<development>\\catalog-boundaries-11.67\\objects\\Bridge.obj",
+      "<development>\\history-retirement-11.45\\objects\\Network.obj",
+      "<development>\\history-retirement-11.45\\objects\\SocksProxy.obj",
+      "<development>\\catalog-unambiguous-11.66\\objects\\OfflineSite.obj",
+      "<development>\\history-retirement-11.45\\objects\\DialUp.obj",
+      "<development>\\history-retirement-11.45\\objects\\Ftp.obj",
+      "<development>\\history-retirement-11.45\\objects\\DownloadPreview.obj",
+      "<development>\\history-retirement-11.45\\objects\\ZipPreview.obj",
+      "<development>\\history-retirement-11.45\\objects\\QueueWake.obj",
+      "<development>\\history-retirement-11.45\\objects\\Scanner.obj",
+      "<development>\\history-retirement-11.45\\objects\\CaptureExclusions.obj",
+      "<development>\\catalog-unambiguous-11.66\\objects\\CaptureAdmission.obj",
+      "<development>\\native-work\\out-nosymbols\\zlib-adler32.obj",
+      "<development>\\native-work\\out-nosymbols\\zlib-crc32.obj",
+      "<development>\\native-work\\out-nosymbols\\zlib-inffast.obj",
+      "<development>\\native-work\\out-nosymbols\\zlib-inflate.obj",
+      "<development>\\native-work\\out-nosymbols\\zlib-inftrees.obj",
+      "<development>\\native-work\\out-nosymbols\\zlib-zutil.obj",
+      "<development>\\native-work\\out-nosymbols\\brotli-common-constants.obj",
+      "<development>\\native-work\\out-nosymbols\\brotli-common-context.obj",
+      "<development>\\native-work\\out-nosymbols\\brotli-common-dictionary.obj",
+      "<development>\\native-work\\out-nosymbols\\brotli-common-platform.obj",
+      "<development>\\native-work\\out-nosymbols\\brotli-common-shared_dictionary.obj",
+      "<development>\\native-work\\out-nosymbols\\brotli-common-transform.obj",
+      "<development>\\native-work\\out-nosymbols\\brotli-dec-bit_reader.obj",
+      "<development>\\native-work\\out-nosymbols\\brotli-dec-decode.obj",
+      "<development>\\native-work\\out-nosymbols\\brotli-dec-huffman.obj",
+      "<development>\\native-work\\out-nosymbols\\brotli-dec-prefix.obj",
+      "<development>\\native-work\\out-nosymbols\\brotli-dec-state.obj",
+      "<development>\\native-work\\out-nosymbols\\brotli-dec-static_init.obj",
+      "<repository>\\native\\vendor\\curl\\lib\\libcurl.lib",
+      "<repository>\\native\\vendor\\nghttp2\\lib\\nghttp2_static.lib",
+      "secur32.lib",
+      "normaliz.lib",
+      "winhttp.lib",
+      "wininet.lib",
+      "crypt32.lib",
+      "bcrypt.lib",
+      "shell32.lib",
+      "shlwapi.lib",
+      "xmllite.lib",
+      "ole32.lib",
+      "oleaut32.lib",
+      "advapi32.lib",
+      "user32.lib",
+      "gdi32.lib",
+      "comctl32.lib",
+      "ws2_32.lib",
+      "iphlpapi.lib",
+      "uuid.lib",
+      "winmm.lib",
+      "uxtheme.lib",
+      "powrprof.lib",
+      "rasapi32.lib",
+      "rasdlg.lib",
+      "/Fo<development>\\fresh-root-probe-11.67\\RootPublicationProtocolProbe.obj",
+      "/Fe<development>\\fresh-root-probe-11.67\\RootPublicationProtocolProbe.exe",
+      "/link",
+      "/SUBSYSTEM:CONSOLE",
+      "/INCREMENTAL:NO",
+      "/MANIFEST:NO"
+    ],
+    "coreObjects": [
+      {
+        "path": "<development>\\catalog-boundaries-11.67\\objects\\Core.obj",
+        "sha256": "47B096FB353FFC84A62C3277665AB4957E78F59FF9A212D8213D04643E407392"
+      },
+      {
+        "path": "<development>\\history-retirement-11.45\\objects\\PacProxy.obj",
+        "sha256": "D1C404E56B7063F68020683A12A1E5122698A5E36CE95064EDF47AF413A07643"
+      },
+      {
+        "path": "<development>\\catalog-unambiguous-11.66\\objects\\Queue.obj",
+        "sha256": "62316A52E40DBA1FDDF6D9E630DDF5BCDBEEE985EC95839FDFEFF15C198F51D8"
+      },
+      {
+        "path": "<development>\\catalog-unambiguous-11.66\\objects\\FileWorkflows.obj",
+        "sha256": "E7780E8A8E4B5663EAEE286AE4305A8EC258925D17680E3ACAD40883EE3BB316"
+      },
+      {
+        "path": "<development>\\catalog-unambiguous-11.66\\objects\\Duplicates.obj",
+        "sha256": "9C7C551F5A2FF3BDDA4E44F4E2FFCC1971A8F4C9D5291044FE9443B61F0E854F"
+      },
+      {
+        "path": "<development>\\catalog-boundaries-11.67\\objects\\Transfer.obj",
+        "sha256": "9AF0147A188DB9742FCBA057F3C08D5358C4BC277DDA857CC50F976DF97ADF64"
+      },
+      {
+        "path": "<development>\\history-retirement-11.45\\objects\\Grabber.obj",
+        "sha256": "C112097D4B29A569ED9101B28B28E360A69D3A3961E6225CD0222D033997CF5C"
+      },
+      {
+        "path": "<development>\\history-retirement-11.45\\objects\\GrabberLinks.obj",
+        "sha256": "BE4D06D03DBCDD14CD8C13511F542D3C697F8082A74FAE9AC12ABF81BA183A3D"
+      },
+      {
+        "path": "<development>\\history-retirement-11.45\\objects\\Streaming.obj",
+        "sha256": "170139FD2CF34D5DF4CC00E1CD4D9A096998F1A5A63C71D2E35C5FDDD227489C"
+      },
+      {
+        "path": "<development>\\catalog-unambiguous-11.66\\objects\\Adaptive.obj",
+        "sha256": "CE8D5D0320CCECF3DF96F313ECBE6E678C5A6D5A91BC13D1858E494419924C15"
+      },
+      {
+        "path": "<development>\\catalog-boundaries-11.67\\objects\\DashManifest.obj",
+        "sha256": "DB6A6674EE9D98D7D145E0AE1977A6CD1E098D6B443794BCF327EF40E12C433F"
+      },
+      {
+        "path": "<development>\\history-retirement-11.45\\objects\\YouTubePlayer.obj",
+        "sha256": "721A3E13302757D69822910200DD714B59CB0977AC23269FBA7FFE5AF74A90E9"
+      },
+      {
+        "path": "<development>\\catalog-boundaries-11.67\\objects\\Bridge.obj",
+        "sha256": "340CE3AB9031BDA8C0D31BC1F7E1C606B0E325B6591986D3FED3F6000CEBFFFE"
+      },
+      {
+        "path": "<development>\\history-retirement-11.45\\objects\\Network.obj",
+        "sha256": "1FE2CCE377A2FEFC8B8752F7946B9CAF1E96C920845AB284059C8D96FE2E1BD0"
+      },
+      {
+        "path": "<development>\\history-retirement-11.45\\objects\\SocksProxy.obj",
+        "sha256": "90DF01A85FB9AB27729FC29FC10C097F6EDAEB16CA235B791FEF744398E23048"
+      },
+      {
+        "path": "<development>\\catalog-unambiguous-11.66\\objects\\OfflineSite.obj",
+        "sha256": "38EF4017A698CEE4B244763E1DA03E16855ABA347EE8657D0350375C2746D4E2"
+      },
+      {
+        "path": "<development>\\history-retirement-11.45\\objects\\DialUp.obj",
+        "sha256": "AE49779B55D67EBD591141F510699B06470D8803CAA77DA6BEC611942936E064"
+      },
+      {
+        "path": "<development>\\history-retirement-11.45\\objects\\Ftp.obj",
+        "sha256": "7AB0B5CC92E1425DCF64F8E29AF213ADF4A6883369A42651EBC23BDDDAC17C8B"
+      },
+      {
+        "path": "<development>\\history-retirement-11.45\\objects\\DownloadPreview.obj",
+        "sha256": "AD082C10FB1298D84213E5E51466EA8D2243933EB66A50F5294A5EC96E98E365"
+      },
+      {
+        "path": "<development>\\history-retirement-11.45\\objects\\ZipPreview.obj",
+        "sha256": "3EFFBDB23F0ECECD6AE53BCAEE8C565788F1808DABEF284CDE3F59065CB0EF8B"
+      },
+      {
+        "path": "<development>\\history-retirement-11.45\\objects\\QueueWake.obj",
+        "sha256": "6FB0C6CC13269FB772C21B4340F1F0F606618EA7CC2995755A10946348459EAB"
+      },
+      {
+        "path": "<development>\\history-retirement-11.45\\objects\\Scanner.obj",
+        "sha256": "F27CB511A6D28B9E4AC3ECB42095BB5D647C052F9FA3CDA6D1A0995BB87266AC"
+      },
+      {
+        "path": "<development>\\history-retirement-11.45\\objects\\CaptureExclusions.obj",
+        "sha256": "0A9013EF70236003F180381550B9BDDA01D632C060546F78349DB14C9325E09C"
+      },
+      {
+        "path": "<development>\\catalog-unambiguous-11.66\\objects\\CaptureAdmission.obj",
+        "sha256": "8291F35994CAA73AC60410E88BC0ABF6C8ADA03456439FD5C0E36E9F62FA198B"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\zlib-adler32.obj",
+        "sha256": "17B7E7B913ACA511E0637448A7D56FEB245D6F6D0BD02ABB20813EA4B2EC2D6B"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\zlib-crc32.obj",
+        "sha256": "AC772BE753BC6F23CF96F0DA9C045C0601C22005BC3127848ACAF1FA68DD3C62"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\zlib-inffast.obj",
+        "sha256": "0355709EA9C16AD2BF47DB30863AC1E177D7E9EC485339864924F2F7A6A36F80"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\zlib-inflate.obj",
+        "sha256": "8AD6FAD9206EFEBCE545B05AB24463E7C40D3B9E07BD2A227A90C109DD5917BF"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\zlib-inftrees.obj",
+        "sha256": "CB93D6FB5E92BAA5BB720769DEA6246830B8E36CA80562D94A558C465DC6D48A"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\zlib-zutil.obj",
+        "sha256": "99C2B23E05AADB1F24BF4AC4F73B62662B273C8288FA19D5C9F3B9C47AD86E19"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\brotli-common-constants.obj",
+        "sha256": "E5B2AAA1695404B8D7B155A3A6EAE3D92A6785FE550B84B976A5ADF0BFF59BFA"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\brotli-common-context.obj",
+        "sha256": "8085BA17A8315E6813DD02C14A9E7DC8E8751B885019373828FD71FC78142E48"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\brotli-common-dictionary.obj",
+        "sha256": "67270FC0A77D5C83EC40E09E4CB8F3D21BF2EA726B8896B2E43252618D8B478C"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\brotli-common-platform.obj",
+        "sha256": "6CFACC0454598DFFAF7FBB120791691FF9D757B90BDB90628B68DC09EC8F654D"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\brotli-common-shared_dictionary.obj",
+        "sha256": "9B4F3AE88C5883ACFF5C89C11EC2AF188C3C9C96D6353A5D1F5A34DF60821D9C"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\brotli-common-transform.obj",
+        "sha256": "0FE45848374884347685FFE0BB8941D91165F3EBD48D6C30307DD335888CE987"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\brotli-dec-bit_reader.obj",
+        "sha256": "C8E5ADB3884084548E89A183622D4886FF02F5D1AD8C2E751E1C31530968FCE0"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\brotli-dec-decode.obj",
+        "sha256": "9A3B52F11037CF91ECB1C217526E6951F3EF2334AD8300B24B7B9D389812EE95"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\brotli-dec-huffman.obj",
+        "sha256": "5FD34018FD75F9FE3FC1371ED14DF9326F829DEE2EF33BD7F1D5138EA26F853E"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\brotli-dec-prefix.obj",
+        "sha256": "CC2C2FB138DDDAF7F95E580F494DFA2F5F03983388C8A3BA6EB449CB9F331546"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\brotli-dec-state.obj",
+        "sha256": "3EB13E3B0C5BA4098DF7D59106FDEE4DEAC36CC05AC3180683AA8A0BB8EB86E1"
+      },
+      {
+        "path": "<development>\\native-work\\out-nosymbols\\brotli-dec-static_init.obj",
+        "sha256": "2D2B05B2A3F234C83385358FE1D13106D6B6106754654FFAA1227D5DA74E6188"
+      }
+    ]
+  },
+  "formal": {
+    "passed": true,
+    "checks": [
+      {
+        "passed": true,
+        "name": "The diagnostic child disabled enabled privileges except pre-existing normal traversal"
+      },
+      {
+        "passed": true,
+        "name": "Quarantined, closed-child no-replace publication succeeds on this host"
+      },
+      {
+        "passed": true,
+        "name": "Ordinary byte and namespace mutations fail during the writer-close interval"
+      },
+      {
+        "passed": true,
+        "name": "Published child retains the exact identity observed before closing its writer"
+      },
+      {
+        "passed": true,
+        "name": "Actual unchanged Manager saves and stops with a read-only initial catalog"
+      },
+      {
+        "passed": true,
+        "name": "The diagnostic child disabled enabled privileges except pre-existing normal traversal"
+      },
+      {
+        "passed": true,
+        "name": "A pre-existing final directory prevents no-replace publication"
+      },
+      {
+        "passed": true,
+        "name": "Conflicting final bytes and the private stage are preserved"
+      },
+      {
+        "passed": true,
+        "name": "The diagnostic child disabled enabled privileges except pre-existing normal traversal"
+      },
+      {
+        "passed": true,
+        "name": "Create-new refuses a pre-existing staged catalog instead of opening it"
+      },
+      {
+        "passed": true,
+        "name": "The conflicting child remains byte-exact without publication"
+      },
+      {
+        "passed": true,
+        "name": "The diagnostic child disabled enabled privileges except pre-existing normal traversal"
+      },
+      {
+        "passed": true,
+        "name": "The pre-publication child actually terminates at the requested phase"
+      },
+      {
+        "passed": true,
+        "name": "Process loss before rename leaves no final root and preserves the declared stage bytes"
+      },
+      {
+        "passed": true,
+        "name": "The diagnostic child disabled enabled privileges except pre-existing normal traversal"
+      },
+      {
+        "passed": true,
+        "name": "The post-publication child actually terminates before permissions finish"
+      },
+      {
+        "passed": true,
+        "name": "Process loss after rename preserves a complete readable published catalog"
+      },
+      {
+        "passed": true,
+        "name": "The diagnostic child disabled enabled privileges except pre-existing normal traversal"
+      },
+      {
+        "passed": true,
+        "name": "Existing Manager cannot silently treat an unfinished access transition as ready"
+      },
+      {
+        "passed": true,
+        "name": "Refused ordinary open preserves the unfinished root without a forensic copy or catalog write"
+      },
+      {
+        "passed": true,
+        "name": "The diagnostic child disabled enabled privileges except pre-existing normal traversal"
+      },
+      {
+        "passed": true,
+        "name": "The same Windows owner can complete permissions after verifying directory and child identities"
+      },
+      {
+        "passed": true,
+        "name": "Actual Manager publication works after explicit completion of the crashed prototype"
+      },
+      {
+        "passed": true,
+        "name": "The diagnostic child disabled enabled privileges except pre-existing normal traversal"
+      },
+      {
+        "passed": true,
+        "name": "Identical payload bytes in a different directory cannot authorize access completion"
+      },
+      {
+        "passed": true,
+        "name": "Foreign clone bytes, timestamps, ACL and inventory remain unchanged"
+      }
+    ],
+    "cases": [
+      {
+        "mode": "normal",
+        "root": "<development>\\fresh-root-probe-11.67\\qualified-cases-v6\\normal",
+        "returncode": 0,
+        "stdout": "only original traversal privilege retained for diagnostic\nopen 0\nopen 0\nopen 0\nforeign blocked 1\nclosed-writer writes, child rename, new child and source rename blocked\nrename status 0\nsame child identity pinned after closed-writer publication\nmanager wrote readonly initial catalog; complete\n",
+        "stderr": ""
+      },
+      {
+        "mode": "foreign-target",
+        "root": "<development>\\fresh-root-probe-11.67\\qualified-cases-v6\\foreign-target",
+        "returncode": 0,
+        "stdout": "only original traversal privilege retained for diagnostic\nopen 0\nopen 0\nopen 0\nforeign blocked 1\nclosed-writer writes, child rename, new child and source rename blocked\nrename status c0000035\nforeign destination preserved; no publication\n",
+        "stderr": ""
+      },
+      {
+        "mode": "foreign-child",
+        "root": "<development>\\fresh-root-probe-11.67\\qualified-cases-v6\\foreign-child",
+        "returncode": 1,
+        "stdout": "only original traversal privilege retained for diagnostic\nopen 0\nopen 0\nopen c0000035\nNT open failed\n",
+        "stderr": ""
+      },
+      {
+        "mode": "crash-before",
+        "root": "<development>\\fresh-root-probe-11.67\\qualified-cases-v6\\before-loss",
+        "returncode": 197,
+        "stdout": "only original traversal privilege retained for diagnostic\n",
+        "stderr": ""
+      },
+      {
+        "mode": "crash-after",
+        "root": "<development>\\fresh-root-probe-11.67\\qualified-cases-v6\\after-loss",
+        "returncode": 197,
+        "stdout": "only original traversal privilege retained for diagnostic\n",
+        "stderr": ""
+      },
+      {
+        "mode": "open-published",
+        "root": "<development>\\fresh-root-probe-11.67\\qualified-cases-v6\\after-loss",
+        "returncode": 1,
+        "stdout": "only original traversal privilege retained for diagnostic\ncopy_file: Access is denied.: \"<development>\\fresh-root-probe-11.67\\qualified-cases-v6\\after-loss\\final\\state.json\", \"<development>\\fresh-root-probe-11.67\\qualified-cases-v6\\after-loss\\final\\state.before-native.json\"\n",
+        "stderr": ""
+      },
+      {
+        "mode": "finish-published",
+        "root": "<development>\\fresh-root-probe-11.67\\qualified-cases-v6\\after-loss",
+        "returncode": 0,
+        "stdout": "only original traversal privilege retained for diagnostic\nsame-owner identity-checked completion and actual catalog save passed\n",
+        "stderr": ""
+      },
+      {
+        "mode": "finish-published",
+        "root": "<development>\\fresh-root-probe-11.67\\qualified-cases-v6\\identical-foreign-clone",
+        "returncode": 1,
+        "stdout": "only original traversal privilege retained for diagnostic\nwrong directory identity; permissions unchanged\n",
+        "stderr": ""
+      }
+    ],
+    "error": "",
+    "probe": {
+      "path": "<development>\\fresh-root-probe-11.67\\RootPublicationProtocolProbe.exe",
+      "sha256": "265b466aa3b255d4b516f42d078a536198de7faa1ea88988eb598a3c6e5857e8"
+    },
+    "driverSha256": "3ca4873a7c165d8d9ee7e8b927717cecf66760d021c542a951748b1cc1e9df35",
+    "manualDeletedFiles": 0,
+    "productionInitializerEnabled": false,
+    "scope": "Diagnostic prototype only; classic tiny catalogs, ordinary data/namespace IO, two actual process-loss cases and explicit same-owner permission completion. No format-four reader or creation API is enabled."
+  },
+  "exploratoryObservations": [
+    {
+      "label": "win32-relative",
+      "source": {
+        "path": "<development>\\fresh-root-probe-11.67\\Probe.cpp",
+        "sha256": "65f33ea1ee8c11644be33a72cb222a0be49fdf02ac1fd05dfee915775e1fef02"
+      },
+      "program": {
+        "path": "<development>\\fresh-root-probe-11.67\\Probe.exe",
+        "sha256": "567e45d1df7aa3bd956ce88a8346a637cc84922f5e1e1f5f5a10c4cc96f098d9"
+      },
+      "logSha256": "5f630a09effbbf1e04f0b3709800482c258df59d31a69bbea56063f234120e5f",
+      "observed": "open status 0 information 1\nopen status 0 information 2\nopen status 0 information 2\nrename 0 error 87 source 1 target 0 child 0\n",
+      "qualifiedAsProduction": false
+    },
+    {
+      "label": "native-open-child",
+      "source": {
+        "path": "<development>\\fresh-root-probe-11.67\\NtProbe.cpp",
+        "sha256": "1ff23b9c83991444695342b2ecb73f24a0ff52d1c32771d7ad246714be0cb409"
+      },
+      "program": {
+        "path": "<development>\\fresh-root-probe-11.67\\NtProbe.exe",
+        "sha256": "778a186179bab9087aabbc6739d92b03f86c837e928c8909af7cfa402cf9a335"
+      },
+      "logSha256": "cb06df4fdda19eb1969cc06c74d6113279f69111f731cb5d058484101c974156",
+      "observed": "open status 0 information 1\nopen status 0 information 2\nopen status 0 information 2\nNT rename status c0000022\nrename 0 error 183 source 1 target 0 child 0\n",
+      "qualifiedAsProduction": false
+    },
+    {
+      "label": "native-closed-child",
+      "source": {
+        "path": "<development>\\fresh-root-probe-11.67\\closed.cpp",
+        "sha256": "8cb54a989e0499577b935cef3773907b82e4e6be81fb1bb4d4a553adee00c969"
+      },
+      "program": {
+        "path": "<development>\\fresh-root-probe-11.67\\closed.exe",
+        "sha256": "bd73e2df830a470142a8a8355feab5c084bc54ec94fec549b263af6265b2411f"
+      },
+      "logSha256": "e1f76a558efcfe6cbca2be5daa5f5bbd418c3d5cf3b1e62c0967879ac536206e",
+      "observed": "open status 0 information 1\nopen status 0 information 2\nopen status 0 information 2\nNT rename status 0\nrename 1 error 0 source 0 target 1 child 1\n",
+      "qualifiedAsProduction": false
+    },
+    {
+      "label": "native-simple-name",
+      "source": {
+        "path": "<development>\\fresh-root-probe-11.67\\simple.cpp",
+        "sha256": "35277dc550fafc6bffcf942cf7d8d29d745bacfd41bec3db02b94f40d958e211"
+      },
+      "program": {
+        "path": "<development>\\fresh-root-probe-11.67\\simple.exe",
+        "sha256": "8de75fcee49aaef8e939af2eb5a04b2e3b30808bdb5707e5dfd3e5a38d430e64"
+      },
+      "logSha256": "cb06df4fdda19eb1969cc06c74d6113279f69111f731cb5d058484101c974156",
+      "observed": "open status 0 information 1\nopen status 0 information 2\nopen status 0 information 2\nNT rename status c0000022\nrename 0 error 183 source 1 target 0 child 0\n",
+      "qualifiedAsProduction": false
+    },
+    {
+      "label": "native-posix-open-child",
+      "source": {
+        "path": "<development>\\fresh-root-probe-11.67\\posix.cpp",
+        "sha256": "a9bf45a66aaa8e7230f27bbf349b1aa9cc05a149de0321d9756f75556a84d6f9"
+      },
+      "program": {
+        "path": "<development>\\fresh-root-probe-11.67\\posix.exe",
+        "sha256": "a693bcb8ba1ff0861feadb9014dc5079dc08c6b04ecc2dfeefbcb70c1ceba0bf"
+      },
+      "logSha256": "cb06df4fdda19eb1969cc06c74d6113279f69111f731cb5d058484101c974156",
+      "observed": "open status 0 information 1\nopen status 0 information 2\nopen status 0 information 2\nNT rename status c0000022\nrename 0 error 183 source 1 target 0 child 0\n",
+      "qualifiedAsProduction": false
+    },
+    {
+      "label": "native-parent-write-open-child",
+      "source": {
+        "path": "<development>\\fresh-root-probe-11.67\\parent-write.cpp",
+        "sha256": "ff7da822dcea4efffe4ceed30c9d000bd8a51c258be9f2e620f17a2707e577ee"
+      },
+      "program": {
+        "path": "<development>\\fresh-root-probe-11.67\\parent-write.exe",
+        "sha256": "c3fd49068054906fe40bffe778084cea40b5909bf12559faf22633bc81f7a173"
+      },
+      "logSha256": "cb06df4fdda19eb1969cc06c74d6113279f69111f731cb5d058484101c974156",
+      "observed": "open status 0 information 1\nopen status 0 information 2\nopen status 0 information 2\nNT rename status c0000022\nrename 0 error 183 source 1 target 0 child 0\n",
+      "qualifiedAsProduction": false
+    },
+    {
+      "label": "native-by-id-open-child",
+      "source": {
+        "path": "<development>\\fresh-root-probe-11.67\\by-id.cpp",
+        "sha256": "a0c3a281c38ebc9274eb3a4839da8c59afb1f138894b0610f78ffdc9c093c1c5"
+      },
+      "program": {
+        "path": "<development>\\fresh-root-probe-11.67\\by-id.exe",
+        "sha256": "58e349eb41d6a4d9b9d0e1d75dfdf8f5fdc13bdc37bdc2fd97e4a74db90a18a0"
+      },
+      "logSha256": "7fc3957a505dc61148f4dc38b65c410f939f0f4b5f65318730d7b7b9e3068cd6",
+      "observed": "open status 0 information 1\nopen status 0 information 2\nopen status 0 information 2\nid pin 1 error 0\nNT rename status c0000022\nrename 0 error 183 source 1 target 0 child 0\n",
+      "qualifiedAsProduction": false
+    },
+    {
+      "label": "native-share-delete-open-child",
+      "source": {
+        "path": "<development>\\fresh-root-probe-11.67\\ShareDelete.cpp",
+        "sha256": "fc8938143a7a6c7fd3ff970478f0eb730798a1bd351c65342bba25142547ff7e"
+      },
+      "program": {
+        "path": "<development>\\fresh-root-probe-11.67\\ShareDelete.exe",
+        "sha256": "27510371c21a3dea7d1b732c1c3cc0d108e2ee2966fc5d67777a44c2d7b9f5c8"
+      },
+      "logSha256": "cb06df4fdda19eb1969cc06c74d6113279f69111f731cb5d058484101c974156",
+      "observed": "open status 0 information 1\nopen status 0 information 2\nopen status 0 information 2\nNT rename status c0000022\nrename 0 error 183 source 1 target 0 child 0\n",
+      "qualifiedAsProduction": false
+    },
+    {
+      "label": "deny-all-before-population",
+      "source": {
+        "path": "<development>\\fresh-root-probe-11.67\\acl.cpp",
+        "sha256": "f5aa078f1b273c78650f7aec529ad077bc422374a051f0f292b898f5a22ea7d6"
+      },
+      "program": {
+        "path": "<development>\\fresh-root-probe-11.67\\acl.exe",
+        "sha256": "eaa6a44a0de762de6d82ac3b6f3691d4bd6b6123a40d0fb88203602195766054"
+      },
+      "logSha256": "9a8efe5e3461a66ca45b244208e49febe30f375de89d7da5784b275b3dfb1978",
+      "observed": "open status 0 information 1\nopen status 0 information 2\nopen status c0000022 information 0\nNT open failed\n",
+      "qualifiedAsProduction": false
+    },
+    {
+      "label": "acl-open-child-parent-read-share",
+      "source": {
+        "path": "<development>\\fresh-root-probe-11.67\\AclBound.cpp",
+        "sha256": "c5ff44856b166d8b7c2953781ba01ee94f49b30b6c6409f258c59e41da4ad984"
+      },
+      "program": {
+        "path": "<development>\\fresh-root-probe-11.67\\AclBound.exe",
+        "sha256": "79722dc61595d084da345b10333104bd855221c4605f194712fc32dd61a5d1f4"
+      },
+      "logSha256": "36a6a404bdeb69da85912729e6548d915e16da503e4a8e7f0d330bf6c5bff586",
+      "observed": "open 0\nopen 0\nopen 0\nforeign blocked 1\nrename status c0000043\nrename failed\n",
+      "qualifiedAsProduction": false
+    },
+    {
+      "label": "acl-open-child-parent-readwrite-share",
+      "source": {
+        "path": "<development>\\fresh-root-probe-11.67\\AclBoundParent.cpp",
+        "sha256": "3733e2c30dbaa84db2f30ec742d1407113ddd663eb5522fa610ce8c5a8d4371b"
+      },
+      "program": {
+        "path": "<development>\\fresh-root-probe-11.67\\AclBoundParent.exe",
+        "sha256": "61545c1afdab69482071dbd12cee7bbd77f02498933282cbda390a2b56e63f13"
+      },
+      "logSha256": "3c8dd6b05693e6827d47eaabeb0b3a1c4955859982e53070f35f9e7b72a5e162",
+      "observed": "open 0\nopen 0\nopen 0\nforeign blocked 1\nrename status c0000022\nrename failed\n",
+      "qualifiedAsProduction": false
+    },
+    {
+      "label": "acl-closed-child-bind-and-save",
+      "source": {
+        "path": "<development>\\fresh-root-probe-11.67\\AclClosed.cpp",
+        "sha256": "f2fb2ddc6cc3acc1fecb960c01ae7d61c4a48e82554ecfe3cd291d2aeaeb9acf"
+      },
+      "program": {
+        "path": "<development>\\fresh-root-probe-11.67\\AclClosed.exe",
+        "sha256": "f0bf92c542a6875db32cb25676e6ab279c7f647c205403cfe60dac5d560cbc52"
+      },
+      "logSha256": "5bf47ef12d993445a82a0947a697ac9adbfabe49b232346a951a174559159282",
+      "observed": "open 0\nopen 0\nopen 0\nforeign blocked 1\nrename status 0\nsame child identity pinned after closed-writer publication\nmanager wrote readonly initial catalog; complete\n",
+      "qualifiedAsProduction": false
+    }
+  ],
+  "hostWindows": [
+    10,
+    0,
+    26100,
+    2,
+    ""
+  ],
+  "privilegeScope": "Each qualified native child disables enabled privileges except a previously enabled normal SeChangeNotifyPrivilege; no privilege is enabled. Token account/groups are unchanged; this is not an independent Windows-user or integrity-level matrix.",
+  "manualDeletedFiles": 0,
+  "installerCreated": false,
+  "installed": false,
+  "physicalDesktopTested": false,
+  "pairedIdmComparison": false,
+  "limitations": [
+    "The prototype contains only a tiny classic schema-one catalog, not proposed schema-four origin/compatibility/ready records.",
+    "It copies the controlled probe parent DACL during explicit completion. Production permission policy, captured initialization disposition and parent/ancestry authority remain design gates.",
+    "Ordinary byte/name operations are tested. Same-owner ACL tampering, privileged administrators, process-handle theft, kernel actors, network/ReFS volumes and cross-volume/power-loss durability are not fenced or verified.",
+    "Exploratory status observations are separate, not twelve extra passing product tests. Driver/fixture corrections and the all-privileges-disabled experiment are retained privately.",
+    "Removing normal traversal also made unchanged Manager local-volume path resolution fail. That induced diagnostic result does not diagnose existing GUI or download delays.",
+    "No format-four parser, initializer CLI, migration, immutable acceptance ledger, installation or timing/parity claim is enabled."
+  ]
+}

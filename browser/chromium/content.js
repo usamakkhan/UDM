@@ -229,7 +229,7 @@
       protectedVideo())return;
    if(!verified&&(video.readyState<1||((video.paused||video.ended)&&!intent)))return;
    const scope=catalogScope();
-   if(preparedFor(scope))return;
+   if(preparedFor(scope)&&p.captureRefreshScope!==scope)return;
    if(p.prepareScope!==scope){p.prepareScope=scope;p.prepareAttempts=0;p.prepareAfter=0;}
    if(p.prepareAttempts>=2||Date.now()<p.prepareAfter)return;
    preparing?.cancelPreparation();
@@ -245,8 +245,8 @@
    if(tabDisabled||document.hidden||!video.isConnected||p.hidden||p.sending||protectedVideo()||
       integration.panelEnabled===false||UdmMedia.policy.panelBlocked(location.href,integration))return;
    const scope=catalogScope(),opened=formatsOpen();
-   if(preparedFor(scope)||(opened&&choices.childElementCount)||p.observedScope===scope||
-      (!p.loading&&!opened&&p.prepareScope!==scope))return;
+   if(p.observedScope===scope||
+      (!preparedFor(scope)&&!p.loading&&!opened&&p.prepareScope!==scope))return;
    // Allow one capture-driven retry for this player identity, even after the
    // time-based attempts were exhausted. Repeated live playlist updates are cheap.
    p.observedScope=scope;
@@ -255,7 +255,8 @@
     p.prepareAttempts=Math.min(p.prepareAttempts,1);
    }
    if(p.loading)p.metadataRefresh=true;
-   else if(opened)void load();
+   else if(opened)void load(false,false,true);
+   else p.captureRefreshScope=scope;
   };
   function resetSource(closeFormats){
    qualityHelp.close();
@@ -290,10 +291,12 @@
    video.addEventListener(event,fn);
    p.cleanup.push(()=>video.removeEventListener(event,fn));
   }
-  async function load(pickSingle=false,prepare=false){
+  async function load(pickSingle=false,prepare=false,refreshPrepared=false){
    if(p.loading||p.sending)return;
    p.lastSource=sourceKey();
    const scope=catalogScope(),cached=preparedFor(scope);
+   refreshPrepared=refreshPrepared||p.captureRefreshScope===scope;
+   p.captureRefreshScope=null;
    if(!cached)p.prepared=null;
    p.loading=true;
    if(prepare)preparing=p;
@@ -308,10 +311,10 @@
    if(!prepare&&!cached)showPending();
    const generation=p.generation,revision=++p.catalogRevision,page=location.href,id=youtubeId();
    const current=()=>revision===p.catalogRevision&&scope===catalogScope()&&video.isConnected&&host.isConnected;
-   const siteRequest=id||cached?null:{action:'site-formats',page,token,progressId:crypto.randomUUID(),...(prepare?{prepareOnly:true}:{})};
+   const siteRequest=id||(cached&&!refreshPrepared)?null:{action:'site-formats',page,token,progressId:crypto.randomUUID(),...(prepare?{prepareOnly:true}:{})};
    const marker=/^#udm-stream-refresh=[0-9a-f]{32}\.[av]\d{1,6}$/.test(location.hash)?location.hash:'';
    const youtubeUrl=id?'https://www.youtube.com/watch?v='+id+marker:'';
-   let response,sequence=0,updateTrackChooser,handoffWarmed=false,capacityDeferred=false;
+   let response=refreshPrepared?cached:undefined,sequence=0,updateTrackChooser,handoffWarmed=false,capacityDeferred=false;
    try{
     if(protectedVideo())throw Error('This player uses encrypted or DRM-protected media.');
     p.siteRequest=siteRequest;
@@ -522,7 +525,7 @@
      const apply=()=>{
       if(!current()||p.sending||p.selectedCatalog===revision)return;
       response=next;
-      if(!cached)rememberCatalog(next);
+      if(!cached||refreshPrepared)rememberCatalog(next);
       if(!formatsOpen()||(next.moreFormats&&!(next.choices?.length||next.audioChoices?.length)))return;
       showStatus();
       if(updateTrackChooser)updateTrackChooser();
@@ -536,7 +539,7 @@
      sequence=message.sequence;
      updateCatalog(message.result);
     };
-    const first=cached||await requestPanelMessage(id?{action:'formats',url:youtubeUrl,...(prepare?{prepareOnly:true}:{})}:{...siteRequest,directFirst:true});
+    const first=cached&&!refreshPrepared?cached:await requestPanelMessage(id?{action:'formats',url:youtubeUrl,...(prepare?{prepareOnly:true}:{})}:{...siteRequest,directFirst:true});
     if(!current())return;
     if(!first?.ok)throw Error(first?.error||'UDM did not respond.');
     if(first.deferred){capacityDeferred=true;return;}
@@ -572,12 +575,14 @@
      if(preparing===p)preparing=null;
      const sourceChanged=scope!==catalogScope();
      const deferredOpening=capacityDeferred&&!response;
-     const retry=(sourceChanged||((deferredOpening||p.metadataRefresh)&&!choices.childElementCount))&&
+     const captureRefresh=p.metadataRefresh;
+     const retry=(sourceChanged||captureRefresh||(deferredOpening&&!choices.childElementCount))&&
       formatsOpen()&&!p.sending&&video.isConnected&&host.isConnected;
+     if(captureRefresh&&!formatsOpen())p.captureRefreshScope=scope;
      p.metadataRefresh=false;
      schedule();
      if(sourceChanged&&awaitingFormats())open(false);
-     else if(retry)void load(deferredOpening&&pickSingle);
+     else if(retry)void load(deferredOpening&&pickSingle,false,captureRefresh);
      else{
       if(capacityDeferred&&response&&formatsOpen()&&!p.sending&&p.selectedCatalog!==revision)
        status.textContent=[status.textContent,'Refresh to show the rest of the formats.'].filter(Boolean).join(' ');

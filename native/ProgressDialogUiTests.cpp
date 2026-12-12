@@ -132,7 +132,8 @@ static void checkProgressCommandPersistence(CWnd& owner,const fs::path& output){
 }
 static void checkProgressCommandShutdown(CWnd& owner,const fs::path& output){
  for(bool fail:{false,true}){
-  Manager manager(output/(fail?L"shutdown-command-failure":L"shutdown-command-success"));
+  const auto stateRoot=output/(fail?L"shutdown-command-failure":L"shutdown-command-success");
+  {Manager manager(stateRoot);
   auto job=manager.add("ftp://127.0.0.1:9/shutdown.bin",utf8((output/L"shutdown-files").wstring()),"shutdown.bin","Main queue",true);
   const auto before=job->snapshot();Progress progress(manager,job,&owner);
   expect(progress.Create(101,&owner)!=FALSE,"Create actual progress window for exit ordering");
@@ -148,7 +149,8 @@ static void checkProgressCommandShutdown(CWnd& owner,const fs::path& output){
   expect(!manager.fileInfoDecisionPending&&IsWindowEnabled(start),"Exit draining joins the command and restores controls before Manager shutdown");
   if(fail)expect(error=="Forced progress command failure"&&job->snapshot()==before,"Exit draining surfaces the original error and preserves the rejected command's state");
   else expect(error.empty()&&str(job->snapshot(),"Status")=="Queued","Exit draining completes the accepted command before the final catalog save");
-  CatalogCheckpointTestAccess::observe(manager,{});progress.DestroyWindow();manager.stop();Manager reopened(manager.root);
+  CatalogCheckpointTestAccess::observe(manager,{});progress.DestroyWindow();manager.stop();}
+  Manager reopened(stateRoot);
   expect(reopened.jobs.size()==1&&str(reopened.jobs.front()->data,"Status")== (fail?"Paused":"Queued"),"Final shutdown catalog includes the drained command outcome exactly once");
  }
 }
@@ -342,9 +344,11 @@ public:BOOL InitInstance()override{
   auto reference=Json::parse(readText(argv[2]));Json statusReference;for(auto& d:reference["dialogs"])if(num(d,"id")==363)statusReference=d;
   expect(!statusReference.is_null(),"Reference contains IDM download-status dialog 363");
   checkPrefetchRateSamples();
+  CFrameWnd owner;expect(owner.Create(nullptr,L"Isolated progress dialog fixture",WS_OVERLAPPEDWINDOW,CRect(0,0,40,40))!=FALSE,"Create isolated owner");m_pMainWnd=&owner;
+  Json finalOriginal,finalSettings;std::string originalId;
+  {
   Manager manager(output/L"state");auto prefs=manager.state["Settings"];prefs["DownloadFolder"]=utf8((output/L"files").wstring());prefs["CategoryFolders"]=false;prefs["PrefetchFileInfo"]=false;prefs["ProgressStartMode"]="Normal size";manager.setSettings(prefs);
   auto job=manager.add("https://example.invalid/fixture.bin","","fixture.bin","Main queue",true);job->data["Size"]=1000;job->data["Received"]=375;job->data["RangeSupported"]=true;
-  CFrameWnd owner;expect(owner.Create(nullptr,L"Isolated progress dialog fixture",WS_OVERLAPPEDWINDOW,CRect(0,0,40,40))!=FALSE,"Create isolated owner");m_pMainWnd=&owner;
   Progress progress(manager,job,&owner);expect(progress.Create(101,&owner)!=FALSE,"Create actual progress dialog");auto w=progress.GetSafeHwnd();progress.ShowWindow(SW_SHOWNOACTIVATE);
   auto url=named(w,L"https://example.invalid/fixture.bin");wchar_t kind[80]{};GetClassNameW(url,kind,80);
   expect(!_wcsicmp(kind,L"Static"),"Progress URL uses the reference Static control class");
@@ -525,7 +529,7 @@ public:BOOL InitInstance()override{
   expect(rate&&!IsWindowEnabled(rate),"Disabled limiter keeps its rate field disabled");SendMessageW(enabled,BM_CLICK,0,0);settleProgressCommand(manager);expect(IsWindowEnabled(rate)&&job->sessionLimit==1000,"Enabling limiter applies its default temporary rate");
   SetWindowTextW(rate,L"256");settleProgressCommand(manager);expect(job->sessionLimit==256&&num(job->data,"LimitKbps")==0,"Editing temporary limiter does not change remembered rate");
   SendMessageW(remember,BM_CLICK,0,0);settleProgressCommand(manager);expect(!job->sessionLimit&&num(job->data,"LimitKbps")==256,"Remember checkbox persists the entered rate");
-  {Manager reopened(manager.root);expect(num(reopened.jobs.at(0)->data,"LimitKbps")==256,"Remembered GUI rate survives catalog reopen");}
+  {const auto saved=Json::parse(readText(manager.root/L"state.json"));expect(num(saved.at("Downloads").at(0),"LimitKbps")==256,"Remembered GUI rate is present in the actual durable catalog");}
   SetWindowTextW(rate,L"0");expect(num(job->data,"LimitKbps")==256&&caption(named(w,L"1..1000000"))==L"1..1000000","Invalid GUI rate preserves the saved setting and displays its valid range");
   SetWindowTextW(rate,L"128");SendMessageW(enabled,BM_CLICK,0,0);settleProgressCommand(manager);expect(!IsWindowEnabled(rate)&&!job->sessionLimit&&num(job->data,"LimitKbps")==0,"Disabling remembered limiter saves zero and disables the rate field");
   select(2);expect(!IsWindowVisible(url)&&IsWindowVisible(named(w,L"Show download complete dialog")),"Completion tab hides URL and displays completion controls");
@@ -538,7 +542,7 @@ public:BOOL InitInstance()override{
   expect(SendMessageW(completion,BM_GETCHECK,0,0)==BST_CHECKED&&!IsWindowEnabled(exitGlyph),"Showing the completion dialog disables power options");
   SendMessageW(completion,BM_CLICK,0,0);settleProgressCommand(manager);
   expect(yes(job->data,"SuppressCompletionDialog")&&IsWindowEnabled(exitGlyph),"Hiding the completion dialog saves the preference and enables power options");
-  {Manager reopened(manager.root);expect(yes(reopened.jobs.at(0)->data,"SuppressCompletionDialog"),"Completion preference survives catalog reopen");}
+  {const auto saved=Json::parse(readText(manager.root/L"state.json"));expect(yes(saved.at("Downloads").at(0),"SuppressCompletionDialog"),"Completion preference is present in the actual durable catalog");}
   auto exitLabel=named(w,L"Exit UDM when done");SendMessageW(w,WM_COMMAND,MAKEWPARAM(GetDlgCtrlID(exitLabel),STN_CLICKED),(LPARAM)exitLabel);settleProgressCommand(manager);auto steps=completionSteps(job->data);expect(SendMessageW(glyphs.at("Exit UDM when done"),BM_GETCHECK,0,0)==BST_CHECKED&&std::find(steps.begin(),steps.end(),"Exit UDM")!=steps.end(),"Clicking the separate exit label checks the glyph and saves its plan without executing it");
   SendMessageW(glyphs.at("Exit UDM when done"),BM_CLICK,0,0);settleProgressCommand(manager);steps=completionSteps(job->data);expect(std::find(steps.begin(),steps.end(),"Exit UDM")==steps.end(),"Clicking the glyph clears the completion plan");
   IAccessible* exitAccessible=nullptr;expect(SUCCEEDED(accessibleObject(exitGlyph,static_cast<DWORD>(OBJID_CLIENT),__uuidof(IAccessible),(void**)&exitAccessible))&&exitAccessible,"Completion checkbox supports accessibility action inspection");
@@ -549,13 +553,16 @@ public:BOOL InitInstance()override{
   SendMessageW(completion,BM_CLICK,0,0);settleProgressCommand(manager);expect(!yes(job->data,"SuppressCompletionDialog")&&!IsWindowEnabled(exitGlyph)&&!yes(job->data,"CompletionActionArmed"),"Showing the completion dialog again clears and disables the selected exit action");
   select(0);expect(IsWindowVisible(url)!=FALSE,"Returning to status restores the URL label");
   job->data["Url"]="https://example.invalid/refreshed.bin?a=1&b=2";SendMessageW(w,WM_TIMER,1,0);expect(caption(url)==L"https://example.invalid/refreshed.bin?a=1&b=2","Refresh updates the literal displayed URL without changing control role");
-  select(1);SendMessageW(visibleNamed(w,L"Hide tab"),BM_CLICK,0,0);expect(SendMessageW(tab,TCM_GETITEMCOUNT,0,0)==2&&SendMessageW(tab,TCM_GETCURSEL,0,0)==0&&IsWindowVisible(url),"Hiding Speed Limiter removes only that tab and returns to status");expect(!yes(manager.state["Settings"],"ProgressSpeedTab")&&yes(manager.state["Settings"],"ProgressCompletionTab",true),"Hiding speed tab preserves completion tab preference");
-  select(1);expect(IsWindowVisible(completion)!=FALSE,"Completion tab remains correctly mapped after speed tab removal");SendMessageW(visibleNamed(w,L"Hide tab"),BM_CLICK,0,0);expect(SendMessageW(tab,TCM_GETITEMCOUNT,0,0)==1&&IsWindowVisible(url),"Hiding completion tab leaves status available");
-  {Manager reopened(manager.root);expect(!yes(reopened.state["Settings"],"ProgressSpeedTab")&&!yes(reopened.state["Settings"],"ProgressCompletionTab"),"Hidden tab preferences survive catalog reopen");}
+  select(1);SendMessageW(visibleNamed(w,L"Hide tab"),BM_CLICK,0,0);settleProgressCommand(manager);expect(SendMessageW(tab,TCM_GETITEMCOUNT,0,0)==2&&SendMessageW(tab,TCM_GETCURSEL,0,0)==0&&IsWindowVisible(url),"Hiding Speed Limiter removes only that tab and returns to status");expect(!yes(manager.state["Settings"],"ProgressSpeedTab")&&yes(manager.state["Settings"],"ProgressCompletionTab",true),"Hiding speed tab preserves completion tab preference");
+  select(1);expect(IsWindowVisible(completion)!=FALSE,"Completion tab remains correctly mapped after speed tab removal");SendMessageW(visibleNamed(w,L"Hide tab"),BM_CLICK,0,0);settleProgressCommand(manager);expect(SendMessageW(tab,TCM_GETITEMCOUNT,0,0)==1&&IsWindowVisible(url),"Hiding completion tab leaves status available");
+  {const auto saved=Json::parse(readText(manager.root/L"state.json"));expect(!yes(saved.at("Settings"),"ProgressSpeedTab")&&!yes(saved.at("Settings"),"ProgressCompletionTab"),"Hidden tab preferences are present in the actual durable catalog");}
   progress.DestroyWindow();Progress reopened(manager,job,&owner);expect(reopened.Create(101,&owner)!=FALSE,"Reopen actual progress dialog after hiding tabs");HWND reopenedTabs=nullptr;for(auto c=GetWindow(reopened.m_hWnd,GW_CHILD);c;c=GetWindow(c,GW_HWNDNEXT)){GetClassNameW(c,kind,80);if(!_wcsicmp(kind,L"SysTabControl32"))reopenedTabs=c;}expect(reopenedTabs&&SendMessageW(reopenedTabs,TCM_GETITEMCOUNT,0,0)==1,"Reopened progress dialog respects both hidden tab preferences");reopened.DestroyWindow();
   checkProgressDismissal(manager,owner);
   checkProgressActionTransitions(manager,owner);
   checkProgressScannerAction(manager,owner,output);
+  finalOriginal=job->snapshot();finalSettings=manager.state["Settings"];originalId=job->id();manager.stop();
+  }
+  {Manager reopened(output/L"state");auto original=std::find_if(reopened.jobs.begin(),reopened.jobs.end(),[&](const auto& row){return row->id()==originalId;});expect(original!=reopened.jobs.end()&&num((*original)->data,"LimitKbps")==num(finalOriginal,"LimitKbps"),"Fresh same-root startup preserves the final GUI limiter after its previous owner is destroyed");expect(yes((*original)->data,"SuppressCompletionDialog")==yes(finalOriginal,"SuppressCompletionDialog"),"Fresh same-root startup preserves the final completion preference");expect(yes(reopened.state["Settings"],"ProgressSpeedTab")==yes(finalSettings,"ProgressSpeedTab")&&yes(reopened.state["Settings"],"ProgressCompletionTab")==yes(finalSettings,"ProgressCompletionTab"),"Fresh same-root startup preserves both hidden-tab preferences");reopened.stop();}
   checkProgressRefreshContention(owner,output);
   checkProgressCommandPersistence(owner,output);
   checkProgressCommandShutdown(owner,output);

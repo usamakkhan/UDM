@@ -1,0 +1,44 @@
+[
+  {
+    "backend": "winhttp",
+    "case": "default",
+    "userAgent": [
+      "UDM/0.35.0"
+    ]
+  },
+  {
+    "backend": "winhttp",
+    "case": "empty",
+    "userAgent": [
+      "UDM/0.35.0"
+    ]
+  },
+  {
+    "backend": "winhttp",
+    "case": "setting",
+    "userAgent": [
+      "OwnedSetting/7"
+    ]
+  },
+  {
+    "backend": "winhttp",
+    "case": "header-upper",
+    "userAgent": [
+      "OwnedHeader/8"
+    ]
+  },
+  {
+    "backend": "winhttp",
+    "case": "header-lower",
+    "userAgent": [
+      "OwnedLower/8"
+    ]
+  },
+  {
+    "backend": "winhttp",
+    "case": "captured",
+    "userAgent": [
+      "OwnedCaptured/9"
+    ]
+  }
+]

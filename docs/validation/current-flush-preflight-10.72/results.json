@@ -1,0 +1,103 @@
+{
+  "researchOnly": true,
+  "nativeVersion": "10.72",
+  "extensionSourceVersion": "0.74.36",
+  "preflightInputChecksPassed": true,
+  "normalProductsUnchanged": 5,
+  "coreObjectsUnchanged": 42,
+  "nativeBuildInputsUnchanged": 317,
+  "preflightToolSha256": "D177604834161D5D7DA360B32336FC15F53BDEC444543BF6494DE716ABFA0F8F",
+  "checks": [
+    {
+      "name": "failed-integrity-control",
+      "passed": true,
+      "reason": "Fresh tiny normal-exit integrity control required"
+    },
+    {
+      "name": "unconfirmed-process-exit",
+      "passed": true,
+      "reason": "Fresh tiny normal-exit integrity control required"
+    },
+    {
+      "name": "changed-native-report",
+      "passed": true,
+      "reason": "Tiny native report changed"
+    },
+    {
+      "name": "wrong-observer-binary",
+      "passed": true,
+      "reason": "Observer input changed"
+    },
+    {
+      "name": "wrong-link-map",
+      "passed": true,
+      "reason": "Observer input changed"
+    },
+    {
+      "name": "changed-production-input",
+      "passed": true,
+      "reason": "Production source changed"
+    },
+    {
+      "name": "changed-core-object",
+      "passed": true,
+      "reason": "Core object changed"
+    },
+    {
+      "name": "changed-worker-script",
+      "passed": true,
+      "reason": "Worker script changed"
+    },
+    {
+      "name": "changed-recorder",
+      "passed": true,
+      "reason": "Recorder binary changed"
+    },
+    {
+      "name": "expanded-trace-deadline",
+      "passed": true,
+      "reason": "Bounded session contract differs"
+    },
+    {
+      "name": "live-unrelated-process",
+      "passed": true,
+      "reason": "Worker is not a PowerShell session"
+    },
+    {
+      "name": "actual-absent-ready-record",
+      "passed": true
+    }
+  ],
+  "checkCount": 12,
+  "actualGate": {
+    "inputsValid": true,
+    "nativeVersion": "10.72",
+    "processesStarted": false,
+    "traceQueued": false,
+    "elevationRequested": false,
+    "liveReady": false,
+    "reason": "Prepared worker has no ready record",
+    "workerInspected": false
+  },
+  "requireLiveExitCode": 75,
+  "tinyControlReportPinned": true,
+  "tinyControlSourcePinned": true,
+  "proposalsNotPromoted": [
+    {
+      "name": "Promote copied output to prepared publication",
+      "reason": "Current copied output publishes before its final writeback; moving the barrier ahead of publication risks regressing first availability"
+    },
+    {
+      "name": "Advisory hash overlap for the healthy non-range sequential case",
+      "reason": "That fresh one-writer route hashes successful writes inline; advisory fallback does not explain its healthy finishing wait"
+    }
+  ],
+  "freshLiveFixtureQualified": false,
+  "liveWorkerReady": false,
+  "processesStarted": 0,
+  "traceQueued": false,
+  "elevationRequested": false,
+  "productSourceChanged": false,
+  "installed": false,
+  "initialHarnessCorrection": "Module import needed the benchmark helper directory on sys.path; corrected before final controls"
+}

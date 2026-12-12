@@ -2,8 +2,18 @@
 #include "BrowserSession.hpp"
 #pragma once
 #include "GuiModels.hpp"
+#include "CatalogFormat.hpp"
 #include "OfflineSite.hpp"
 namespace udm {
+// Use this preparation boundary before presenting or importing a serialized file.
+// Json-valued import callers already supply decoded, unambiguous objects.
+inline Json parseImportedCatalogDocument(const std::string& text){
+ if(text.size()>16*1024*1024)throw std::runtime_error("Catalog exceeds the supported import size.");
+ auto catalog=parseCatalogDocument(text);
+ if(str(catalog,"Format")!="UDM catalog"||num(catalog,"Version")!=1||!catalog.contains("Downloads")||!catalog.at("Downloads").is_array()||catalog.at("Downloads").size()>10000)throw std::runtime_error("Choose a valid UDM catalog with at most 10,000 downloads.");
+ return catalog;
+}
+
 // Compare usable request context, not randomized encrypted storage bytes.
 // Import projection mirrors omitted credentials and nonportable staged bodies.
 inline Json catalogTransferContext(const Json& data,bool importing=false,bool credentials=true){

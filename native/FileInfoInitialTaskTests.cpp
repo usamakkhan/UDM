@@ -30,6 +30,26 @@ int wmain(int argc,wchar_t** argv){
    FileInfoInitialTask task;manager.fileInfoDecisionPending=true;std::atomic_bool waiting=false;task.start(manager,job,{}, {},[&](const char* stage){if(std::string(stage)=="waiting-model")waiting=true;});check(until([&]{return waiting.load();})&&!task.ready(),"An outstanding decision defers the initial view without spinning under Manager");manager.fileInfoDecisionPending=false;check(until([&]{return task.ready();})&&task.take().view,"The same owned reader resumes after decision acknowledgement");
   }
   {
+   FileInfoInitialTask task;std::atomic_bool waiting=false;manager.fileInfoDecisionPending=true;
+   struct Decision{Manager& manager;~Decision(){manager.fileInfoDecisionPending=false;}} decision{manager};
+   task.start(manager,job,prepared,{},[&](const char* stage){if(std::string(stage)=="waiting-model")waiting=true;});check(until([&]{return waiting.load();})&&!task.ready(),"A stale prepared view waits for an outstanding decision before reading credentials or size");
+   {Lock lock(manager.mutex);job->data["Size"]=4321;job->data["ProtectedHeaders"]=protect(Json(std::map<std::string,std::string>{{"Authorization","Basic bmV3OnBhc3M="}}).dump());}
+   manager.fileInfoDecisionPending=false;check(until([&]{return task.ready();}),"Decision acknowledgement directly releases the initial snapshot reader");auto result=task.take();
+   check(result.view!=prepared&&num(result.view->data,"Size")==4321&&result.login==std::make_pair(std::string("new"),std::string("pass"))&&!result.cancelled,"The released reader replaces stale metadata and credentials as one coherent view");
+  }
+  for(int attempt=0;attempt<30;++attempt){
+   FileInfoInitialTask task;std::atomic_bool waiting=false;std::promise<void> release;auto gate=release.get_future().share();manager.fileInfoDecisionPending=true;
+   struct Decision{Manager& manager;std::promise<void>& release;~Decision(){manager.fileInfoDecisionPending=false;try{release.set_value();}catch(...){}}} decision{manager,release};
+   task.start(manager,job,prepared,{},[&](const char* stage){if(std::string(stage)=="waiting-model"){waiting=true;gate.wait();}});
+   const bool reached=until([&]{return waiting.load();});task.cancel();release.set_value();const bool settled=until([&]{return task.ready();});
+   check(reached&&settled,"Cancellation immediately before a decision wait cannot strand the initial reader");auto result=task.take();
+   check(result.cancelled&&!result.view&&result.address.empty()&&result.login.first.empty()&&result.login.second.empty()&&manager.fileInfoDecisionPending,"A cancelled initial reader exposes no cached view or credentials and preserves the foreign decision");
+  }
+  {
+   FileInfoInitialTask task;{Manager other(root/L"retired-owner");auto otherJob=other.add("http://127.0.0.1:1/other",utf8((root/L"other-files").native()),"other.bin","Main queue",true);task.start(other,otherJob);check(until([&]{return task.ready();})&&task.take().view,"Consuming the initial view releases its temporary Manager wake owner");other.stop();}
+   task.cancel();task.finish();task.start(manager,job);check(until([&]{return task.ready();})&&task.take().view,"An idle initial reader survives its old Manager and supports a different owner");
+  }
+  {
    const auto url="http://127.0.0.1:1/form";auto form=manager.add(url,utf8((root/L"files").native()),"form.udmform","Main queue",true,{},"",Json{{"method","POST"},{"url",url},{"contentType","application/octet-stream"},{"body","eA=="}});
    FileInfoInitialTask task;task.start(manager,form);check(until([&]{return task.ready();}),"A real protected POST request is prepared on the same reader");auto result=task.take();check(result.view->formRequest&&!result.view->media&&!result.view->data.contains("ProtectedRequest"),"The form layout is preserved without exposing its protected request body in render data");
   }

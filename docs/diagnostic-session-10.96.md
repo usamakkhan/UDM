@@ -1,0 +1,7 @@
+# Diagnostic session, 10.96
+
+The approved, temporary diagnostic worker started and its readiness record matched the live process. It permits at most 20 fixed, hash-checked recorder launches during one hour, with a 35-second recording deadline per launch. Windows recorder stop/export operations can take additional time. No service, scheduled task, UAC policy change, app installation or product change is included.
+
+A fresh normal-token 8 KiB fixture completed two actual file flushes. The recording stopped after 3,594 ms with no lost events or buffers, no callback failure, no record cap, and no pending target disk operations. The selected scheduling-prefix analysis passed. The older broader validator failed its profile, unknown-metadata, context-switch and native-thread-overlap gates; this failure is retained separately and is not a full-schema pass. Neither analysis establishes UDM/IDM parity or the cause of a production stall.
+
+The fixture payload and its 327,168-byte executable copy were removed after normal fixture and collector exit; compact evidence remains. The worker expires automatically at the timestamp in [the session record](validation/diagnostic-session-10.96/session.json). That startup record must not be treated as proof of current availability: inspect readiness, expiry, process creation time and stopped state before each later request. Current-source production observer qualification and an installed IDM comparison remain outstanding. Native 10.96 and extension 0.74.60 are unchanged by this diagnostic work.

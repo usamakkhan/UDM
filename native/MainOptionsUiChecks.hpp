@@ -6,7 +6,7 @@ struct MainOptionsModelGate {
 };
 struct MainAppearanceProbe {
  Manager& manager;unsigned queries=0,available=0;
- static LRESULT CALLBACK observe(HWND window,UINT message,WPARAM w,LPARAM l,UINT_PTR id,DWORD_PTR context){auto& p=*reinterpret_cast<MainAppearanceProbe*>(context);if(message==WM_SETFONT){++p.queries;bool read=false;std::thread worker([&]{std::unique_lock<std::recursive_mutex> lock(p.manager.mutex,std::try_to_lock);if(lock.owns_lock()){p.manager.state["Settings"]["MainOptionsAppearanceMarker"]="preserved";read=true;}});worker.join();if(read)++p.available;}return DefSubclassProc(window,message,w,l);}
+ static LRESULT CALLBACK observe(HWND window,UINT message,WPARAM w,LPARAM l,UINT_PTR id,DWORD_PTR context){auto& p=*reinterpret_cast<MainAppearanceProbe*>(context);if(message==WM_SETFONT){++p.queries;bool read=false;std::thread worker([&]{std::unique_lock<ModelMutex> lock(p.manager.mutex,std::try_to_lock);if(lock.owns_lock()){p.manager.state["Settings"]["MainOptionsAppearanceMarker"]="preserved";read=true;}});worker.join();if(read)++p.available;}return DefSubclassProc(window,message,w,l);}
 };
 class ToolbarComponentTest {
 public:

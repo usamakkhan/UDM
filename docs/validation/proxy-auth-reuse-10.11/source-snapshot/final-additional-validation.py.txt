@@ -1,0 +1,13 @@
+from pathlib import Path
+import subprocess,os
+r=Path('D:/UDM');a=Path(__file__).parent;release=a/'release-native'
+# Reference shared tools in place; no multimedia binary copy.
+if not (release/'tools').exists():
+ subprocess.run(['cmd.exe','/d','/c','mklink','/J',str(release/'tools'),'C:\\Program Files\\UDM\\tools'],check=True,capture_output=True)
+for name in ['DashResourceTransportTests','HttpRouteRetentionTests','BrowserIdentityChecks','CurlRequestReuseChecks']:
+ exe=release/('Udm.'+name+'.exe');subprocess.run([str(exe),str(a/('qualified-'+name))],check=True)
+for recipe,name,actor,extra in [('http-user-agent.native-live.py','user-agent-qualified-final','Udm.HttpUserAgentWorkflow',['--current','10.11']),('dash-resource-anonymous.native-live.py','anonymous-qualified-final','Udm.DashParallelAdmissionWorkflow',[]),('dash-resource-untrusted-tls.native-live.py','untrusted-tls-qualified','Udm.DashParallelAdmissionWorkflow',[])]:
+ with (a/(name+'.log')).open('w',encoding='utf-8') as log:
+  subprocess.run(['python',str(r/'tests'/recipe),str(a/name),str(release/(actor+'.exe')),*extra],check=True,stdout=log,stderr=subprocess.STDOUT)
+ print(name+': passed',flush=True)
+subprocess.run(['python',str(a/'finish-validation.py')],check=True)

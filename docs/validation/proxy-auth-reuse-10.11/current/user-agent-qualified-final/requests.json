@@ -1,0 +1,128 @@
+[
+  {
+    "backend": "winhttp",
+    "case": "default",
+    "userAgent": [
+      "UDM/10.11"
+    ],
+    "expectedCurrentIdentity": "UDM/10.11",
+    "matchesCurrentIdentity": true
+  },
+  {
+    "backend": "winhttp",
+    "case": "empty",
+    "userAgent": [
+      "UDM/10.11"
+    ],
+    "expectedCurrentIdentity": "UDM/10.11",
+    "matchesCurrentIdentity": true
+  },
+  {
+    "backend": "winhttp",
+    "case": "setting",
+    "userAgent": [
+      "OwnedSetting/7"
+    ],
+    "expectedCurrentIdentity": "OwnedSetting/7",
+    "matchesCurrentIdentity": true
+  },
+  {
+    "backend": "winhttp",
+    "case": "header-upper",
+    "userAgent": [
+      "OwnedHeader/8"
+    ],
+    "expectedCurrentIdentity": "OwnedHeader/8",
+    "matchesCurrentIdentity": true
+  },
+  {
+    "backend": "winhttp",
+    "case": "header-lower",
+    "userAgent": [
+      "OwnedLower/8"
+    ],
+    "expectedCurrentIdentity": "OwnedLower/8",
+    "matchesCurrentIdentity": true
+  },
+  {
+    "backend": "winhttp",
+    "case": "captured",
+    "userAgent": [
+      "OwnedCaptured/9"
+    ],
+    "expectedCurrentIdentity": "OwnedCaptured/9",
+    "matchesCurrentIdentity": true
+  },
+  {
+    "backend": "winhttp",
+    "case": "captured-lower",
+    "userAgent": [
+      "OwnedCaptured/9"
+    ],
+    "expectedCurrentIdentity": "OwnedCaptured/9",
+    "matchesCurrentIdentity": true
+  },
+  {
+    "backend": "curl",
+    "case": "default",
+    "userAgent": [
+      "UDM/10.11"
+    ],
+    "expectedCurrentIdentity": "UDM/10.11",
+    "matchesCurrentIdentity": true
+  },
+  {
+    "backend": "curl",
+    "case": "empty",
+    "userAgent": [
+      "UDM/10.11"
+    ],
+    "expectedCurrentIdentity": "UDM/10.11",
+    "matchesCurrentIdentity": true
+  },
+  {
+    "backend": "curl",
+    "case": "setting",
+    "userAgent": [
+      "OwnedSetting/7"
+    ],
+    "expectedCurrentIdentity": "OwnedSetting/7",
+    "matchesCurrentIdentity": true
+  },
+  {
+    "backend": "curl",
+    "case": "header-upper",
+    "userAgent": [
+      "OwnedHeader/8"
+    ],
+    "expectedCurrentIdentity": "OwnedHeader/8",
+    "matchesCurrentIdentity": true
+  },
+  {
+    "backend": "curl",
+    "case": "header-lower",
+    "userAgent": [
+      "OwnedLower/8"
+    ],
+    "expectedCurrentIdentity": "OwnedLower/8",
+    "matchesCurrentIdentity": true
+  },
+  {
+    "backend": "curl",
+    "case": "captured",
+    "userAgent": [
+      "OwnedCaptured/9"
+    ],
+    "expectedCurrentIdentity": "OwnedCaptured/9",
+    "matchesCurrentIdentity": true
+  },
+  {
+    "backend": "curl",
+    "case": "captured-lower",
+    "userAgent": [
+      "OwnedCaptured/9"
+    ],
+    "expectedCurrentIdentity": "OwnedCaptured/9",
+    "matchesCurrentIdentity": true
+  }
+]

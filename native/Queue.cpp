@@ -1,6 +1,9 @@
 #include "BrowserProxy.hpp"
 #include "BrowserSession.hpp"
 #include "Core.hpp"
+#include "ExistingOfferIntent.hpp"
+#include "ControlCatalogSave.hpp"
+#include "RestartDraftScope.hpp"
 #include "PreparedTransferCommit.hpp"
 #include "QueueMembership.hpp"
 #include "CapturePresentation.hpp"
@@ -285,7 +288,7 @@ void Manager::startQueueForDownloads(const std::string& name,const std::vector<J
    previous.back().second.swap(job->data);job->data.swap(next);
    if(job->prefetchDeferring)schedulePaused.insert(job->id());
   }
-  if(!previous.empty())save();
+  if(!previous.empty()){if(catalogTransaction)save();else{std::vector<PublicationCatalogProof::ControlRow> controls;for(const auto& row:previous)controls.push_back({row.second,row.first->data,true});saveControlCatalog(*this,controls);}for(const auto& row:previous)ExistingOfferIntent::invalidate(*this,row.first);}
  }catch(...){
   for(auto& entry:previous)entry.first->data.swap(entry.second);
   schedulePaused.swap(previousPaused);
@@ -309,7 +312,7 @@ void Manager::queueRun(const std::string& name,bool enabled){
     if(worker!=active.end()&&j->id()!=relocationId){schedulePaused.insert(j->id());pendingStops.push_back(worker->second);}
    }
   }
-  save();
+  if(catalogTransaction)save();else{std::vector<PublicationCatalogProof::ControlRow> controls;for(const auto& row:previousJobs)controls.push_back({row.second,row.first->data,true});saveControlCatalog(*this,controls,name,nullptr,{},nullptr,{},{{"CompletionWorkEpoch",state.contains("CompletionWorkEpoch")?&state.at("CompletionWorkEpoch"):nullptr}});}ExistingOfferIntent::invalidateQueue(*this,name);
  }catch(...){
   if(hadEpoch)state["CompletionWorkEpoch"]=previousEpoch;else state.erase("CompletionWorkEpoch");state["Queues"]=previousQueues;manualQueues=previousManual;cyclingQueues=previousCycling;cycleFailed=previousFailures;schedulePaused=previousPaused;
   for(auto& entry:previousJobs)entry.first->data.swap(entry.second);
@@ -331,7 +334,10 @@ void Manager::startQueuesOnStartup(){
   for(auto& q:state["Queues"])if(q.contains("StartOnStartup")&&q["StartOnStartup"].is_boolean()&&yes(q,"StartOnStartup")){
    auto name=str(q,"Name");q["Enabled"]=true;armIndependentStop(q,q,epoch(),true);armDailyManualStop(q,q,epoch(),true,true);manualQueues.insert(name);prepareQueue(name);changed=true;
   }
-  if(changed)save();startupQueuesApplied=true;
+  if(changed){if(catalogTransaction)save();else{
+   std::vector<PublicationCatalogProof::ControlRow> controls;for(const auto& row:previousJobs)controls.push_back({row.second,row.first->data,true});const std::vector<std::string> queueNames(startupNames.begin(),startupNames.end());
+   saveControlCatalog(*this,controls,{},nullptr,{},nullptr,{},{{"CompletionWorkEpoch",state.contains("CompletionWorkEpoch")?&state.at("CompletionWorkEpoch"):nullptr}},queueNames);
+  }}startupQueuesApplied=true;
  }catch(...){if(hadEpoch)state["CompletionWorkEpoch"]=previousEpoch;else state.erase("CompletionWorkEpoch");state["Queues"]=previousQueues;manualQueues=previousManual;cycleFailed=previousFailures;schedulePaused=previousPaused;for(auto& entry:previousJobs)entry.first->data.swap(entry.second);throw;}
  updateWakeTimer(epoch());
 }
@@ -544,6 +550,7 @@ void Manager::startSynchronization(JobPtr original){
      const auto oldSpeed=original->speed;
      auto oldMeter=original->speedMeter;
      const auto oldLimit=original->sessionLimit;
+     RestartDraftScope restartSources(*this);
      auto originalWorker=active.extract(original->id());
      std::string incomingId;
      catalogTransaction=true;
@@ -564,7 +571,19 @@ void Manager::startSynchronization(JobPtr original){
       incomingId=incoming->id();
       active.emplace(incomingId,cancel);
       catalogTransaction=false;
-      save();
+      // Reservation acceptance owns both records and the exact capture retarget.
+      // A lost reply after publication must not restore the previous generation.
+      const Json originalIdentity={{"Id",original->id()}},originalRecord=original->snapshot();
+      std::vector<PublicationCatalogProof::ControlRow> rows{{originalIdentity,originalRecord,true,true}};
+      Json incomingIdentity,incomingRecord;
+      if(incoming!=original){incomingIdentity={{"Id",incoming->id()}};incomingRecord=incoming->snapshot();rows.push_back({incomingIdentity,incomingRecord,true,true});}
+      const Json emptyCaptures=Json::object();const auto& beforeCaptures=oldCaptures.is_null()?emptyCaptures:oldCaptures;
+      const auto currentCaptures=state.find("BrowserCaptures");const auto& afterCaptures=currentCaptures==state.end()||currentCaptures->is_null()?emptyCaptures:*currentCaptures;
+      if(!beforeCaptures.is_object()||!afterCaptures.is_object())throw std::runtime_error("Invalid synchronization capture inventory.");
+      std::vector<PublicationCatalogProof::ReceiptRow> receipts;receipts.reserve(beforeCaptures.size()+afterCaptures.size());
+      for(auto row=afterCaptures.begin();row!=afterCaptures.end();++row){auto previous=beforeCaptures.find(row.key());if(previous==beforeCaptures.end()||*previous!=row.value())receipts.push_back({row.key(),&row.value()});}
+      for(auto row=beforeCaptures.begin();row!=beforeCaptures.end();++row)if(!afterCaptures.contains(row.key()))receipts.push_back({row.key(),nullptr});
+      saveEnclosingRestartCatalog(*this,restartSources,rows,{},receipts);
      }catch(...){
       catalogTransaction=false;
       if(!incomingId.empty())active.erase(incomingId);
@@ -574,10 +593,11 @@ void Manager::startSynchronization(JobPtr original){
       original->workers.swap(oldWorkers);original->speed=oldSpeed;
       original->speedMeter=std::move(oldMeter);original->sessionLimit=oldLimit;
       incoming.reset();
-      if(missingDestination)recoverRestarts();
+      const bool guardedRestart=!restartSources.empty();restartSources.release();
+      if(missingDestination||guardedRestart)recoverRestarts();
       throw;
      }
-     if(missingDestination)recoverRestarts();
+     if(missingDestination||!restartSources.preparedHeads().empty())recoverRestarts();
     }
    }
    verified.reset();
@@ -595,8 +615,19 @@ void Manager::startSynchronization(JobPtr original){
    if(incoming&&!str(incoming->data,"DuplicateOf").empty()){jobs.erase(std::remove(jobs.begin(),jobs.end(),incoming),jobs.end());incoming.reset();}
    if(incoming){incoming->data["Status"]=retryScheduled?"Queued":cancelled?"Paused":"Failed";incoming->data["Error"]=cancel->cancelled()?"":e.what();if(dynamic_cast<const WebPageReceived*>(&e))incoming->data["WebPageReceived"]=true;if(dynamic_cast<const ContentPrefixDetected*>(&e))incoming->data["ContentPrefixPending"]=true;if(auto http=dynamic_cast<const HttpRejected*>(&e)){incoming->data["LastHttpStatus"]=http->status;recordServerRetry(incoming->data,*http);}if(!cancel->cancelled())if(auto auth=dynamic_cast<const AuthenticationRequired*>(&e)){incoming->data["AuthenticationOrigin"]=auth->origin;incoming->data["AuthenticationScheme"]=auth->scheme;incoming->data["AuthenticationPromptPending"]=canRequestLogin(incoming->data);}if(!cancel->cancelled())if(auto auth=dynamic_cast<const FtpAuthenticationRequired*>(&e)){incoming->data["LastFtpStatus"]=530;incoming->data["AuthenticationOrigin"]=auth->origin;incoming->data["AuthenticationScheme"]="FTP";incoming->data["AuthenticationPromptPending"]=canRequestLogin(incoming->data);}}
   }
-  {Lock l(mutex);active.erase(original->id());original->data.erase("IndividualStart");original->data.erase("ConnectionStatus");schedulePaused.erase(original->id());if(incoming){active.erase(incoming->id());incoming->data.erase("IndividualStart");incoming->speed=0;}try{save();}catch(...) {}}
-  if(downloaded&&event)event(incoming,true);
+  {Lock l(mutex);active.erase(original->id());original->data.erase("IndividualStart");original->data.erase("ConnectionStatus");schedulePaused.erase(original->id());if(incoming){active.erase(incoming->id());incoming->data.erase("IndividualStart");incoming->speed=0;}
+   // Final synchronization metadata owns a separate publication from the file
+   // commit and replacement reservation. Reconcile a lost reply against these
+   // exact rows; never undo downloaded bytes when this later save is rejected.
+   try{
+    const Json originalIdentity={{"Id",original->id()},{"IndividualStart",true},{"ConnectionStatus",true},{"SyncCheckInProgress",true}},originalRecord=original->snapshot();
+    std::vector<PublicationCatalogProof::ControlRow> rows{{originalIdentity,originalRecord,std::find(jobs.begin(),jobs.end(),original)!=jobs.end()}};
+    Json incomingIdentity,incomingRecord;
+    if(incoming&&incoming!=original){incomingIdentity={{"Id",incoming->id()},{"IndividualStart",true},{"ConnectionStatus",true},{"SyncCheckInProgress",true}};incomingRecord=incoming->snapshot();rows.push_back({incomingIdentity,incomingRecord,std::find(jobs.begin(),jobs.end(),incoming)!=jobs.end()});}
+    saveControlCatalog(*this,rows);
+   }catch(const std::exception& e){storageError=e.what();} // Retain the exact result for the normal checkpoint retry.
+  }
+  if(downloaded&&incoming&&event)event(incoming,true);
  });
 }
 }

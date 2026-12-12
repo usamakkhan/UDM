@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<repository>\tests\http-user-agent.native-live.py", line 27, in <module>
+    if not baseline:assert not mismatches,mismatches
+                           ^^^^^^^^^^^^^^
+AssertionError: [{'backend': 'winhttp', 'case': 'default', 'userAgent': ['UDM/10.11'], 'expectedCurrentIdentity': 'UDM/10.10', 'matchesCurrentIdentity': False}, {'backend': 'winhttp', 'case': 'empty', 'userAgent': ['UDM/10.11'], 'expectedCurrentIdentity': 'UDM/10.10', 'matchesCurrentIdentity': False}, {'backend': 'curl', 'case': 'default', 'userAgent': ['UDM/10.11'], 'expectedCurrentIdentity': 'UDM/10.10', 'matchesCurrentIdentity': False}, {'backend': 'curl', 'case': 'empty', 'userAgent': ['UDM/10.11'], 'expectedCurrentIdentity': 'UDM/10.10', 'matchesCurrentIdentity': False}]

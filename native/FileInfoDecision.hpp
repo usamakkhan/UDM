@@ -1,5 +1,6 @@
 #pragma once
 #include "Core.hpp"
+#include "OriginalResponseResumeContext.hpp"
 #include <future>
 namespace udm {
 // An owned command, never controls or HWNDs. UI preparation finishes before
@@ -35,8 +36,8 @@ public:
  ~FileInfoDecisionTask(){release();}
  bool valid()const noexcept{return owner!=nullptr;}
  bool ready(){return task.valid()&&task.wait_for(std::chrono::seconds(0))==std::future_status::ready;}
- void start(Manager& manager,JobPtr job,FileInfoDecisionDraft draft,std::function<void()> notify={}){
-  startAction(manager,[&manager,job=std::move(job),draft=std::move(draft)]{return applyFileInfoDecision(manager,job,draft);},std::move(notify));
+ void start(Manager& manager,JobPtr job,FileInfoDecisionDraft draft,std::function<void()> notify={},OriginalResponseResumeObserver observe={}){
+  startAction(manager,[&manager,job=std::move(job),draft=std::move(draft),observe=std::move(observe)]{OriginalResponseResumeContext preparation(&observe);return applyFileInfoDecision(manager,job,draft);},std::move(notify));
  }
  void startAction(Manager& manager,FileInfoDecisionAction action,std::function<void()> notify={}){
   if(!action)throw std::runtime_error("Missing download decision command.");

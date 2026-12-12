@@ -1,0 +1,188 @@
+{
+  "sources": [
+    {
+      "path": "native/DashResourceTransport.hpp",
+      "snapshot": "source-snapshot/native__DashResourceTransport.hpp.txt",
+      "sha256": "D2349F62B6A5B24399BFECE01764779253266B356C4D1A34055F54D9C52BCB94"
+    },
+    {
+      "path": "native/DashResourceTransportTests.cpp",
+      "snapshot": "source-snapshot/native__DashResourceTransportTests.cpp.txt",
+      "sha256": "0C771CF7F9499BAF086F831DCB048CA7DF78BE7BDDD6BD1382CAEE85B26249AC"
+    },
+    {
+      "path": "native/HttpRouteRetention.hpp",
+      "snapshot": "source-snapshot/native__HttpRouteRetention.hpp.txt",
+      "sha256": "0AB0229A12418E446AD043F594219B9623E07B3812E5DE95291437DFF8E61FBE"
+    },
+    {
+      "path": "native/HttpRouteRetentionTests.cpp",
+      "snapshot": "source-snapshot/native__HttpRouteRetentionTests.cpp.txt",
+      "sha256": "8F93FFC711CFB4C94F2699838F45866CCC9CD527200404D3F5179479B3344003"
+    },
+    {
+      "path": "native/DashManifest.cpp",
+      "snapshot": "source-snapshot/native__DashManifest.cpp.txt",
+      "sha256": "0CDFE67F773F2DF030774744911697F6EEE1CC8588E00B52E3DD5901CE47FE17"
+    },
+    {
+      "path": "native/LiveDash.hpp",
+      "snapshot": "source-snapshot/native__LiveDash.hpp.txt",
+      "sha256": "6224A2C8FFA8B193D4A152511EC258F75356A5BE1BA4BCC53AC47D9089DD4E85"
+    },
+    {
+      "path": "native/backend-tests.json",
+      "snapshot": "source-snapshot/native__backend-tests.json.txt",
+      "sha256": "EA74F7E17C82B17F1BE8494902BFAE2A5AB1BE0DA7A615CC7041D55168FD1760"
+    },
+    {
+      "path": "tests/dash-resource-connections.native-live.py",
+      "snapshot": "source-snapshot/tests__dash-resource-connections.native-live.py.txt",
+      "sha256": "91522A03D37064940C8CB02F18C543E09E821A5369FA2A0FA07BC6A692D2A57C"
+    },
+    {
+      "path": "tests/dash-resource-curl-connections.native-live.py",
+      "snapshot": "source-snapshot/tests__dash-resource-curl-connections.native-live.py.txt",
+      "sha256": "6EFCF5CE8A8D3444BF3409A9EF30C57D2958A6F97C54DA019863E91F1F4B5AE5"
+    },
+    {
+      "path": "benchmarks/speed/dash_resource_cancellation.cpp",
+      "snapshot": "source-snapshot/benchmarks__speed__dash_resource_cancellation.cpp.txt",
+      "sha256": "7F78F375678B92D5D2878990647D53BC6E8F72FA7519D4A383003A2332CF7897"
+    },
+    {
+      "path": "tests/dash-resource-cancellation.native-live.py",
+      "snapshot": "source-snapshot/tests__dash-resource-cancellation.native-live.py.txt",
+      "sha256": "31FB02728EB51A74D48C26353B32C786D5176EC71ACD6915F5E0EBDFC93C1470"
+    },
+    {
+      "path": "native/Transfer.cpp",
+      "snapshot": "source-snapshot/native__Transfer.cpp.txt",
+      "sha256": "70CF20AB4FFCE48162CD1ABD22FDD14B9A610D3211D1551BC87C06D59D0C6B23"
+    },
+    {
+      "path": "native/Version.hpp",
+      "snapshot": "source-snapshot/native__Version.hpp.txt",
+      "sha256": "9D65A489A1245FA274F8D75111A711B4E14E0FE92573244D14DE6CB55B7F454F"
+    },
+    {
+      "path": "browser/chromium/manifest.json",
+      "snapshot": "source-snapshot/browser__chromium__manifest.json.txt",
+      "sha256": "2E465262F0139F8CF343F34FB7428C5936130EF3F92F0E16CE706DCD4B098B09"
+    },
+    {
+      "path": "browser/firefox/manifest.json",
+      "snapshot": "source-snapshot/browser__firefox__manifest.json.txt",
+      "sha256": "CD1C105261B25548C02D1DF96F673E44E8E06F535D3E8E87AA5C7B802C505FAF"
+    },
+    {
+      "path": "benchmarks/speed/http_identity_workflow.cpp",
+      "snapshot": "source-snapshot/benchmarks__speed__http_identity_workflow.cpp.txt",
+      "sha256": "356B271149F12C227A6EAB6BE4158303D8273A3DE2A6D3B5E66B7DE6870B5B48"
+    },
+    {
+      "path": "tests/http-identity.native-live.py",
+      "snapshot": "source-snapshot/tests__http-identity.native-live.py.txt",
+      "sha256": "C6613C466D5CA9C0FA3679EA205AFD112056F72E093A87EB7510955389A8A5E9"
+    },
+    {
+      "path": "benchmarks/speed/dash_parallel_admission_workflow.cpp",
+      "snapshot": "source-snapshot/benchmarks__speed__dash_parallel_admission_workflow.cpp.txt",
+      "sha256": "3F979A5279A3536CD9A7B6D7947F511387CC119E885C24BC9EA5E6FA1F5B6055"
+    },
+    {
+      "path": "tests/dash-parallel-admission.native-live.py",
+      "snapshot": "source-snapshot/tests__dash-parallel-admission.native-live.py.txt",
+      "sha256": "9DEFA57356F0851BD74915DD90E345EBB75DE07AC0FE4B265301028C7903CB95"
+    },
+    {
+      "recipe": "build.py",
+      "snapshot": "source-snapshot/build.py.txt",
+      "sha256": "CB760BA3EE5012C6D90F22D8F339D7FC0C11E00F41BC786C42F145ED7C6755D9"
+    },
+    {
+      "recipe": "build-extra.py",
+      "snapshot": "source-snapshot/build-extra.py.txt",
+      "sha256": "7016C0E6338EB50D87CCEBEC88417EB9317E31B262E5E1909037CA0252330829"
+    },
+    {
+      "recipe": "build-cancellation.py",
+      "snapshot": "source-snapshot/build-cancellation.py.txt",
+      "sha256": "56E26F03CE3D62F335F2CCD6BA5ABDE8267413DFC6BA2A3DBF89952C530AA3A7"
+    },
+    {
+      "recipe": "link-cancellation.py",
+      "snapshot": "source-snapshot/link-cancellation.py.txt",
+      "sha256": "3785940E23875CAAECCF66425E426EF216323BF02BE4CC7FF2404BED69F06D19"
+    },
+    {
+      "recipe": "build-http-units.py",
+      "snapshot": "source-snapshot/build-http-units.py.txt",
+      "sha256": "EA5B8236CB91A2BC59F50A8BAFD2A5F2471B2DBB0369FB97D6C9DEB6E7B308D5"
+    },
+    {
+      "recipe": "build-alias.py",
+      "snapshot": "source-snapshot/build-alias.py.txt",
+      "sha256": "87511A4045BB933A4F667F0D4215662820F5ED1338D33DB6F486BCD1685BEBDF"
+    },
+    {
+      "recipe": "raw-validation.py",
+      "snapshot": "source-snapshot/raw-validation.py.txt",
+      "sha256": "32BF0F65AE540F4E6247FCFF951FD8C53BEC8D706950B20913B4FF26186A82EC"
+    },
+    {
+      "recipe": "media-validation.py",
+      "snapshot": "source-snapshot/media-validation.py.txt",
+      "sha256": "D4B78B6D3D1BC9B9A8B3909C38B4AC532B45D55258E0D00EA5B38A6C41E80849"
+    },
+    {
+      "recipe": "metadata-validation.py",
+      "snapshot": "source-snapshot/metadata-validation.py.txt",
+      "sha256": "9F3E7ADE28F5DB3B5289EF3E4565E1DB32E423E7767F713E1B52561A7D7C2CA9"
+    },
+    {
+      "recipe": "verify.py",
+      "snapshot": "source-snapshot/verify.py.txt",
+      "sha256": "36DC0D875CA1CEDBBED7C1916126925D27467EC38E74BA19EE7A3A7A0B9E8F0B"
+    },
+    {
+      "recipe": "export.py",
+      "snapshot": "source-snapshot/export.py.txt",
+      "sha256": "BD7578426484AA8C5857ABC6D7A111B921D80D95A68F29B75A0D39125F13F467"
+    },
+    {
+      "path": "native/Transfer.cpp",
+      "version": "10.8",
+      "snapshot": "source-snapshot/frozen-10.8-Transfer.cpp.txt",
+      "sha256": "148BD38BE8A2FDAC0C9AB654F9A634F165E4123E717E6011865473EAC5AA5AFA"
+    },
+    {
+      "path": "native/DashManifest.cpp",
+      "version": "10.8",
+      "snapshot": "source-snapshot/frozen-10.8-DashManifest.cpp.txt",
+      "sha256": "CB15340FDA8D2445D0737BDD3ECD2C6357D3B5480B3623F196D7384F3C1EED53"
+    },
+    {
+      "path": "native/LiveDash.hpp",
+      "version": "10.8",
+      "snapshot": "source-snapshot/frozen-10.8-LiveDash.hpp.txt",
+      "sha256": "54AE6B587227171447A53C0D6E877000BAC72E56213B45C96E661E1026F2D33D"
+    }
+  ],
+  "compiledSourcesUnchanged": true,
+  "runtimeRecipesUnchangedDuringFinalRuns": true,
+  "reusedCoreCount": 38,
+  "rebuiltCoreNames": [
+    "Adaptive",
+    "DashManifest",
+    "Transfer",
+    "Bridge"
+  ],
+  "frozenResourceControlVersion": "10.8",
+  "explicitWorkerContextBinding": true,
+  "pilotFailuresRetained": true,
+  "finalTechnicalChecksPassed": true,
+  "buildVolumeReservePassed": true,
+  "workspaceReservePassed": false,
+  "releaseQualified": false
+}

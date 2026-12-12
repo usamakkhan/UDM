@@ -4,7 +4,10 @@ static bool ownedShellCalled=false;
 static HINSTANCE WINAPI ownedShellExecute(HWND,LPCWSTR,LPCWSTR,LPCWSTR,LPCWSTR,INT){ownedShellCalled=true;Sleep(350);return reinterpret_cast<HINSTANCE>(33);}
 #define ShellExecuteW ownedShellExecute
 #define UDM_TOOLBAR_COMPONENT_TEST
-#include "App.cpp"
+#ifndef UDM_SHELL_FOLDER_APP_SOURCE
+#define UDM_SHELL_FOLDER_APP_SOURCE "App.cpp"
+#endif
+#include UDM_SHELL_FOLDER_APP_SOURCE
 #undef ShellExecuteW
 namespace udm {
 static fs::path output;static Json checks=Json::array(),observations=Json::array();static bool baseline=false;
@@ -15,6 +18,22 @@ public:static void run(MainWindow*& frame,Manager& manager,bool dark){
  frame->modelMaintenance.stop();frame->presentationAcks.stop();frame->KillTimer(1);uiDark=dark;
  const auto window=frame->GetSafeHwnd();auto job=manager.add("https://example.invalid/owned-folder","","owned.bin","Main queue",true);job->data["Status"]="Complete";job->data["Size"]=4;job->data["Received"]=4;job->data["OpenFolderOnCompletion"]=true;job->data["Folder"]=utf8((output/L"文件 folder").wstring());manager.save();
 #ifdef UDM_SHELL_FOLDER_TASK_AVAILABLE
+ {
+  frame->table.DeleteAllItems();frame->visible={job};frame->table.InsertItem(0,L"owned.bin");frame->table.SetItemState(0,LVIS_SELECTED,LVIS_SELECTED);frame->historyRefreshDeferred=true;
+  const auto freshFolder=output/L"current 文件 folder";std::promise<void> locked;auto ownsModel=locked.get_future();std::atomic_uint delivered=0;fs::path deliveredFolder;
+  frame->shellFolderLauncher=[&](const fs::path& path){deliveredFolder=path;++delivered;};
+  std::thread holder([&]{Lock lock(manager.mutex);job->data["Folder"]=utf8(freshFolder.wstring());locked.set_value();Sleep(500);});ownsModel.wait();
+  const auto began=GetTickCount64();frame->command(CMD_FOLDER);const auto dispatchMs=GetTickCount64()-began;holder.join();
+#ifdef UDM_SHELL_FOLDER_READ_TASK_AVAILABLE
+  check(dispatchMs<250,"Listed Open folder returns before a held catalog lock is released");
+#else
+  check(dispatchMs>=350,"Frozen listed Open folder waits for deferred selection validation on the UI thread");
+#endif
+  auto deadline=GetTickCount64()+3000;while((frame->shellFolderTask.valid()||!frame->shellFolders.empty())&&GetTickCount64()<deadline){frame->pollShellFolders();Sleep(1);}
+  check(delivered==1&&deliveredFolder==freshFolder,"The deferred command launches the current Unicode destination once");
+  observations.push_back({{"listedFolderDispatchMs",dispatchMs},{"modelHeldMs",500},{"frozenListedRoute",baseline},{"realExplorerTiming",false}});
+  frame->historyRefreshDeferred=false;frame->shellFolderLauncher={};
+ }
  std::promise<void> entered,release;auto running=entered.get_future();auto gate=release.get_future().share();std::atomic_uint calls=0;std::atomic_bool expired=false;fs::path launched;DWORD launchThread=0;
  struct JoinOwnedShell{MainWindow*& frame;~JoinOwnedShell(){if(frame){frame->shellFolderTask.finish();frame->shellFolderLauncher={};}}}firstJoin{frame};
  frame->shellFolderLauncher=[&](const fs::path& path){++calls;launched=path;launchThread=GetCurrentThreadId();entered.set_value();expired=gate.wait_for(std::chrono::seconds(5))!=std::future_status::ready;};
@@ -51,6 +70,9 @@ public:static void run(MainWindow*& frame,Manager& manager,bool dark){
  }
  static void cleanup(MainWindow*& frame){if(frame){
 #ifdef UDM_SHELL_FOLDER_TASK_AVAILABLE
+#ifdef UDM_SHELL_FOLDER_READ_TASK_AVAILABLE
+ frame->shellFolderReadTask.finish();
+#endif
  frame->shellFolderTask.finish();frame->shellFolders.clear();frame->shellFolderErrors.clear();frame->shellFolderClosePending=false;frame->shellFolderLauncher={};frame->shellFolderErrorPresenter={};frame->stopIntegration={};
 #endif
  for(auto& dialog:frame->completions)if(dialog->GetSafeHwnd())dialog->close();closeOwnedMainWindow(frame);}MSG quit{};while(PeekMessageW(&quit,nullptr,WM_QUIT,WM_QUIT,PM_REMOVE)){};}

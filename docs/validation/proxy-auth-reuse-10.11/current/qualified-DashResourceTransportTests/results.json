@@ -1,0 +1,102 @@
+{
+  "checks": [
+    {
+      "name": "Unowned requests retain ordinary transport lifetime",
+      "passed": true
+    },
+    {
+      "name": "Independent resources reuse the same origin and complete identity",
+      "passed": true
+    },
+    {
+      "name": "Resource sessions enable bounded resolved-route retention",
+      "passed": true
+    },
+    {
+      "name": "Different ports cannot share resource authentication state",
+      "passed": true
+    },
+    {
+      "name": "Different schemes remain isolated",
+      "passed": true
+    },
+    {
+      "name": "Authorization rotation creates a separate pool",
+      "passed": true
+    },
+    {
+      "name": "Cookie rotation creates a separate pool",
+      "passed": true
+    },
+    {
+      "name": "Request identity headers participate in the transport key",
+      "passed": true
+    },
+    {
+      "name": "Complete transport preferences remain isolated",
+      "passed": true
+    },
+    {
+      "name": "Body transports never borrow metadata transports",
+      "passed": true
+    },
+    {
+      "name": "A joined worker borrows only an explicitly bound owner and restores its context",
+      "passed": true
+    },
+    {
+      "name": "Concurrent workers reuse one session without duplicate cache insertion",
+      "passed": true
+    },
+    {
+      "name": "Nested recordings have separate transport ownership",
+      "passed": true
+    },
+    {
+      "name": "An explicit binding selects its captured recording inside a nested scope",
+      "passed": true
+    },
+    {
+      "name": "Binding teardown restores the nested recording",
+      "passed": true
+    },
+    {
+      "name": "Nested teardown releases its pools and restores the parent recording",
+      "passed": true
+    },
+    {
+      "name": "Oversized complete identities use ordinary request ownership",
+      "passed": true
+    },
+    {
+      "name": "Normal exit releases all pools after joined workers and request owners end",
+      "passed": true
+    },
+    {
+      "name": "Exceptional exit releases pools and clears the active owner",
+      "passed": true
+    },
+    {
+      "name": "Sixteen complete identities may be retained",
+      "passed": true
+    },
+    {
+      "name": "Capacity overflow falls back without retaining a seventeenth session",
+      "passed": true
+    },
+    {
+      "name": "Capacity fallback never evicts an in-use recording transport",
+      "passed": true
+    },
+    {
+      "name": "A request's shared ownership survives cache-scope teardown",
+      "passed": true
+    },
+    {
+      "name": "The final request release closes its remaining transport",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true
+}

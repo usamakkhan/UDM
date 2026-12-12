@@ -1,0 +1,2889 @@
+{
+  "passed": true,
+  "scope": "Current 10.97 diagnostic transfer and UI-stage attribution, not product parity or an installed comparison",
+  "nativeVersion": "10.97",
+  "extensionSourceVersion": "0.74.61",
+  "normalRuntimeChanged": false,
+  "installed": false,
+  "installerCreated": false,
+  "pairedIdmAcceptance": false,
+  "fullSchemaQualificationPassed": false,
+  "exclusiveKernelCauseVerified": false,
+  "correctedRuntimeCases": 3,
+  "archivedIncompleteRuntimeCases": 4,
+  "builds": [
+    {
+      "kind": "import",
+      "binarySha256": "7F49811C018BBA5381A2D7DF4CB2D5724D13C72C6C9BA231F6A190F064239D56",
+      "appEntrySha256": "2035EDC77EA9BA94361C6EDA7E2F62CCA4AC1BCCD9FFC2B74C06CEC7AB4BDDDE",
+      "sourceAppSha256": "59C5057A2F3C83099D52ABC4F7D9E3C94736C8EE22E1942F6456CBCB2E5DA863",
+      "resourceSha256": "40DF6C33D76DD273FFC14620FF35BCB9975277848518E90154F191C2B94D0570",
+      "productionInputCount": 390,
+      "coreObjectCount": 42,
+      "diagnosticDefines": [],
+      "normalRuntimeChanged": false,
+      "diagnosticOnlyOverlay": false
+    },
+    {
+      "kind": "import-and-existing-ui-markers",
+      "binarySha256": "B3768B8CC600133AF586D312F138967896A21BC6A2B8E6D2C255DEC6E45A1E74",
+      "appEntrySha256": "1B360132B527728E3A81D42156871F10317F446E9102F613E341631342F97A25",
+      "sourceAppSha256": "59C5057A2F3C83099D52ABC4F7D9E3C94736C8EE22E1942F6456CBCB2E5DA863",
+      "resourceSha256": "40DF6C33D76DD273FFC14620FF35BCB9975277848518E90154F191C2B94D0570",
+      "productionInputCount": 390,
+      "coreObjectCount": 42,
+      "diagnosticDefines": [
+        "UDM_FINISH_TIMING_TEST",
+        "UDM_PRODUCTION_UI_TIMING_TEST"
+      ],
+      "normalRuntimeChanged": false,
+      "diagnosticOnlyOverlay": false
+    },
+    {
+      "kind": "import-and-eleven-extra-ui-markers",
+      "binarySha256": "8E7216BF4E42B8880099CCE5CE2480189176622CE47208FAF2A4A312C0E0EC2B",
+      "appEntrySha256": "1075C6B983F027FBDA92CB0BE201CF4755C399B0E9C694E33C371EA158B2D542",
+      "sourceAppSha256": "59C5057A2F3C83099D52ABC4F7D9E3C94736C8EE22E1942F6456CBCB2E5DA863",
+      "resourceSha256": "40DF6C33D76DD273FFC14620FF35BCB9975277848518E90154F191C2B94D0570",
+      "productionInputCount": 390,
+      "coreObjectCount": 42,
+      "diagnosticDefines": [
+        "UDM_FINISH_TIMING_TEST",
+        "UDM_PRODUCTION_UI_TIMING_TEST"
+      ],
+      "normalRuntimeChanged": false,
+      "diagnosticOnlyOverlay": true
+    }
+  ],
+  "cases": [
+    {
+      "kind": "import",
+      "bytes": 67108864,
+      "requestedConnections": 1,
+      "sharedRuntime": true,
+      "fixtureScope": "Corrected shared assets/tools; no FFmpeg copy",
+      "payloadHashVerifiedAtCapture": true,
+      "payloadReverifiedNow": false,
+      "normalExitObservedAtCapture": true,
+      "bodySha256": "A5F55D2DA15C2BDD9999D79DFD6B952BC8FFFEE2508666650BF202699AFEDB12",
+      "observerSha256": "7F49811C018BBA5381A2D7DF4CB2D5724D13C72C6C9BA231F6A190F064239D56",
+      "nativeReportSha256": "90A49B4DA1272897C4013D265530DA5C1BBF75A4137B2739FEAA3D07025A3C3B",
+      "kernelReportSha256": "2308FC2732C68B1B1254CF8DDE10778EEF4A9CB1A4B6AFC7BE9A2DAA385B797C",
+      "originalControlSha256": "4E2D5B9A8FA470EA9B29FE41E7B5A8056C830BBBD71583D8332B948229E58957",
+      "diagnosticProcessWallSeconds": 12.36337160000403,
+      "releaseToProcessExitSeconds": 9.797078600007808,
+      "origin": {
+        "requests": 1,
+        "connections": 1,
+        "sentBytes": 67108864,
+        "rejected": 0,
+        "drops": 0,
+        "ranges": [
+          {
+            "method": "GET",
+            "range": null,
+            "status": 200,
+            "start": 0,
+            "end": 67108863,
+            "sent": 67108864,
+            "outcome": "complete"
+          }
+        ]
+      },
+      "analysis": {
+        "passed": true,
+        "kernelJoined": true,
+        "fullSchemaQualificationPassed": false,
+        "kernelCauseVerified": false,
+        "performanceComparison": false,
+        "payloadIntegrityReverified": false,
+        "fileAttributionFromKernelVerified": false,
+        "inventoryRecordLimit": 65536,
+        "nativePhaseValidated": true,
+        "bodyBytes": 67108864,
+        "bodyFlushCalls": 4,
+        "selectedImportFlushMs": 151.5554,
+        "selectedFlushToMfcReturnMs": 151.2188,
+        "nativeWritesObserved": false,
+        "nativeFlushSyscallObserved": false,
+        "selection": "last successful own import flush on independently verified output identity",
+        "diskCorrelationsValidated": true,
+        "pendingTargetDiskOperations": 0,
+        "unmatchedOwnedDiskCompletions": 0,
+        "linkedDiskFlushIntervalUnionMs": 43.8118,
+        "linkedDiskRequestIntervalUnionMs": 148.0783,
+        "linkedDiskRequestKinds": {
+          "read": {
+            "requests": 0,
+            "transferBytes": 0,
+            "intervalUnionMs": 0.0
+          },
+          "write": {
+            "requests": 9,
+            "transferBytes": 7094272,
+            "intervalUnionMs": 104.2665
+          },
+          "flushbuffers": {
+            "requests": 2,
+            "transferBytes": 0,
+            "intervalUnionMs": 43.8118
+          }
+        },
+        "linkedDiskRequests": [
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 0.1229,
+            "durationMs": 0.2836,
+            "transferBytes": 12288,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 0.4364,
+            "durationMs": 2.9834,
+            "transferBytes": 1048576,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 3.6778,
+            "durationMs": 15.5704,
+            "transferBytes": 1048576,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 19.4811,
+            "durationMs": 45.429,
+            "transferBytes": 1048576,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 65.1069,
+            "durationMs": 27.2478,
+            "transferBytes": 1048576,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 92.5938,
+            "durationMs": 5.1391,
+            "transferBytes": 1048576,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 97.9763,
+            "durationMs": 4.7616,
+            "transferBytes": 1048576,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 102.9307,
+            "durationMs": 2.656,
+            "transferBytes": 786432,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 107.3968,
+            "durationMs": 0.1956,
+            "transferBytes": 4096,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "flushbuffers",
+            "beginAfterNativeStartMs": 107.6142,
+            "durationMs": 43.54,
+            "transferBytes": 0,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "flushbuffers",
+            "beginAfterNativeStartMs": 151.2562,
+            "durationMs": 0.2718,
+            "transferBytes": 0,
+            "diskNumber": 1
+          }
+        ],
+        "linkedDiskFlushes": [
+          {
+            "beginAfterNativeStartMs": 107.6142,
+            "durationMs": 43.54,
+            "diskNumber": 1
+          },
+          {
+            "beginAfterNativeStartMs": 151.2562,
+            "durationMs": 0.2718,
+            "diskNumber": 1
+          }
+        ],
+        "failures": [],
+        "observedOffCpuMs": 149.3337,
+        "notClassifiedOffCpuMs": 2.2217,
+        "offCpuIntervals": [
+          {
+            "beginAfterNativeStartMs": 0.1691,
+            "offCpuMs": 0.2496,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 0.5491,
+            "offCpuMs": 2.8828,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 3.7769,
+            "offCpuMs": 15.4903,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 19.5216,
+            "offCpuMs": 0.0026,
+            "oldStateByte": 3,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 19.5664,
+            "offCpuMs": 45.3538,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 65.1501,
+            "offCpuMs": 27.2194,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 92.4363,
+            "offCpuMs": 0.013,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 92.5513,
+            "offCpuMs": 0.0205,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 92.6542,
+            "offCpuMs": 5.1025,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 98.0379,
+            "offCpuMs": 4.716,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 102.9775,
+            "offCpuMs": 3.9699,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 107.0194,
+            "offCpuMs": 0.0115,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 32
+          },
+          {
+            "beginAfterNativeStartMs": 107.0344,
+            "offCpuMs": 0.2625,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 27
+          },
+          {
+            "beginAfterNativeStartMs": 107.3041,
+            "offCpuMs": 0.0097,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 107.3173,
+            "offCpuMs": 0.0057,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 107.3272,
+            "offCpuMs": 0.0236,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 27
+          },
+          {
+            "beginAfterNativeStartMs": 107.4312,
+            "offCpuMs": 0.1709,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 107.6251,
+            "offCpuMs": 43.4574,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 151.0922,
+            "offCpuMs": 0.0299,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 151.1282,
+            "offCpuMs": 0.0019,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 151.1586,
+            "offCpuMs": 0.0051,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 151.1715,
+            "offCpuMs": 0.0821,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 151.2691,
+            "offCpuMs": 0.2459,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 151.5376,
+            "offCpuMs": 0.0071,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          }
+        ],
+        "limitations": "Instrumented selected-prefix model. Disk intervals can overlap and are unioned, not summed. They identify linked request intervals, not exclusive hardware/filter time or a kernel file mapping. Unobserved/system-worker IO and the full version-5 schema remain outside this model.",
+        "observer": "own-process import slot",
+        "normalAppSha256": "59C5057A2F3C83099D52ABC4F7D9E3C94736C8EE22E1942F6456CBCB2E5DA863"
+      },
+      "postExitDurableProbe": {
+        "timings": {
+          "openSeconds": 0.00012329999299254268,
+          "flushSeconds": 0.012056000006850809,
+          "closeSeconds": 4.369999805931002e-05
+        },
+        "scope": "Independent controller flush after normal App exit; not an App call"
+      },
+      "cleanup": {
+        "passed": true,
+        "ownedWorkTreeRemoved": true,
+        "workFilesRemoved": 5,
+        "logicalWorkBytesRemoved": 67120911,
+        "uniqueFileBytesRemoved": 67120911,
+        "compactMetadataBytesPreserved": 7687,
+        "generatedAppCopyRemoved": true
+      },
+      "initial16kRejectionRetained": false
+    },
+    {
+      "kind": "import",
+      "bytes": 67108864,
+      "requestedConnections": 1,
+      "sharedRuntime": false,
+      "fixtureScope": "Archived incomplete copied-runtime fixture; do not use to rank packaged startup",
+      "payloadHashVerifiedAtCapture": true,
+      "payloadReverifiedNow": false,
+      "normalExitObservedAtCapture": true,
+      "bodySha256": "A5F55D2DA15C2BDD9999D79DFD6B952BC8FFFEE2508666650BF202699AFEDB12",
+      "observerSha256": "7F49811C018BBA5381A2D7DF4CB2D5724D13C72C6C9BA231F6A190F064239D56",
+      "nativeReportSha256": "FAF4528DD224D07D8A78A118F4B4F0D2734AC20417CCF3EB88B58BFEE504CB6F",
+      "kernelReportSha256": "CF06B8F905F8F4EB926BEF92EE0C441199EADA302546B59AE440E1646482192D",
+      "originalControlSha256": "D8C24CCF8A4878043B91E4F953404AE35856A0A1027CA12F9F47979CF585E9E6",
+      "diagnosticProcessWallSeconds": 13.504115300005651,
+      "releaseToProcessExitSeconds": 9.389050400000997,
+      "origin": {
+        "requests": 1,
+        "connections": 1,
+        "sentBytes": 67108864,
+        "rejected": 0,
+        "drops": 0,
+        "ranges": [
+          {
+            "method": "GET",
+            "range": null,
+            "status": 200,
+            "start": 0,
+            "end": 67108863,
+            "sent": 67108864,
+            "outcome": "complete"
+          }
+        ]
+      },
+      "analysis": {
+        "passed": true,
+        "kernelJoined": true,
+        "fullSchemaQualificationPassed": false,
+        "kernelCauseVerified": false,
+        "performanceComparison": false,
+        "payloadIntegrityReverified": false,
+        "fileAttributionFromKernelVerified": false,
+        "inventoryRecordLimit": 65536,
+        "nativePhaseValidated": true,
+        "bodyBytes": 67108864,
+        "bodyFlushCalls": 4,
+        "selectedImportFlushMs": 104.3602,
+        "selectedFlushToMfcReturnMs": 106.0573,
+        "nativeWritesObserved": false,
+        "nativeFlushSyscallObserved": false,
+        "selection": "last successful own import flush on independently verified output identity",
+        "diskCorrelationsValidated": true,
+        "pendingTargetDiskOperations": 0,
+        "unmatchedOwnedDiskCompletions": 0,
+        "linkedDiskFlushIntervalUnionMs": 39.2785,
+        "linkedDiskRequestIntervalUnionMs": 102.0787,
+        "linkedDiskRequestKinds": {
+          "read": {
+            "requests": 0,
+            "transferBytes": 0,
+            "intervalUnionMs": 0.0
+          },
+          "write": {
+            "requests": 5,
+            "transferBytes": 3411968,
+            "intervalUnionMs": 62.8002
+          },
+          "flushbuffers": {
+            "requests": 2,
+            "transferBytes": 0,
+            "intervalUnionMs": 39.2785
+          }
+        },
+        "linkedDiskRequests": [
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 0.1088,
+            "durationMs": 31.7067,
+            "transferBytes": 1048576,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 32.024,
+            "durationMs": 24.0223,
+            "transferBytes": 1048576,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 56.2354,
+            "durationMs": 5.1112,
+            "transferBytes": 1048576,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 61.4893,
+            "durationMs": 0.925,
+            "transferBytes": 262144,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 63.9824,
+            "durationMs": 1.035,
+            "transferBytes": 4096,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "flushbuffers",
+            "beginAfterNativeStartMs": 65.055,
+            "durationMs": 39.1085,
+            "transferBytes": 0,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "flushbuffers",
+            "beginAfterNativeStartMs": 104.1713,
+            "durationMs": 0.17,
+            "transferBytes": 0,
+            "diskNumber": 1
+          }
+        ],
+        "linkedDiskFlushes": [
+          {
+            "beginAfterNativeStartMs": 65.055,
+            "durationMs": 39.1085,
+            "diskNumber": 1
+          },
+          {
+            "beginAfterNativeStartMs": 104.1713,
+            "durationMs": 0.17,
+            "diskNumber": 1
+          }
+        ],
+        "failures": [],
+        "observedOffCpuMs": 103.3078,
+        "notClassifiedOffCpuMs": 1.0524,
+        "offCpuIntervals": [
+          {
+            "beginAfterNativeStartMs": 0.1849,
+            "offCpuMs": 31.6464,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 31.8584,
+            "offCpuMs": 0.0195,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 31.9167,
+            "offCpuMs": 0.0077,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 32.0836,
+            "offCpuMs": 23.9732,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 56.2917,
+            "offCpuMs": 5.072,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 61.5254,
+            "offCpuMs": 1.2166,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 62.786,
+            "offCpuMs": 1.1393,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 27
+          },
+          {
+            "beginAfterNativeStartMs": 64.0165,
+            "offCpuMs": 1.0172,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 65.0746,
+            "offCpuMs": 39.0656,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 104.183,
+            "offCpuMs": 0.1503,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          }
+        ],
+        "limitations": "Instrumented selected-prefix model. Disk intervals can overlap and are unioned, not summed. They identify linked request intervals, not exclusive hardware/filter time or a kernel file mapping. Unobserved/system-worker IO and the full version-5 schema remain outside this model.",
+        "observer": "own-process import slot",
+        "normalAppSha256": "59C5057A2F3C83099D52ABC4F7D9E3C94736C8EE22E1942F6456CBCB2E5DA863"
+      },
+      "postExitDurableProbe": {
+        "timings": {
+          "openSeconds": 0.0001328999933321029,
+          "flushSeconds": 0.011606600004597567,
+          "closeSeconds": 5.7900004321709275e-05
+        },
+        "scope": "Independent controller flush after normal App exit; not an App call"
+      },
+      "cleanup": {
+        "passed": true,
+        "ownedWorkTreeRemoved": true,
+        "workFilesRemoved": 5,
+        "logicalWorkBytesRemoved": 67120918,
+        "uniqueFileBytesRemoved": 67120918,
+        "compactMetadataBytesPreserved": 7693,
+        "generatedAppCopyRemoved": true
+      },
+      "initial16kRejectionRetained": true
+    },
+    {
+      "kind": "import",
+      "bytes": 67108864,
+      "requestedConnections": 8,
+      "sharedRuntime": true,
+      "fixtureScope": "Corrected shared assets/tools; no FFmpeg copy",
+      "payloadHashVerifiedAtCapture": true,
+      "payloadReverifiedNow": false,
+      "normalExitObservedAtCapture": true,
+      "bodySha256": "A5F55D2DA15C2BDD9999D79DFD6B952BC8FFFEE2508666650BF202699AFEDB12",
+      "observerSha256": "7F49811C018BBA5381A2D7DF4CB2D5724D13C72C6C9BA231F6A190F064239D56",
+      "nativeReportSha256": "F127DE6BD75C2B7D7467172F8E088D82DBB71B13BAEB2305491404BE06925588",
+      "kernelReportSha256": "A9BBF23E1E9D9C158866A2812D87730BE89874A0676D522205454A47B903BEDE",
+      "originalControlSha256": "31E8D395099EBAA58C0B297FAAF1A50C1DDCA3287C66B70A96041F5BE187B928",
+      "diagnosticProcessWallSeconds": 4.8866564000054495,
+      "releaseToProcessExitSeconds": 4.237123800005065,
+      "origin": {
+        "requests": 17,
+        "connections": 9,
+        "sentBytes": 68172496,
+        "rejected": 0,
+        "drops": 0,
+        "ranges": [
+          {
+            "method": "GET",
+            "range": null,
+            "status": 200,
+            "start": 0,
+            "end": 67108863,
+            "sent": 4456436,
+            "outcome": ""
+          },
+          {
+            "method": "GET",
+            "range": "bytes=4194240-8388607",
+            "status": 206,
+            "start": 4194240,
+            "end": 8388607,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=33554368-37748735",
+            "status": 206,
+            "start": 33554368,
+            "end": 37748735,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=62914496-67108863",
+            "status": 206,
+            "start": 62914496,
+            "end": 67108863,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=8388544-12582911",
+            "status": 206,
+            "start": 8388544,
+            "end": 12582911,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=41942976-46137343",
+            "status": 206,
+            "start": 41942976,
+            "end": 46137343,
+            "sent": 3407807,
+            "outcome": ""
+          },
+          {
+            "method": "GET",
+            "range": "bytes=12582848-16777215",
+            "status": 206,
+            "start": 12582848,
+            "end": 16777215,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=46137280-50331647",
+            "status": 206,
+            "start": 46137280,
+            "end": 50331647,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=16777152-20971519",
+            "status": 206,
+            "start": 16777152,
+            "end": 20971519,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=50331584-54525951",
+            "status": 206,
+            "start": 50331584,
+            "end": 54525951,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=20971456-25165823",
+            "status": 206,
+            "start": 20971456,
+            "end": 25165823,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=44550243-46137343",
+            "status": 206,
+            "start": 44550243,
+            "end": 46137343,
+            "sent": 1587101,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=25165760-29360127",
+            "status": 206,
+            "start": 25165760,
+            "end": 29360127,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=54525888-58720255",
+            "status": 206,
+            "start": 54525888,
+            "end": 58720255,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=29360064-33554431",
+            "status": 206,
+            "start": 29360064,
+            "end": 33554431,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=58720192-62914559",
+            "status": 206,
+            "start": 58720192,
+            "end": 62914559,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=37748672-41943039",
+            "status": 206,
+            "start": 37748672,
+            "end": 41943039,
+            "sent": 4194368,
+            "outcome": "complete"
+          }
+        ]
+      },
+      "analysis": {
+        "passed": true,
+        "kernelJoined": true,
+        "fullSchemaQualificationPassed": false,
+        "kernelCauseVerified": false,
+        "performanceComparison": false,
+        "payloadIntegrityReverified": false,
+        "fileAttributionFromKernelVerified": false,
+        "inventoryRecordLimit": 65536,
+        "nativePhaseValidated": true,
+        "bodyBytes": 67108864,
+        "bodyFlushCalls": 1,
+        "selectedImportFlushMs": 189.5798,
+        "selectedFlushToMfcReturnMs": 214.8561,
+        "nativeWritesObserved": false,
+        "nativeFlushSyscallObserved": false,
+        "selection": "last successful own import flush on independently verified output identity",
+        "diskCorrelationsValidated": true,
+        "pendingTargetDiskOperations": 0,
+        "unmatchedOwnedDiskCompletions": 0,
+        "linkedDiskFlushIntervalUnionMs": 40.6128,
+        "linkedDiskRequestIntervalUnionMs": 187.3339,
+        "linkedDiskRequestKinds": {
+          "read": {
+            "requests": 0,
+            "transferBytes": 0,
+            "intervalUnionMs": 0.0
+          },
+          "write": {
+            "requests": 8,
+            "transferBytes": 5439488,
+            "intervalUnionMs": 146.7211
+          },
+          "flushbuffers": {
+            "requests": 2,
+            "transferBytes": 0,
+            "intervalUnionMs": 40.6128
+          }
+        },
+        "linkedDiskRequests": [
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 0.3078,
+            "durationMs": 0.3113,
+            "transferBytes": 28672,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 0.6516,
+            "durationMs": 2.9857,
+            "transferBytes": 1048576,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 3.7609,
+            "durationMs": 0.8337,
+            "transferBytes": 229376,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 4.7782,
+            "durationMs": 2.9429,
+            "transferBytes": 1048576,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 7.9067,
+            "durationMs": 81.6363,
+            "transferBytes": 1015808,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 89.8891,
+            "durationMs": 2.9474,
+            "transferBytes": 1048576,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 93.0462,
+            "durationMs": 54.8569,
+            "transferBytes": 1015808,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 148.6816,
+            "durationMs": 0.2069,
+            "transferBytes": 4096,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "flushbuffers",
+            "beginAfterNativeStartMs": 148.9146,
+            "durationMs": 35.612,
+            "transferBytes": 0,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "flushbuffers",
+            "beginAfterNativeStartMs": 184.5348,
+            "durationMs": 5.0008,
+            "transferBytes": 0,
+            "diskNumber": 1
+          }
+        ],
+        "linkedDiskFlushes": [
+          {
+            "beginAfterNativeStartMs": 148.9146,
+            "durationMs": 35.612,
+            "diskNumber": 1
+          },
+          {
+            "beginAfterNativeStartMs": 184.5348,
+            "durationMs": 5.0008,
+            "diskNumber": 1
+          }
+        ],
+        "failures": [],
+        "observedOffCpuMs": 187.7046,
+        "notClassifiedOffCpuMs": 1.8752,
+        "offCpuIntervals": [
+          {
+            "beginAfterNativeStartMs": 0.0362,
+            "offCpuMs": 0.1231,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 0.1985,
+            "offCpuMs": 0.0033,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 0.3481,
+            "offCpuMs": 0.2848,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 0.6591,
+            "offCpuMs": 0.0496,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 0.7658,
+            "offCpuMs": 2.8861,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 3.7821,
+            "offCpuMs": 0.8202,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 4.8672,
+            "offCpuMs": 2.8645,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 7.9502,
+            "offCpuMs": 81.6601,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 89.6139,
+            "offCpuMs": 0.01,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 89.6279,
+            "offCpuMs": 0.0068,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 89.6436,
+            "offCpuMs": 0.0067,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 89.717,
+            "offCpuMs": 0.0046,
+            "oldStateByte": 3,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 89.7376,
+            "offCpuMs": 0.0206,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 89.8707,
+            "offCpuMs": 0.0028,
+            "oldStateByte": 3,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 89.881,
+            "offCpuMs": 0.0042,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 89.9229,
+            "offCpuMs": 0.0078,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 89.9753,
+            "offCpuMs": 2.8742,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 93.0963,
+            "offCpuMs": 54.8243,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 148.0388,
+            "offCpuMs": 0.2377,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 148.293,
+            "offCpuMs": 0.0181,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 148.3161,
+            "offCpuMs": 0.0207,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 148.3511,
+            "offCpuMs": 0.2879,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 27
+          },
+          {
+            "beginAfterNativeStartMs": 148.7106,
+            "offCpuMs": 0.1917,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 148.9275,
+            "offCpuMs": 35.5445,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 184.55,
+            "offCpuMs": 4.2587,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 188.8123,
+            "offCpuMs": 0.0053,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 188.8216,
+            "offCpuMs": 0.1968,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 189.0219,
+            "offCpuMs": 0.4696,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 189.4977,
+            "offCpuMs": 0.0051,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 189.505,
+            "offCpuMs": 0.0055,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 189.5492,
+            "offCpuMs": 0.0034,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          },
+          {
+            "beginAfterNativeStartMs": 189.561,
+            "offCpuMs": 0.0059,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          }
+        ],
+        "limitations": "Instrumented selected-prefix model. Disk intervals can overlap and are unioned, not summed. They identify linked request intervals, not exclusive hardware/filter time or a kernel file mapping. Unobserved/system-worker IO and the full version-5 schema remain outside this model.",
+        "observer": "own-process import slot",
+        "normalAppSha256": "59C5057A2F3C83099D52ABC4F7D9E3C94736C8EE22E1942F6456CBCB2E5DA863"
+      },
+      "postExitDurableProbe": {
+        "timings": {
+          "openSeconds": 0.0001475000026402995,
+          "flushSeconds": 0.01824770000530407,
+          "closeSeconds": 4.509999416768551e-05
+        },
+        "scope": "Independent controller flush after normal App exit; not an App call"
+      },
+      "cleanup": {
+        "passed": true,
+        "ownedWorkTreeRemoved": true,
+        "workFilesRemoved": 5,
+        "logicalWorkBytesRemoved": 67125642,
+        "uniqueFileBytesRemoved": 67125642,
+        "compactMetadataBytesPreserved": 10355,
+        "generatedAppCopyRemoved": true
+      },
+      "initial16kRejectionRetained": false
+    },
+    {
+      "kind": "import",
+      "bytes": 67108864,
+      "requestedConnections": 8,
+      "sharedRuntime": false,
+      "fixtureScope": "Archived incomplete copied-runtime fixture; do not use to rank packaged startup",
+      "payloadHashVerifiedAtCapture": true,
+      "payloadReverifiedNow": false,
+      "normalExitObservedAtCapture": true,
+      "bodySha256": "A5F55D2DA15C2BDD9999D79DFD6B952BC8FFFEE2508666650BF202699AFEDB12",
+      "observerSha256": "7F49811C018BBA5381A2D7DF4CB2D5724D13C72C6C9BA231F6A190F064239D56",
+      "nativeReportSha256": "D2A50AAE08333A65F41AB9DE3C6EA8CAFEBB4A20BCBD1DBA09EC4EB77C496227",
+      "kernelReportSha256": "B62C0E55EE078AA498073C99575AFC69BA0CE1EA674A7AC7045CF28FAF894BBF",
+      "originalControlSha256": "991B799B84321C34118D5D662A91CB4EA10C9B22B750CDC80D710BF27CE353D5",
+      "diagnosticProcessWallSeconds": 5.3997083000140265,
+      "releaseToProcessExitSeconds": 3.7064473000064027,
+      "origin": {
+        "requests": 17,
+        "connections": 9,
+        "sentBytes": 68741700,
+        "rejected": 0,
+        "drops": 0,
+        "ranges": [
+          {
+            "method": "GET",
+            "range": null,
+            "status": 200,
+            "start": 0,
+            "end": 67108863,
+            "sent": 4980724,
+            "outcome": ""
+          },
+          {
+            "method": "GET",
+            "range": "bytes=4194240-8388607",
+            "status": 206,
+            "start": 4194240,
+            "end": 8388607,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=33554368-37748735",
+            "status": 206,
+            "start": 33554368,
+            "end": 37748735,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=8388544-12582911",
+            "status": 206,
+            "start": 8388544,
+            "end": 12582911,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=37748672-41943039",
+            "status": 206,
+            "start": 37748672,
+            "end": 41943039,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=65476787-67108863",
+            "status": 206,
+            "start": 65476787,
+            "end": 67108863,
+            "sent": 1632077,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=12582848-16777215",
+            "status": 206,
+            "start": 12582848,
+            "end": 16777215,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=46137280-50331647",
+            "status": 206,
+            "start": 46137280,
+            "end": 50331647,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=16777152-20971519",
+            "status": 206,
+            "start": 16777152,
+            "end": 20971519,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=50331584-54525951",
+            "status": 206,
+            "start": 50331584,
+            "end": 54525951,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=20971456-25165823",
+            "status": 206,
+            "start": 20971456,
+            "end": 25165823,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=54525888-58720255",
+            "status": 206,
+            "start": 54525888,
+            "end": 58720255,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=25165760-29360127",
+            "status": 206,
+            "start": 25165760,
+            "end": 29360127,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=58720192-62914559",
+            "status": 206,
+            "start": 58720192,
+            "end": 62914559,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=29360064-33554431",
+            "status": 206,
+            "start": 29360064,
+            "end": 33554431,
+            "sent": 4194368,
+            "outcome": "complete"
+          },
+          {
+            "method": "GET",
+            "range": "bytes=62914496-67108863",
+            "status": 206,
+            "start": 62914496,
+            "end": 67108863,
+            "sent": 3407747,
+            "outcome": ""
+          },
+          {
+            "method": "GET",
+            "range": "bytes=41942976-46137343",
+            "status": 206,
+            "start": 41942976,
+            "end": 46137343,
+            "sent": 4194368,
+            "outcome": "complete"
+          }
+        ]
+      },
+      "analysis": {
+        "passed": true,
+        "kernelJoined": true,
+        "fullSchemaQualificationPassed": false,
+        "kernelCauseVerified": false,
+        "performanceComparison": false,
+        "payloadIntegrityReverified": false,
+        "fileAttributionFromKernelVerified": false,
+        "inventoryRecordLimit": 65536,
+        "nativePhaseValidated": true,
+        "bodyBytes": 67108864,
+        "bodyFlushCalls": 1,
+        "selectedImportFlushMs": 230.3298,
+        "selectedFlushToMfcReturnMs": 125.763,
+        "nativeWritesObserved": false,
+        "nativeFlushSyscallObserved": false,
+        "selection": "last successful own import flush on independently verified output identity",
+        "diskCorrelationsValidated": true,
+        "pendingTargetDiskOperations": 0,
+        "unmatchedOwnedDiskCompletions": 0,
+        "linkedDiskFlushIntervalUnionMs": 220.3462,
+        "linkedDiskRequestIntervalUnionMs": 229.8491,
+        "linkedDiskRequestKinds": {
+          "read": {
+            "requests": 0,
+            "transferBytes": 0,
+            "intervalUnionMs": 0.0
+          },
+          "write": {
+            "requests": 3,
+            "transferBytes": 1142784,
+            "intervalUnionMs": 9.5029
+          },
+          "flushbuffers": {
+            "requests": 2,
+            "transferBytes": 0,
+            "intervalUnionMs": 220.3462
+          }
+        },
+        "linkedDiskRequests": [
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 0.1447,
+            "durationMs": 0.2479,
+            "transferBytes": 32768,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 0.4145,
+            "durationMs": 8.8652,
+            "transferBytes": 1048576,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 9.4115,
+            "durationMs": 0.3898,
+            "transferBytes": 61440,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "flushbuffers",
+            "beginAfterNativeStartMs": 9.9465,
+            "durationMs": 220.0041,
+            "transferBytes": 0,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "flushbuffers",
+            "beginAfterNativeStartMs": 229.9641,
+            "durationMs": 0.3421,
+            "transferBytes": 0,
+            "diskNumber": 1
+          }
+        ],
+        "linkedDiskFlushes": [
+          {
+            "beginAfterNativeStartMs": 9.9465,
+            "durationMs": 220.0041,
+            "diskNumber": 1
+          },
+          {
+            "beginAfterNativeStartMs": 229.9641,
+            "durationMs": 0.3421,
+            "diskNumber": 1
+          }
+        ],
+        "failures": [],
+        "observedOffCpuMs": 229.7825,
+        "notClassifiedOffCpuMs": 0.5473,
+        "offCpuIntervals": [
+          {
+            "beginAfterNativeStartMs": 0.1776,
+            "offCpuMs": 0.2246,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 0.5185,
+            "offCpuMs": 8.7767,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 9.4252,
+            "offCpuMs": 0.3851,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 9.828,
+            "offCpuMs": 0.0242,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 27
+          },
+          {
+            "beginAfterNativeStartMs": 9.8587,
+            "offCpuMs": 0.0165,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 27
+          },
+          {
+            "beginAfterNativeStartMs": 9.8818,
+            "offCpuMs": 0.0572,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 9.9496,
+            "offCpuMs": 218.9156,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 228.8763,
+            "offCpuMs": 1.0564,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 229.9706,
+            "offCpuMs": 0.3213,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 230.3163,
+            "offCpuMs": 0.0049,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          }
+        ],
+        "limitations": "Instrumented selected-prefix model. Disk intervals can overlap and are unioned, not summed. They identify linked request intervals, not exclusive hardware/filter time or a kernel file mapping. Unobserved/system-worker IO and the full version-5 schema remain outside this model.",
+        "observer": "own-process import slot",
+        "normalAppSha256": "59C5057A2F3C83099D52ABC4F7D9E3C94736C8EE22E1942F6456CBCB2E5DA863"
+      },
+      "postExitDurableProbe": {
+        "timings": {
+          "openSeconds": 0.00012399999832268804,
+          "flushSeconds": 0.029823899996699765,
+          "closeSeconds": 0.0001728000061120838
+        },
+        "scope": "Independent controller flush after normal App exit; not an App call"
+      },
+      "cleanup": {
+        "passed": true,
+        "ownedWorkTreeRemoved": true,
+        "workFilesRemoved": 5,
+        "logicalWorkBytesRemoved": 67125784,
+        "uniqueFileBytesRemoved": 67125784,
+        "compactMetadataBytesPreserved": 10361,
+        "generatedAppCopyRemoved": true
+      },
+      "initial16kRejectionRetained": false
+    },
+    {
+      "kind": "import-and-existing-ui-markers",
+      "bytes": 67108864,
+      "requestedConnections": 1,
+      "sharedRuntime": false,
+      "fixtureScope": "Archived incomplete copied-runtime fixture; do not use to rank packaged startup",
+      "payloadHashVerifiedAtCapture": true,
+      "payloadReverifiedNow": false,
+      "normalExitObservedAtCapture": true,
+      "bodySha256": "A5F55D2DA15C2BDD9999D79DFD6B952BC8FFFEE2508666650BF202699AFEDB12",
+      "observerSha256": "B3768B8CC600133AF586D312F138967896A21BC6A2B8E6D2C255DEC6E45A1E74",
+      "nativeReportSha256": "126172C298E2E659EA5669A162C6384F96EAFCF4482F94300A12F56CE02E2477",
+      "kernelReportSha256": "06F26AAC4498B1CA48D4105334E053829306908553FA2E60F5399DE465F0F17F",
+      "originalControlSha256": "4632E593574E009F078FA6805C0BC79B40954A5FBCD5C36EB1BA762C8F9940B8",
+      "diagnosticProcessWallSeconds": 12.671415999997407,
+      "releaseToProcessExitSeconds": 9.421005600001081,
+      "origin": {
+        "requests": 1,
+        "connections": 1,
+        "sentBytes": 67108864,
+        "rejected": 0,
+        "drops": 0,
+        "ranges": [
+          {
+            "method": "GET",
+            "range": null,
+            "status": 200,
+            "start": 0,
+            "end": 67108863,
+            "sent": 67108864,
+            "outcome": "complete"
+          }
+        ]
+      },
+      "analysis": {
+        "passed": true,
+        "kernelJoined": true,
+        "fullSchemaQualificationPassed": false,
+        "kernelCauseVerified": false,
+        "performanceComparison": false,
+        "payloadIntegrityReverified": false,
+        "fileAttributionFromKernelVerified": false,
+        "inventoryRecordLimit": 65536,
+        "nativePhaseValidated": true,
+        "bodyBytes": 67108864,
+        "bodyFlushCalls": 4,
+        "selectedImportFlushMs": 103.4362,
+        "selectedFlushToMfcReturnMs": 82.182,
+        "nativeWritesObserved": false,
+        "nativeFlushSyscallObserved": false,
+        "selection": "last successful own import flush on independently verified output identity",
+        "diskCorrelationsValidated": true,
+        "pendingTargetDiskOperations": 0,
+        "unmatchedOwnedDiskCompletions": 0,
+        "linkedDiskFlushIntervalUnionMs": 31.7019,
+        "linkedDiskRequestIntervalUnionMs": 102.2139,
+        "linkedDiskRequestKinds": {
+          "read": {
+            "requests": 0,
+            "transferBytes": 0,
+            "intervalUnionMs": 0.0
+          },
+          "write": {
+            "requests": 5,
+            "transferBytes": 3936256,
+            "intervalUnionMs": 70.512
+          },
+          "flushbuffers": {
+            "requests": 2,
+            "transferBytes": 0,
+            "intervalUnionMs": 31.7019
+          }
+        },
+        "linkedDiskRequests": [
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 0.3728,
+            "durationMs": 3.0678,
+            "transferBytes": 1048576,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 3.6678,
+            "durationMs": 44.2332,
+            "transferBytes": 1048576,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 48.1385,
+            "durationMs": 20.7037,
+            "transferBytes": 1048576,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 69.042,
+            "durationMs": 2.3357,
+            "transferBytes": 786432,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 71.5175,
+            "durationMs": 0.1716,
+            "transferBytes": 4096,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "flushbuffers",
+            "beginAfterNativeStartMs": 71.7117,
+            "durationMs": 31.4702,
+            "transferBytes": 0,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "flushbuffers",
+            "beginAfterNativeStartMs": 103.1871,
+            "durationMs": 0.2317,
+            "transferBytes": 0,
+            "diskNumber": 1
+          }
+        ],
+        "linkedDiskFlushes": [
+          {
+            "beginAfterNativeStartMs": 71.7117,
+            "durationMs": 31.4702,
+            "diskNumber": 1
+          },
+          {
+            "beginAfterNativeStartMs": 103.1871,
+            "durationMs": 0.2317,
+            "diskNumber": 1
+          }
+        ],
+        "failures": [],
+        "observedOffCpuMs": 102.3341,
+        "notClassifiedOffCpuMs": 1.1021,
+        "offCpuIntervals": [
+          {
+            "beginAfterNativeStartMs": 0.108,
+            "offCpuMs": 0.2543,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 0.3652,
+            "offCpuMs": 0.0008,
+            "oldStateByte": 3,
+            "oldWaitReasonByte": 27
+          },
+          {
+            "beginAfterNativeStartMs": 0.438,
+            "offCpuMs": 3.0183,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 3.7085,
+            "offCpuMs": 44.2413,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 48.1846,
+            "offCpuMs": 20.6667,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 69.0845,
+            "offCpuMs": 2.3268,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 71.467,
+            "offCpuMs": 0.0195,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 27
+          },
+          {
+            "beginAfterNativeStartMs": 71.5329,
+            "offCpuMs": 0.1678,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 71.7224,
+            "offCpuMs": 31.4352,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 103.1954,
+            "offCpuMs": 0.2034,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          }
+        ],
+        "limitations": "Instrumented selected-prefix model. Disk intervals can overlap and are unioned, not summed. They identify linked request intervals, not exclusive hardware/filter time or a kernel file mapping. Unobserved/system-worker IO and the full version-5 schema remain outside this model.",
+        "observer": "own-process import slot",
+        "normalAppSha256": "59C5057A2F3C83099D52ABC4F7D9E3C94736C8EE22E1942F6456CBCB2E5DA863"
+      },
+      "postExitDurableProbe": {
+        "timings": {
+          "openSeconds": 0.0001162000116892159,
+          "flushSeconds": 0.011425899996538647,
+          "closeSeconds": 4.8300003982149065e-05
+        },
+        "scope": "Independent controller flush after normal App exit; not an App call"
+      },
+      "cleanup": {
+        "passed": true,
+        "ownedWorkTreeRemoved": true,
+        "workFilesRemoved": 5,
+        "logicalWorkBytesRemoved": 67120904,
+        "uniqueFileBytesRemoved": 67120904,
+        "compactMetadataBytesPreserved": 7681,
+        "generatedAppCopyRemoved": true
+      },
+      "initial16kRejectionRetained": false,
+      "uiStages": [
+        {
+          "stage": "app-init-entry",
+          "afterAppEntryMs": 1.4234,
+          "sincePreviousSameThreadMs": null
+        },
+        {
+          "stage": "manager-ready",
+          "afterAppEntryMs": 83.2484,
+          "sincePreviousSameThreadMs": 81.825
+        },
+        {
+          "stage": "frame-created",
+          "afterAppEntryMs": 713.1071,
+          "sincePreviousSameThreadMs": 629.8587
+        },
+        {
+          "stage": "pipe-ready",
+          "afterAppEntryMs": 713.3265,
+          "sincePreviousSameThreadMs": 0.2194
+        },
+        {
+          "stage": "automation-start",
+          "afterAppEntryMs": 713.3267,
+          "sincePreviousSameThreadMs": 0.0002
+        },
+        {
+          "stage": "automation-finished",
+          "afterAppEntryMs": 713.7637,
+          "sincePreviousSameThreadMs": 0.437
+        },
+        {
+          "stage": "app-init-returning",
+          "afterAppEntryMs": 764.8531,
+          "sincePreviousSameThreadMs": 51.0894
+        },
+        {
+          "stage": "initial-refresh-entry",
+          "afterAppEntryMs": 766.8978,
+          "sincePreviousSameThreadMs": 2.0447
+        },
+        {
+          "stage": "initial-refresh-returned",
+          "afterAppEntryMs": 767.6866,
+          "sincePreviousSameThreadMs": 0.7888
+        },
+        {
+          "stage": "close-entry",
+          "afterAppEntryMs": 9343.5602,
+          "sincePreviousSameThreadMs": 8575.8736
+        },
+        {
+          "stage": "integration-stop-begin",
+          "afterAppEntryMs": 9346.4444,
+          "sincePreviousSameThreadMs": 2.8842
+        },
+        {
+          "stage": "integration-stop-end",
+          "afterAppEntryMs": 9346.6135,
+          "sincePreviousSameThreadMs": 0.1691
+        },
+        {
+          "stage": "file-info-stop-end",
+          "afterAppEntryMs": 9346.7869,
+          "sincePreviousSameThreadMs": 0.1734
+        },
+        {
+          "stage": "manager-stop-begin",
+          "afterAppEntryMs": 9358.6983,
+          "sincePreviousSameThreadMs": 11.9114
+        },
+        {
+          "stage": "manager-stop-end",
+          "afterAppEntryMs": 9359.3877,
+          "sincePreviousSameThreadMs": 0.6894
+        },
+        {
+          "stage": "icons-stop-begin",
+          "afterAppEntryMs": 9359.3886,
+          "sincePreviousSameThreadMs": 0.0009
+        },
+        {
+          "stage": "icons-stop-end",
+          "afterAppEntryMs": 9359.3905,
+          "sincePreviousSameThreadMs": 0.0019
+        },
+        {
+          "stage": "command-files-stop-end",
+          "afterAppEntryMs": 9359.3909,
+          "sincePreviousSameThreadMs": 0.0004
+        },
+        {
+          "stage": "windows-cleanup-end",
+          "afterAppEntryMs": 9360.6118,
+          "sincePreviousSameThreadMs": 1.2209
+        },
+        {
+          "stage": "close-return",
+          "afterAppEntryMs": 9391.3563,
+          "sincePreviousSameThreadMs": 30.7445
+        },
+        {
+          "stage": "exit-instance-begin",
+          "afterAppEntryMs": 9391.4665,
+          "sincePreviousSameThreadMs": 0.1102
+        },
+        {
+          "stage": "automation-reset-end",
+          "afterAppEntryMs": 9391.4669,
+          "sincePreviousSameThreadMs": 0.0004
+        },
+        {
+          "stage": "manager-reset-end",
+          "afterAppEntryMs": 9391.9797,
+          "sincePreviousSameThreadMs": 0.5128
+        },
+        {
+          "stage": "ole-term-end",
+          "afterAppEntryMs": 9393.6852,
+          "sincePreviousSameThreadMs": 1.7055
+        },
+        {
+          "stage": "exit-instance-end",
+          "afterAppEntryMs": 9393.6866,
+          "sincePreviousSameThreadMs": 0.0014
+        }
+      ],
+      "uiTraceSha256": "70958D5CCB8D4D2C8665ABE2384E130B1F576DC1FC1EAC38FDE76ADF01CAC41F"
+    },
+    {
+      "kind": "import-and-eleven-extra-ui-markers",
+      "bytes": 4096,
+      "requestedConnections": 1,
+      "sharedRuntime": true,
+      "fixtureScope": "Corrected shared assets/tools; no FFmpeg copy",
+      "payloadHashVerifiedAtCapture": true,
+      "payloadReverifiedNow": false,
+      "normalExitObservedAtCapture": true,
+      "bodySha256": "74E76C93E03E1BD5DE3A7A86DC032C6C92BE815F7F19073CAA1841F822E05FFC",
+      "observerSha256": "8E7216BF4E42B8880099CCE5CE2480189176622CE47208FAF2A4A312C0E0EC2B",
+      "nativeReportSha256": "B407209F8140B59753502F194A7FA149A5647EC848EEBE9FE9B449C7DB923377",
+      "kernelReportSha256": "A3DF1F3D702EE0B19B77FEC08FC0CBB5EA2A77A33AD3ABE160835FA6BDCCD214",
+      "originalControlSha256": "E9F6DC84F9BBAD67BCE8A94B524C0B60BDB105178C96A3EB94C7B1F15A84C010",
+      "diagnosticProcessWallSeconds": 3.9292693000024883,
+      "releaseToProcessExitSeconds": 1.0375841000059154,
+      "origin": {
+        "requests": 1,
+        "connections": 1,
+        "sentBytes": 4096,
+        "rejected": 0,
+        "drops": 0,
+        "ranges": [
+          {
+            "method": "GET",
+            "range": null,
+            "status": 200,
+            "start": 0,
+            "end": 4095,
+            "sent": 4096,
+            "outcome": "complete"
+          }
+        ]
+      },
+      "analysis": {
+        "passed": true,
+        "kernelJoined": true,
+        "fullSchemaQualificationPassed": false,
+        "kernelCauseVerified": false,
+        "performanceComparison": false,
+        "payloadIntegrityReverified": false,
+        "fileAttributionFromKernelVerified": false,
+        "inventoryRecordLimit": 65536,
+        "nativePhaseValidated": true,
+        "bodyBytes": 4096,
+        "bodyFlushCalls": 1,
+        "selectedImportFlushMs": 57.1856,
+        "selectedFlushToMfcReturnMs": 154.7683,
+        "nativeWritesObserved": false,
+        "nativeFlushSyscallObserved": false,
+        "selection": "last successful own import flush on independently verified output identity",
+        "diskCorrelationsValidated": true,
+        "pendingTargetDiskOperations": 0,
+        "unmatchedOwnedDiskCompletions": 0,
+        "linkedDiskFlushIntervalUnionMs": 23.5515,
+        "linkedDiskRequestIntervalUnionMs": 56.9615,
+        "linkedDiskRequestKinds": {
+          "read": {
+            "requests": 0,
+            "transferBytes": 0,
+            "intervalUnionMs": 0.0
+          },
+          "write": {
+            "requests": 2,
+            "transferBytes": 8192,
+            "intervalUnionMs": 33.41
+          },
+          "flushbuffers": {
+            "requests": 2,
+            "transferBytes": 0,
+            "intervalUnionMs": 23.5515
+          }
+        },
+        "linkedDiskRequests": [
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 0.0248,
+            "durationMs": 33.2057,
+            "transferBytes": 4096,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 33.3842,
+            "durationMs": 0.2043,
+            "transferBytes": 4096,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "flushbuffers",
+            "beginAfterNativeStartMs": 33.6122,
+            "durationMs": 22.7585,
+            "transferBytes": 0,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "flushbuffers",
+            "beginAfterNativeStartMs": 56.3783,
+            "durationMs": 0.793,
+            "transferBytes": 0,
+            "diskNumber": 1
+          }
+        ],
+        "linkedDiskFlushes": [
+          {
+            "beginAfterNativeStartMs": 33.6122,
+            "durationMs": 22.7585,
+            "diskNumber": 1
+          },
+          {
+            "beginAfterNativeStartMs": 56.3783,
+            "durationMs": 0.793,
+            "diskNumber": 1
+          }
+        ],
+        "failures": [],
+        "observedOffCpuMs": 56.9303,
+        "notClassifiedOffCpuMs": 0.2553,
+        "offCpuIntervals": [
+          {
+            "beginAfterNativeStartMs": 0.0429,
+            "offCpuMs": 33.2014,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 33.2701,
+            "offCpuMs": 0.0454,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 27
+          },
+          {
+            "beginAfterNativeStartMs": 33.4017,
+            "offCpuMs": 0.1983,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 33.6226,
+            "offCpuMs": 22.7198,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 56.3822,
+            "offCpuMs": 0.1969,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 56.5896,
+            "offCpuMs": 0.5685,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          }
+        ],
+        "limitations": "Instrumented selected-prefix model. Disk intervals can overlap and are unioned, not summed. They identify linked request intervals, not exclusive hardware/filter time or a kernel file mapping. Unobserved/system-worker IO and the full version-5 schema remain outside this model.",
+        "observer": "own-process import slot",
+        "normalAppSha256": "59C5057A2F3C83099D52ABC4F7D9E3C94736C8EE22E1942F6456CBCB2E5DA863"
+      },
+      "postExitDurableProbe": {
+        "timings": {
+          "openSeconds": 0.00013780000153928995,
+          "flushSeconds": 0.016104000009363517,
+          "closeSeconds": 5.4799995268695056e-05
+        },
+        "scope": "Independent controller flush after normal App exit; not an App call"
+      },
+      "cleanup": {
+        "passed": true,
+        "ownedWorkTreeRemoved": true,
+        "workFilesRemoved": 5,
+        "logicalWorkBytesRemoved": 18547,
+        "uniqueFileBytesRemoved": 18547,
+        "compactMetadataBytesPreserved": 7587,
+        "generatedAppCopyRemoved": true
+      },
+      "initial16kRejectionRetained": false,
+      "uiStages": [
+        {
+          "stage": "app-init-entry",
+          "afterAppEntryMs": 1.1905,
+          "sincePreviousSameThreadMs": null
+        },
+        {
+          "stage": "manager-ready",
+          "afterAppEntryMs": 58.883,
+          "sincePreviousSameThreadMs": 57.6925
+        },
+        {
+          "stage": "frame-base-ready",
+          "afterAppEntryMs": 73.5033,
+          "sincePreviousSameThreadMs": 14.6203
+        },
+        {
+          "stage": "frame-menu-ready",
+          "afterAppEntryMs": 75.0594,
+          "sincePreviousSameThreadMs": 1.5561
+        },
+        {
+          "stage": "frame-icons-ready",
+          "afterAppEntryMs": 281.6891,
+          "sincePreviousSameThreadMs": 206.6297
+        },
+        {
+          "stage": "frame-toolbar-ready",
+          "afterAppEntryMs": 283.8073,
+          "sincePreviousSameThreadMs": 2.1182
+        },
+        {
+          "stage": "frame-table-ready",
+          "afterAppEntryMs": 339.9068,
+          "sincePreviousSameThreadMs": 56.0995
+        },
+        {
+          "stage": "frame-controls-ready",
+          "afterAppEntryMs": 351.9448,
+          "sincePreviousSameThreadMs": 12.038
+        },
+        {
+          "stage": "frame-tray-ready",
+          "afterAppEntryMs": 447.3318,
+          "sincePreviousSameThreadMs": 95.387
+        },
+        {
+          "stage": "frame-drop-ready",
+          "afterAppEntryMs": 455.6043,
+          "sincePreviousSameThreadMs": 8.2725
+        },
+        {
+          "stage": "frame-tree-ready",
+          "afterAppEntryMs": 471.093,
+          "sincePreviousSameThreadMs": 15.4887
+        },
+        {
+          "stage": "frame-theme-ready",
+          "afterAppEntryMs": 643.3929,
+          "sincePreviousSameThreadMs": 172.2999
+        },
+        {
+          "stage": "frame-basket-ready",
+          "afterAppEntryMs": 643.5157,
+          "sincePreviousSameThreadMs": 0.1228
+        },
+        {
+          "stage": "frame-created",
+          "afterAppEntryMs": 683.0909,
+          "sincePreviousSameThreadMs": 39.5752
+        },
+        {
+          "stage": "pipe-ready",
+          "afterAppEntryMs": 683.3167,
+          "sincePreviousSameThreadMs": 0.2258
+        },
+        {
+          "stage": "automation-start",
+          "afterAppEntryMs": 683.3169,
+          "sincePreviousSameThreadMs": 0.0002
+        },
+        {
+          "stage": "automation-finished",
+          "afterAppEntryMs": 683.8161,
+          "sincePreviousSameThreadMs": 0.4992
+        },
+        {
+          "stage": "app-init-returning",
+          "afterAppEntryMs": 727.5624,
+          "sincePreviousSameThreadMs": 43.7463
+        },
+        {
+          "stage": "initial-refresh-entry",
+          "afterAppEntryMs": 728.4364,
+          "sincePreviousSameThreadMs": 0.874
+        },
+        {
+          "stage": "initial-refresh-returned",
+          "afterAppEntryMs": 728.6941,
+          "sincePreviousSameThreadMs": 0.2577
+        },
+        {
+          "stage": "close-entry",
+          "afterAppEntryMs": 917.8862,
+          "sincePreviousSameThreadMs": 189.1921
+        },
+        {
+          "stage": "integration-stop-begin",
+          "afterAppEntryMs": 919.8632,
+          "sincePreviousSameThreadMs": 1.977
+        },
+        {
+          "stage": "integration-stop-end",
+          "afterAppEntryMs": 920.0325,
+          "sincePreviousSameThreadMs": 0.1693
+        },
+        {
+          "stage": "file-info-stop-end",
+          "afterAppEntryMs": 920.2272,
+          "sincePreviousSameThreadMs": 0.1947
+        },
+        {
+          "stage": "manager-stop-begin",
+          "afterAppEntryMs": 928.582,
+          "sincePreviousSameThreadMs": 8.3548
+        },
+        {
+          "stage": "manager-stop-end",
+          "afterAppEntryMs": 975.9399,
+          "sincePreviousSameThreadMs": 47.3579
+        },
+        {
+          "stage": "icons-stop-begin",
+          "afterAppEntryMs": 975.9416,
+          "sincePreviousSameThreadMs": 0.0017
+        },
+        {
+          "stage": "icons-stop-end",
+          "afterAppEntryMs": 975.9442,
+          "sincePreviousSameThreadMs": 0.0026
+        },
+        {
+          "stage": "command-files-stop-end",
+          "afterAppEntryMs": 975.9448,
+          "sincePreviousSameThreadMs": 0.0006
+        },
+        {
+          "stage": "windows-cleanup-end",
+          "afterAppEntryMs": 978.0694,
+          "sincePreviousSameThreadMs": 2.1246
+        },
+        {
+          "stage": "close-return",
+          "afterAppEntryMs": 1005.2798,
+          "sincePreviousSameThreadMs": 27.2104
+        },
+        {
+          "stage": "exit-instance-begin",
+          "afterAppEntryMs": 1005.4046,
+          "sincePreviousSameThreadMs": 0.1248
+        },
+        {
+          "stage": "automation-reset-end",
+          "afterAppEntryMs": 1005.4051,
+          "sincePreviousSameThreadMs": 0.0005
+        },
+        {
+          "stage": "manager-reset-end",
+          "afterAppEntryMs": 1006.0081,
+          "sincePreviousSameThreadMs": 0.603
+        },
+        {
+          "stage": "ole-term-end",
+          "afterAppEntryMs": 1008.0667,
+          "sincePreviousSameThreadMs": 2.0586
+        },
+        {
+          "stage": "exit-instance-end",
+          "afterAppEntryMs": 1008.0689,
+          "sincePreviousSameThreadMs": 0.0022
+        }
+      ],
+      "uiTraceSha256": "8A7312A0B3311B3798F87F8BB1549903B429FE72E4CD692883E63E5C75D2E61F"
+    },
+    {
+      "kind": "import-and-eleven-extra-ui-markers",
+      "bytes": 4096,
+      "requestedConnections": 1,
+      "sharedRuntime": false,
+      "fixtureScope": "Archived incomplete copied-runtime fixture; do not use to rank packaged startup",
+      "payloadHashVerifiedAtCapture": true,
+      "payloadReverifiedNow": false,
+      "normalExitObservedAtCapture": true,
+      "bodySha256": "74E76C93E03E1BD5DE3A7A86DC032C6C92BE815F7F19073CAA1841F822E05FFC",
+      "observerSha256": "8E7216BF4E42B8880099CCE5CE2480189176622CE47208FAF2A4A312C0E0EC2B",
+      "nativeReportSha256": "E6926BA7CCCA93974CCD10D43AC89D2A7C66DD0625B64E9E4F5133144E8828C3",
+      "kernelReportSha256": "B33A66110BF7BF60339387804228A06AAE95B8F9164BB412721366546AAB740D",
+      "originalControlSha256": "A630C89389658DA708E044ECD41D9221C3FF60AA3359D62B6DEADD0C6DBF8C92",
+      "diagnosticProcessWallSeconds": 6.554755799996201,
+      "releaseToProcessExitSeconds": 1.327053100001649,
+      "origin": {
+        "requests": 1,
+        "connections": 1,
+        "sentBytes": 4096,
+        "rejected": 0,
+        "drops": 0,
+        "ranges": [
+          {
+            "method": "GET",
+            "range": null,
+            "status": 200,
+            "start": 0,
+            "end": 4095,
+            "sent": 4096,
+            "outcome": "complete"
+          }
+        ]
+      },
+      "analysis": {
+        "passed": true,
+        "kernelJoined": true,
+        "fullSchemaQualificationPassed": false,
+        "kernelCauseVerified": false,
+        "performanceComparison": false,
+        "payloadIntegrityReverified": false,
+        "fileAttributionFromKernelVerified": false,
+        "inventoryRecordLimit": 65536,
+        "nativePhaseValidated": true,
+        "bodyBytes": 4096,
+        "bodyFlushCalls": 1,
+        "selectedImportFlushMs": 70.2495,
+        "selectedFlushToMfcReturnMs": 193.3222,
+        "nativeWritesObserved": false,
+        "nativeFlushSyscallObserved": false,
+        "selection": "last successful own import flush on independently verified output identity",
+        "diskCorrelationsValidated": true,
+        "pendingTargetDiskOperations": 0,
+        "unmatchedOwnedDiskCompletions": 0,
+        "linkedDiskFlushIntervalUnionMs": 68.5118,
+        "linkedDiskRequestIntervalUnionMs": 70.0169,
+        "linkedDiskRequestKinds": {
+          "read": {
+            "requests": 0,
+            "transferBytes": 0,
+            "intervalUnionMs": 0.0
+          },
+          "write": {
+            "requests": 4,
+            "transferBytes": 73728,
+            "intervalUnionMs": 1.5051
+          },
+          "flushbuffers": {
+            "requests": 2,
+            "transferBytes": 0,
+            "intervalUnionMs": 68.5118
+          }
+        },
+        "linkedDiskRequests": [
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 0.0738,
+            "durationMs": 0.3238,
+            "transferBytes": 32768,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 0.4346,
+            "durationMs": 0.2668,
+            "transferBytes": 32768,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 0.7198,
+            "durationMs": 0.1299,
+            "transferBytes": 4096,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "write",
+            "beginAfterNativeStartMs": 0.8909,
+            "durationMs": 0.7846,
+            "transferBytes": 4096,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "flushbuffers",
+            "beginAfterNativeStartMs": 1.7003,
+            "durationMs": 56.9495,
+            "transferBytes": 0,
+            "diskNumber": 1
+          },
+          {
+            "opcode": "flushbuffers",
+            "beginAfterNativeStartMs": 58.6571,
+            "durationMs": 11.5623,
+            "transferBytes": 0,
+            "diskNumber": 1
+          }
+        ],
+        "linkedDiskFlushes": [
+          {
+            "beginAfterNativeStartMs": 1.7003,
+            "durationMs": 56.9495,
+            "diskNumber": 1
+          },
+          {
+            "beginAfterNativeStartMs": 58.6571,
+            "durationMs": 11.5623,
+            "diskNumber": 1
+          }
+        ],
+        "failures": [],
+        "observedOffCpuMs": 69.9196,
+        "notClassifiedOffCpuMs": 0.3299,
+        "offCpuIntervals": [
+          {
+            "beginAfterNativeStartMs": 0.1124,
+            "offCpuMs": 0.2964,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 0.4464,
+            "offCpuMs": 0.2639,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 0.7288,
+            "offCpuMs": 0.1294,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 0.9011,
+            "offCpuMs": 0.7854,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 1.7142,
+            "offCpuMs": 56.9075,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 58.6682,
+            "offCpuMs": 11.5318,
+            "oldStateByte": 5,
+            "oldWaitReasonByte": 0
+          },
+          {
+            "beginAfterNativeStartMs": 70.2312,
+            "offCpuMs": 0.0052,
+            "oldStateByte": 1,
+            "oldWaitReasonByte": 31
+          }
+        ],
+        "limitations": "Instrumented selected-prefix model. Disk intervals can overlap and are unioned, not summed. They identify linked request intervals, not exclusive hardware/filter time or a kernel file mapping. Unobserved/system-worker IO and the full version-5 schema remain outside this model.",
+        "observer": "own-process import slot",
+        "normalAppSha256": "59C5057A2F3C83099D52ABC4F7D9E3C94736C8EE22E1942F6456CBCB2E5DA863"
+      },
+      "postExitDurableProbe": {
+        "timings": {
+          "openSeconds": 0.0001205000007757917,
+          "flushSeconds": 0.006590599994524382,
+          "closeSeconds": 5.119999696034938e-05
+        },
+        "scope": "Independent controller flush after normal App exit; not an App call"
+      },
+      "cleanup": {
+        "passed": true,
+        "ownedWorkTreeRemoved": true,
+        "workFilesRemoved": 5,
+        "logicalWorkBytesRemoved": 18503,
+        "uniqueFileBytesRemoved": 18503,
+        "compactMetadataBytesPreserved": 7565,
+        "generatedAppCopyRemoved": true
+      },
+      "initial16kRejectionRetained": false,
+      "uiStages": [
+        {
+          "stage": "app-init-entry",
+          "afterAppEntryMs": 1.1272,
+          "sincePreviousSameThreadMs": null
+        },
+        {
+          "stage": "manager-ready",
+          "afterAppEntryMs": 148.9735,
+          "sincePreviousSameThreadMs": 147.8463
+        },
+        {
+          "stage": "frame-base-ready",
+          "afterAppEntryMs": 168.5624,
+          "sincePreviousSameThreadMs": 19.5889
+        },
+        {
+          "stage": "frame-menu-ready",
+          "afterAppEntryMs": 169.7106,
+          "sincePreviousSameThreadMs": 1.1482
+        },
+        {
+          "stage": "frame-icons-ready",
+          "afterAppEntryMs": 443.6472,
+          "sincePreviousSameThreadMs": 273.9366
+        },
+        {
+          "stage": "frame-toolbar-ready",
+          "afterAppEntryMs": 445.8693,
+          "sincePreviousSameThreadMs": 2.2221
+        },
+        {
+          "stage": "frame-table-ready",
+          "afterAppEntryMs": 501.8503,
+          "sincePreviousSameThreadMs": 55.981
+        },
+        {
+          "stage": "frame-controls-ready",
+          "afterAppEntryMs": 512.1121,
+          "sincePreviousSameThreadMs": 10.2618
+        },
+        {
+          "stage": "frame-tray-ready",
+          "afterAppEntryMs": 627.0057,
+          "sincePreviousSameThreadMs": 114.8936
+        },
+        {
+          "stage": "frame-drop-ready",
+          "afterAppEntryMs": 647.7343,
+          "sincePreviousSameThreadMs": 20.7286
+        },
+        {
+          "stage": "frame-tree-ready",
+          "afterAppEntryMs": 653.5023,
+          "sincePreviousSameThreadMs": 5.768
+        },
+        {
+          "stage": "frame-theme-ready",
+          "afterAppEntryMs": 803.9184,
+          "sincePreviousSameThreadMs": 150.4161
+        },
+        {
+          "stage": "frame-basket-ready",
+          "afterAppEntryMs": 804.018,
+          "sincePreviousSameThreadMs": 0.0996
+        },
+        {
+          "stage": "frame-created",
+          "afterAppEntryMs": 852.4291,
+          "sincePreviousSameThreadMs": 48.4111
+        },
+        {
+          "stage": "pipe-ready",
+          "afterAppEntryMs": 852.7694,
+          "sincePreviousSameThreadMs": 0.3403
+        },
+        {
+          "stage": "automation-start",
+          "afterAppEntryMs": 852.7698,
+          "sincePreviousSameThreadMs": 0.0004
+        },
+        {
+          "stage": "automation-finished",
+          "afterAppEntryMs": 853.2881,
+          "sincePreviousSameThreadMs": 0.5183
+        },
+        {
+          "stage": "app-init-returning",
+          "afterAppEntryMs": 903.7868,
+          "sincePreviousSameThreadMs": 50.4987
+        },
+        {
+          "stage": "initial-refresh-entry",
+          "afterAppEntryMs": 906.1233,
+          "sincePreviousSameThreadMs": 2.3365
+        },
+        {
+          "stage": "initial-refresh-returned",
+          "afterAppEntryMs": 909.7947,
+          "sincePreviousSameThreadMs": 3.6714
+        },
+        {
+          "stage": "close-entry",
+          "afterAppEntryMs": 1236.8809,
+          "sincePreviousSameThreadMs": 327.0862
+        },
+        {
+          "stage": "integration-stop-begin",
+          "afterAppEntryMs": 1240.0936,
+          "sincePreviousSameThreadMs": 3.2127
+        },
+        {
+          "stage": "integration-stop-end",
+          "afterAppEntryMs": 1240.2822,
+          "sincePreviousSameThreadMs": 0.1886
+        },
+        {
+          "stage": "file-info-stop-end",
+          "afterAppEntryMs": 1240.4591,
+          "sincePreviousSameThreadMs": 0.1769
+        },
+        {
+          "stage": "manager-stop-begin",
+          "afterAppEntryMs": 1252.2214,
+          "sincePreviousSameThreadMs": 11.7623
+        },
+        {
+          "stage": "manager-stop-end",
+          "afterAppEntryMs": 1252.7449,
+          "sincePreviousSameThreadMs": 0.5235
+        },
+        {
+          "stage": "icons-stop-begin",
+          "afterAppEntryMs": 1252.7459,
+          "sincePreviousSameThreadMs": 0.001
+        },
+        {
+          "stage": "icons-stop-end",
+          "afterAppEntryMs": 1252.749,
+          "sincePreviousSameThreadMs": 0.0031
+        },
+        {
+          "stage": "command-files-stop-end",
+          "afterAppEntryMs": 1252.7494,
+          "sincePreviousSameThreadMs": 0.0004
+        },
+        {
+          "stage": "windows-cleanup-end",
+          "afterAppEntryMs": 1254.4854,
+          "sincePreviousSameThreadMs": 1.736
+        },
+        {
+          "stage": "close-return",
+          "afterAppEntryMs": 1282.8698,
+          "sincePreviousSameThreadMs": 28.3844
+        },
+        {
+          "stage": "exit-instance-begin",
+          "afterAppEntryMs": 1282.9655,
+          "sincePreviousSameThreadMs": 0.0957
+        },
+        {
+          "stage": "automation-reset-end",
+          "afterAppEntryMs": 1282.9658,
+          "sincePreviousSameThreadMs": 0.0003
+        },
+        {
+          "stage": "manager-reset-end",
+          "afterAppEntryMs": 1283.388,
+          "sincePreviousSameThreadMs": 0.4222
+        },
+        {
+          "stage": "ole-term-end",
+          "afterAppEntryMs": 1292.0636,
+          "sincePreviousSameThreadMs": 8.6756
+        },
+        {
+          "stage": "exit-instance-end",
+          "afterAppEntryMs": 1292.0663,
+          "sincePreviousSameThreadMs": 0.0027
+        }
+      ],
+      "uiTraceSha256": "96F28FE137B6090D72C9917AD51402E160D5093F238B56BC71DDCC1B3DD9DF77"
+    }
+  ],
+  "currentToolControls": {
+    "passed": true,
+    "records": [
+      {
+        "source": "benchmarks/speed/test_analyze_app_finishing.py",
+        "sha256": "43C38BF1766048C2FB504B50FD0DF76D7294EA9DA175963F23B210CEB04EAB59",
+        "result": {
+          "passed": true,
+          "policyChecks": 43,
+          "actualCaptureStarted": false,
+          "kernelCauseVerified": false
+        }
+      },
+      {
+        "source": "benchmarks/speed/test_analyze_iat_app_finishing.py",
+        "sha256": "A7021E96AB3528A8D070DF05FFCBCB5C251574DC16904D0B93B2AA6BDD207ADF",
+        "result": {
+          "passed": true,
+          "checks": 34,
+          "controls": [
+            {
+              "name": "Exact-file import phase joins existing complete kernel fixture",
+              "passed": true
+            },
+            {
+              "name": "Import mode cannot claim unobserved native write coverage",
+              "passed": true
+            },
+            {
+              "name": "unrestored",
+              "passed": true
+            },
+            {
+              "name": "dropped",
+              "passed": true
+            },
+            {
+              "name": "active",
+              "passed": true
+            },
+            {
+              "name": "wrong-file",
+              "passed": true
+            },
+            {
+              "name": "unknown-file",
+              "passed": true
+            },
+            {
+              "name": "failed-call",
+              "passed": true
+            },
+            {
+              "name": "boolean-error",
+              "passed": true
+            },
+            {
+              "name": "bad-clock",
+              "passed": true
+            },
+            {
+              "name": "out-of-entry",
+              "passed": true
+            },
+            {
+              "name": "version",
+              "passed": true
+            },
+            {
+              "name": "incomplete-file",
+              "passed": true
+            },
+            {
+              "name": "unconfirmed-exit",
+              "passed": true
+            },
+            {
+              "name": "boolean-exit",
+              "passed": true
+            },
+            {
+              "name": "Overlapping same-file flushes are ambiguous",
+              "passed": true
+            },
+            {
+              "name": "Choose last exact-file flush rather than slowest call or metadata flush",
+              "passed": true
+            },
+            {
+              "name": "Report actual selected import interval",
+              "passed": true
+            },
+            {
+              "name": "Existing kernel loss gate remains mandatory",
+              "passed": true
+            },
+            {
+              "name": "Cross-process join remains rejected",
+              "passed": true
+            },
+            {
+              "name": "Old 16K default refuses larger observations",
+              "passed": true
+            },
+            {
+              "name": "Explicit 64K mode validates more than 16K records without losing accounting gates",
+              "passed": true
+            },
+            {
+              "name": "64K remains bounded",
+              "passed": true
+            },
+            {
+              "name": "Undeclared capacity refused",
+              "passed": true
+            },
+            {
+              "name": "Native UI marker format and per-thread intervals",
+              "passed": true
+            },
+            {
+              "name": "ui-magic",
+              "passed": true
+            },
+            {
+              "name": "ui-pid",
+              "passed": true
+            },
+            {
+              "name": "ui-clock",
+              "passed": true
+            },
+            {
+              "name": "ui-dropped",
+              "passed": true
+            },
+            {
+              "name": "ui-count",
+              "passed": true
+            },
+            {
+              "name": "ui-width",
+              "passed": true
+            },
+            {
+              "name": "ui-unready",
+              "passed": true
+            },
+            {
+              "name": "ui-outside-app",
+              "passed": true
+            },
+            {
+              "name": "Truncated UI trace refused",
+              "passed": true
+            }
+          ],
+          "actualCaptureStarted": false
+        }
+      },
+      {
+        "source": "benchmarks/speed/test_current_flush_fixture_request.py",
+        "sha256": "41DD0620F7FEF433CC42ACC5E47D334286DB55E502F28ECA112ABC40F892DD7E",
+        "result": {
+          "passed": true,
+          "checks": 16,
+          "controls": [
+            "Authoritative queued prefix works with ID-only pointer",
+            "Matching optional copied prefix",
+            "request-id",
+            "worker",
+            "prefix",
+            "copied-prefix",
+            "operation",
+            "capture",
+            "data",
+            "parent",
+            "boolean-parent",
+            "queue",
+            "readiness",
+            "ready-parent",
+            "collector",
+            "boolean-collector"
+          ],
+          "processesStarted": 0,
+          "traceQueued": false
+        }
+      }
+    ],
+    "totalChecks": 93
+  },
+  "retainedEarlierAdmissionControls": 16,
+  "retainedEarlierMalformedStackControls": 7,
+  "normalProductHashesVerified": 5,
+  "installedFilesUnchanged": 9,
+  "diagnosticObjectCompression": {
+    "passed": true,
+    "files": [
+      {
+        "area": "app-io-observation-10.97-current",
+        "file": "App-observer-entry.obj",
+        "sha256": "2035EDC77EA9BA94361C6EDA7E2F62CCA4AC1BCCD9FFC2B74C06CEC7AB4BDDDE",
+        "logicalBytes": 73850438,
+        "storedBefore": 73850438,
+        "storedAfter": 22855680,
+        "identityAndBytesPreserved": true
+      },
+      {
+        "area": "app-close-trace-10.97",
+        "file": "App-observer-entry.obj",
+        "sha256": "1B360132B527728E3A81D42156871F10317F446E9102F613E341631342F97A25",
+        "logicalBytes": 73878521,
+        "storedBefore": 73878521,
+        "storedAfter": 22880256,
+        "identityAndBytesPreserved": true
+      },
+      {
+        "area": "app-frame-trace-10.97",
+        "file": "App-observer-entry.obj",
+        "sha256": "1075C6B983F027FBDA92CB0BE201CF4755C399B0E9C694E33C371EA158B2D542",
+        "logicalBytes": 73880700,
+        "storedBefore": 73880700,
+        "storedAfter": 22876160,
+        "identityAndBytesPreserved": true
+      }
+    ],
+    "reclaimedStoredBytes": 152997563,
+    "deletedFiles": 0,
+    "freeBytes": {
+      "C": 1260539904,
+      "D": 5576065024
+    }
+  },
+  "worker": {
+    "requests": 8,
+    "endedUtc": "2026-12-09T08:28:35.7082015Z",
+    "persistent": false,
+    "processAbsenceObserved": true
+  },
+  "cleanup": {
+    "large64MiBPayloadsRemoved": 5,
+    "smallTraced4KiBPayloadsRemoved": 2,
+    "generatedAppCopiesRemoved": 7,
+    "tinyAdmissionFilesRetained": [
+      {
+        "bytes": 4096,
+        "sha256": "74E76C93E03E1BD5DE3A7A86DC032C6C92BE815F7F19073CAA1841F822E05FFC"
+      },
+      {
+        "bytes": 4096,
+        "sha256": "74E76C93E03E1BD5DE3A7A86DC032C6C92BE815F7F19073CAA1841F822E05FFC"
+      },
+      {
+        "bytes": 4096,
+        "sha256": "74E76C93E03E1BD5DE3A7A86DC032C6C92BE815F7F19073CAA1841F822E05FFC"
+      }
+    ],
+    "tinyBytesRetained": 12288,
+    "attemptToDeleteTinyAdmissionFilesBlockedByAutomaticReview": true,
+    "statedReason": "blocked by policy"
+  },
+  "remaining": [
+    "Separate menu attachment from category image decoding before choosing an icon implementation",
+    "Move or defer demonstrated startup work while preserving native appearance and taskbar/tray ownership",
+    "Explain origin-send overhead and range reassignment with actual consumed-byte accounting",
+    "Correct final writeback without weakening durability and remeasure normal products including background work",
+    "Installed/browser/IDM comparisons and complete kernel/filesystem/filter attribution"
+  ],
+  "diagnosticSources": [
+    {
+      "path": "benchmarks/speed/analyze_app_finishing.py",
+      "sha256": "6A73A845BFD4E3E4A7BCE3E29D052D0B040DE2C12764F8D088FCB452E76D207C"
+    },
+    {
+      "path": "benchmarks/speed/analyze_iat_app_finishing.py",
+      "sha256": "DE70D3866801DE6B54D15C883FF82D18A29695F35BD8F79FA77812E620A1A73B"
+    },
+    {
+      "path": "benchmarks/speed/capture_iat_app_finishing.py",
+      "sha256": "358CE9BBEDE14E6C71152FD7ECF4765016AA7F1B8C80CA8E539B19E7A8C701A8"
+    },
+    {
+      "path": "benchmarks/speed/preflight_app_flush_capture.py",
+      "sha256": "E03F267B631CEF19A82E8E1BA09BA5703994113E664A598A0B595C147864C4C7"
+    },
+    {
+      "path": "benchmarks/speed/test_analyze_app_finishing.py",
+      "sha256": "43C38BF1766048C2FB504B50FD0DF76D7294EA9DA175963F23B210CEB04EAB59"
+    },
+    {
+      "path": "benchmarks/speed/test_analyze_iat_app_finishing.py",
+      "sha256": "A7021E96AB3528A8D070DF05FFCBCB5C251574DC16904D0B93B2AA6BDD207ADF"
+    },
+    {
+      "path": "benchmarks/speed/test_current_flush_fixture_request.py",
+      "sha256": "41DD0620F7FEF433CC42ACC5E47D334286DB55E502F28ECA112ABC40F892DD7E"
+    }
+  ]
+}

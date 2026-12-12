@@ -1,0 +1,182 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "name": "warm",
+      "passed": true,
+      "outcome": "complete",
+      "proxyChallenges": 1,
+      "observedBytes": 4096,
+      "bodySha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+    },
+    {
+      "name": "same",
+      "passed": true,
+      "outcome": "complete",
+      "proxyChallenges": 0,
+      "observedBytes": 4096,
+      "bodySha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+    },
+    {
+      "name": "partial",
+      "passed": true,
+      "outcome": "partial",
+      "proxyChallenges": 0,
+      "observedBytes": 1,
+      "bodySha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "name": "after-partial",
+      "passed": true,
+      "outcome": "complete",
+      "proxyChallenges": 1,
+      "observedBytes": 4096,
+      "bodySha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+    },
+    {
+      "name": "cancel-body",
+      "passed": true,
+      "outcome": "cancelled",
+      "proxyChallenges": 0,
+      "observedBytes": 1,
+      "bodySha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "name": "after-body-cancel",
+      "passed": true,
+      "outcome": "complete",
+      "proxyChallenges": 1,
+      "observedBytes": 4096,
+      "bodySha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+    },
+    {
+      "name": "truncated",
+      "passed": true,
+      "outcome": "interrupted",
+      "proxyChallenges": 0,
+      "observedBytes": 127,
+      "bodySha256": "92ca0fa6651ee2f97b884b7246a562fa71250fedefe5ebf270d31c546bfea976"
+    },
+    {
+      "name": "after-truncated",
+      "passed": true,
+      "outcome": "complete",
+      "proxyChallenges": 1,
+      "observedBytes": 4096,
+      "bodySha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+    },
+    {
+      "name": "cancel-headers",
+      "passed": true,
+      "outcome": "cancelled",
+      "proxyChallenges": 0,
+      "observedBytes": 0,
+      "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "after-header-cancel",
+      "passed": true,
+      "outcome": "complete",
+      "proxyChallenges": 1,
+      "observedBytes": 4096,
+      "bodySha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+    },
+    {
+      "name": "changed-user",
+      "passed": true,
+      "outcome": "complete",
+      "proxyChallenges": 1,
+      "observedBytes": 4096,
+      "bodySha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+    },
+    {
+      "name": "after-user",
+      "passed": true,
+      "outcome": "complete",
+      "proxyChallenges": 0,
+      "observedBytes": 4096,
+      "bodySha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+    },
+    {
+      "name": "changed-cookie",
+      "passed": true,
+      "outcome": "complete",
+      "proxyChallenges": 1,
+      "observedBytes": 4096,
+      "bodySha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+    },
+    {
+      "name": "after-cookie",
+      "passed": true,
+      "outcome": "complete",
+      "proxyChallenges": 0,
+      "observedBytes": 4096,
+      "bodySha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+    },
+    {
+      "name": "changed-authorization",
+      "passed": true,
+      "outcome": "complete",
+      "proxyChallenges": 1,
+      "observedBytes": 4096,
+      "bodySha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+    },
+    {
+      "name": "after-authorization",
+      "passed": true,
+      "outcome": "complete",
+      "proxyChallenges": 0,
+      "observedBytes": 4096,
+      "bodySha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+    },
+    {
+      "name": "changed-origin",
+      "passed": true,
+      "outcome": "complete",
+      "proxyChallenges": 1,
+      "observedBytes": 4096,
+      "bodySha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+    },
+    {
+      "name": "after-origin",
+      "passed": true,
+      "outcome": "complete",
+      "proxyChallenges": 0,
+      "observedBytes": 4096,
+      "bodySha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+    },
+    {
+      "name": "changed-route",
+      "passed": true,
+      "outcome": "complete",
+      "proxyChallenges": 1,
+      "observedBytes": 4096,
+      "bodySha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+    },
+    {
+      "name": "after-route",
+      "passed": true,
+      "outcome": "complete",
+      "proxyChallenges": 0,
+      "observedBytes": 4096,
+      "bodySha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+    }
+  ],
+  "actorSha256": "2b895e5e11a25bffc5add7117b4340eb950cf32025274e40d5c2f86d15063bd7",
+  "recipeSha256": "d225eb88302407608ece9997b178f2eabaffc52325bd65369449a0112cb42dba",
+  "oneSharedCurlSession": true,
+  "partialAndCancelledHandlesExcluded": true,
+  "truncatedHandlesExcluded": true,
+  "identityAndRouteRotationIsolated": true,
+  "trustStoreModified": false,
+  "externalNetwork": false,
+  "actualBrowserTest": false,
+  "actualIdmComparison": false,
+  "observedAbandonedConnections": [
+    {
+      "kind": "ConnectionAbortedError",
+      "clientPort": 58735
+    }
+  ],
+  "installed": false
+}

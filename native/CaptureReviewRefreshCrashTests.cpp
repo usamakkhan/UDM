@@ -1,0 +1,44 @@
+#include "CaptureReviewFixture.hpp"
+#include "ExistingCaptureTarget.hpp"
+#include <iostream>
+using namespace udm;
+static void abrupt(){TerminateProcess(GetCurrentProcess(),197);ExitProcess(198);}
+static Json proposal(const JobPtr& job){return job->data.value("ProtectedRefreshOffer",Json());}
+static int child(const fs::path& folder,const std::string& kind,const std::string& mode){
+ Manager manager(folder/L"state");const auto f=reviewFixture(manager,folder,kind);const auto shown=manager.browserCaptureReview(f.token);
+ atomicText(folder/L"fixture.json",Json{{"token",f.token},{"partial",utf8(f.partial.wstring())},{"digest",f.digest},{"originalStatus",str(manager.state["BrowserCaptures"][f.token],"status")},{"id",f.original->id()},{"target",existingCaptureTarget(*f.original)},{"proposal",proposal(f.original)}}.dump(),false);
+ if(mode=="containing"||mode=="conflict-parent"||mode=="conflict-child"){
+  std::promise<void> entered,release;auto ready=entered.get_future();auto gate=release.get_future().share();std::future<void> owner;
+  struct Release{std::promise<void>& p;~Release(){try{p.set_value();}catch(...){}}}guard{release};
+  CatalogCheckpointTestAccess::observe(manager,[&](const char* point){if(std::string(point)=="review-refresh-detached"){entered.set_value();if(gate.wait_for(std::chrono::seconds(10))!=std::future_status::ready)throw std::runtime_error("Review Refresh crash gate expired");}});
+  owner=std::async(std::launch::async,[&]{BrowserAdmissionContext context;manager.resolveBrowserCaptureReview(shown,"refresh");});if(ready.wait_for(std::chrono::seconds(5))!=std::future_status::ready)throw std::runtime_error("Crash Refresh did not detach");
+  if(mode=="containing")manager.configure(f.original,{{"Description","newer containing Refresh crash edit"}});
+  else if(mode=="conflict-parent")manager.configure(f.original,{{"ProtectedHeaders",protect(legacyDictionary(Json(Headers{{"User-Agent","changed crash parent"}})).dump())}});
+  else{Lock lock(manager.mutex);auto track=f.original->video?f.original->video:f.original->audio;if(!track)throw std::runtime_error("Crash child track missing");track->data["ProtectedHeaders"]=protect(legacyDictionary(Json(Headers{{"User-Agent","changed crash child"}})).dump());manager.save();}
+  auto pending=manager.state["BrowserCaptures"][f.token];pending.erase("presentation");if(pending!=shown["receiptRevision"]||!manager.pendingMediaAdmission(f.token)||owner.wait_for(std::chrono::seconds(0))==std::future_status::ready||proposal(f.original)!=Json::parse(readText(folder/L"fixture.json"))["proposal"])throw std::runtime_error("Crash owner did not remain uninstalled");abrupt();
+ }
+ if(mode=="temporary-flushed"||mode=="failure")CatalogCheckpointTestAccess::observe(manager,[&](const char* point){if(std::string(point)=="temporary-flushed"){if(mode=="failure")throw std::runtime_error("Owned crash Refresh publication failure");abrupt();}});
+ bool failed=false;try{BrowserAdmissionContext context;manager.resolveBrowserCaptureReview(shown,"refresh");}catch(...){failed=true;}
+ if(mode=="installed"&&!failed)abrupt();if(mode=="failure"&&failed){CatalogCheckpointTestAccess::observe(manager,{});if(manager.state["BrowserCaptures"][f.token]!=shown["receiptRevision"]||manager.pendingMediaAdmission(f.token))throw std::runtime_error("Failed Refresh did not restore its own staged notice");abrupt();}return 4;
+}
+int wmain(int argc,wchar_t** argv){
+ if(argc==5&&std::wstring(argv[1])==L"--owned-child"){try{return child(fs::absolute(argv[2]),utf8(argv[3]),utf8(argv[4]));}catch(...){return 5;}}
+ if(argc!=2)return 2;const auto root=fs::absolute(argv[1]);if(fs::exists(root))return 3;fs::create_directories(root);Json checks=Json::array(),cases=Json::array();std::string error;
+ const auto check=[&](bool ok,const char* name){checks.push_back({{"name",name},{"passed",ok}});if(!ok)throw std::runtime_error(name);};
+ try{
+  wchar_t executable[32768];const auto count=GetModuleFileNameW(nullptr,executable,32768);if(!count||count>=32768)throw std::runtime_error("Own actor path missing");
+  for(const std::string kind:{"ordinary","media","prepared-media","media-dash","media-direct","media-sabr","media-audio"})for(const std::string mode:{"temporary-flushed","containing","conflict-parent","conflict-child","installed","failure"}){
+   if(mode=="conflict-child"&&kind!="media-direct"&&kind!="media-sabr"&&kind!="media-audio")continue;const auto folder=root/wide(kind+"-"+mode);fs::create_directories(folder);auto command=L"\""+std::wstring(executable,count)+L"\" --owned-child \""+folder.wstring()+L"\" "+wide(kind)+L" "+wide(mode);
+   STARTUPINFOW startup{};startup.cb=sizeof(startup);PROCESS_INFORMATION process{};check(CreateProcessW(executable,command.data(),nullptr,nullptr,FALSE,CREATE_NO_WINDOW,nullptr,nullptr,&startup,&process),"Launch only the bounded actor's own crash process");Handle thread(process.hThread),handle(process.hProcess);const auto waited=WaitForSingleObject(handle.h,20000);if(waited!=WAIT_OBJECT_0){TerminateProcess(handle.h,199);WaitForSingleObject(handle.h,3000);}DWORD code=0;GetExitCodeProcess(handle.h,&code);check(waited==WAIT_OBJECT_0&&code==197,"Review Refresh child terminates abruptly without normal Manager shutdown");
+   const auto f=Json::parse(readText(folder/L"fixture.json"));const auto token=str(f,"token");const auto primary=Json::parse(readText(folder/L"state/state.json"));const bool accepted=mode=="containing"||mode=="installed",conflict=mode.rfind("conflict-",0)==0;const auto expected=accepted?"accepted":conflict?"review":str(f,"originalStatus");const auto row=primary["BrowserCaptures"][token];
+   check(str(row,"status")==expected,"Inspect exact raw primary receipt bytes before restart at each Refresh boundary");check(primary["Downloads"].size()==1&&str(primary["Downloads"][0],"Id")==str(f,"id")&&num(primary["Downloads"][0],"Received")==7,"Abrupt Refresh never appends, replaces or loses the original download and byte count");
+   const auto record=primary["Downloads"][0];check((existingCaptureTarget(record)==f["target"])==!conflict,"Accepted snapshots keep request/track identity while conflicting snapshots preserve the newer identity");
+   if(accepted){check(!row.contains("request")&&str(row,"owner")=="refresh-proposal"&&str(row,"id")==str(f,"id")&&!str(row,"choiceBinding").empty(),"Accepted primary binds only the original target and explicit Refresh choice");check(record.contains("ProtectedRefreshOffer")&&record["ProtectedRefreshOffer"]!=f["proposal"]&&reveal(str(row,"proposalBinding"))==mediaAdmissionDigest(Json(str(record,"ProtectedRefreshOffer"))),"Accepted primary contains exactly the proposal named by its protected binding");}
+   else check(row.contains("request")&&!row.contains("presentation")&&record.value("ProtectedRefreshOffer",Json())==f["proposal"],"Unpublished or conflicting Refresh retains the protected capture and old proposal without an accepted notice");
+   if(mode=="containing")check(str(record,"Description")=="newer containing Refresh crash edit","Containing acceptance preserves a newer independent edit before live installation");
+   Manager recovered(folder/L"state");check(recovered.jobs.size()==1&&recovered.jobs[0]->id()==str(f,"id")&&!recovered.pendingMediaAdmission(token),"Restart owns one original job and no stale transient Refresh reservation");check(recovered.browserCaptureReview(token).is_null()==accepted,"Restart exposes only a retained review and never implicitly reapplies an accepted session");
+   if(accepted){auto notices=recovered.pendingBrowserPresentations(recovered.jobs[0]);check(notices.size()==1&&recovered.restoreBrowserPresentation(notices.front())==recovered.jobs[0],"Accepted original/proposal bindings restore the actual native Refresh route after restart");const auto before=recovered.jobs[0]->snapshot();recovered.cancelPendingBrowserPresentation(token,reveal(str(row,"fingerprint")),(int)num(row,"protocol"));check(recovered.jobs[0]->snapshot()==before&&!recovered.state["BrowserCaptures"][token].contains("presentation"),"Post-restart Refresh cancellation retires only its notice without changing original tracks or proposal");}
+   check(fileHash(wide(str(f,"partial")))==str(f,"digest"),"Original partial-file contents survive every abrupt Refresh boundary");recovered.save();const auto finalPrimary=Json::parse(readText(folder/L"state/state.json"));check(str(finalPrimary["BrowserCaptures"][token],"status")==expected,"Recovery saving preserves the authoritative Refresh outcome");recovered.stop();cases.push_back({{"kind",kind},{"phase",mode},{"expected",expected}});
+  }
+ }catch(const std::exception& e){error=e.what();}atomicText(root/L"results.json",Json{{"passed",error.empty()},{"checks",checks},{"cases",cases},{"error",error}}.dump(2),false);std::cout<<checks.size()<<" checks; "<<(error.empty()?"passed":error)<<"\n";return error.empty()?0:1;
+}

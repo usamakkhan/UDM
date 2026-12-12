@@ -28,15 +28,27 @@ inline void advancedProperties(CWnd* owner,Manager& manager,Json& draft){
  };d.DoModal();
 }
 inline std::string propertiesLocation(const fs::path& target,const AsyncFileStatus::Result* status=nullptr){return status&&status->missing(target)?"The file has been moved.":utf8(target.wstring());}
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+inline ListedFileTask::Probe propertiesOpenProbe;inline ListedFileTask::Launcher propertiesOpenLauncher;
+inline std::function<void(Form&,const ListedFileResult&)> propertiesOpenErrorPresenter;inline std::function<void()> propertiesOpenResultObserver;
+inline std::function<void(Form&,const ShellAddressResult&)> propertiesPageErrorPresenter;inline std::function<void()> propertiesPageResultObserver;
+#endif
 inline void fileProperties(CWnd* parent,Manager& manager,JobPtr job,const std::function<int(CMenu&,CPoint,CWnd*)>& selectMenu={},AsyncFileStatus* locationProbe=nullptr){
- Json draft;bool active;{Lock lock(manager.mutex);draft=job->snapshot();active=manager.isActive(job);}bool complete=str(draft,"Status")=="Complete",everEditable=!active;Form d("File Properties",318,246,parent);d.dialogUnits=true;HICON fileIcon=nullptr;
+ Json draft;bool active;fs::path shownTarget;{Lock lock(manager.mutex);draft=job->snapshot();active=manager.isActive(job);shownTarget=job->target();}bool complete=str(draft,"Status")=="Complete",everEditable=!active;Form d("File Properties",318,246,parent);d.dialogUnits=true;HICON fileIcon=nullptr;
  // This joined task owns only Manager/Job and value drafts; no HWND or
  // dialog references cross into the worker. Standard close waits for saving.
  FileInfoDecisionTask saveTask;bool handlingSave=false;
+ ListedFileTask openTask;std::optional<ListedFileResult> openResult;auto retryTarget=std::make_shared<fs::path>();CompletionModalFence openFence;
+ ShellAddressTask pageTask;std::optional<ShellAddressResult> pageResult;
+ bool openPending=false,opening=false,closing=false,openDeferred=false;std::function<void()> drainOpen,drainPage;
+ std::vector<std::pair<HWND,bool>> openControlStates;
+ const auto openBusy=[&]{return openPending||opening||openTask.valid()||openResult.has_value()||pageTask.valid()||pageResult.has_value()||closing;};
+ const auto restoreOpenControls=[&]{for(const auto& value:openControlStates)if(IsWindow(value.first))::EnableWindow(value.first,value.second);openControlStates.clear();};
+ const auto freezeOpenControls=[&]{if(openControlStates.empty())for(auto child=::GetWindow(d.GetSafeHwnd(),GW_CHILD);child;child=::GetWindow(child,GW_HWNDNEXT)){openControlStates.emplace_back(child,::IsWindowEnabled(child)!=FALSE);::EnableWindow(child,FALSE);}};
  struct SaveHandlingScope {bool& flag;explicit SaveHandlingScope(bool& value):flag(value){flag=true;}~SaveHandlingScope(){flag=false;}};
  std::vector<std::pair<HWND,bool>> saveControlStates;
  const auto restoreSaveControls=[&]{for(const auto& value:saveControlStates)if(IsWindow(value.first))::EnableWindow(value.first,value.second);saveControlStates.clear();};
- d.cancel=[&]{if(saveTask.valid()||handlingSave)return;d.close(IDCANCEL);};
+ d.cancel=[&]{if(saveTask.valid()||handlingSave)return;openPending=false;closing=true;if(openTask.valid()||openResult||pageTask.valid()||pageResult||opening){openTask.cancel();d.taskNotifier()();return;}d.close(IDCANCEL);};
  static constexpr const char* editableMetadata[]={"Category","Queue","QueueMember","Connections","LimitKbps","ExpectedSha256","SuppressCompletionDialog","ProtectedHeaders","DownloadPage"};
  const auto requestTarget=str(draft,"Url");
  Json originalProperties=Json::object();for(auto key:editableMetadata)if(draft.contains(key))originalProperties[key]=draft[key];
@@ -52,6 +64,7 @@ inline void fileProperties(CWnd* parent,Manager& manager,JobPtr job,const std::f
  auto extension=lower(utf8(fs::path(wide(str(draft,"FileName"))).extension().wstring()));
  bool fileDetailsApplied=false;
  d.init=[&]{
+  openFence.attach(d.GetSafeHwnd(),d.taskNotifier());
   auto icon=d.control(L"STATIC","",SS_ICON,7,7,20,20);icon->SendMessage(STM_SETICON,(WPARAM)AfxGetApp()->LoadIcon(1));auto name=d.control(L"STATIC",str(draft,"FileName"),SS_ENDELLIPSIS,58,13,253,9);
   auto rule=[&](int y){d.control(L"STATIC","",SS_ETCHEDHORZ,7,y,304,1);};rule(31);
   d.label("Type:",7,36,44);auto type=d.control(L"STATIC","File",SS_ENDELLIPSIS,58,36,253,9);
@@ -60,42 +73,106 @@ inline void fileProperties(CWnd* parent,Manager& manager,JobPtr job,const std::f
   const auto savedSize=savedMediaOutputSize(draft);
   const auto length=savedSize>=0?savedSize:num(draft,"Size",-1);
   d.label("Size:",7,60,43);auto sizeText=d.control(L"STATIC",length<0?"Unknown":bytes(length)+" ("+std::to_string(length)+" Bytes)"+(savedSize>=0?" — saved output":""),SS_ENDELLIPSIS,58,60,253,9);
-  d.label("Save To:",7,77,45);auto path=d.edit(propertiesLocation(job->target()),58,74,197,14,complete);
+  d.label("Save To:",7,77,45);auto path=d.edit(propertiesLocation(shownTarget),58,74,197,14,complete);
   auto displayedDestination=std::make_shared<std::string>(text(path));
-  auto relocate=d.button(complete?"&Move":"&Browse...",261,74,50,[&,name,path,displayedDestination]{if(saveTask.valid()||handlingSave)return;bool finished;{Lock lock(manager.mutex);if(manager.isActive(job))return;finished=str(job->data,"Status")=="Complete";}if(finished){moveCompleted(&d,manager,job);Lock lock(manager.mutex);draft["Folder"]=job->data["Folder"];draft["FileName"]=job->data["FileName"];name->SetWindowText(cs(str(draft,"FileName")));*displayedDestination=propertiesLocation(job->target());path->SetWindowText(cs(*displayedDestination));}else{CFileDialog chooser(FALSE,nullptr,wide(text(path)).c_str(),OFN_PATHMUSTEXIST|OFN_NOCHANGEDIR,L"All files|*.*||",&d);if(chooser.DoModal()==IDOK)path->SetWindowText(chooser.GetPathName());}});relocate->EnableWindow(!active);
+  auto relocate=d.button(complete?"&Move":"&Browse...",261,74,50,[&,name,path,displayedDestination]{if(saveTask.valid()||handlingSave||openBusy())return;bool finished;{Lock lock(manager.mutex);if(manager.isActive(job))return;finished=str(job->data,"Status")=="Complete";}if(finished){moveCompleted(&d,manager,job);Lock lock(manager.mutex);draft["Folder"]=job->data["Folder"];draft["FileName"]=job->data["FileName"];name->SetWindowText(cs(str(draft,"FileName")));*displayedDestination=propertiesLocation(job->target());path->SetWindowText(cs(*displayedDestination));}else{CFileDialog chooser(FALSE,nullptr,wide(text(path)).c_str(),OFN_PATHMUSTEXIST|OFN_NOCHANGEDIR,L"All files|*.*||",&d);if(chooser.DoModal()==IDOK)path->SetWindowText(chooser.GetPathName());}});relocate->EnableWindow(!active);
   d.label("Address:",7,96,44);auto address=d.edit(capturedMedia(draft)?downloadAddress(draft):str(draft,"Url"),58,93,253,14,capturedMedia(draft));
   d.label("Description:",7,115,47);auto desc=d.edit(str(draft,"Description"),58,112,253);rule(131);
   auto displayedAddress=std::make_shared<std::string>(text(address)),displayedDescription=std::make_shared<std::string>(text(desc));
   d.label("The web page from which this file was obtained:",7,136,304);
-  auto page=d.staticLink(recoveryPage(draft).empty()?"Unknown":recoveryPage(draft),7,149,304,[&]{if(saveTask.valid()||handlingSave)return;Url url(recoveryPage(draft));if(url.scheme!="http"&&url.scheme!="https")throw std::runtime_error("No HTTP or HTTPS source page is available.");openFile(&d,fs::path(wide(url.full)));});page->EnableWindow(!recoveryPage(draft).empty());rule(161);
+  auto page=d.staticLink(recoveryPage(draft).empty()?"Unknown":recoveryPage(draft),7,149,304,[&]{
+   if(saveTask.valid()||handlingSave||openBusy())return;
+   const auto address=ShellAddressTask::validated(recoveryPage(draft));opening=true;
+   try{freezeOpenControls();if(!closing)startRefreshPageHandoff(d,pageTask,address,[&]{return !closing;});}
+   catch(...){opening=false;restoreOpenControls();if(closing)d.close(IDCANCEL);throw;}
+   opening=false;if(!pageTask.valid()){restoreOpenControls();if(closing)d.close(IDCANCEL);}
+  });page->EnableWindow(!recoveryPage(draft).empty());rule(161);
   Json loginPrefs;{Lock lock(manager.mutex);loginPrefs=manager.state["Settings"];}auto headers=siteRequestHeaders(str(draft,"Url"),readHeaders(draft),loginPrefs);auto initial=basicLogin(headers);auto requestDraft=std::make_shared<PropertiesRequestDraft>(PropertiesRequestInput{initial.first,initial.second,headerValue(headers,"Referer")});
   d.label("Referer:",7,171,47);auto referer=d.edit(headerValue(headers,"Referer"),58,167,253);
   d.control(L"STATIC","Login",SS_RIGHT,23,188,50,9);auto user=d.edit(initial.first,80,185,126,13);
   d.control(L"STATIC","Password",SS_RIGHT,21,205,52,9);auto password=d.edit(initial.second,80,203,126,13,false,false,true);rule(220);
   auto syncAuth=[&,user,password,referer,requestDraft]{requestDraft->apply(draft,{text(user),text(password),text(referer)});};
   auto more=d.button("More...",7,227,50,[]{});d.bind(more,[&,syncAuth,user,password,referer,requestDraft,page,loginPrefs,more]{
-   if(saveTask.valid()||handlingSave)return;
+   if(saveTask.valid()||handlingSave||openBusy())return;
    {Lock lock(manager.mutex);active=manager.isActive(job);}CMenu menu;menu.CreatePopupMenu();menu.AppendMenu(MF_STRING|(active?MF_GRAYED:MF_ENABLED),1,L"Advanced properties...");menu.AppendMenu(MF_STRING,2,L"Download links...");menu.AppendMenu(MF_STRING,3,L"Virus check...");menu.AppendMenu(MF_STRING,4,L"Last attempt and result...");menu.AppendMenu(MF_STRING|(capturedMedia(draft)||active?MF_GRAYED:MF_ENABLED)|(password->SendMessage(EM_GETPASSWORDCHAR)?MF_UNCHECKED:MF_CHECKED),5,L"Show password");if(hasAudioMetadata(draft))menu.AppendMenu(MF_STRING,7,L"Audio metadata...");menu.AppendMenu(MF_SEPARATOR);menu.AppendMenu(MF_STRING,6,L"Cancel edits");CRect anchor;more->GetWindowRect(&anchor);CPoint point(anchor.left,anchor.bottom);const auto choice=selectMenu?selectMenu(menu,point,&d):menu.TrackPopupMenu(TPM_RETURNCMD,point.x,point.y,&d);{Lock lock(manager.mutex);active=manager.isActive(job);}
    if(choice==1&&!active){syncAuth();advancedProperties(&d,manager,draft);auto h=siteRequestHeaders(str(draft,"Url"),readHeaders(draft),loginPrefs);auto login=basicLogin(h);requestDraft->reset({login.first,login.second,headerValue(h,"Referer")});user->SetWindowText(cs(login.first));password->SetWindowText(cs(login.second));referer->SetWindowText(cs(headerValue(h,"Referer")));page->SetWindowText(cs(recoveryPage(draft).empty()?"Unknown":recoveryPage(draft)));page->EnableWindow(!recoveryPage(draft).empty());}
    else if(choice==2)downloadLinkDetails(&d,manager,job);else if(choice==3)fileScanner(&d,manager,job);
    else if(choice==4){auto result=str(draft,"Error");if(result.empty())result=complete?"Download completed successfully.":"Saved data: "+bytes(num(draft,"Received"));const auto captions=subtitleCaptureSummary(draft);if(!captions.empty())result+="\r\n"+captions;d.MessageBox(cs("Last try: "+displayDate(draft.value("LastAttempt",Json()))+"\r\n\r\nResult: "+result),L"Download details",MB_OK|MB_ICONINFORMATION);}
    else if(choice==7&&hasAudioMetadata(draft))audioMetadataProperties(&d,draft);
-   else if(choice==5&&!capturedMedia(draft)&&!active){password->SendMessage(EM_SETPASSWORDCHAR,password->SendMessage(EM_GETPASSWORDCHAR)?0:0x25cf);password->Invalidate();}else if(choice==6)d.close(IDCANCEL);
+   else if(choice==5&&!capturedMedia(draft)&&!active){password->SendMessage(EM_SETPASSWORDCHAR,password->SendMessage(EM_GETPASSWORDCHAR)?0:0x25cf);password->Invalidate();}else if(choice==6)d.cancel();
   });
-  auto canOpenLocked=[&]{return completedFileOpenReady(job->data,manager.isActive(job)||manager.isRelocating(job));};
-  auto open=d.button("Open",172,227,50,[&,canOpenLocked]{
-   if(saveTask.valid()||handlingSave)return;
-   fs::path target;
-   {
-    Lock lock(manager.mutex);
-    if(!canOpenLocked())return;
-    target=job->target();
-   }
-   openDownloadedFile(&d,target);
-  });
+  auto canOpenLocked=[&]{return std::find(manager.jobs.begin(),manager.jobs.end(),job)!=manager.jobs.end()&&completedFileOpenReady(job->data,manager.isActive(job)||manager.isRelocating(job));};
+  auto open=d.button("Open",172,227,50,[&]{if(saveTask.valid()||handlingSave||openBusy())return;openPending=true;drainOpen();});
   open->EnableWindow(FALSE);
+  drainOpen=[&]{
+   if(opening)return;
+   if(openTask.ready()){
+    openResult=openTask.take();
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+    if(propertiesOpenResultObserver)propertiesOpenResultObserver();
+#endif
+   }
+   if(openResult){
+    const bool modal=openFence.modalActive();if(modal||!d.IsWindowEnabled()){openDeferred=true;return;}
+    auto& result=*openResult;
+    if(closing){
+     opening=true;try{if(result.launchCommitted&&!result.error.empty()){
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+      if(propertiesOpenErrorPresenter)propertiesOpenErrorPresenter(d,result);else
+#endif
+      error(&d,std::runtime_error(result.error));
+     }}catch(...){opening=false;throw;}
+     openResult.reset();opening=false;restoreOpenControls();d.close(IDCANCEL);return;
+    }
+    if(result.cancelled||result.obsolete){openResult.reset();restoreOpenControls();return;}
+    if(result.retry||(openDeferred&&!result.launchCommitted)){
+     shownTarget=*retryTarget;openResult.reset();openPending=true;
+    }else{
+     opening=true;
+     try{if(!result.error.empty()||!result.regular){
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+      if(propertiesOpenErrorPresenter)propertiesOpenErrorPresenter(d,result);else
+#endif
+      if(!result.error.empty())error(&d,std::runtime_error(result.error));else themedMessage(&d,cs("The\r\n"+utf8(result.path.wstring())+" file has been moved."),L"Opening downloaded file",MB_OK|MB_ICONWARNING);
+     }}catch(...){opening=false;throw;}
+     openResult.reset();opening=false;restoreOpenControls();if(closing){d.close(IDCANCEL);return;}
+    }
+   }
+   if(!openPending||openTask.valid())return;
+   openPending=false;openDeferred=false;
+   opening=true;
+   try{
+    freezeOpenControls();if(closing){opening=false;restoreOpenControls();d.close(IDCANCEL);return;}
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+    startDownloadedFileTask(openTask,manager,job,shownTarget,true,d.taskNotifier(),propertiesOpenProbe,propertiesOpenLauncher,retryTarget);
+#else
+    startDownloadedFileTask(openTask,manager,job,shownTarget,true,d.taskNotifier(),{},{},retryTarget);
+#endif
+   }catch(...){opening=false;restoreOpenControls();if(closing)d.close(IDCANCEL);throw;}
+   opening=false;
+  };
+  drainPage=[&]{
+   if(opening)return;
+   if(pageTask.ready()){
+    pageResult=pageTask.take();
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+    if(propertiesPageResultObserver)propertiesPageResultObserver();
+#endif
+   }
+   if(!pageResult)return;
+   const bool modal=openFence.modalActive();if(modal||!d.IsWindowEnabled())return;
+   opening=true;
+   try{if(!pageResult->error.empty()){
+#ifdef UDM_TOOLBAR_COMPONENT_TEST
+    if(propertiesPageErrorPresenter)propertiesPageErrorPresenter(d,*pageResult);else
+#endif
+    error(&d,std::runtime_error(pageResult->error));
+   }}catch(...){opening=false;throw;}
+   pageResult.reset();opening=false;restoreOpenControls();if(closing)d.close(IDCANCEL);
+  };
   d.pulse=[&,open,canOpenLocked,icon,type,path,name,statusText,sizeText,address,desc,referer,user,password,relocate,displayedDestination,displayedAddress,displayedDescription]{
    if(handlingSave)return;
+   drainPage();if(!d.GetSafeHwnd())return;drainOpen();if(!d.GetSafeHwnd()||openBusy())return;
    if(saveTask.valid()){
     if(!saveTask.ready())return;
     SaveHandlingScope handling(handlingSave);std::exception_ptr failure;try{saveTask.get();}catch(...){failure=std::current_exception();}
@@ -133,7 +210,7 @@ inline void fileProperties(CWnd* parent,Manager& manager,JobPtr job,const std::f
    std::unique_lock lock(manager.mutex,std::try_to_lock);
    if(!lock)return;
    const bool ready=canOpenLocked();
-   const auto target=job->target();const auto currentFileName=str(job->data,"FileName"),currentFolder=str(job->data,"Folder");
+   const auto target=job->target();shownTarget=target;const auto currentFileName=str(job->data,"FileName"),currentFolder=str(job->data,"Folder");
    const auto currentUrl=str(job->data,"Url"),currentDescription=str(job->data,"Description"),currentAddress=capturedMedia(job->data)?downloadAddress(job->data):currentUrl;
    auto currentState=str(job->data,"Status");const auto currentTotal=num(job->data,"Size",-1),currentReceived=num(job->data,"Received"),savedLength=savedMediaOutputSize(job->data);
    active=manager.isActive(job);complete=currentState=="Complete";
@@ -178,7 +255,7 @@ inline void fileProperties(CWnd* parent,Manager& manager,JobPtr job,const std::f
   };
   d.pulse();
   d.accept=[&,address,desc,path,statusText,syncAuth,displayedDestination,displayedAddress,displayedDescription]{
-   if(saveTask.valid()||handlingSave)return;
+   if(saveTask.valid()||handlingSave||openBusy())return;
    SaveHandlingScope handling(handlingSave);
    bool finished;Json changes=Json::object();
    {

@@ -1,0 +1,38 @@
+{
+  "cancelToReleaseMs": 32.6044,
+  "cancelToUnwindMs": 32.5186,
+  "cancelled": true,
+  "checks": [
+    {
+      "name": "Held-response test selects all three capture workers",
+      "passed": true
+    },
+    {
+      "name": "Parent cancellation interrupts the held shared-session requests",
+      "passed": true
+    },
+    {
+      "name": "No body bytes are consumed before held headers are released",
+      "passed": true
+    },
+    {
+      "name": "All joined capture workers unwind within three seconds",
+      "passed": true
+    },
+    {
+      "name": "Shared-session teardown also completes within the cancellation bound",
+      "passed": true
+    },
+    {
+      "name": "Final scope teardown releases the shared body session and restores context",
+      "passed": true
+    },
+    {
+      "name": "Cancellation before admission publishes no resource receipts",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "transportReleased": true
+}
