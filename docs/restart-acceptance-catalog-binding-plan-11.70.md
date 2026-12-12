@@ -1,5 +1,7 @@
 # Restart acceptance: catalog-bound publication plan — 11.70
 
+Implementation follow-up **11.93 / browser sources 0.75.57**: [owned identity case-alias fences](identity-alias-11.93.md) count equivalent hexadecimal ID spellings in publication graphs and ownership conflicts, without rewriting stored IDs or granting physical alias/deletion authority. The earlier records below retain their historical scope.
+
 Implementation follow-up **11.92 / browser sources 0.75.56**: [top-level acknowledgement requirements](root-position-11.92.md) bind opted-in exact rows to the Downloads top level in the actual duplicate/enclosing save path. This closes the scoped logical-position gap; durable acceptance/retirement and physical root/alias/adoption authority remain open. Prior findings below retain their historical scope.
 
 Implementation follow-up **11.91 / browser sources 0.75.55**: [native-created saved-generation/routing binding](restart-decision-11.91.md) derives fingerprints/digests from an actual held catalog and live original source creator, with exact root/tree/queue identity checks. It remains a descriptive saved-byte observation; containing-writer acknowledgement, independent root trust, retention and destructive authority are still missing. Prior findings below remain historical.

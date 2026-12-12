@@ -28,6 +28,13 @@ public:
  // Outcome evidence only: root bindings do not validate a new disk protocol.
  struct RootRow {std::string key;const Json* after=nullptr;};
 private:
+ // Windows job/parts identifiers share one hexadecimal namespace. Fold for
+ // comparison only; serialized IDs and complete typed row values stay exact.
+ static constexpr unsigned char idByte(unsigned char value)noexcept{return value>='A'&&value<='F'?static_cast<unsigned char>(value+('a'-'A')):value;}
+ struct IdEqual {bool operator()(std::string_view a,std::string_view b)const noexcept{if(a.size()!=b.size())return false;for(size_t i=0;i<a.size();++i)if(idByte(static_cast<unsigned char>(a[i]))!=idByte(static_cast<unsigned char>(b[i])))return false;return true;}};
+ struct IdLess {bool operator()(std::string_view a,std::string_view b)const noexcept{const auto count=std::min(a.size(),b.size());for(size_t i=0;i<count;++i){const auto left=idByte(static_cast<unsigned char>(a[i])),right=idByte(static_cast<unsigned char>(b[i]));if(left!=right)return left<right;}return a.size()<b.size();}};
+ struct IdHash {size_t operator()(std::string_view value)const noexcept{size_t hash=static_cast<size_t>(sizeof(size_t)==8?14695981039346656037ull:2166136261u);const auto prime=static_cast<size_t>(sizeof(size_t)==8?1099511628211ull:16777619u);for(const unsigned char c:value){hash^=idByte(c);hash*=prime;}return hash;}};
+ using JobIds=std::set<std::string,IdLess>;
  static bool jobId(const std::string& value){return value.size()==32&&std::all_of(value.begin(),value.end(),[](char c){return(c>='0'&&c<='9')||(c>='a'&&c<='f')||(c>='A'&&c<='F');});}
  static bool sameRootValue(const Json& left,const Json& right){
   const auto scalar=[](const Json& a,const Json& b){
@@ -72,10 +79,10 @@ private:
  static bool recoveryRowMatches(const RecoveryBinding& expected,const Json& row){if(expected.exact)return sameRootValue(expected.values,row);for(auto it=expected.values.begin();it!=expected.values.end();++it)if(!row.contains(it.key())||row.at(it.key())!=it.value())return false;for(const auto& key:expected.absent)if(row.contains(key))return false;return true;}
  static bool containsRecoveryRow(const Json& catalog,const RecoveryBinding& expected){
   auto downloads=catalog.find("Downloads");if(downloads==catalog.end()||!downloads->is_array())return false;std::vector<const Json*> pending;for(const auto& row:*downloads)pending.push_back(&row);size_t count=0;bool matches=false;
-  while(!pending.empty()){const auto& row=*pending.back();pending.pop_back();if(!row.is_object())continue;if(str(row,"Id")==expected.id){++count;matches=recoveryRowMatches(expected,row);}for(const char* key:{"Video","Audio"})if(row.contains(key)&&row.at(key).is_object())pending.push_back(&row.at(key));}
+  while(!pending.empty()){const auto& row=*pending.back();pending.pop_back();if(!row.is_object())continue;if(IdEqual{}(str(row,"Id"),expected.id)){++count;matches=recoveryRowMatches(expected,row);}for(const char* key:{"Video","Audio"})if(row.contains(key)&&row.at(key).is_object())pending.push_back(&row.at(key));}
   return expected.inCatalog?count==1&&matches:count==0;
  }
- struct Entry {std::vector<RecoveryBinding> recovery;Json recoveryReceipt;Json retiredReceipts;Json controlQueues,controlRoot,controlProjects,controlCaptures,controlHistory,controlSettings;std::set<std::string> controlSettingsAbsent;std::set<std::string> controlRootAbsent;std::set<std::string> exactGraphIds,topLevelJobs;bool control=false;Json expected,related;std::string id,job,relatedJob;std::set<std::string> retirementJobs;std::set<std::string> ownedRoots;std::atomic<unsigned long long> durable{0};size_t captures=0;bool owner=true,resolving=false,receipt=false;std::shared_ptr<const HistoryRemovalPlan> privateRemoval;Json privateHistoryBefore;std::string privateHistoryId;bool privateHistoryInstalled=false,privateSettings=false;Json privateSettingsBefore;explicit Entry(Json row,bool privateReceipt):expected(std::move(row)),id(str(expected,"PublicationCommitId")),job(str(expected,"Id")),receipt(privateReceipt){};};
+ struct Entry {std::vector<RecoveryBinding> recovery;Json recoveryReceipt;Json retiredReceipts;Json controlQueues,controlRoot,controlProjects,controlCaptures,controlHistory,controlSettings;std::set<std::string> controlSettingsAbsent;std::set<std::string> controlRootAbsent;JobIds exactGraphIds,topLevelJobs;bool control=false;Json expected,related;std::string id,job,relatedJob;JobIds retirementJobs;std::set<std::string> ownedRoots;std::atomic<unsigned long long> durable{0};size_t captures=0;bool owner=true,resolving=false,receipt=false;std::shared_ptr<const HistoryRemovalPlan> privateRemoval;Json privateHistoryBefore;std::string privateHistoryId;bool privateHistoryInstalled=false,privateSettings=false;Json privateSettingsBefore;explicit Entry(Json row,bool privateReceipt):expected(std::move(row)),id(str(expected,"PublicationCommitId")),job(str(expected,"Id")),receipt(privateReceipt){};};
  static bool rootConflict(const Entry& left,const Entry& right){
   const auto overlaps=[&](const std::string& key){const bool a=left.controlRoot.contains(key),b=right.controlRoot.contains(key);const bool absent=right.controlRootAbsent.count(key)!=0;if(!b&&!absent)return false;return left.ownedRoots.count(key)||right.ownedRoots.count(key)||a!=b||(a&&!sameRootValue(left.controlRoot.at(key),right.controlRoot.at(key)));};
   for(auto i=left.controlRoot.begin();i!=left.controlRoot.end();++i)if(overlaps(i.key()))return true;for(const auto& key:left.controlRootAbsent)if(overlaps(key))return true;return false;
@@ -84,7 +91,7 @@ private:
  static Json projectRemovalPreferences(const Json& settings,const Entry& entry){
   if(!settings.is_object())throw std::runtime_error("Invalid current removal preferences.");Json next=settings;for(auto i=entry.controlSettings.begin();i!=entry.controlSettings.end();++i){auto current=settings.find(i.key());const bool unchanged=entry.privateSettingsBefore.contains(i.key())?(current!=settings.end()&&*current==entry.privateSettingsBefore.at(i.key())):current==settings.end();if(!unchanged&&(current==settings.end()||*current!=i.value()))throw std::runtime_error("A newer preference owns this confirmation change.");next[i.key()]=i.value();}return next;
  }
- static bool references(const Entry& entry,const std::string& job){return !job.empty()&&(entry.job==job||entry.relatedJob==job||entry.retirementJobs.count(job));}
+ static bool references(const Entry& entry,const std::string& job){return !job.empty()&&(IdEqual{}(entry.job,job)||IdEqual{}(entry.relatedJob,job)||entry.retirementJobs.count(job));}
  static bool overlaps(const Entry& left,const Entry& right){if(references(left,right.job)||references(left,right.relatedJob))return true;for(const auto& job:right.retirementJobs)if(references(left,job))return true;return false;}
  struct State {std::mutex mutex;std::condition_variable changed;std::map<const Manager*,std::map<std::string,std::shared_ptr<Entry>>> entries;std::atomic<size_t> removalCount{0};};
  static State& state(){static auto* value=new State;return *value;}
@@ -94,16 +101,16 @@ private:
  }
  static bool containsRow(const Json& catalog,const Json& expected){
   const auto downloads=catalog.find("Downloads");if(downloads==catalog.end()||!downloads->is_array())return false;std::vector<const Json*> pending;for(const auto& row:*downloads)pending.push_back(&row);unsigned matches=0;
-  while(!pending.empty()){const auto& row=*pending.back();pending.pop_back();if(!row.is_object())continue;if(str(row,"Id")==str(expected,"Id")){++matches;for(auto it=expected.begin();it!=expected.end();++it)if(!row.contains(it.key())||row.at(it.key())!=it.value())return false;}for(const char* child:{"Video","Audio"})if(row.contains(child)&&row.at(child).is_object())pending.push_back(&row.at(child));}return matches==1;
+  while(!pending.empty()){const auto& row=*pending.back();pending.pop_back();if(!row.is_object())continue;if(IdEqual{}(str(row,"Id"),str(expected,"Id"))){++matches;for(auto it=expected.begin();it!=expected.end();++it)if(!row.contains(it.key())||row.at(it.key())!=it.value())return false;}for(const char* child:{"Video","Audio"})if(row.contains(child)&&row.at(child).is_object())pending.push_back(&row.at(child));}return matches==1;
  }
  static bool containsControl(const Manager& manager,const Json& catalog,const Entry& entry,const CatalogAdmissionRegistry::Publication* admission){
   if(!entry.recovery.empty()){
    auto downloads=catalog.find("Downloads");if(downloads==catalog.end()||!downloads->is_array())return false;
-   struct Match{const RecoveryBinding* binding;size_t count=0;bool valid=false;};std::unordered_map<std::string_view,Match> index;index.reserve(entry.recovery.size()+entry.exactGraphIds.size());for(const auto& row:entry.recovery)index.emplace(row.id,Match{&row});for(const auto& id:entry.exactGraphIds)index.emplace(id,Match{nullptr});
+   struct Match{const RecoveryBinding* binding;size_t count=0;bool valid=false;};std::unordered_map<std::string_view,Match,IdHash,IdEqual> index;index.reserve(entry.recovery.size()+entry.exactGraphIds.size());for(const auto& row:entry.recovery)index.emplace(row.id,Match{&row});for(const auto& id:entry.exactGraphIds)index.emplace(id,Match{nullptr});
    std::vector<const Json*> pending;pending.reserve(downloads->size());size_t roots=0;
    for(const auto& row:*downloads){pending.push_back(&row);if(!entry.topLevelJobs.empty()&&row.is_object()){const auto id=row.find("Id");if(id!=row.end()&&id->is_string()&&entry.topLevelJobs.count(id->get_ref<const std::string&>()))++roots;}}
    if(roots!=entry.topLevelJobs.size())return false;
-   while(!pending.empty()){const auto& row=*pending.back();pending.pop_back();if(!row.is_object())continue;auto id=row.find("Id");if(id!=row.end()&&id->is_string()){auto match=index.find(id->get_ref<const std::string&>());if(match!=index.end()){if(++match->second.count!=1)return false;if(match->second.binding)match->second.valid=recoveryRowMatches(*match->second.binding,row);}}
+   while(!pending.empty()){const auto& row=*pending.back();pending.pop_back();if(!row.is_object())continue;auto id=row.find("Id");if(id!=row.end()&&id->is_string()&&id->get_ref<const std::string&>().size()==32){auto match=index.find(id->get_ref<const std::string&>());if(match!=index.end()){if(++match->second.count!=1)return false;if(match->second.binding)match->second.valid=recoveryRowMatches(*match->second.binding,row);}}
     for(const auto* key:{"Video","Audio"})if(row.contains(key)&&row.at(key).is_object())pending.push_back(&row.at(key));
    }
    for(const auto& match:index)if(!match.second.binding?match.second.count!=1:match.second.binding->inCatalog?(match.second.count!=1||!match.second.valid):match.second.count!=0)return false;
@@ -175,7 +182,7 @@ private:
   if(found==shared.entries.end()){std::map<std::string,std::shared_ptr<Entry>> entries;entries.emplace(entry->id,entry);shared.entries.emplace(&manager,std::move(entries));}else found->second.emplace(entry->id,entry);return Lease(manager,std::move(entry));
  }
  static Lease prepareHistoryRemoval(Manager& manager,const Json& selected,const Json& receipt,const std::vector<fs::path>& paths){
-  auto plan=std::make_shared<const HistoryRemovalPlan>(manager.snapshot(),selected,receipt,paths);auto entry=std::make_shared<Entry>(Json{{"Id",plan->id()}},false);entry->id=guid();entry->control=true;entry->privateHistoryId=plan->id();entry->privateRemoval=std::move(plan);entry->controlHistory[entry->privateHistoryId]=receipt;entry->retirementJobs=entry->privateRemoval->identities();
+  auto plan=std::make_shared<const HistoryRemovalPlan>(manager.snapshot(),selected,receipt,paths);auto entry=std::make_shared<Entry>(Json{{"Id",plan->id()}},false);entry->id=guid();entry->control=true;entry->privateHistoryId=plan->id();entry->privateRemoval=std::move(plan);entry->controlHistory[entry->privateHistoryId]=receipt;entry->retirementJobs.insert(entry->privateRemoval->identities().begin(),entry->privateRemoval->identities().end());
   auto& shared=state();std::lock_guard<std::mutex> lock(shared.mutex);auto found=shared.entries.find(&manager);if(found!=shared.entries.end())for(const auto& item:found->second)if(overlaps(*item.second,*entry)&&(item.second->owner||(!item.second->privateHistoryId.empty()&&!item.second->privateHistoryInstalled)))throw std::runtime_error("Another publication owns this history removal.");if(found==shared.entries.end()){std::map<std::string,std::shared_ptr<Entry>> entries;entries.emplace(entry->id,entry);shared.entries.emplace(&manager,std::move(entries));}else found->second.emplace(entry->id,entry);shared.removalCount.fetch_add(1,std::memory_order_release);return Lease(manager,std::move(entry));
  }
  // Only the native retirement owner may prepare this delta. Live state keeps
@@ -244,7 +251,7 @@ public:
   if(rows.empty()||rows.size()>2)throw std::runtime_error("Invalid recovery catalog rows.");
   auto entry=std::make_shared<Entry>(rows.front().after,false);entry->id=guid();
   for(const auto& row:rows){if(str(row.after,"Status")!="Complete"&&str(row.after,"Status")!="Paused")throw std::runtime_error("Invalid recovery outcome binding.");if(str(row.after,"Status")=="Complete"&&!completeByteCounts(row.after))throw std::runtime_error("Invalid recovered completion byte counts.");if(!row.inCatalog&&str(row.after,"Status")=="Complete"&&(receipt.is_null()||str(receipt,"Id")!=str(row.after,"Id")))throw std::runtime_error("A private recovered completion requires its exact catalog receipt.");entry->recovery.push_back(recoveryBinding(row));}
-  if(rows.size()==2){entry->relatedJob=str(rows.back().after,"Id");if(entry->relatedJob==entry->job)throw std::runtime_error("Duplicate recovery catalog row.");}
+  if(rows.size()==2){entry->relatedJob=str(rows.back().after,"Id");if(IdEqual{}(entry->relatedJob,entry->job))throw std::runtime_error("Duplicate recovery catalog row.");}
   if(!receipt.is_null()){if(binding(receipt)!=receipt)throw std::runtime_error("Invalid private recovery receipt.");entry->recoveryReceipt=receipt;}
   auto& shared=state();std::lock_guard<std::mutex> lock(shared.mutex);auto found=shared.entries.find(&manager);
   if(found!=shared.entries.end())for(const auto& item:found->second)if(item.first==entry->id||(item.second->owner&&(!item.second->control||!item.second->durable.load(std::memory_order_acquire))&&overlaps(*item.second,*entry)))throw std::runtime_error("Another catalog publication owns this recovery.");
@@ -255,9 +262,9 @@ public:
  // sequence, a status string, or an unrelated newer catalog write.
  static Lease prepareControl(const Manager& manager,const std::vector<ControlRow>& rows,const std::string& queue={},const Json* project=nullptr,const std::vector<ReceiptRow>& receipts={},const SettingsRow* settings=nullptr,const std::vector<ReceiptRow>& historyRows={},const std::vector<RootRow>& rootRows={},const std::vector<std::string>& queueNames={},const std::vector<std::string>& topLevelJobs={}){
   if(rows.empty()&&queue.empty()&&!project&&receipts.empty()&&!settings&&historyRows.empty()&&rootRows.empty()&&queueNames.empty())throw std::runtime_error("Missing native control binding.");
-  auto entry=std::make_shared<Entry>(Json{{"Id",rows.empty()?std::string{}:str(rows.front().after,"Id")}},false);entry->id=guid();entry->control=true;std::set<std::string> ids;
+  auto entry=std::make_shared<Entry>(Json{{"Id",rows.empty()?std::string{}:str(rows.front().after,"Id")}},false);entry->id=guid();entry->control=true;JobIds ids;
   for(const auto& row:rows){auto binding=recoveryBinding(row,true,row.exact);if(!ids.insert(binding.id).second)throw std::runtime_error("Invalid native control row group.");entry->retirementJobs.insert(binding.id);entry->recovery.push_back(std::move(binding));
-   if(row.exact&&row.inCatalog){std::vector<const Json*> pending{&row.after};std::set<std::string> graph;while(!pending.empty()){const auto& node=*pending.back();pending.pop_back();const auto id=str(node,"Id");if(!jobId(id)||!graph.insert(id).second)throw std::runtime_error("An exact control needs unique supported descendant identities.");entry->exactGraphIds.insert(id);entry->retirementJobs.insert(id);for(const auto* key:{"Video","Audio"})if(node.contains(key)&&!node.at(key).is_null()){if(!node.at(key).is_object())throw std::runtime_error("Invalid exact control descendant.");pending.push_back(&node.at(key));}}}
+   if(row.exact&&row.inCatalog){std::vector<const Json*> pending{&row.after};JobIds graph;while(!pending.empty()){const auto& node=*pending.back();pending.pop_back();const auto id=str(node,"Id");if(!jobId(id)||!graph.insert(id).second)throw std::runtime_error("An exact control needs unique supported descendant identities.");entry->exactGraphIds.insert(id);entry->retirementJobs.insert(id);for(const auto* key:{"Video","Audio"})if(node.contains(key)&&!node.at(key).is_null()){if(!node.at(key).is_object())throw std::runtime_error("Invalid exact control descendant.");pending.push_back(&node.at(key));}}}
   }
   // Position is explicit: generic exact controls retain any-position semantics.
   // Each required root is already an exact positive owned row, not a new right.

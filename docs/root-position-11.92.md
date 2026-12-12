@@ -1,5 +1,7 @@
 # 11.92: top-level download position in catalog acknowledgements
 
+Implementation follow-up **11.93 / browser sources 0.75.57**: [owned identity case-alias fences](identity-alias-11.93.md) count equivalent hexadecimal ID spellings in publication graphs and ownership conflicts, without rewriting stored IDs or granting physical alias/deletion authority. The earlier records below retain their historical scope.
+
 Native **11.92**, Chromium/Firefox source **0.75.56**. All five native programs are built. This guard is active in the built duplicate and enclosing admission/restart paths. No installation or installer was performed.
 
 ## Problem and change

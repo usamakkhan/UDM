@@ -1,6 +1,8 @@
 # UDM browser integration
 
-Current source version **0.75.56** accompanies native **11.92** and [top-level acknowledgement guards](../docs/root-position-11.92.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+Current source version **0.75.57** accompanies native **11.93** and [owned identity alias fences](../docs/identity-alias-11.93.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+
+Previous source version **0.75.56** accompanies native **11.92** and [top-level acknowledgement guards](../docs/root-position-11.92.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
 
 Previous source version **0.75.55** accompanies native **11.91** and [native-created saved-generation/routing protocol support](../docs/restart-decision-11.91.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
 

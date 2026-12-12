@@ -1,5 +1,13 @@
 # Release history
 
+[Detailed push changelog: 11.92–11.93](docs/changelog-11.92-to-11.93.md). Earlier consolidated history: [10.9–11.92](docs/changelog-10.9-to-11.92.md).
+
+## 11.93 / browser 0.75.57 - case aliases in owned publication identities
+
+Count hexadecimal case aliases of owned job/track IDs during publication matching, graph preparation and pending-owner overlap. Refuse aliases that previously escaped the forest index, including absence proofs and another owner's descendant. Preserve exact stored IDs/typed row values, unrelated identities, rollback and reply loss. No new disk IO or catalog rewrite.
+
+All five programs build at 11.93.0.0. **1,744 checks pass**: 1,696 across 19 native suites plus 48 host. New regression: 28; frozen 11.92 fails at check eight; all seventeen prior assertion sequences match. Verify 446 source pins, 42 Core objects, current input/artifact closures, prior outputs and 91 unchanged installed files. Full backend/UI, installed browser and paired IDM comparisons remain open. No installer or installation. [Details and evidence](docs/identity-alias-11.93.md).
+
 Detailed push record: [10.9 to 11.92 — complete candidate notes, validation and file inventory](docs/changelog-10.9-to-11.92.md).
 
 ## 11.92 / browser 0.75.56 - top-level positions in catalog acknowledgements
