@@ -4,7 +4,7 @@ UDM is a free, open-source download manager for Windows. It is built as an indep
 
 The goal is straightforward: give Windows users a capable download manager without a trial period, activation screen, or subscription.
 
-The current release is UDM **1.0.1** with browser integration **0.63.8**. See the [1.0.1 release notes](docs/release-v1.0.1.md). Recent work adds NTLM proxy sign-in, PAC qualification, accurate media-size previews, content recognition, configurable browser capture rules, Windows-integrated sign-in, FTP gateway support, and download automation. Full IDM parity remains unfinished.
+The current release is UDM **11.94** with browser integration **0.75.58**. See the [11.94 release notes](docs/release-v11.94.md) and the [detailed changes since 10.9](docs/changelog-10.9-to-11.92.md). Recent work adds NTLM proxy sign-in, PAC qualification, accurate media-size previews, content recognition, configurable browser capture rules, Windows-integrated sign-in, FTP gateway support, and download automation. Full IDM parity remains unfinished.
 
 Every functional improvement gets a new application version under the [versioning policy](docs/versioning.md). Source versions, built candidates and published releases are tracked separately.
 
@@ -81,8 +81,7 @@ UDM's original code and documentation are licensed under the [Apache License 2.0
 
 ## For developers
 
-The native source includes the backend consolidation introduced with 0.84.0, separate
-from the installed release described above. See [backend validation and remaining scope](docs/backend-completion-20261002.md)
+The native source and release package are version 11.94; the [current qualification](docs/writer-lifetime-11.94.md) separates built, tested and installed behavior. The older backend consolidation introduced with 0.84.0 remains historical context. See [backend validation and remaining scope](docs/backend-completion-20261002.md)
 and the repeatable `native/test-backend.ps1` command. The [published validation records](docs/validation/2026-10-05/README.md) include sanitized logs, artifact hashes, and the distinction between R213 deployment and uninstalled Pause development.
 
 - `native/` — C++17/MFC desktop app, transfer engine, native host, and monitor.

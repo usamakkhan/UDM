@@ -12,6 +12,14 @@ def check(value,name):
  if not value:raise AssertionError(name)
  print('PASS',name,flush=True)
 def digest(file):return hashlib.sha256(file.read_bytes()).hexdigest()
+def copy_fixture_file(source,target):
+ # Packaging inputs can be junctions to another volume or installed read-only
+ # helpers. Keep hard links where permitted; copy only when Windows refuses
+ # the link for those two reasons. The production payload stays untouched.
+ try:os.link(source,target)
+ except OSError as error:
+  if error.winerror not in (5,17):raise
+  shutil.copy2(source,target)
 def run(exe,label,*extra):
  command=[str(exe),'/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-',f'/DIR={app}',f'/UDMLOCKNAME={lock}',f'/LOG={root/(label+".log")}',*extra]
  completed=subprocess.run(command,creationflags=flags)
@@ -33,7 +41,7 @@ def remove_private_registry(key):
   winreg.DeleteKey(winreg.HKEY_CURRENT_USER,key)
  except FileNotFoundError:pass
 try:
- for name in ['release','browser']:shutil.copytree(stage/name,source/name,copy_function=os.link)
+ for name in ['release','browser']:shutil.copytree(stage/name,source/name,copy_function=copy_fixture_file)
  shutil.copytree(repo/'installer',source/'installer')
  for name in ['LICENSE','NOTICE']:shutil.copy2(stage/name,source/name)
  script=source/'installer/UDM-Setup.iss';text=script.read_text(encoding='utf-8')

@@ -1,5 +1,11 @@
 # Building the native desktop
 
+## 11.94 / browser 0.75.58 - release qualification and writer-lifetime fixtures
+
+Correct commit/history-removal reopen fixtures to destroy the original Manager before opening another writer; disarm the callback cleanup guard before destruction. Add five checks preserving writer exclusion and exact checkpoint bytes. Keep runtime publication behavior unchanged beyond version stamping. Make installer-test staging handle cross-volume/protected source files without changing production setup logic.
+
+All five native programs build at 11.94.0.0. Pass 860 native checks across seven suites, 48 actual-host checks, 76 browser fixtures and 35 isolated installer lifecycle checks. The prior blocked commit/history suites now pass 352/132; publication overlap passes 107. Package a fresh 11.94 installer with browser 0.75.58; actual elevated installation, live browser/UI acceptance and IDM timing remain unverified. [Details](../docs/writer-lifetime-11.94.md) · [Release notes](../docs/release-v11.94.md).
+
 ## 11.93 / browser 0.75.57 - case aliases in owned publication identities
 
 Count hexadecimal case aliases of owned job/track IDs during publication matching, graph preparation and pending-owner overlap. Refuse aliases that previously escaped the forest index, including absence proofs and another owner's descendant. Preserve exact stored IDs/typed row values, unrelated identities, rollback and reply loss. No new disk IO or catalog rewrite.

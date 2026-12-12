@@ -1,6 +1,8 @@
 # UDM browser integration
 
-Current source version **0.75.57** accompanies native **11.93** and [owned identity alias fences](../docs/identity-alias-11.93.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
+Current source version **0.75.58** accompanies native **11.94** and its [release package](../docs/release-v11.94.md). Both variants are included in setup; existing unpacked extensions still need reloading to activate updated files.
+
+Previous source version **0.75.57** accompanies native **11.93** and [owned identity alias fences](../docs/identity-alias-11.93.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
 
 Previous source version **0.75.56** accompanies native **11.92** and [top-level acknowledgement guards](../docs/root-position-11.92.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
 

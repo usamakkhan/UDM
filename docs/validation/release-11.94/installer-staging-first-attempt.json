@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "stage": "before fixture compilation",
+  "reason": "Hard-link-only test staging failed on cross-volume asset/network junctions and protected installed media helpers.",
+  "correction": "Copy only when Windows refuses hard linking with access denied or different-volume status; all other errors still fail. Production packaging and runtime are unchanged.",
+  "productionScript": "installer/test-package-lifecycle.py",
+  "scriptSha256": "5671fad44791694ae29e77996f6048b08cf1234efab09e2a648571fdaf6027fd"
+}

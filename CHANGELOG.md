@@ -1,5 +1,11 @@
 # Release history
 
+## 11.94 / browser 0.75.58 - release qualification and writer-lifetime fixtures
+
+Correct commit/history-removal reopen fixtures to destroy the original Manager before opening another writer; disarm the callback cleanup guard before destruction. Add five checks preserving writer exclusion and exact checkpoint bytes. Keep runtime publication behavior unchanged beyond version stamping. Make installer-test staging handle cross-volume/protected source files without changing production setup logic.
+
+All five native programs build at 11.94.0.0. Pass 860 native checks across seven suites, 48 actual-host checks, 76 browser fixtures and 35 isolated installer lifecycle checks. The prior blocked commit/history suites now pass 352/132; publication overlap passes 107. Package a fresh 11.94 installer with browser 0.75.58; actual elevated installation, live browser/UI acceptance and IDM timing remain unverified. [Details](docs/writer-lifetime-11.94.md) · [Release notes](docs/release-v11.94.md).
+
 [Detailed push changelog: 11.92–11.93](docs/changelog-11.92-to-11.93.md). Earlier consolidated history: [10.9–11.92](docs/changelog-10.9-to-11.92.md).
 
 ## 11.93 / browser 0.75.57 - case aliases in owned publication identities
