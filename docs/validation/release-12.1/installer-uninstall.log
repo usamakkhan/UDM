@@ -1,0 +1,204 @@
+2026-12-14 10:18:27.900   Log opened. (Time zone: UTC-08:00)
+2026-12-14 10:18:27.900   Setup version: Inno Setup version 6.7.3
+2026-12-14 10:18:27.900   Original Uninstall EXE: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\unins000.exe
+2026-12-14 10:18:27.900   Uninstall DAT: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\unins000.dat
+2026-12-14 10:18:27.900   Current Uninstall EXE: <user-home>\AppData\Local\Temp\is-1C2EQPI1YK-uninstall.tmp\_unins.tmp
+2026-12-14 10:18:27.900   Uninstall command line: /SECONDPHASE="<development-area>\file-info-selectors-12.1\package-lifecycle\installed\unins000.exe" /FIRSTPHASEWND=$2A07C2 /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR=<development-area>\file-info-selectors-12.1\package-lifecycle\installed /UDMLOCKNAME=Local\UDMPackageFixture66d148ef9e9d49f19a415654294772d2 /LOG=<development-area>\file-info-selectors-12.1\package-lifecycle\uninstall.log
+2026-12-14 10:18:27.903   Windows version: 10.0.26100
+2026-12-14 10:18:27.903   Windows architecture: x64 (64-bit)
+2026-12-14 10:18:27.903   Machine types supported by system: x86 x64
+2026-12-14 10:18:27.903   User privileges: None
+2026-12-14 10:18:27.904   Administrative install mode: No
+2026-12-14 10:18:27.904   Install mode root key: HKEY_CURRENT_USER
+2026-12-14 10:18:27.904   RedirectionGuard status for current process: Enabled in enforcing mode
+2026-12-14 10:18:27.904   Cleaning up any residual temporary files from previous Uninstall runs.
+2026-12-14 10:18:28.035   Deleted file: <user-home>\AppData\Local\Temp\is-5O7KOXV9XJ-uninstall.tmp\_unins.tmp
+2026-12-14 10:18:28.035   Cleanup finished (2 directories found, 2 directories checked, 1 files deleted).
+2026-12-14 10:18:28.037   Created temporary directory: <user-home>\AppData\Local\Temp\is-JAMG7L0WSR.tmp
+2026-12-14 10:18:28.039   -- DLL function import --
+2026-12-14 10:18:28.039   Function and DLL name: CreateMutexW@kernel32.dll
+2026-12-14 10:18:28.039   Importing the DLL function. Dest DLL name: kernel32.dll
+2026-12-14 10:18:28.039   Successfully imported the DLL function. Delay loaded? No
+2026-12-14 10:18:28.039   -- DLL function import --
+2026-12-14 10:18:28.039   Function and DLL name: WaitForSingleObject@kernel32.dll
+2026-12-14 10:18:28.039   Importing the DLL function. Dest DLL name: kernel32.dll
+2026-12-14 10:18:28.039   Successfully imported the DLL function. Delay loaded? No
+2026-12-14 10:18:28.039   -- DLL function import --
+2026-12-14 10:18:28.039   Function and DLL name: ReleaseMutex@kernel32.dll
+2026-12-14 10:18:28.039   Importing the DLL function. Dest DLL name: kernel32.dll
+2026-12-14 10:18:28.039   Successfully imported the DLL function. Delay loaded? No
+2026-12-14 10:18:28.039   -- DLL function import --
+2026-12-14 10:18:28.039   Function and DLL name: CloseHandle@kernel32.dll
+2026-12-14 10:18:28.039   Importing the DLL function. Dest DLL name: kernel32.dll
+2026-12-14 10:18:28.039   Successfully imported the DLL function. Delay loaded? No
+2026-12-14 10:18:28.039   -- DLL function import --
+2026-12-14 10:18:28.039   Function and DLL name: MoveFileExW@kernel32.dll
+2026-12-14 10:18:28.039   Importing the DLL function. Dest DLL name: kernel32.dll
+2026-12-14 10:18:28.039   Successfully imported the DLL function. Delay loaded? No
+2026-12-14 10:18:28.074   Starting the uninstallation process.
+2026-12-14 10:18:28.075   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\network\README.md
+2026-12-14 10:18:28.075   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\network\WinDivert-2.2.2-Source.zip
+2026-12-14 10:18:28.075   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\network\runtime\WinDivert-LICENSE.txt
+2026-12-14 10:18:28.076   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\network\runtime\WinDivert64.sys
+2026-12-14 10:18:28.076   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\network\runtime\WinDivert.dll
+2026-12-14 10:18:28.076   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\network\Udm.Network.exe
+2026-12-14 10:18:28.077   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\extension-setup.html
+2026-12-14 10:18:28.077   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\ump.js
+2026-12-14 10:18:28.077   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\toolbar.png
+2026-12-14 10:18:28.077   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\toolbar-disabled.png
+2026-12-14 10:18:28.077   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\streaming-capture.js
+2026-12-14 10:18:28.077   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\sites.js
+2026-12-14 10:18:28.078   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\site-access.js
+2026-12-14 10:18:28.078   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\selection.js
+2026-12-14 10:18:28.078   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\request-context.js
+2026-12-14 10:18:28.078   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\recovery.js
+2026-12-14 10:18:28.078   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\recovery.html
+2026-12-14 10:18:28.079   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\recovery.css
+2026-12-14 10:18:28.079   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\popup.js
+2026-12-14 10:18:28.079   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\popup.html
+2026-12-14 10:18:28.079   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\popup.css
+2026-12-14 10:18:28.079   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\panels-diagnostics.js
+2026-12-14 10:18:28.080   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\panels-diagnostics.html
+2026-12-14 10:18:28.080   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\page-observer.js
+2026-12-14 10:18:28.080   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\navigation.js
+2026-12-14 10:18:28.080   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\native-bridge.js
+2026-12-14 10:18:28.080   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\multipart.js
+2026-12-14 10:18:28.081   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\mime-db-LICENSE.txt
+2026-12-14 10:18:28.081   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\media.js
+2026-12-14 10:18:28.081   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\media-recovery.js
+2026-12-14 10:18:28.081   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\media-recovery.html
+2026-12-14 10:18:28.081   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\media-receipts.js
+2026-12-14 10:18:28.082   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\manifest.json
+2026-12-14 10:18:28.082   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\links.js
+2026-12-14 10:18:28.082   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\links.html
+2026-12-14 10:18:28.082   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\links.css
+2026-12-14 10:18:28.082   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\key-capture.js
+2026-12-14 10:18:28.083   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\icon.png
+2026-12-14 10:18:28.083   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\grabber-session.js
+2026-12-14 10:18:28.083   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\grabber-rendered.js
+2026-12-14 10:18:28.083   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\forms.js
+2026-12-14 10:18:28.083   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\formats.js
+2026-12-14 10:18:28.083   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\file-recognition.js
+2026-12-14 10:18:28.083   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\download-session.js
+2026-12-14 10:18:28.083   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\diagnostics.js
+2026-12-14 10:18:28.083   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\diagnostics.html
+2026-12-14 10:18:28.083   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\content.js
+2026-12-14 10:18:28.085   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\chromium-proxy.js
+2026-12-14 10:18:28.085   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\capture.js
+2026-12-14 10:18:28.085   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\capture-rules.js
+2026-12-14 10:18:28.085   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\capture-recovery.js
+2026-12-14 10:18:28.085   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\browser-controls.js
+2026-12-14 10:18:28.086   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\background.js
+2026-12-14 10:18:28.086   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\awesome-downloader-LICENSE.txt
+2026-12-14 10:18:28.086   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\ump.js
+2026-12-14 10:18:28.086   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\toolbar.png
+2026-12-14 10:18:28.086   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\toolbar-disabled.png
+2026-12-14 10:18:28.087   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\streaming-capture.js
+2026-12-14 10:18:28.087   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\sites.js
+2026-12-14 10:18:28.087   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\site-access.js
+2026-12-14 10:18:28.087   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\selection.js
+2026-12-14 10:18:28.087   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\request-context.js
+2026-12-14 10:18:28.087   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\recovery.js
+2026-12-14 10:18:28.087   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\recovery.html
+2026-12-14 10:18:28.087   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\recovery.css
+2026-12-14 10:18:28.088   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\popup.js
+2026-12-14 10:18:28.088   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\popup.html
+2026-12-14 10:18:28.088   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\popup.css
+2026-12-14 10:18:28.088   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\panels-diagnostics.js
+2026-12-14 10:18:28.088   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\panels-diagnostics.html
+2026-12-14 10:18:28.089   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\page-observer.js
+2026-12-14 10:18:28.089   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\navigation.js
+2026-12-14 10:18:28.089   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\native-bridge.js
+2026-12-14 10:18:28.089   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\multipart.js
+2026-12-14 10:18:28.089   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\mime-db-LICENSE.txt
+2026-12-14 10:18:28.090   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\media.js
+2026-12-14 10:18:28.090   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\media-recovery.js
+2026-12-14 10:18:28.090   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\media-recovery.html
+2026-12-14 10:18:28.090   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\media-receipts.js
+2026-12-14 10:18:28.090   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\manifest.json
+2026-12-14 10:18:28.091   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\links.js
+2026-12-14 10:18:28.091   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\links.html
+2026-12-14 10:18:28.091   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\links.css
+2026-12-14 10:18:28.091   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\key-capture.js
+2026-12-14 10:18:28.091   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\icon.png
+2026-12-14 10:18:28.092   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\grabber-session.js
+2026-12-14 10:18:28.092   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\grabber-rendered.js
+2026-12-14 10:18:28.092   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\forms.js
+2026-12-14 10:18:28.092   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\formats.js
+2026-12-14 10:18:28.092   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\file-recognition.js
+2026-12-14 10:18:28.093   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\download-session.js
+2026-12-14 10:18:28.097   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\diagnostics.js
+2026-12-14 10:18:28.097   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\diagnostics.html
+2026-12-14 10:18:28.097   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\content.js
+2026-12-14 10:18:28.098   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\chromium-proxy.js
+2026-12-14 10:18:28.098   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\capture.js
+2026-12-14 10:18:28.098   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\capture-rules.js
+2026-12-14 10:18:28.098   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\capture-recovery.js
+2026-12-14 10:18:28.098   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\browser-controls.js
+2026-12-14 10:18:28.099   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\background.js
+2026-12-14 10:18:28.099   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\awesome-downloader-LICENSE.txt
+2026-12-14 10:18:28.099   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\tools\FFmpeg-LICENSE.txt
+2026-12-14 10:18:28.099   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\tools\ffprobe.exe
+2026-12-14 10:18:28.112   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\tools\ffmpeg.exe
+2026-12-14 10:18:28.124   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\video.png
+2026-12-14 10:18:28.125   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\udm.ico
+2026-12-14 10:18:28.125   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\stopqueue.png
+2026-12-14 10:18:28.125   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\stopall.png
+2026-12-14 10:18:28.126   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\stop.png
+2026-12-14 10:18:28.126   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\startqueue.png
+2026-12-14 10:18:28.126   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\settings.png
+2026-12-14 10:18:28.126   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\schedule.png
+2026-12-14 10:18:28.126   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\resume.png
+2026-12-14 10:18:28.127   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\remove.png
+2026-12-14 10:18:28.127   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\queue.png
+2026-12-14 10:18:28.127   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\public_suffix_list.dat
+2026-12-14 10:18:28.127   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\Public-Suffix-LICENSE.txt
+2026-12-14 10:18:28.127   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\programs.png
+2026-12-14 10:18:28.128   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\pause.png
+2026-12-14 10:18:28.128   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\other.png
+2026-12-14 10:18:28.128   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\music.png
+2026-12-14 10:18:28.128   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\link.png
+2026-12-14 10:18:28.128   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\info.png
+2026-12-14 10:18:28.129   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\import.png
+2026-12-14 10:18:28.129   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\images.png
+2026-12-14 10:18:28.129   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\icon-preview.png
+2026-12-14 10:18:28.129   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\grabber.png
+2026-12-14 10:18:28.130   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\folder.png
+2026-12-14 10:18:28.130   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\failed.png
+2026-12-14 10:18:28.130   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\export.png
+2026-12-14 10:18:28.130   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\documents.png
+2026-12-14 10:18:28.130   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\complete.png
+2026-12-14 10:18:28.131   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\browser.png
+2026-12-14 10:18:28.131   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\archives.png
+2026-12-14 10:18:28.131   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\app.png
+2026-12-14 10:18:28.131   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\all.png
+2026-12-14 10:18:28.131   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\add.png
+2026-12-14 10:18:28.131   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\mime-db-LICENSE.txt
+2026-12-14 10:18:28.132   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\curl-LICENSE.txt
+2026-12-14 10:18:28.132   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\zlib-LICENSE.txt
+2026-12-14 10:18:28.132   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\Brotli-LICENSE.txt
+2026-12-14 10:18:28.132   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\nghttp2-LICENSE.txt
+2026-12-14 10:18:28.132   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\Udm.Automation.tlb
+2026-12-14 10:18:28.133   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\Udm.Automation.exe
+2026-12-14 10:18:28.133   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\Udm.Monitor.exe
+2026-12-14 10:18:28.134   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\Udm.NativeHost.exe
+2026-12-14 10:18:28.135   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\UDM.exe
+2026-12-14 10:18:28.137   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\NOTICE
+2026-12-14 10:18:28.137   Deleting file: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\LICENSE
+2026-12-14 10:18:28.138   Deleting directory: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\network\runtime
+2026-12-14 10:18:28.138   Deleting directory: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\network
+2026-12-14 10:18:28.139   Deleting directory: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox
+2026-12-14 10:18:28.141   Deleting directory: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium
+2026-12-14 10:18:28.141   Deleting directory: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser
+2026-12-14 10:18:28.141   Deleting directory: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\tools
+2026-12-14 10:18:28.142   Deleting directory: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets
+2026-12-14 10:18:28.143   Deleting directory: <development-area>\file-info-selectors-12.1\package-lifecycle\installed
+2026-12-14 10:18:28.143   Failed to delete directory (145). Will retry later.
+2026-12-14 10:18:28.144   Deleting Uninstall data files.
+2026-12-14 10:18:28.145   Creating "_unins-done.tmp" file.
+2026-12-14 10:18:28.669   Deleting directory: <development-area>\file-info-selectors-12.1\package-lifecycle\installed
+2026-12-14 10:18:28.669   Failed to delete directory (145).
+2026-12-14 10:18:28.669   Uninstallation process succeeded.
+2026-12-14 10:18:28.669   Removed all? Yes
+2026-12-14 10:18:28.669   Need to restart Windows? No
+2026-12-14 10:18:28.672   Log closed.

@@ -32,6 +32,9 @@
 #include "Core.hpp"
 #include "ProgressCaptionText.hpp"
 #include "ProgressValueText.hpp"
+#include "FileInfoCaptionText.hpp"
+#include "FileInfoStatusText.hpp"
+#include "FileInfoSelectorText.hpp"
 #include "QueueLabels.hpp"
 #include "QueueRetry.hpp"
 #include "CaptureExclusions.hpp"
@@ -92,7 +95,8 @@ inline Json formInitializationTiming=Json::array();
 inline std::function<void(const char*)> capturePresentationTrace;
 inline void traceCapturePresentation(const char* stage){if(capturePresentationTrace)capturePresentationTrace(stage);}
 inline double formClockMs(){LARGE_INTEGER value,frequency;QueryPerformanceCounter(&value);QueryPerformanceFrequency(&frequency);return 1000.0*value.QuadPart/frequency.QuadPart;}
-inline void formStage(const std::string& caption,UINT id,const char* stage,double start){if(caption=="Download File Info")formInitializationTiming.push_back({{"id",id},{"stage",stage},{"ms",formClockMs()-start}});}
+inline bool fileInfoTimingCaption(const std::string& caption){return caption=="Download File Info"||caption==fileInfoCaptionText("Download File Info",UiLocale::Spanish);}
+inline void formStage(const std::string& caption,UINT id,const char* stage,double start){if(fileInfoTimingCaption(caption))formInitializationTiming.push_back({{"id",id},{"stage",stage},{"ms",formClockMs()-start}});}
 inline std::optional<double> formThreadCpuMs(){
  FILETIME created{},exited{},kernel{},user{};
  if(!GetThreadTimes(GetCurrentThread(),&created,&exited,&kernel,&user))return {};
@@ -106,7 +110,7 @@ public:
  FormStageScope(const std::string& caption,UINT id,const char* stage):caption(caption),id(id),stage(stage){}
  ~FormStageScope(){
   const auto elapsed=formClockMs()-start;const auto cpuEnd=formThreadCpuMs();
-  if(caption!="Download File Info")return;
+  if(!fileInfoTimingCaption(caption))return;
   Json record={{"id",id},{"stage",stage},{"ms",elapsed}};
   if(cpuStart&&cpuEnd)record["threadCpuMs"]=std::max(0.0,*cpuEnd-*cpuStart);
   formInitializationTiming.push_back(std::move(record));
@@ -161,6 +165,13 @@ public:
   const int index=AddString(cs(label));
   if(index<0)throw std::runtime_error("Cannot add queue to the selector.");
   names.insert(names.begin()+index,name);
+ }
+ // Only fixed, closed selectors can be relabeled without discarding a draft.
+ bool relabelQueues(const QueueLabels& labels){
+  if((GetStyle()&3)!=CBS_DROPDOWNLIST||GetDroppedState())return false;
+  const int selected=GetCurSel(),top=GetTopIndex();const auto identity=selected==CB_ERR?std::string{}:names.at(static_cast<size_t>(selected));const auto keys=names;const bool visible=(GetStyle()&WS_VISIBLE)!=0;
+  if(visible)SetRedraw(FALSE);struct Redraw{QueueCombo& control;bool visible;~Redraw(){if(visible){control.SetRedraw(TRUE);control.Invalidate();}}} redraw{*this,visible};
+  ResetContent();names.clear();for(const auto& name:keys)addQueue(name,queueDisplayLabel(labels,name));if(selected==CB_ERR)SetCurSel(CB_ERR);else if(!selectQueue(identity))throw std::runtime_error("Cannot retain the selected queue.");if(top>=0&&GetCount()>0)SetTopIndex(std::min(top,GetCount()-1));return true;
  }
  bool selectQueue(const std::string& name){
   const auto found=std::find(names.begin(),names.end(),name);

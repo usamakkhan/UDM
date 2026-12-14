@@ -1,5 +1,16 @@
 # File Info presentation independent of admission persistence
 
+Release boundary **12.1 / browser 0.75.65** includes quota warnings, File Info captions, typed server names, size provenance and localized selector identities. See the [complete 11.97–12.1 changelog](changelog-11.97-to-12.1.md), [selector design](file-info-selectors-12.1.md) and [release qualification](release-v12.1.md). Installed browser acceptance, full reference/backend suites, nested dialogs, durable recovery authority and matched IDM timing remain open. Historical candidate statements below describe their state at qualification.
+
+Current local candidate **12.0 / browser source 0.75.64** extracts the existing File Info size projection and localizes owned provenance/normal preparation messages. Preserve exact/saved/track/report/estimate authority, numbers and literal diagnostics; initial value factories use captured views, and synchronous context text is borrowed. Five programs build; **20,873 checks** pass with 24,576 separate matrix cases and 17,884 actual UI assertions. Verify 450 pins, 42 objects, retained prior sources/products and 91 unchanged installed files. Selectors/nested dialogs, installed acceptance and IDM timing remain open. No installer/publication. [Implementation and remaining work](file-info-status-12.0.md).
+
+
+Previous local candidate **11.99 / browser source 0.75.63** adds File Info caption binding, literal category-path text and HWND-based Cancel exclusion for advisory/refreshed-request freezes. Loading/ready/expanded controls relabel without waiting for the model; editable values and canonical actions stay intact. Five programs build; **10,979 checks** pass, including 9,356 new UI and 124 construction checks per language. Preserve the frozen 11.98 failure and test-only tracing correction. Dynamic status/size/error/nested-dialog localization, installed acceptance and IDM timing remain open. No installer or publication. [Implementation and next work](file-info-captions-11.99.md).
+
+
+Previous local candidate **11.98 / browser source 0.75.62** initializes quota warnings from captured notice data and relabels their existing controls without waiting for the model. Preserve quota authority/close rules and unchanged English text. Five native programs build; **4,421 checks** pass, including 254 text and 576 actual quota UI assertions with a frozen 11.97 failure. Verify 448 pins, 42 objects and 91 unchanged installed files. No installer, installation, publication, full suites or fresh IDM timing. Published release remains 11.97. [Implementation and next File Info work](quota-warning-11.98.md).
+
+
 Current release boundary: **11.97 / browser 0.75.61**. Shared initial EDIT values above 32,767 UTF-16 units load after control creation, without altering ordinary short-field notifications or typing limits. All five programs build; **4,351 native/UI/host checks** pass, including 653 form checks and twelve File Info mode/theme cases. Release packaging includes the preceding 11.95/11.96 completion work; installed/live-browser, full backend and matched IDM timings remain separate gates. [Implementation and baseline](form-text-11.97.md) · [Detailed changelog](changelog-11.94-to-11.97.md) · [Release](release-v11.97.md).
 
 

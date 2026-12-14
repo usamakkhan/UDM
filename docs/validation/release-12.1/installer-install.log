@@ -1,0 +1,807 @@
+2026-12-14 10:18:14.555   Log opened. (Time zone: UTC-08:00)
+2026-12-14 10:18:14.555   Setup version: Inno Setup version 6.7.3
+2026-12-14 10:18:14.555   Original Setup EXE: <development-area>\file-info-selectors-12.1\package-lifecycle\source\fixture-out\PackageFixture.exe
+2026-12-14 10:18:14.555   Setup command line: /SL5="$1E07D8,233241303,893952,<development-area>\file-info-selectors-12.1\package-lifecycle\source\fixture-out\PackageFixture.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR=<development-area>\file-info-selectors-12.1\package-lifecycle\installed /UDMLOCKNAME=Local\UDMPackageFixture66d148ef9e9d49f19a415654294772d2 /LOG=<development-area>\file-info-selectors-12.1\package-lifecycle\install.log
+2026-12-14 10:18:14.555   Compatibility mode: Yes (DetectorsAppHealth)
+2026-12-14 10:18:14.555   Windows version: 10.0.26100
+2026-12-14 10:18:14.555   Windows architecture: x64 (64-bit)
+2026-12-14 10:18:14.555   Machine types supported by system: x86 x64
+2026-12-14 10:18:14.555   User privileges: None
+2026-12-14 10:18:14.558   Administrative install mode: No
+2026-12-14 10:18:14.558   Install mode root key: HKEY_CURRENT_USER
+2026-12-14 10:18:14.558   64-bit install mode: Yes
+2026-12-14 10:18:14.558   RedirectionGuard status for current process: Enabled in enforcing mode
+2026-12-14 10:18:14.560   Created temporary directory: <user-home>\AppData\Local\Temp\is-DCXBDRKTRW.tmp
+2026-12-14 10:18:14.629   -- DLL function import --
+2026-12-14 10:18:14.629   Function and DLL name: CreateMutexW@kernel32.dll
+2026-12-14 10:18:14.629   Importing the DLL function. Dest DLL name: kernel32.dll
+2026-12-14 10:18:14.629   Successfully imported the DLL function. Delay loaded? No
+2026-12-14 10:18:14.629   -- DLL function import --
+2026-12-14 10:18:14.629   Function and DLL name: WaitForSingleObject@kernel32.dll
+2026-12-14 10:18:14.629   Importing the DLL function. Dest DLL name: kernel32.dll
+2026-12-14 10:18:14.629   Successfully imported the DLL function. Delay loaded? No
+2026-12-14 10:18:14.629   -- DLL function import --
+2026-12-14 10:18:14.630   Function and DLL name: ReleaseMutex@kernel32.dll
+2026-12-14 10:18:14.630   Importing the DLL function. Dest DLL name: kernel32.dll
+2026-12-14 10:18:14.630   Successfully imported the DLL function. Delay loaded? No
+2026-12-14 10:18:14.630   -- DLL function import --
+2026-12-14 10:18:14.630   Function and DLL name: CloseHandle@kernel32.dll
+2026-12-14 10:18:14.630   Importing the DLL function. Dest DLL name: kernel32.dll
+2026-12-14 10:18:14.630   Successfully imported the DLL function. Delay loaded? No
+2026-12-14 10:18:14.630   -- DLL function import --
+2026-12-14 10:18:14.630   Function and DLL name: MoveFileExW@kernel32.dll
+2026-12-14 10:18:14.630   Importing the DLL function. Dest DLL name: kernel32.dll
+2026-12-14 10:18:14.630   Successfully imported the DLL function. Delay loaded? No
+2026-12-14 10:18:14.816   Found 8 files to register with RestartManager.
+2026-12-14 10:18:14.816   Calling RestartManager's RmGetList.
+2026-12-14 10:18:14.825   RmGetList finished successfully.
+2026-12-14 10:18:14.825   RestartManager found no applications using one of our files.
+2026-12-14 10:18:14.833   Starting the installation process.
+2026-12-14 10:18:14.835   Creating directory: <development-area>\file-info-selectors-12.1\package-lifecycle\installed
+2026-12-14 10:18:14.836   Directory for uninstall files: <development-area>\file-info-selectors-12.1\package-lifecycle\installed
+2026-12-14 10:18:14.836   Creating new uninstall log: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\unins000.dat
+2026-12-14 10:18:14.842   -- File entry --
+2026-12-14 10:18:14.842   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\unins000.exe
+2026-12-14 10:18:14.842   Non-default bitness: 32-bit
+2026-12-14 10:18:14.855   Time stamp of our file: 2026-12-14 10:18:14.189
+2026-12-14 10:18:14.855   Installing the file.
+2026-12-14 10:18:14.865   Successfully installed the file.
+2026-12-14 10:18:14.865   -- File entry --
+2026-12-14 10:18:14.866   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\LICENSE
+2026-12-14 10:18:14.866   Time stamp of our file: 2026-10-05 23:02:20.000
+2026-12-14 10:18:14.866   Installing the file.
+2026-12-14 10:18:14.867   Successfully installed the file.
+2026-12-14 10:18:14.867   -- File entry --
+2026-12-14 10:18:14.867   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\NOTICE
+2026-12-14 10:18:14.867   Time stamp of our file: 2026-12-11 21:48:06.000
+2026-12-14 10:18:14.867   Installing the file.
+2026-12-14 10:18:14.869   Successfully installed the file.
+2026-12-14 10:18:14.869   -- File entry --
+2026-12-14 10:18:14.869   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\UDM.exe
+2026-12-14 10:18:14.870   Time stamp of our file: 2026-12-14 10:14:00.000
+2026-12-14 10:18:14.870   Installing the file.
+2026-12-14 10:18:15.019   Successfully installed the file.
+2026-12-14 10:18:15.019   -- File entry --
+2026-12-14 10:18:15.019   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\Udm.NativeHost.exe
+2026-12-14 10:18:15.019   Time stamp of our file: 2026-12-14 10:14:10.000
+2026-12-14 10:18:15.019   Installing the file.
+2026-12-14 10:18:15.041   Successfully installed the file.
+2026-12-14 10:18:15.041   -- File entry --
+2026-12-14 10:18:15.041   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\Udm.Monitor.exe
+2026-12-14 10:18:15.041   Time stamp of our file: 2026-12-14 10:14:12.000
+2026-12-14 10:18:15.041   Installing the file.
+2026-12-14 10:18:15.218   Successfully installed the file.
+2026-12-14 10:18:15.219   -- File entry --
+2026-12-14 10:18:15.219   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\Udm.Automation.exe
+2026-12-14 10:18:15.219   Time stamp of our file: 2026-12-14 10:14:26.000
+2026-12-14 10:18:15.219   Installing the file.
+2026-12-14 10:18:15.244   Successfully installed the file.
+2026-12-14 10:18:15.244   -- File entry --
+2026-12-14 10:18:15.244   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\Udm.Automation.tlb
+2026-12-14 10:18:15.244   Time stamp of our file: 2026-12-11 21:33:36.000
+2026-12-14 10:18:15.244   Installing the file.
+2026-12-14 10:18:15.245   Successfully installed the file.
+2026-12-14 10:18:15.246   -- File entry --
+2026-12-14 10:18:15.246   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\nghttp2-LICENSE.txt
+2026-12-14 10:18:15.246   Time stamp of our file: 2026-07-29 04:29:36.000
+2026-12-14 10:18:15.246   Installing the file.
+2026-12-14 10:18:15.246   Successfully installed the file.
+2026-12-14 10:18:15.246   -- File entry --
+2026-12-14 10:18:15.248   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\Brotli-LICENSE.txt
+2026-12-14 10:18:15.248   Time stamp of our file: 2025-10-27 05:07:48.000
+2026-12-14 10:18:15.248   Installing the file.
+2026-12-14 10:18:15.353   Successfully installed the file.
+2026-12-14 10:18:15.353   -- File entry --
+2026-12-14 10:18:15.353   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\zlib-LICENSE.txt
+2026-12-14 10:18:15.354   Time stamp of our file: 2026-02-17 04:47:06.000
+2026-12-14 10:18:15.354   Installing the file.
+2026-12-14 10:18:15.354   Successfully installed the file.
+2026-12-14 10:18:15.354   -- File entry --
+2026-12-14 10:18:15.354   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\curl-LICENSE.txt
+2026-12-14 10:18:15.354   Time stamp of our file: 2026-09-02 04:47:46.000
+2026-12-14 10:18:15.354   Installing the file.
+2026-12-14 10:18:15.355   Successfully installed the file.
+2026-12-14 10:18:15.360   -- File entry --
+2026-12-14 10:18:15.360   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\mime-db-LICENSE.txt
+2026-12-14 10:18:15.360   Time stamp of our file: 2026-10-27 22:35:48.000
+2026-12-14 10:18:15.360   Installing the file.
+2026-12-14 10:18:15.364   Successfully installed the file.
+2026-12-14 10:18:15.364   -- File entry --
+2026-12-14 10:18:15.364   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\add.png
+2026-12-14 10:18:15.364   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.364   Installing the file.
+2026-12-14 10:18:15.364   Creating directory: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets
+2026-12-14 10:18:15.517   Successfully installed the file.
+2026-12-14 10:18:15.517   -- File entry --
+2026-12-14 10:18:15.517   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\all.png
+2026-12-14 10:18:15.517   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.517   Installing the file.
+2026-12-14 10:18:15.518   Successfully installed the file.
+2026-12-14 10:18:15.518   -- File entry --
+2026-12-14 10:18:15.518   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\app.png
+2026-12-14 10:18:15.518   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.518   Installing the file.
+2026-12-14 10:18:15.519   Successfully installed the file.
+2026-12-14 10:18:15.519   -- File entry --
+2026-12-14 10:18:15.519   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\archives.png
+2026-12-14 10:18:15.519   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.519   Installing the file.
+2026-12-14 10:18:15.632   Successfully installed the file.
+2026-12-14 10:18:15.632   -- File entry --
+2026-12-14 10:18:15.632   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\browser.png
+2026-12-14 10:18:15.633   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.633   Installing the file.
+2026-12-14 10:18:15.633   Successfully installed the file.
+2026-12-14 10:18:15.634   -- File entry --
+2026-12-14 10:18:15.634   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\complete.png
+2026-12-14 10:18:15.634   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.634   Installing the file.
+2026-12-14 10:18:15.693   Successfully installed the file.
+2026-12-14 10:18:15.693   -- File entry --
+2026-12-14 10:18:15.693   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\documents.png
+2026-12-14 10:18:15.693   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.693   Installing the file.
+2026-12-14 10:18:15.694   Successfully installed the file.
+2026-12-14 10:18:15.694   -- File entry --
+2026-12-14 10:18:15.694   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\export.png
+2026-12-14 10:18:15.695   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.695   Installing the file.
+2026-12-14 10:18:15.760   Successfully installed the file.
+2026-12-14 10:18:15.760   -- File entry --
+2026-12-14 10:18:15.760   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\failed.png
+2026-12-14 10:18:15.760   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.760   Installing the file.
+2026-12-14 10:18:15.761   Successfully installed the file.
+2026-12-14 10:18:15.761   -- File entry --
+2026-12-14 10:18:15.761   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\folder.png
+2026-12-14 10:18:15.761   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.761   Installing the file.
+2026-12-14 10:18:15.762   Successfully installed the file.
+2026-12-14 10:18:15.762   -- File entry --
+2026-12-14 10:18:15.762   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\grabber.png
+2026-12-14 10:18:15.762   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.762   Installing the file.
+2026-12-14 10:18:15.763   Successfully installed the file.
+2026-12-14 10:18:15.763   -- File entry --
+2026-12-14 10:18:15.763   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\icon-preview.png
+2026-12-14 10:18:15.764   Time stamp of our file: 2026-09-18 08:43:06.000
+2026-12-14 10:18:15.764   Installing the file.
+2026-12-14 10:18:15.869   Successfully installed the file.
+2026-12-14 10:18:15.869   -- File entry --
+2026-12-14 10:18:15.869   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\images.png
+2026-12-14 10:18:15.869   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.869   Installing the file.
+2026-12-14 10:18:15.870   Successfully installed the file.
+2026-12-14 10:18:15.870   -- File entry --
+2026-12-14 10:18:15.870   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\import.png
+2026-12-14 10:18:15.870   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.870   Installing the file.
+2026-12-14 10:18:15.871   Successfully installed the file.
+2026-12-14 10:18:15.871   -- File entry --
+2026-12-14 10:18:15.872   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\info.png
+2026-12-14 10:18:15.872   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.872   Installing the file.
+2026-12-14 10:18:15.873   Successfully installed the file.
+2026-12-14 10:18:15.873   -- File entry --
+2026-12-14 10:18:15.873   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\link.png
+2026-12-14 10:18:15.874   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.874   Installing the file.
+2026-12-14 10:18:15.925   Successfully installed the file.
+2026-12-14 10:18:15.925   -- File entry --
+2026-12-14 10:18:15.925   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\music.png
+2026-12-14 10:18:15.925   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.925   Installing the file.
+2026-12-14 10:18:15.926   Successfully installed the file.
+2026-12-14 10:18:15.926   -- File entry --
+2026-12-14 10:18:15.926   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\other.png
+2026-12-14 10:18:15.926   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.926   Installing the file.
+2026-12-14 10:18:15.928   Successfully installed the file.
+2026-12-14 10:18:15.928   -- File entry --
+2026-12-14 10:18:15.928   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\pause.png
+2026-12-14 10:18:15.928   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.928   Installing the file.
+2026-12-14 10:18:15.929   Successfully installed the file.
+2026-12-14 10:18:15.929   -- File entry --
+2026-12-14 10:18:15.930   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\programs.png
+2026-12-14 10:18:15.930   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.930   Installing the file.
+2026-12-14 10:18:15.931   Successfully installed the file.
+2026-12-14 10:18:15.931   -- File entry --
+2026-12-14 10:18:15.931   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\Public-Suffix-LICENSE.txt
+2026-12-14 10:18:15.931   Time stamp of our file: 2026-09-28 03:15:26.000
+2026-12-14 10:18:15.931   Installing the file.
+2026-12-14 10:18:15.933   Successfully installed the file.
+2026-12-14 10:18:15.933   -- File entry --
+2026-12-14 10:18:15.933   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\public_suffix_list.dat
+2026-12-14 10:18:15.934   Time stamp of our file: 2026-09-28 13:01:32.000
+2026-12-14 10:18:15.934   Installing the file.
+2026-12-14 10:18:15.937   Successfully installed the file.
+2026-12-14 10:18:15.937   -- File entry --
+2026-12-14 10:18:15.937   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\queue.png
+2026-12-14 10:18:15.937   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.939   Installing the file.
+2026-12-14 10:18:15.940   Successfully installed the file.
+2026-12-14 10:18:15.940   -- File entry --
+2026-12-14 10:18:15.940   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\remove.png
+2026-12-14 10:18:15.940   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.940   Installing the file.
+2026-12-14 10:18:15.941   Successfully installed the file.
+2026-12-14 10:18:15.941   -- File entry --
+2026-12-14 10:18:15.941   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\resume.png
+2026-12-14 10:18:15.941   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.941   Installing the file.
+2026-12-14 10:18:15.942   Successfully installed the file.
+2026-12-14 10:18:15.942   -- File entry --
+2026-12-14 10:18:15.942   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\schedule.png
+2026-12-14 10:18:15.943   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.943   Installing the file.
+2026-12-14 10:18:15.947   Successfully installed the file.
+2026-12-14 10:18:15.948   -- File entry --
+2026-12-14 10:18:15.948   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\settings.png
+2026-12-14 10:18:15.948   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.948   Installing the file.
+2026-12-14 10:18:15.949   Successfully installed the file.
+2026-12-14 10:18:15.949   -- File entry --
+2026-12-14 10:18:15.949   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\startqueue.png
+2026-12-14 10:18:15.950   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.950   Installing the file.
+2026-12-14 10:18:15.950   Successfully installed the file.
+2026-12-14 10:18:15.951   -- File entry --
+2026-12-14 10:18:15.951   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\stop.png
+2026-12-14 10:18:15.951   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.951   Installing the file.
+2026-12-14 10:18:15.951   Successfully installed the file.
+2026-12-14 10:18:15.951   -- File entry --
+2026-12-14 10:18:15.951   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\stopall.png
+2026-12-14 10:18:15.952   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.952   Installing the file.
+2026-12-14 10:18:15.952   Successfully installed the file.
+2026-12-14 10:18:15.953   -- File entry --
+2026-12-14 10:18:15.953   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\stopqueue.png
+2026-12-14 10:18:15.953   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.953   Installing the file.
+2026-12-14 10:18:15.955   Successfully installed the file.
+2026-12-14 10:18:15.955   -- File entry --
+2026-12-14 10:18:15.955   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\udm.ico
+2026-12-14 10:18:15.956   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.956   Installing the file.
+2026-12-14 10:18:15.959   Successfully installed the file.
+2026-12-14 10:18:15.959   -- File entry --
+2026-12-14 10:18:15.959   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\assets\video.png
+2026-12-14 10:18:15.959   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 10:18:15.959   Installing the file.
+2026-12-14 10:18:15.960   Successfully installed the file.
+2026-12-14 10:18:15.960   -- File entry --
+2026-12-14 10:18:15.960   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\tools\ffmpeg.exe
+2026-12-14 10:18:15.960   Time stamp of our file: 2026-08-12 11:27:52.000
+2026-12-14 10:18:15.960   Installing the file.
+2026-12-14 10:18:15.961   Creating directory: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\tools
+2026-12-14 10:18:16.974   Successfully installed the file.
+2026-12-14 10:18:16.974   -- File entry --
+2026-12-14 10:18:16.974   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\tools\ffprobe.exe
+2026-12-14 10:18:16.974   Time stamp of our file: 2026-08-12 11:27:52.000
+2026-12-14 10:18:16.974   Installing the file.
+2026-12-14 10:18:18.010   Successfully installed the file.
+2026-12-14 10:18:18.010   -- File entry --
+2026-12-14 10:18:18.010   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\tools\FFmpeg-LICENSE.txt
+2026-12-14 10:18:18.010   Time stamp of our file: 2026-08-12 11:27:52.000
+2026-12-14 10:18:18.010   Installing the file.
+2026-12-14 10:18:18.012   Successfully installed the file.
+2026-12-14 10:18:18.012   -- File entry --
+2026-12-14 10:18:18.012   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\awesome-downloader-LICENSE.txt
+2026-12-14 10:18:18.012   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.012   Installing the file.
+2026-12-14 10:18:18.012   Creating directory: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser
+2026-12-14 10:18:18.013   Creating directory: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium
+2026-12-14 10:18:18.014   Successfully installed the file.
+2026-12-14 10:18:18.014   -- File entry --
+2026-12-14 10:18:18.014   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\background.js
+2026-12-14 10:18:18.014   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 10:18:18.015   Installing the file.
+2026-12-14 10:18:18.019   Successfully installed the file.
+2026-12-14 10:18:18.019   -- File entry --
+2026-12-14 10:18:18.019   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\browser-controls.js
+2026-12-14 10:18:18.020   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.020   Installing the file.
+2026-12-14 10:18:18.025   Successfully installed the file.
+2026-12-14 10:18:18.025   -- File entry --
+2026-12-14 10:18:18.025   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\capture-recovery.js
+2026-12-14 10:18:18.026   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.026   Installing the file.
+2026-12-14 10:18:18.035   Successfully installed the file.
+2026-12-14 10:18:18.035   -- File entry --
+2026-12-14 10:18:18.035   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\capture-rules.js
+2026-12-14 10:18:18.035   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.035   Installing the file.
+2026-12-14 10:18:18.036   Successfully installed the file.
+2026-12-14 10:18:18.036   -- File entry --
+2026-12-14 10:18:18.036   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\capture.js
+2026-12-14 10:18:18.036   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.036   Installing the file.
+2026-12-14 10:18:18.043   Successfully installed the file.
+2026-12-14 10:18:18.043   -- File entry --
+2026-12-14 10:18:18.043   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\chromium-proxy.js
+2026-12-14 10:18:18.043   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.043   Installing the file.
+2026-12-14 10:18:18.144   Successfully installed the file.
+2026-12-14 10:18:18.144   -- File entry --
+2026-12-14 10:18:18.144   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\content.js
+2026-12-14 10:18:18.144   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 10:18:18.144   Installing the file.
+2026-12-14 10:18:18.148   Successfully installed the file.
+2026-12-14 10:18:18.148   -- File entry --
+2026-12-14 10:18:18.148   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\diagnostics.html
+2026-12-14 10:18:18.149   Time stamp of our file: 2026-10-17 01:40:02.000
+2026-12-14 10:18:18.149   Installing the file.
+2026-12-14 10:18:18.154   Successfully installed the file.
+2026-12-14 10:18:18.154   -- File entry --
+2026-12-14 10:18:18.154   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\diagnostics.js
+2026-12-14 10:18:18.154   Time stamp of our file: 2026-10-17 01:40:02.000
+2026-12-14 10:18:18.154   Installing the file.
+2026-12-14 10:18:18.165   Successfully installed the file.
+2026-12-14 10:18:18.165   -- File entry --
+2026-12-14 10:18:18.166   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\download-session.js
+2026-12-14 10:18:18.166   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.166   Installing the file.
+2026-12-14 10:18:18.167   Successfully installed the file.
+2026-12-14 10:18:18.167   -- File entry --
+2026-12-14 10:18:18.167   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\file-recognition.js
+2026-12-14 10:18:18.168   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.168   Installing the file.
+2026-12-14 10:18:18.177   Successfully installed the file.
+2026-12-14 10:18:18.177   -- File entry --
+2026-12-14 10:18:18.177   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\formats.js
+2026-12-14 10:18:18.178   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.178   Installing the file.
+2026-12-14 10:18:18.191   Successfully installed the file.
+2026-12-14 10:18:18.191   -- File entry --
+2026-12-14 10:18:18.191   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\forms.js
+2026-12-14 10:18:18.191   Time stamp of our file: 2026-10-05 09:02:54.000
+2026-12-14 10:18:18.191   Installing the file.
+2026-12-14 10:18:18.192   Successfully installed the file.
+2026-12-14 10:18:18.192   -- File entry --
+2026-12-14 10:18:18.192   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\grabber-rendered.js
+2026-12-14 10:18:18.192   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.192   Installing the file.
+2026-12-14 10:18:18.198   Successfully installed the file.
+2026-12-14 10:18:18.198   -- File entry --
+2026-12-14 10:18:18.199   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\grabber-session.js
+2026-12-14 10:18:18.199   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.199   Installing the file.
+2026-12-14 10:18:18.200   Successfully installed the file.
+2026-12-14 10:18:18.200   -- File entry --
+2026-12-14 10:18:18.201   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\icon.png
+2026-12-14 10:18:18.201   Time stamp of our file: 2026-09-18 08:40:22.000
+2026-12-14 10:18:18.201   Installing the file.
+2026-12-14 10:18:18.206   Successfully installed the file.
+2026-12-14 10:18:18.206   -- File entry --
+2026-12-14 10:18:18.206   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\key-capture.js
+2026-12-14 10:18:18.206   Time stamp of our file: 2026-10-05 03:43:24.000
+2026-12-14 10:18:18.206   Installing the file.
+2026-12-14 10:18:18.210   Successfully installed the file.
+2026-12-14 10:18:18.210   -- File entry --
+2026-12-14 10:18:18.210   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\links.css
+2026-12-14 10:18:18.211   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.211   Installing the file.
+2026-12-14 10:18:18.218   Successfully installed the file.
+2026-12-14 10:18:18.218   -- File entry --
+2026-12-14 10:18:18.218   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\links.html
+2026-12-14 10:18:18.218   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.218   Installing the file.
+2026-12-14 10:18:18.224   Successfully installed the file.
+2026-12-14 10:18:18.224   -- File entry --
+2026-12-14 10:18:18.224   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\links.js
+2026-12-14 10:18:18.225   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.225   Installing the file.
+2026-12-14 10:18:18.240   Successfully installed the file.
+2026-12-14 10:18:18.240   -- File entry --
+2026-12-14 10:18:18.240   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\manifest.json
+2026-12-14 10:18:18.241   Time stamp of our file: 2026-12-14 10:02:38.000
+2026-12-14 10:18:18.241   Installing the file.
+2026-12-14 10:18:18.242   Successfully installed the file.
+2026-12-14 10:18:18.242   -- File entry --
+2026-12-14 10:18:18.242   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\media-receipts.js
+2026-12-14 10:18:18.242   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 10:18:18.242   Installing the file.
+2026-12-14 10:18:18.301   Successfully installed the file.
+2026-12-14 10:18:18.301   -- File entry --
+2026-12-14 10:18:18.301   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\media-recovery.html
+2026-12-14 10:18:18.301   Time stamp of our file: 2026-10-01 00:20:56.000
+2026-12-14 10:18:18.301   Installing the file.
+2026-12-14 10:18:18.305   Successfully installed the file.
+2026-12-14 10:18:18.305   -- File entry --
+2026-12-14 10:18:18.305   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\media-recovery.js
+2026-12-14 10:18:18.307   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 10:18:18.307   Installing the file.
+2026-12-14 10:18:18.308   Successfully installed the file.
+2026-12-14 10:18:18.308   -- File entry --
+2026-12-14 10:18:18.308   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\media.js
+2026-12-14 10:18:18.308   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.308   Installing the file.
+2026-12-14 10:18:18.313   Successfully installed the file.
+2026-12-14 10:18:18.313   -- File entry --
+2026-12-14 10:18:18.313   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\mime-db-LICENSE.txt
+2026-12-14 10:18:18.313   Time stamp of our file: 2026-09-29 01:21:58.000
+2026-12-14 10:18:18.313   Installing the file.
+2026-12-14 10:18:18.320   Successfully installed the file.
+2026-12-14 10:18:18.320   -- File entry --
+2026-12-14 10:18:18.320   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\multipart.js
+2026-12-14 10:18:18.320   Time stamp of our file: 2026-10-06 11:35:36.000
+2026-12-14 10:18:18.320   Installing the file.
+2026-12-14 10:18:18.325   Successfully installed the file.
+2026-12-14 10:18:18.325   -- File entry --
+2026-12-14 10:18:18.325   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\native-bridge.js
+2026-12-14 10:18:18.325   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.325   Installing the file.
+2026-12-14 10:18:18.330   Successfully installed the file.
+2026-12-14 10:18:18.330   -- File entry --
+2026-12-14 10:18:18.330   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\navigation.js
+2026-12-14 10:18:18.331   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.331   Installing the file.
+2026-12-14 10:18:18.332   Successfully installed the file.
+2026-12-14 10:18:18.332   -- File entry --
+2026-12-14 10:18:18.332   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\page-observer.js
+2026-12-14 10:18:18.332   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.332   Installing the file.
+2026-12-14 10:18:18.344   Successfully installed the file.
+2026-12-14 10:18:18.344   -- File entry --
+2026-12-14 10:18:18.344   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\panels-diagnostics.html
+2026-12-14 10:18:18.347   Time stamp of our file: 2026-09-24 20:50:00.000
+2026-12-14 10:18:18.347   Installing the file.
+2026-12-14 10:18:18.349   Successfully installed the file.
+2026-12-14 10:18:18.349   -- File entry --
+2026-12-14 10:18:18.349   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\panels-diagnostics.js
+2026-12-14 10:18:18.351   Time stamp of our file: 2026-09-24 20:55:32.000
+2026-12-14 10:18:18.351   Installing the file.
+2026-12-14 10:18:18.359   Successfully installed the file.
+2026-12-14 10:18:18.359   -- File entry --
+2026-12-14 10:18:18.359   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\popup.css
+2026-12-14 10:18:18.359   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.359   Installing the file.
+2026-12-14 10:18:18.360   Successfully installed the file.
+2026-12-14 10:18:18.360   -- File entry --
+2026-12-14 10:18:18.361   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\popup.html
+2026-12-14 10:18:18.361   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.361   Installing the file.
+2026-12-14 10:18:18.417   Successfully installed the file.
+2026-12-14 10:18:18.417   -- File entry --
+2026-12-14 10:18:18.418   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\popup.js
+2026-12-14 10:18:18.418   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.418   Installing the file.
+2026-12-14 10:18:18.419   Successfully installed the file.
+2026-12-14 10:18:18.419   -- File entry --
+2026-12-14 10:18:18.419   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\recovery.css
+2026-12-14 10:18:18.419   Time stamp of our file: 2026-10-01 00:40:00.000
+2026-12-14 10:18:18.419   Installing the file.
+2026-12-14 10:18:18.425   Successfully installed the file.
+2026-12-14 10:18:18.425   -- File entry --
+2026-12-14 10:18:18.426   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\recovery.html
+2026-12-14 10:18:18.426   Time stamp of our file: 2026-10-11 03:50:30.000
+2026-12-14 10:18:18.426   Installing the file.
+2026-12-14 10:18:18.430   Successfully installed the file.
+2026-12-14 10:18:18.430   -- File entry --
+2026-12-14 10:18:18.430   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\recovery.js
+2026-12-14 10:18:18.430   Time stamp of our file: 2026-10-11 08:12:14.000
+2026-12-14 10:18:18.430   Installing the file.
+2026-12-14 10:18:18.490   Successfully installed the file.
+2026-12-14 10:18:18.490   -- File entry --
+2026-12-14 10:18:18.490   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\request-context.js
+2026-12-14 10:18:18.490   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.490   Installing the file.
+2026-12-14 10:18:18.493   Successfully installed the file.
+2026-12-14 10:18:18.495   -- File entry --
+2026-12-14 10:18:18.495   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\selection.js
+2026-12-14 10:18:18.495   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.495   Installing the file.
+2026-12-14 10:18:18.497   Successfully installed the file.
+2026-12-14 10:18:18.497   -- File entry --
+2026-12-14 10:18:18.497   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\site-access.js
+2026-12-14 10:18:18.500   Time stamp of our file: 2026-09-24 15:03:22.000
+2026-12-14 10:18:18.500   Installing the file.
+2026-12-14 10:18:18.553   Successfully installed the file.
+2026-12-14 10:18:18.553   -- File entry --
+2026-12-14 10:18:18.553   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\sites.js
+2026-12-14 10:18:18.553   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 10:18:18.553   Installing the file.
+2026-12-14 10:18:18.556   Successfully installed the file.
+2026-12-14 10:18:18.557   -- File entry --
+2026-12-14 10:18:18.557   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\streaming-capture.js
+2026-12-14 10:18:18.562   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.562   Installing the file.
+2026-12-14 10:18:18.617   Successfully installed the file.
+2026-12-14 10:18:18.617   -- File entry --
+2026-12-14 10:18:18.617   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\toolbar-disabled.png
+2026-12-14 10:18:18.617   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.617   Installing the file.
+2026-12-14 10:18:18.621   Successfully installed the file.
+2026-12-14 10:18:18.621   -- File entry --
+2026-12-14 10:18:18.621   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\toolbar.png
+2026-12-14 10:18:18.621   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.621   Installing the file.
+2026-12-14 10:18:18.623   Successfully installed the file.
+2026-12-14 10:18:18.623   -- File entry --
+2026-12-14 10:18:18.623   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\chromium\ump.js
+2026-12-14 10:18:18.623   Time stamp of our file: 2026-09-18 20:18:54.000
+2026-12-14 10:18:18.623   Installing the file.
+2026-12-14 10:18:18.679   Successfully installed the file.
+2026-12-14 10:18:18.679   -- File entry --
+2026-12-14 10:18:18.679   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\awesome-downloader-LICENSE.txt
+2026-12-14 10:18:18.679   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.679   Installing the file.
+2026-12-14 10:18:18.680   Creating directory: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox
+2026-12-14 10:18:18.681   Successfully installed the file.
+2026-12-14 10:18:18.681   -- File entry --
+2026-12-14 10:18:18.682   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\background.js
+2026-12-14 10:18:18.682   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 10:18:18.682   Installing the file.
+2026-12-14 10:18:18.683   Successfully installed the file.
+2026-12-14 10:18:18.683   -- File entry --
+2026-12-14 10:18:18.684   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\browser-controls.js
+2026-12-14 10:18:18.684   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.684   Installing the file.
+2026-12-14 10:18:18.686   Successfully installed the file.
+2026-12-14 10:18:18.686   -- File entry --
+2026-12-14 10:18:18.686   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\capture-recovery.js
+2026-12-14 10:18:18.686   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.686   Installing the file.
+2026-12-14 10:18:18.687   Successfully installed the file.
+2026-12-14 10:18:18.688   -- File entry --
+2026-12-14 10:18:18.688   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\capture-rules.js
+2026-12-14 10:18:18.692   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.692   Installing the file.
+2026-12-14 10:18:18.694   Successfully installed the file.
+2026-12-14 10:18:18.694   -- File entry --
+2026-12-14 10:18:18.694   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\capture.js
+2026-12-14 10:18:18.694   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.694   Installing the file.
+2026-12-14 10:18:18.700   Successfully installed the file.
+2026-12-14 10:18:18.700   -- File entry --
+2026-12-14 10:18:18.700   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\chromium-proxy.js
+2026-12-14 10:18:18.701   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.701   Installing the file.
+2026-12-14 10:18:18.741   Successfully installed the file.
+2026-12-14 10:18:18.741   -- File entry --
+2026-12-14 10:18:18.741   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\content.js
+2026-12-14 10:18:18.741   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 10:18:18.741   Installing the file.
+2026-12-14 10:18:18.743   Successfully installed the file.
+2026-12-14 10:18:18.743   -- File entry --
+2026-12-14 10:18:18.743   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\diagnostics.html
+2026-12-14 10:18:18.743   Time stamp of our file: 2026-10-17 01:40:02.000
+2026-12-14 10:18:18.743   Installing the file.
+2026-12-14 10:18:18.745   Successfully installed the file.
+2026-12-14 10:18:18.745   -- File entry --
+2026-12-14 10:18:18.745   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\diagnostics.js
+2026-12-14 10:18:18.745   Time stamp of our file: 2026-10-17 01:40:02.000
+2026-12-14 10:18:18.745   Installing the file.
+2026-12-14 10:18:18.751   Successfully installed the file.
+2026-12-14 10:18:18.751   -- File entry --
+2026-12-14 10:18:18.751   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\download-session.js
+2026-12-14 10:18:18.751   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.751   Installing the file.
+2026-12-14 10:18:18.773   Successfully installed the file.
+2026-12-14 10:18:18.774   -- File entry --
+2026-12-14 10:18:18.774   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\file-recognition.js
+2026-12-14 10:18:18.774   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.774   Installing the file.
+2026-12-14 10:18:18.776   Successfully installed the file.
+2026-12-14 10:18:18.776   -- File entry --
+2026-12-14 10:18:18.776   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\formats.js
+2026-12-14 10:18:18.777   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.777   Installing the file.
+2026-12-14 10:18:18.779   Successfully installed the file.
+2026-12-14 10:18:18.779   -- File entry --
+2026-12-14 10:18:18.780   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\forms.js
+2026-12-14 10:18:18.780   Time stamp of our file: 2026-10-05 09:02:54.000
+2026-12-14 10:18:18.780   Installing the file.
+2026-12-14 10:18:18.804   Successfully installed the file.
+2026-12-14 10:18:18.805   -- File entry --
+2026-12-14 10:18:18.805   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\grabber-rendered.js
+2026-12-14 10:18:18.805   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.805   Installing the file.
+2026-12-14 10:18:18.918   Successfully installed the file.
+2026-12-14 10:18:18.918   -- File entry --
+2026-12-14 10:18:18.918   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\grabber-session.js
+2026-12-14 10:18:18.918   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.918   Installing the file.
+2026-12-14 10:18:18.920   Successfully installed the file.
+2026-12-14 10:18:18.920   -- File entry --
+2026-12-14 10:18:18.920   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\icon.png
+2026-12-14 10:18:18.920   Time stamp of our file: 2026-09-18 08:40:22.000
+2026-12-14 10:18:18.920   Installing the file.
+2026-12-14 10:18:18.921   Successfully installed the file.
+2026-12-14 10:18:18.921   -- File entry --
+2026-12-14 10:18:18.921   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\key-capture.js
+2026-12-14 10:18:18.921   Time stamp of our file: 2026-10-05 03:43:24.000
+2026-12-14 10:18:18.921   Installing the file.
+2026-12-14 10:18:18.922   Successfully installed the file.
+2026-12-14 10:18:18.923   -- File entry --
+2026-12-14 10:18:18.923   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\links.css
+2026-12-14 10:18:18.923   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.923   Installing the file.
+2026-12-14 10:18:18.981   Successfully installed the file.
+2026-12-14 10:18:18.981   -- File entry --
+2026-12-14 10:18:18.981   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\links.html
+2026-12-14 10:18:18.982   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.982   Installing the file.
+2026-12-14 10:18:18.983   Successfully installed the file.
+2026-12-14 10:18:18.983   -- File entry --
+2026-12-14 10:18:18.983   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\links.js
+2026-12-14 10:18:18.983   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:18.983   Installing the file.
+2026-12-14 10:18:18.984   Successfully installed the file.
+2026-12-14 10:18:18.984   -- File entry --
+2026-12-14 10:18:18.984   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\manifest.json
+2026-12-14 10:18:18.984   Time stamp of our file: 2026-12-14 10:02:38.000
+2026-12-14 10:18:18.984   Installing the file.
+2026-12-14 10:18:18.987   Successfully installed the file.
+2026-12-14 10:18:18.987   -- File entry --
+2026-12-14 10:18:18.987   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\media-receipts.js
+2026-12-14 10:18:18.987   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 10:18:18.987   Installing the file.
+2026-12-14 10:18:19.044   Successfully installed the file.
+2026-12-14 10:18:19.044   -- File entry --
+2026-12-14 10:18:19.044   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\media-recovery.html
+2026-12-14 10:18:19.044   Time stamp of our file: 2026-10-01 00:20:56.000
+2026-12-14 10:18:19.044   Installing the file.
+2026-12-14 10:18:19.045   Successfully installed the file.
+2026-12-14 10:18:19.045   -- File entry --
+2026-12-14 10:18:19.045   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\media-recovery.js
+2026-12-14 10:18:19.045   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 10:18:19.045   Installing the file.
+2026-12-14 10:18:19.047   Successfully installed the file.
+2026-12-14 10:18:19.047   -- File entry --
+2026-12-14 10:18:19.047   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\media.js
+2026-12-14 10:18:19.047   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:19.047   Installing the file.
+2026-12-14 10:18:19.051   Successfully installed the file.
+2026-12-14 10:18:19.051   -- File entry --
+2026-12-14 10:18:19.052   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\mime-db-LICENSE.txt
+2026-12-14 10:18:19.052   Time stamp of our file: 2026-09-29 01:21:58.000
+2026-12-14 10:18:19.052   Installing the file.
+2026-12-14 10:18:19.053   Successfully installed the file.
+2026-12-14 10:18:19.053   -- File entry --
+2026-12-14 10:18:19.053   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\multipart.js
+2026-12-14 10:18:19.054   Time stamp of our file: 2026-10-06 11:35:36.000
+2026-12-14 10:18:19.054   Installing the file.
+2026-12-14 10:18:19.061   Successfully installed the file.
+2026-12-14 10:18:19.061   -- File entry --
+2026-12-14 10:18:19.061   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\native-bridge.js
+2026-12-14 10:18:19.061   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:19.062   Installing the file.
+2026-12-14 10:18:19.067   Successfully installed the file.
+2026-12-14 10:18:19.067   -- File entry --
+2026-12-14 10:18:19.067   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\navigation.js
+2026-12-14 10:18:19.068   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:19.068   Installing the file.
+2026-12-14 10:18:19.071   Successfully installed the file.
+2026-12-14 10:18:19.071   -- File entry --
+2026-12-14 10:18:19.071   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\page-observer.js
+2026-12-14 10:18:19.071   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:19.071   Installing the file.
+2026-12-14 10:18:19.120   Successfully installed the file.
+2026-12-14 10:18:19.120   -- File entry --
+2026-12-14 10:18:19.120   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\panels-diagnostics.html
+2026-12-14 10:18:19.120   Time stamp of our file: 2026-09-24 20:50:00.000
+2026-12-14 10:18:19.120   Installing the file.
+2026-12-14 10:18:19.187   Successfully installed the file.
+2026-12-14 10:18:19.188   -- File entry --
+2026-12-14 10:18:19.188   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\panels-diagnostics.js
+2026-12-14 10:18:19.188   Time stamp of our file: 2026-09-24 20:55:32.000
+2026-12-14 10:18:19.188   Installing the file.
+2026-12-14 10:18:19.189   Successfully installed the file.
+2026-12-14 10:18:19.189   -- File entry --
+2026-12-14 10:18:19.189   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\popup.css
+2026-12-14 10:18:19.190   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:19.190   Installing the file.
+2026-12-14 10:18:19.190   Successfully installed the file.
+2026-12-14 10:18:19.191   -- File entry --
+2026-12-14 10:18:19.191   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\popup.html
+2026-12-14 10:18:19.191   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:19.191   Installing the file.
+2026-12-14 10:18:19.327   Successfully installed the file.
+2026-12-14 10:18:19.327   -- File entry --
+2026-12-14 10:18:19.327   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\popup.js
+2026-12-14 10:18:19.328   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:19.328   Installing the file.
+2026-12-14 10:18:19.329   Successfully installed the file.
+2026-12-14 10:18:19.329   -- File entry --
+2026-12-14 10:18:19.329   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\recovery.css
+2026-12-14 10:18:19.329   Time stamp of our file: 2026-10-01 00:40:00.000
+2026-12-14 10:18:19.329   Installing the file.
+2026-12-14 10:18:19.330   Successfully installed the file.
+2026-12-14 10:18:19.330   -- File entry --
+2026-12-14 10:18:19.331   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\recovery.html
+2026-12-14 10:18:19.331   Time stamp of our file: 2026-10-11 03:50:30.000
+2026-12-14 10:18:19.331   Installing the file.
+2026-12-14 10:18:19.332   Successfully installed the file.
+2026-12-14 10:18:19.332   -- File entry --
+2026-12-14 10:18:19.332   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\recovery.js
+2026-12-14 10:18:19.332   Time stamp of our file: 2026-10-11 08:12:14.000
+2026-12-14 10:18:19.332   Installing the file.
+2026-12-14 10:18:19.537   Successfully installed the file.
+2026-12-14 10:18:19.537   -- File entry --
+2026-12-14 10:18:19.537   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\request-context.js
+2026-12-14 10:18:19.538   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:19.538   Installing the file.
+2026-12-14 10:18:19.539   Successfully installed the file.
+2026-12-14 10:18:19.539   -- File entry --
+2026-12-14 10:18:19.539   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\selection.js
+2026-12-14 10:18:19.539   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:19.539   Installing the file.
+2026-12-14 10:18:19.541   Successfully installed the file.
+2026-12-14 10:18:19.541   -- File entry --
+2026-12-14 10:18:19.541   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\site-access.js
+2026-12-14 10:18:19.541   Time stamp of our file: 2026-09-24 15:03:22.000
+2026-12-14 10:18:19.541   Installing the file.
+2026-12-14 10:18:19.547   Successfully installed the file.
+2026-12-14 10:18:19.547   -- File entry --
+2026-12-14 10:18:19.547   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\sites.js
+2026-12-14 10:18:19.547   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 10:18:19.547   Installing the file.
+2026-12-14 10:18:19.663   Successfully installed the file.
+2026-12-14 10:18:19.663   -- File entry --
+2026-12-14 10:18:19.663   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\streaming-capture.js
+2026-12-14 10:18:19.664   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:19.664   Installing the file.
+2026-12-14 10:18:19.724   Successfully installed the file.
+2026-12-14 10:18:19.724   -- File entry --
+2026-12-14 10:18:19.724   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\toolbar-disabled.png
+2026-12-14 10:18:19.725   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:19.725   Installing the file.
+2026-12-14 10:18:19.726   Successfully installed the file.
+2026-12-14 10:18:19.726   -- File entry --
+2026-12-14 10:18:19.726   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\toolbar.png
+2026-12-14 10:18:19.726   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:19.726   Installing the file.
+2026-12-14 10:18:19.727   Successfully installed the file.
+2026-12-14 10:18:19.727   -- File entry --
+2026-12-14 10:18:19.727   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\firefox\ump.js
+2026-12-14 10:18:19.727   Time stamp of our file: 2026-09-18 20:18:54.000
+2026-12-14 10:18:19.727   Installing the file.
+2026-12-14 10:18:19.809   Successfully installed the file.
+2026-12-14 10:18:19.809   -- File entry --
+2026-12-14 10:18:19.809   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\browser\extension-setup.html
+2026-12-14 10:18:19.810   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 10:18:19.810   Installing the file.
+2026-12-14 10:18:19.811   Successfully installed the file.
+2026-12-14 10:18:19.811   -- File entry --
+2026-12-14 10:18:19.811   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\network\Udm.Network.exe
+2026-12-14 10:18:19.811   Time stamp of our file: 2026-11-07 22:35:50.000
+2026-12-14 10:18:19.811   Installing the file.
+2026-12-14 10:18:19.811   Creating directory: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\network
+2026-12-14 10:18:19.877   Successfully installed the file.
+2026-12-14 10:18:19.877   -- File entry --
+2026-12-14 10:18:19.877   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\network\runtime\WinDivert.dll
+2026-12-14 10:18:19.877   Time stamp of our file: 2022-09-20 19:06:40.000
+2026-12-14 10:18:19.877   Installing the file.
+2026-12-14 10:18:19.877   Creating directory: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\network\runtime
+2026-12-14 10:18:19.924   Successfully installed the file.
+2026-12-14 10:18:19.924   -- File entry --
+2026-12-14 10:18:19.924   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\network\runtime\WinDivert64.sys
+2026-12-14 10:18:19.925   Time stamp of our file: 2022-09-20 19:06:40.000
+2026-12-14 10:18:19.925   Installing the file.
+2026-12-14 10:18:19.927   Successfully installed the file.
+2026-12-14 10:18:19.927   -- File entry --
+2026-12-14 10:18:19.927   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\network\runtime\WinDivert-LICENSE.txt
+2026-12-14 10:18:19.927   Time stamp of our file: 2022-09-20 19:06:40.000
+2026-12-14 10:18:19.927   Installing the file.
+2026-12-14 10:18:19.986   Successfully installed the file.
+2026-12-14 10:18:19.988   -- File entry --
+2026-12-14 10:18:19.988   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\network\WinDivert-2.2.2-Source.zip
+2026-12-14 10:18:19.988   Time stamp of our file: 2026-09-27 01:19:56.000
+2026-12-14 10:18:19.988   Installing the file.
+2026-12-14 10:18:19.991   Successfully installed the file.
+2026-12-14 10:18:19.991   -- File entry --
+2026-12-14 10:18:19.991   Dest filename: <development-area>\file-info-selectors-12.1\package-lifecycle\installed\network\README.md
+2026-12-14 10:18:19.991   Time stamp of our file: 2026-10-08 22:21:00.000
+2026-12-14 10:18:19.991   Installing the file.
+2026-12-14 10:18:20.044   Successfully installed the file.
+2026-12-14 10:18:20.045   Saving uninstall information.
+2026-12-14 10:18:20.326   Installation process succeeded.
+2026-12-14 10:18:20.640   Extracting temporary file: <user-home>\AppData\Local\Temp\is-DCXBDRKTRW.tmp\Udm.SetupHelper.exe
+2026-12-14 10:18:21.624   {"createConfiguration":true,"dataDirectory":"<development-area>\\file-info-selectors-12.1\\package-lifecycle\\custom-history","disposition":"preserve-custom","installationDirectory":"<development-area>\\file-info-selectors-12.1\\package-lifecycle\\installed","ok":true,"sources":[{"dataDirectory":"<development-area>\\file-info-selectors-12.1\\package-lifecycle\\custom-history","host":"<development-area>\\file-info-selectors-12.1\\package-lifecycle\\old-app\\Udm.NativeHost.exe","manifest":"<development-area>\\file-info-selectors-12.1\\package-lifecycle\\old-app\\host.json"}],"version":"12.1"}
+2026-12-14 10:18:21.652   Need to restart Windows? No
+2026-12-14 10:18:21.656   Deinitializing Setup.
+2026-12-14 10:18:21.665   Log closed.

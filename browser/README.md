@@ -1,5 +1,13 @@
 # UDM browser integration
 
+Release **UDM 12.1 / browser 0.75.65** includes the accumulated 11.98–12.1 native presentation improvements. Both browser manifests advance; browser scripts and permissions are unchanged. See the [release notes](../docs/release-v12.1.md) and [complete changelog](../docs/changelog-11.97-to-12.1.md). Reload existing unpacked extensions after updating their files. Historical candidate notes below retain their original qualification scope.
+
+Current source candidate **0.75.64** accompanies native **12.0** File Info size/preparation presentation. Both manifests advance; runtime scripts and permissions are unchanged. Not packaged, installed or activated. Published release remains UDM 11.97 / browser 0.75.61. [Details](../docs/file-info-status-12.0.md).
+
+Previous source candidate **0.75.63** accompanies native **11.99** File Info caption/control-identity work. Both manifests advance; runtime scripts and permissions are unchanged. Not packaged, installed or activated. Published pair remains UDM 11.97 / browser 0.75.61. [Details](../docs/file-info-captions-11.99.md).
+
+Previous source candidate **0.75.62** accompanies native **11.98** quota-warning presentation. Both manifests advance; runtime scripts and permissions are unchanged. This pair is not packaged, installed or activated; current published release remains 0.75.61 / UDM 11.97. [Details](../docs/quota-warning-11.98.md).
+
 Current release **0.75.61** accompanies UDM **11.97**. Both Chromium and Firefox manifests account for the shared native edit-text improvement; runtime JavaScript and permissions are unchanged. Setup includes both bundles; reload existing unpacked extensions to activate the new manifest. [Release](../docs/release-v11.97.md).
 
 Previous source version **0.75.60** accompanies the native **11.96** completion-dialog candidate. Version 0.75.59 accounts for the preceding 11.95 language milestone. These are paired manifest increments; browser runtime and permissions are unchanged. Neither candidate was installed or released. [Details](../docs/completion-language-11.96.md).

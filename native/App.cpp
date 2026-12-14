@@ -57,6 +57,7 @@
 #include "DownloadStatusText.hpp"
 #include "ProgressStatusText.hpp"
 #include "CompletionText.hpp"
+#include "QuotaWarningText.hpp"
 #include <tuple>
 #include "ProgressCaptionText.hpp"
 #include "DownloadListTooltip.hpp"
@@ -1768,12 +1769,15 @@ class MainWindow:public CFrameWnd {
  void showQuotaWarning(){
   if(quotaWarning&&quotaWarning->GetSafeHwnd())return;quotaWarning.reset();
   if(!automaticPresentationAllowed())return;Json notice;{std::unique_lock lock(manager.mutex,std::try_to_lock);if(!lock.owns_lock())return;notice=manager.takeQuotaWarning();}if(notice.empty())return;
-  quotaWarning=std::make_unique<Form>("Download limits exceeded!",339,93,this);auto d=quotaWarning.get();d->modeless=true;d->dialogUnits=true;
+  quotaWarning=std::make_unique<Form>(utf8(uiText("quota.warning.title",L"Download limits exceeded!")),339,93,this);auto d=quotaWarning.get();d->modeless=true;d->dialogUnits=true;
   d->init=[this,d,notice]{
-   auto message=d->label("",7,7,325,60);
+   const auto initialLocale=activeUiLocale();auto displayed=std::make_shared<std::string>(quotaWarningText(notice,initialLocale));
+   auto current=std::make_shared<Json>(notice);auto captionLocale=std::make_shared<UiLocale>(initialLocale);
+   auto message=d->label(*displayed,7,7,325,60);
    d->accept=[d]{d->close();};d->cancel=d->accept;d->defaultButton(d->button("OK",144,72,50,d->accept));
-   d->pulse=[this,d,message,notice]{Json current;bool warn=true;{std::unique_lock lock(manager.mutex,std::try_to_lock);if(!lock.owns_lock())return;current=manager.quotaStatus();warn=yes(manager.state["Settings"],"WarnQuota",true);}if(!yes(current,"Waiting")||num(current,"PeriodStart")!=num(notice,"PeriodStart")||!warn){d->close();return;}
-    message->SetWindowText(cs("The download limit of "+bytes(num(current,"LimitBytes"))+" every "+std::to_string(num(current,"Hours"))+" hour(s) has been reached.\r\n\r\n"+quotaWaitText(current)+"\r\nYou can change the limit in Options > Connection."));
+   auto refresh=[d,message,current,displayed,captionLocale]{const auto locale=activeUiLocale();if(*captionLocale!=locale){d->SetWindowText(uiText("quota.warning.title",L"Download limits exceeded!",locale));*captionLocale=locale;}const auto value=quotaWarningText(*current,locale);if(*displayed!=value){message->SetWindowText(cs(value));*displayed=value;}};
+   d->pulse=[this,d,current,notice,refresh,captionLocale]{if(*captionLocale!=activeUiLocale())refresh();Json observed;bool warn=true;{std::unique_lock lock(manager.mutex,std::try_to_lock);if(!lock.owns_lock())return;observed=manager.quotaStatus();warn=yes(manager.state["Settings"],"WarnQuota",true);}if(!yes(observed,"Waiting")||num(observed,"PeriodStart")!=num(notice,"PeriodStart")||!warn){d->close();return;}
+    *current=std::move(observed);refresh();
    };d->pulse();
   };if(!d->Create(101,this))throw std::runtime_error("Cannot open the download-limit warning.");d->ShowWindow(SW_SHOWNOACTIVATE);
  }

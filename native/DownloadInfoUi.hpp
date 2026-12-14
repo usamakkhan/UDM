@@ -4,6 +4,25 @@ inline std::function<void(Form&,const FileInfoRefreshResult&)> fileInfoRefreshTe
 inline std::function<void(Form&,const FileInfoCategoryResult&)> fileInfoCategoryTestApplied;
 inline std::function<void(Form&,const FileInfoNameResult&)> fileInfoNameTestApplied;
 #endif
+// Bind only owned captions. Editable values and external messages never enter.
+class FileInfoCaptions {
+ Form& dialog;struct Binding{HWND window;const FileInfoCaption* caption;std::function<std::string(UiLocale)> render;};std::vector<Binding> bindings;UiLocale locale=activeUiLocale();
+ CWnd* retain(CWnd* control,const char* english){bindings.push_back({control->GetSafeHwnd(),&fileInfoCaptionSpec(english)});return control;}
+public:explicit FileInfoCaptions(Form& owner):dialog(owner){}
+ template<class... A>CWnd* label(const char* english,A&&... args){return retain(dialog.label(fileInfoCaptionText(english),std::forward<A>(args)...),english);}
+ template<class... A>CWnd* button(const char* english,A&&... args){return retain(dialog.button(fileInfoCaptionText(english),std::forward<A>(args)...),english);}
+ template<class... A>CWnd* check(const char* english,A&&... args){return retain(dialog.check(fileInfoCaptionText(english),std::forward<A>(args)...),english);}
+ template<class... A>CWnd* control(const char* english,A&&... args){return retain(dialog.control(L"STATIC",fileInfoCaptionText(english),std::forward<A>(args)...),english);}
+ void set(CWnd* control,const char* english){const auto& caption=fileInfoCaptionSpec(english);const auto window=control->GetSafeHwnd();auto found=std::find_if(bindings.begin(),bindings.end(),[window](const auto& item){return item.window==window;});if(found==bindings.end())bindings.push_back({window,&caption});else{found->caption=&caption;found->render={};}const auto value=fileInfoCaptionText(caption);if(text(control)!=value)control->SetWindowText(cs(value));}
+ void bindValue(CWnd* control,std::function<std::string(UiLocale)> render){const auto window=control->GetSafeHwnd();auto found=std::find_if(bindings.begin(),bindings.end(),[window](const auto& item){return item.window==window;});if(found==bindings.end())bindings.push_back({window,nullptr,std::move(render)});else{found->caption=nullptr;found->render=std::move(render);}}
+ void literal(CWnd* control,const std::string& value){const auto window=control->GetSafeHwnd();bindings.erase(std::remove_if(bindings.begin(),bindings.end(),[window](const auto& item){return item.window==window;}),bindings.end());if(text(control)!=value)control->SetWindowText(cs(value));}
+ void clear(){bindings.clear();}
+ bool refresh(){const auto next=activeUiLocale();if(locale==next)return false;dialog.SetWindowText(cs(fileInfoCaptionText("Download File Info",next)));for(const auto& binding:bindings)if(IsWindow(binding.window))::SetWindowTextW(binding.window,wide(binding.render?binding.render(next):fileInfoCaptionText(*binding.caption,next)).c_str());locale=next;return true;}
+};
+inline std::vector<std::pair<HWND,BOOL>> fileInfoEditableControls(Form& dialog,CWnd* cancel){
+ std::vector<std::pair<HWND,BOOL>> result;struct Input{std::vector<std::pair<HWND,BOOL>>& controls;HWND cancel;} input{result,cancel?cancel->GetSafeHwnd():nullptr};
+ EnumChildWindows(dialog.GetSafeHwnd(),[](HWND window,LPARAM context)->BOOL{auto& input=*reinterpret_cast<Input*>(context);wchar_t kind[40]{};GetClassNameW(window,kind,40);if(window!=input.cancel&&(!_wcsicmp(kind,L"BUTTON")||!_wcsicmp(kind,L"EDIT")||!_wcsicmp(kind,L"COMBOBOX")))input.controls.push_back({window,IsWindowEnabled(window)});return TRUE;},reinterpret_cast<LPARAM>(&input));return result;
+}
 // Preserve native enablement across queued intent, retry and error recovery.
 // The caller reapplies newly available admission-dependent controls after restore.
 class FileInfoDraftControls {
@@ -17,7 +36,7 @@ public:
  }
  void restore(){for(const auto& item:saved)if(IsWindow(item.first))EnableWindow(item.first,item.second);saved.clear();}
 };
-inline void populateDownloadCategories(CComboBox& control,const std::vector<std::string>& keys,size_t selected){
+inline void populateDownloadCategories(CComboBox& control,const std::vector<std::string>& keys,size_t selected,const std::vector<std::string>* displayLabels=nullptr,UiLocale displayLocale=UiLocale::English){
  const bool visible=(control.GetStyle()&WS_VISIBLE)!=0;
  if(visible)control.SetRedraw(FALSE);
  struct RestoreRedraw {
@@ -27,8 +46,8 @@ inline void populateDownloadCategories(CComboBox& control,const std::vector<std:
  const auto locale=control.GetLocale();
  std::vector<CString> labels;labels.reserve(keys.size());
  if(control.GetCount()>0)control.ResetContent();
- for(const auto& key:keys){
-  auto label=cs(categoryDisplayName(key));
+ size_t row=0;for(const auto& key:keys){
+  auto label=cs(displayLabels&&row<displayLabels->size()?displayLabels->at(row):categoryDisplayName(key));++row;
   const auto duplicate=[&]{
    for(const auto& existing:labels){
     const auto equal=categoryLabelEqual(locale,{existing.GetString(),static_cast<size_t>(existing.GetLength())},{label.GetString(),static_cast<size_t>(label.GetLength())});
@@ -37,7 +56,7 @@ inline void populateDownloadCategories(CComboBox& control,const std::vector<std:
    }
    return false;
   };
-  while(duplicate())label+=L" (custom)";
+  while(duplicate())label+=displayLabels?uiText("queue.custom-suffix",L" (custom)",displayLocale):L" (custom)";
   if(control.AddString(label)<0)throw std::runtime_error("Cannot add a category to the selector.");
   labels.push_back(std::move(label));
  }
@@ -70,31 +89,14 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
  const auto replacementNeedsResponse=[&directResponse](const Json& record){
   return directResponse&&yes(record,"RefreshPendingValidation")&&Url(str(record,"Url")).scheme!="ftp";
  };
- const auto trackBytes=[&media](const Json& record){
-  if(!media||str(record,"Status")=="Complete")return i64{0};
-  i64 total=0;
-  for(const auto* name:{"Video","Audio"}){
-   const auto track=record.find(name);
-   if(track==record.end()||!track->is_object())continue;
-   const auto length=num(*track,"Size",-1);
-   if(length<0||length>std::numeric_limits<i64>::max()-total)return reportedMediaSize(record);
-   total+=length;
-  }
-  return total>0?total:reportedMediaSize(record);
- };
+ const auto trackBytes=[&media](const Json& record){return fileInfoTrackBytes(record,media);};
  constexpr UINT_PTR initialPrefetchTimer=8;
  const auto addressRejected=[](const Json& record){
   const auto status=num(record,"LastHttpStatus");
   return !yes(record,"BrowserVerificationRequired")&&(status==403||status==404||status==410);
  };
- const auto retryLabel=[addressRejected](const Json& record)->std::string{
-  if(yes(record,"BrowserVerificationRequired"))return "Complete website verification in your browser";
-  if(!fileInfoRequiresExplicitHttpRetry(record))return {};
-  const auto status=num(record,"LastHttpStatus");
-  const auto next=addressRejected(record)?"Refresh the address if the link expired":"Start Download to retry";
-  return "HTTP "+std::to_string(status)+" - "+next;
- };
- Form dialog("Download File Info",380,std::max(160,128+footerOffset),parent);dialog.dialogUnits=true;HICON fileIcon=nullptr;std::shared_ptr<DownloadPreview> preview;std::string previewVideo,previewAudio,previewAddress;
+ const auto retryLabel=[](const Json& record){return fileInfoRetryLabel(record);};
+ Form dialog(fileInfoCaptionText("Download File Info"),380,std::max(160,128+footerOffset),parent);dialog.dialogUnits=true;FileInfoCaptions captions(dialog);CWnd* actionCancelControl=nullptr;HICON fileIcon=nullptr;std::shared_ptr<DownloadPreview> preview;std::string previewVideo,previewAudio,previewAddress;
  std::string extensionType;
  bool zipDialogShowing=false,refreshDialogShowing=false;
  bool waitingForPrefetchSlot=false,draftLoginChanged=false,refreshFailedMedia=false,refreshFailedAddress=false;
@@ -102,7 +104,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
  FileInfoDraftControls draftControls;std::function<void(bool)> freezeDraft;std::function<void()> runPendingIntent,laterAction;
  bool pendingIconRequested=false,pendingFailed=false;
  CWnd* pendingRetryControl=nullptr;
- FileInfoInitialTask initialTask;bool initialLoginPrepared=false;std::exception_ptr initialConstructionFailure;std::string initialPreparationError;
+ FileInfoInitialTask initialTask;bool initialLoginPrepared=false;std::exception_ptr initialConstructionFailure;std::string initialPreparationError;bool initialPreparationUnavailable=false;
  FileInfoPrefetchTask prefetchTask;
  FileInfoRefreshTask refreshTask;std::vector<std::pair<HWND,BOOL>> refreshControls;std::string refreshError;
  FileInfoCategoryTask categoryTask;std::optional<FileInfoCategoryRequest> queuedCategory;uint64_t categoryRevision=0;FileInfoCategoryDraft categoryDraft;std::string categoryError;bool applyingCategory=false,categorySettled=false;
@@ -149,7 +151,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
  std::optional<std::chrono::steady_clock::time_point> deferredLookup;
  bool initiallyBasic=false,updatingLogin=false;
  std::pair<std::string,std::string> initial;
- std::function<void()> updateLoginControls;
+ std::function<void()> updateLoginControls;std::function<void()> refreshSelectors;
  const auto loadLogin=[&]{
   if(initialLoginPrepared){initialLoginPrepared=false;return;}
   const auto headers=media?Headers{}:siteRequestHeaders(str(data,"Url"),readHeaders(data),prefs);
@@ -201,8 +203,8 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
 #ifdef UDM_PRODUCTION_UI_TIMING_TEST
   nativeUiTraceRecord("file-info-controls-start");
 #endif
-  dialog.control(L"STATIC","URL",SS_RIGHT,5,5,54,10);auto address=dialog.edit(initialAddress,64,3,244,14,true);
-  dialog.control(L"STATIC","Category",SS_RIGHT,5,22,54,10);
+  captions.control("URL",SS_RIGHT,5,5,54,10);auto address=dialog.edit(initialAddress,64,3,244,14,true);
+  captions.control("Category",SS_RIGHT,5,22,54,10);
 #ifdef UDM_CAPTURE_PRESENTATION_COMPONENT_TEST
   traceCapturePresentation("file-info-category-create");
 #endif
@@ -210,17 +212,17 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
 #ifdef UDM_CAPTURE_PRESENTATION_COMPONENT_TEST
   traceCapturePresentation("file-info-category-created");
 #endif
-  auto categoryKeys=std::make_shared<std::vector<std::string>>();
+  auto categoryKeys=std::make_shared<std::vector<std::string>>();auto categoryOverrides=std::make_shared<std::set<std::string>>(initialView->customCategoryOverrides);
   auto selectCategory=[category,categoryKeys](const std::string& key){
    const auto item=std::find(categoryKeys->begin(),categoryKeys->end(),key);
    category->SetCurSel(item==categoryKeys->end()?0:static_cast<int>(item-categoryKeys->begin()));
   };
-  auto rebuildCategories=[&m,category,categoryKeys](const std::string& key,const std::vector<std::string>* initial=nullptr){
+  auto rebuildCategories=[&m,category,categoryKeys,categoryOverrides](const std::string& key,const std::vector<std::string>* initial=nullptr){
    *categoryKeys=initial?*initial:m.categories();
    const auto general=std::find(categoryKeys->begin(),categoryKeys->end(),"Other");
    if(general!=categoryKeys->end())std::rotate(categoryKeys->begin(),general,general+1);
    const auto item=std::find(categoryKeys->begin(),categoryKeys->end(),key);
-   populateDownloadCategories(*category,*categoryKeys,static_cast<size_t>(item-categoryKeys->begin()));
+   const auto locale=activeUiLocale();if(locale==UiLocale::English&&categoryOverrides->empty())populateDownloadCategories(*category,*categoryKeys,static_cast<size_t>(item-categoryKeys->begin()));else{const auto labels=fileInfoCategoryLabels(*categoryKeys,*categoryOverrides,locale);populateDownloadCategories(*category,*categoryKeys,static_cast<size_t>(item-categoryKeys->begin()),&labels,locale);}
   };
   auto selectedCategory=[category,categoryKeys]{
    const auto item=category->GetCurSel();
@@ -231,11 +233,11 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
 #ifdef UDM_CAPTURE_PRESENTATION_COMPONENT_TEST
   traceCapturePresentation("file-info-category-populated");
 #endif
-  auto editCategory=dialog.button("+",183,21,16,[&,category,rebuildCategories]{
+  auto editCategory=dialog.button("+",183,21,16,[&,category,rebuildCategories,categoryOverrides]{
    CategoryPropertiesResult saved;
    const auto name=showCategoryProperties(&dialog,m,"",&saved);
    if(!name)return;
-   rebuildCategories(*name,&saved.categories);
+   *categoryOverrides=fileInfoCustomCategoryOverrides(saved.settings);rebuildCategories(*name,&saved.categories);
    dialog.SendMessage(WM_COMMAND,MAKEWPARAM(category->GetDlgCtrlID(),CBN_SELCHANGE),(LPARAM)category->GetSafeHwnd());
   });
   acceptanceControls.push_back(editCategory);editCategory->EnableWindow(job!=nullptr);
@@ -248,29 +250,28 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
   const auto initialEstimateSize=mediaSizeHint(data);
   const bool initialHasResponseHeaders=hasDirectResponseHeaders(data);
   const auto initialReportedSize=directResponse&&!initialHasResponseHeaders&&initialExactSize<0?reportedDirectResponseSize(data):0;
-  auto size=dialog.control(L"STATIC",initialExactSize>=0?bytes(initialExactSize):initialTrackSize>0?bytes(initialTrackSize):initialReportedSize>0?bytes(initialReportedSize):initialAddressPending?bytes(-1):downloadSizeLabel(data),SS_CENTER,311,57,64,10);
-  auto byteLine=[](const std::string& caption,i64 length){return caption+": "+std::to_string(length)+" bytes";};
-  auto retainedLine=[](const Json& record){
-   const auto retained=num(record,"SabrRetainedBytes");
-   if(retained>0&&num(record,"StreamCompletedMs")<=0)return std::string("No playable progress yet. Refresh to continue.");
-   return retained>0?bytes(retained)+" verified. Refresh to continue.":std::string("Refresh the media session to continue.");
-  };
+  auto size=dialog.control(L"STATIC",initialExactSize>=0?fileInfoBytes(initialExactSize):initialTrackSize>0?fileInfoBytes(initialTrackSize):initialReportedSize>0?fileInfoBytes(initialReportedSize):initialAddressPending?fileInfoBytes(-1):fileInfoAmount(data),SS_CENTER,311,57,64,10);captions.bindValue(size,[view=initialView,initialExactSize,initialTrackSize,initialReportedSize,initialAddressPending](UiLocale locale){return initialExactSize>=0?fileInfoBytes(initialExactSize,locale):initialTrackSize>0?fileInfoBytes(initialTrackSize,locale):initialReportedSize>0?fileInfoBytes(initialReportedSize,locale):initialAddressPending?fileInfoBytes(-1,locale):fileInfoAmount(view->data,locale);});
+  auto byteLine=[](const std::string& caption,i64 length){return fileInfoByteLine(caption,length);};
+  auto retainedLine=[](const Json& record){return fileInfoRetainedLine(record);};
   const auto initialRetryLabel=retryLabel(data);
-  const auto initialSizeLine=!initialRetryLabel.empty()?initialRetryLabel:
-   yes(data,"SabrSessionRefreshRequired")?retainedLine(data):
-   initialExactSize>=0?byteLine(initialSavedSize>=0?"Saved output":trimResponse?"Response size":"File size",initialExactSize):
-   initialTrackSize>0?byteLine("Selected tracks",initialTrackSize):
-   initialReportedSize>0?byteLine("Browser-reported size",initialReportedSize):
-   initialEstimateSize>0&&num(data,"Size",-1)<0?byteLine("Estimated size",initialEstimateSize):
-   initialAddressPending?"Size pending address validation":initialHasResponseHeaders?"Final size pending":std::string{};
-  auto compactSize=dialog.control(L"STATIC",initialSizeLine,SS_ENDELLIPSIS,7,108+nameRow,366,10);
+  auto initialLine=[view=initialView,sizeUnknown=num(data,"Size",-1)<0,initialSavedSize,trimResponse,initialExactSize,initialTrackSize,initialReportedSize,initialEstimateSize,initialAddressPending,initialHasResponseHeaders](UiLocale locale){const auto& data=view->data;const auto retry=fileInfoRetryLabel(data,locale);
+return !retry.empty()?retry:
+   yes(data,"SabrSessionRefreshRequired")?fileInfoRetainedLine(data,locale):
+   initialExactSize>=0?fileInfoByteLine(initialSavedSize>=0?"Saved output":trimResponse?"Response size":"File size",initialExactSize,locale):
+   initialTrackSize>0?fileInfoByteLine("Selected tracks",initialTrackSize,locale):
+   initialReportedSize>0?fileInfoByteLine("Browser-reported size",initialReportedSize,locale):
+   initialEstimateSize>0&&sizeUnknown?fileInfoByteLine("Estimated size",initialEstimateSize,locale):
+   initialAddressPending?fileInfoCaptionText("Size pending address validation",locale):initialHasResponseHeaders?fileInfoCaptionText("Final size pending",locale):std::string{};
+  };
+  const auto initialSizeLine=initialLine(activeUiLocale());
+  auto compactSize=dialog.control(L"STATIC",initialSizeLine,SS_ENDELLIPSIS,7,108+nameRow,366,10);captions.bindValue(compactSize,initialLine);
   const bool initialEstimate=initialExactSize<0&&initialTrackSize==0&&num(data,"Size",-1)<0&&initialEstimateSize>0;
   const auto mime=str(data,"ContentType");
-  auto type=dialog.control(L"STATIC",initialSavedSize>=0?"Saved output size":initialTrackSize>0?"Selected track size":initialReportedSize>0?"Reported size":initialEstimate?"Estimated size":mime.empty()?extensionType:mime,SS_CENTER|SS_ENDELLIPSIS,311,69,64,8);
-  auto previewButton=dialog.button(media?"Check si&ze":"&Preview",319,78,50,[]{});
+  auto type=dialog.control(L"STATIC",initialSavedSize>=0?fileInfoCaptionText("Saved output size"):initialTrackSize>0?fileInfoCaptionText("Selected track size"):initialReportedSize>0?fileInfoCaptionText("Reported size"):initialEstimate?fileInfoCaptionText("Estimated size"):mime.empty()?extensionType:mime,SS_CENTER|SS_ENDELLIPSIS,311,69,64,8);captions.bindValue(type,[initialSavedSize,initialTrackSize,initialReportedSize,initialEstimate,mime,extensionType](UiLocale locale){return initialSavedSize>=0?fileInfoCaptionText("Saved output size",locale):initialTrackSize>0?fileInfoCaptionText("Selected track size",locale):initialReportedSize>0?fileInfoCaptionText("Reported size",locale):initialEstimate?fileInfoCaptionText("Estimated size",locale):mime.empty()?extensionType:mime;});
+  auto previewButton=captions.button(media?"Check si&ze":"&Preview",319,78,50,[]{});
   previewButton->ShowWindow(SW_HIDE);
   auto previewStatus=dialog.control(L"STATIC","",SS_ENDELLIPSIS,7,132+footerOffset,366,9);
-  dialog.control(L"STATIC","Save As",SS_RIGHT,5,41,54,10);
+  captions.control("Save As",SS_RIGHT,5,41,54,10);
   destinationFolders.push_back(initialTarget.parent_path());
   if(prefs.contains("SaveFolderHistory")&&prefs["SaveFolderHistory"].is_array())for(const auto& value:prefs["SaveFolderHistory"]){
    if(!value.is_string()||destinationFolders.size()>=21)continue;
@@ -288,20 +289,27 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
 #endif
 
   dialog.control(L"BUTTON","",BS_GROUPBOX,64,56,244,32);
-  auto pathCaption=[category]{
-   std::string label;
-   for(char ch:text(category)){if(ch=='&')label+='&';label+=ch;}
-   return "Remember this path for \""+label+"\" category";
-  };
+  auto pathCaption=[category]{return fileInfoPathCaption(text(category));};
   auto pathRule=dialog.check(pathCaption(),yes(prefs.value("CategoryRememberLast",Json::object()),selectedCategory().c_str()),69,55,232);
   auto updatePathCaption=[pathRule,pathCaption]{pathRule->SetWindowText(cs(pathCaption()));};
+  refreshSelectors=[&,category,categoryKeys,categoryOverrides,updatePathCaption,categoryLocale=activeUiLocale(),queueLocale=activeUiLocale()]()mutable{
+   const auto locale=activeUiLocale();
+   if(categoryLocale!=locale&&!category->GetDroppedState()){
+    const auto selected=category->GetCurSel();const int top=category->GetTopIndex();
+    if(locale==UiLocale::English&&categoryOverrides->empty())populateDownloadCategories(*category,*categoryKeys,selected==CB_ERR?categoryKeys->size():static_cast<size_t>(selected));else{const auto labels=fileInfoCategoryLabels(*categoryKeys,*categoryOverrides,locale);populateDownloadCategories(*category,*categoryKeys,selected==CB_ERR?categoryKeys->size():static_cast<size_t>(selected),&labels,locale);}
+    if(selected==CB_ERR)category->SetCurSel(CB_ERR);if(top>=0&&category->GetCount()>0)category->SetTopIndex(std::min(top,category->GetCount()-1));categoryLocale=locale;updatePathCaption();
+   }
+   if(!advanced.queue)queueLocale=locale;
+   else if(queueLocale!=locale&&!advanced.queue->GetDroppedState()){if(advanced.queue->relabelQueues(fileInfoQueueLabels(*initialView,locale)))queueLocale=locale;}
+  };
+
   auto categoryFolder=dialog.edit(utf8(initialTarget.parent_path().wstring()),69,69,232);categoryFolder->EnableWindow(dialog.checked(pathRule));dialog.bind(pathRule,[&dialog,pathRule,categoryFolder,destination]{categoryFolder->EnableWindow(dialog.checked(pathRule));if(dialog.checked(pathRule))categoryFolder->SetWindowText(cs(utf8(fs::path(wide(text(destination))).parent_path().wstring())));});
   pumpCategory=[&,categoryKeys,selectedCategory,destination,categoryFolder,pathRule,updatePathCaption,compactSize]{
    categorySettled=false;
    if(categoryTask.valid()&&categoryTask.ready()){
     FileInfoCategoryResult result;try{result=categoryTask.take();}catch(const std::exception& failure){result.request={categoryRevision,selectedCategory()};result.error=failure.what();}catch(...){result.request={categoryRevision,selectedCategory()};result.error="The category folder could not be read. Choose the category again.";}
     if(result.request.revision==categoryRevision&&result.request.category==selectedCategory()){
-     if(!result.cancelled&&!result.error.empty()){categoryError=std::move(result.error);pendingIntent=PendingIntent::None;if(freezeDraft)freezeDraft(false);compactSize->SetWindowText(cs(categoryError));}
+     if(!result.cancelled&&!result.error.empty()){categoryError=std::move(result.error);pendingIntent=PendingIntent::None;if(freezeDraft)freezeDraft(false);captions.literal(compactSize,categoryError);}
      else if(const auto next=mergeFileInfoCategory(result,categoryRevision,selectedCategory(),categoryDraft,{fs::path(wide(text(destination))),text(categoryFolder),dialog.checked(pathRule)})){
       categorySettled=true;applyingCategory=true;struct ApplyingCategory{bool& active;~ApplyingCategory(){active=false;}} applying{applyingCategory};
       if(text(destination)!=utf8(next->destination.wstring()))destination->SetWindowText(next->destination.c_str());
@@ -317,14 +325,14 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
      ,fileInfoCategoryTestObserver
 #endif
-    );}catch(const std::exception& failure){categoryError=failure.what();pendingIntent=PendingIntent::None;if(freezeDraft)freezeDraft(false);compactSize->SetWindowText(cs(categoryError));}
+    );}catch(const std::exception& failure){categoryError=failure.what();pendingIntent=PendingIntent::None;if(freezeDraft)freezeDraft(false);captions.literal(compactSize,categoryError);}
    }
    if(refreshCategoryActions)refreshCategoryActions();
    if(pendingIntent!=PendingIntent::None&&freezeDraft)freezeDraft(true);
   };
   auto updateCategory=[&,selectedCategory,destination,categoryFolder,pathRule,updatePathCaption,compactSize]{
    if(categoryRevision==std::numeric_limits<uint64_t>::max())throw std::runtime_error("Category choices exhausted. Close File Info and try again.");
-   categoryTask.cancelRead();categoryError.clear();categoryDraft={fs::path(wide(text(destination))),text(categoryFolder),dialog.checked(pathRule)};queuedCategory=FileInfoCategoryRequest{++categoryRevision,selectedCategory()};updatePathCaption();compactSize->SetWindowText(L"Updating category folder...");pumpCategory();
+   categoryTask.cancelRead();categoryError.clear();categoryDraft={fs::path(wide(text(destination))),text(categoryFolder),dialog.checked(pathRule)};queuedCategory=FileInfoCategoryRequest{++categoryRevision,selectedCategory()};updatePathCaption();captions.set(compactSize,"Updating category folder...");pumpCategory();
   };
   auto categoryTouched=std::make_shared<bool>(false);
   dialog.bindChange(category,[categoryTouched,updateCategory]{*categoryTouched=true;updateCategory();});
@@ -366,7 +374,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
    destination->SetWindowText(next.c_str());
    syncPath(next);
   });
-  dialog.control(L"STATIC","Description",SS_RIGHT,5,93,54,10);auto description=dialog.edit(str(data,"Description"),64,91,244);
+  captions.control("Description",SS_RIGHT,5,93,54,10);auto description=dialog.edit(str(data,"Description"),64,91,244);
 #ifdef UDM_CAPTURE_PRESENTATION_COMPONENT_TEST
   traceCapturePresentation("file-info-fields-ready");
 #endif
@@ -374,29 +382,30 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
   const auto canUseSuggestedName=[destination](const std::string& name){
    return !name.empty()&&safeName(name)==name&&utf8(fs::path(wide(text(destination))).filename().wstring())!=name;
   };
+  auto serverNameView=std::make_shared<FileInfoServerNameView>();
   CWnd* serverName=nullptr;
   CWnd* useServerName=nullptr;
   if(!media){
    const auto name=suggestedName(data,false,Json::object());
-   serverName=dialog.control(L"STATIC",name.empty()?"":"Server name: "+name,SS_ENDELLIPSIS,7,112,266,10);
+   serverNameView->name=name;serverName=dialog.control(L"STATIC",serverNameView->text(),SS_ENDELLIPSIS|SS_NOPREFIX,7,112,266,10);captions.bindValue(serverName,[serverNameView](UiLocale locale){return serverNameView->text(locale);});
    const auto nameDraft=[&,selectedCategory,categoryTouched,destination,categoryFolder,pathRule]{return FileInfoNameDraft{fs::path(wide(text(destination))),selectedCategory(),text(categoryFolder),dialog.checked(pathRule),*categoryTouched,draftLoginChanged,categoryRevision,previewGeneration};};
-   useServerName=dialog.button("Use server name",279,109,94,[&,nameDraft,categoryKeys,serverName,canUseSuggestedName]{
+   useServerName=captions.button("Use server name",279,109,94,[&,nameDraft,categoryKeys,serverNameView,canUseSuggestedName]{
     if(!job||decisionTask.valid()||finishingDecision||actionTask.valid()||actionCompleting||m.fileInfoDecisionPending||nameTask.valid()||categoryWaiting()||prefetchTask.valid()||refreshTask.valid()||pendingIntent!=PendingIntent::None)return;
-    const auto label=text(serverName);if(label.rfind("Server name: ",0)!=0)return;const auto name=label.substr(13);if(!canUseSuggestedName(name))return;
+    const auto name=serverNameView->name;if(!canUseSuggestedName(name))return;
     FileInfoNameRequest request{nameDraft(),name,previewAddress,directResponse,*categoryKeys,preview};nameError.clear();nameSettled=false;nameTask.start(m,job,std::move(request),dialog.taskNotifier()
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
      ,fileInfoNameTestObserver
 #endif
     );if(refreshNameActions)refreshNameActions();if(refreshCategoryActions)refreshCategoryActions();
    });
-   refreshNameActions=[&,useServerName,serverName,canUseSuggestedName]{
+   refreshNameActions=[&,useServerName,serverNameView,canUseSuggestedName]{
     if(decisionTask.valid()||finishingDecision){useServerName->EnableWindow(FALSE);return;}
-    const auto label=text(serverName);const bool available=label.rfind("Server name: ",0)==0&&canUseSuggestedName(label.substr(13));const bool waiting=nameTask.valid();
-    const std::string caption=waiting?"Checking name...":"Use server name";if(text(useServerName)!=caption)useServerName->SetWindowText(cs(caption));const bool enabled=job&&available&&!waiting&&!categoryWaiting()&&!m.fileInfoDecisionPending&&!prefetchTask.valid()&&!refreshTask.valid()&&pendingIntent==PendingIntent::None;if((useServerName->IsWindowEnabled()!=FALSE)!=enabled)useServerName->EnableWindow(enabled);
+    const bool available=canUseSuggestedName(serverNameView->name);const bool waiting=nameTask.valid();
+    captions.set(useServerName,waiting?"Checking name...":"Use server name");const bool enabled=job&&available&&!waiting&&!categoryWaiting()&&!m.fileInfoDecisionPending&&!prefetchTask.valid()&&!refreshTask.valid()&&pendingIntent==PendingIntent::None;if((useServerName->IsWindowEnabled()!=FALSE)!=enabled)useServerName->EnableWindow(enabled);
    };
-   pumpName=[&,nameDraft,destination,categoryFolder,pathRule,selectCategory,updatePathCaption,syncPath,serverName,compactSize]{
+   pumpName=[&,nameDraft,destination,categoryFolder,pathRule,selectCategory,updatePathCaption,syncPath,serverNameView,compactSize]{
     if(!nameTask.ready())return;FileInfoNameResult result;try{result=nameTask.take();}catch(const std::exception& error){result.error=error.what();}catch(...){result.error="The server filename could not be checked. Try again.";}nameSettled=true;
-    const bool unchanged=sameFileInfoNameDraft(result.request.draft,nameDraft())&&text(serverName)=="Server name: "+result.request.expectedName;
+    const bool unchanged=sameFileInfoNameDraft(result.request.draft,nameDraft())&&serverNameView->name==result.request.expectedName;
     if(result.cancelled||result.stale||!result.error.empty()||!unchanged){nameError=!unchanged&&!result.request.expectedName.empty()?"Your destination or filename context changed. Choose Use server name again to apply it.":!result.error.empty()?result.error:"Server filename changed. Review it and choose Use server name again.";pendingIntent=PendingIntent::None;if(freezeDraft)freezeDraft(false);}
     else{
      const bool previous=applyingCategory;applyingCategory=true;struct Restore{bool& value;bool previous;~Restore(){value=previous;}} restore{applyingCategory,previous};
@@ -406,7 +415,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
     if(fileInfoNameTestApplied)fileInfoNameTestApplied(dialog,result);
 #endif
-    if(!nameError.empty())compactSize->SetWindowText(cs(nameError));if(refreshNameActions)refreshNameActions();if(refreshCategoryActions)refreshCategoryActions();
+    if(!nameError.empty())captions.literal(compactSize,nameError);if(refreshNameActions)refreshNameActions();if(refreshCategoryActions)refreshCategoryActions();
     if(pendingIntent!=PendingIntent::None&&freezeDraft)freezeDraft(true);
    };
    refreshNameActions();
@@ -423,7 +432,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
    if(std::find(names.begin(),names.end(),initialQueue)!=names.end())return initialQueue;
    return names.empty()?std::string{}:names.front();
   };
-  const auto initialDetail=formRequest?"Form download (POST). Restarting submits the form again.":str(data,"FormatDescription");
+  const auto initialDetail=formRequest?fileInfoCaptionText("Form download (POST). Restarting submits the form again."):str(data,"FormatDescription");
   auto refreshLookup=[&](bool automatic=false){
    if(decisionTask.valid()||actionCompleting||actionTask.valid()||prefetchTask.valid()||!job)return;
    if(automatic&&(previewTask.valid()||queuedPreview))return;
@@ -461,9 +470,9 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
     ,fileInfoRefreshTestObserver
 #endif
    ))return;
-   refreshControls.clear();EnumChildWindows(dialog.GetSafeHwnd(),[](HWND window,LPARAM context)->BOOL{wchar_t kind[40]{},label[64]{};GetClassNameW(window,kind,40);GetWindowTextW(window,label,64);if(wcscmp(label,L"&Cancel")&&(!_wcsicmp(kind,L"BUTTON")||!_wcsicmp(kind,L"EDIT")||!_wcsicmp(kind,L"COMBOBOX")))reinterpret_cast<std::vector<std::pair<HWND,BOOL>>*>(context)->push_back({window,IsWindowEnabled(window)});return TRUE;},reinterpret_cast<LPARAM>(&refreshControls));
+   refreshControls=fileInfoEditableControls(dialog,actionCancelControl);
    for(const auto& control:refreshControls)::EnableWindow(control.first,FALSE);
-   compactSize->SetWindowText(L"Updating refreshed download details...");
+   captions.set(compactSize,"Updating refreshed download details...");
   };
   auto refreshMedia=[&,continueRecovery]{
    if(prefetchTask.valid()||refreshTask.valid())return;
@@ -490,12 +499,13 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
    refreshLookup();
   });
   const bool hasInitialSize=initialResponseSize>=0||initialReportedSize>0;
-  dialog.pulse=[&,size,type,compactSize,byteLine,retainedLine,icon,initialDetail,previewStatus,previewButton,serverName,useServerName,suggestedName,canUseSuggestedName,refreshLookup,tryPrefetch,lookupAfterAdmission,address,hasInitialSize,firstPulse=true,fallbackStarted=false,checkedMediaRefresh=false,fastSizePulse=false,prefetchError=std::string{}]() mutable{
+  dialog.pulse=[&,size,type,compactSize,byteLine,retainedLine,icon,initialDetail,previewStatus,previewButton,serverName,serverNameView,useServerName,suggestedName,canUseSuggestedName,refreshLookup,tryPrefetch,lookupAfterAdmission,address,hasInitialSize,updatePathCaption,firstPulse=true,fallbackStarted=false,checkedMediaRefresh=false,fastSizePulse=false,prefetchError=std::string{}]() mutable{
+   if(captions.refresh())updatePathCaption();if(refreshSelectors)refreshSelectors();
    if(finishingDecision||actionCompleting||zipDialogShowing||refreshDialogShowing)return;
    if(decisionTask.valid()){
     if(!decisionTask.ready())return;
     finishingDecision=true;
-    const auto restoreCancelledAdmission=[&]{if(cancellingDecision){for(const auto& control:actionControls)if(IsWindow(control.first))::EnableWindow(control.first,control.second);actionControls.clear();actionCompletion={};if(!refreshControls.empty()){refreshError="Recovery cleanup failed. Refresh the saved request again before continuing.";refreshFailedMedia=media;refreshFailedAddress=!media;for(const auto& control:refreshControls)if(IsWindow(control.first))::EnableWindow(control.first,control.second);refreshControls.clear();previewButton->SetWindowText(L"&Refresh...");previewButton->EnableWindow(TRUE);}for(const auto& control:admissionControls)if(IsWindow(control.first))::EnableWindow(control.first,control.second);admissionControls.clear();if(freezeDraft)freezeDraft(false);}};
+    const auto restoreCancelledAdmission=[&]{if(cancellingDecision){for(const auto& control:actionControls)if(IsWindow(control.first))::EnableWindow(control.first,control.second);actionControls.clear();actionCompletion={};if(!refreshControls.empty()){refreshError="Recovery cleanup failed. Refresh the saved request again before continuing.";refreshFailedMedia=media;refreshFailedAddress=!media;for(const auto& control:refreshControls)if(IsWindow(control.first))::EnableWindow(control.first,control.second);refreshControls.clear();captions.set(previewButton,"&Refresh...");previewButton->EnableWindow(TRUE);}for(const auto& control:admissionControls)if(IsWindow(control.first))::EnableWindow(control.first,control.second);admissionControls.clear();if(freezeDraft)freezeDraft(false);}};
     try{const auto result=decisionTask.get();if(!result.warning.empty())error(&dialog,std::runtime_error(result.warning));dialog.close(cancellingDecision?IDCANCEL:IDOK);}
     catch(const std::exception& failure){for(const auto& control:decisionControls)if(IsWindow(control.first))::EnableWindow(control.first,control.second);decisionControls.clear();restoreCancelledAdmission();dialog.SetTimer(Form::pulseTimer,Form::pulseInterval,nullptr);error(&dialog,failure);}
     catch(...){for(const auto& control:decisionControls)if(IsWindow(control.first))::EnableWindow(control.first,control.second);decisionControls.clear();restoreCancelledAdmission();error(&dialog,std::runtime_error("The download decision failed. Your edits are still available."));}
@@ -507,8 +517,8 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
      struct FinishAction{bool& active;~FinishAction(){active=false;}} finish{actionCompleting};
      for(const auto& control:actionControls)if(IsWindow(control.first))::EnableWindow(control.first,control.second);actionControls.clear();
      if(result.cancelled)return;
-     if(!result.error.empty()){actionError=result.error;compactSize->SetWindowText(cs(actionError));return;}
-     try{if(completion)completion(result);}catch(const std::exception& failure){actionError=failure.what();compactSize->SetWindowText(cs(actionError));}catch(...){actionError="The download action could not be prepared. Try again.";compactSize->SetWindowText(cs(actionError));}
+     if(!result.error.empty()){actionError=result.error;captions.literal(compactSize,actionError);return;}
+     try{if(completion)completion(result);}catch(const std::exception& failure){actionError=failure.what();captions.literal(compactSize,actionError);}catch(...){actionError="The download action could not be prepared. Try again.";captions.literal(compactSize,actionError);}
     });return;
    }
    if(pumpName)pumpName();
@@ -519,7 +529,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
     FileInfoRefreshResult refreshed;try{refreshed=refreshTask.take();}catch(const std::exception& failure){refreshed.error=failure.what();}catch(...){refreshed.error="The refreshed download details could not be read.";}
     for(const auto& control:refreshControls)if(IsWindow(control.first))::EnableWindow(control.first,control.second);refreshControls.clear();
     if(refreshed.cancelled||!refreshed.error.empty()){
-     refreshError=refreshed.error.empty()?"Refreshed details were cancelled. Refresh again to continue.":std::move(refreshed.error);pendingIntent=PendingIntent::None;if(freezeDraft)freezeDraft(false);refreshFailedMedia=media;refreshFailedAddress=!media;previewButton->SetWindowText(L"&Refresh...");previewButton->ShowWindow(SW_SHOW);previewButton->EnableWindow(TRUE);compactSize->SetWindowText(cs(refreshError));return;
+     refreshError=refreshed.error.empty()?"Refreshed details were cancelled. Refresh again to continue.":std::move(refreshed.error);pendingIntent=PendingIntent::None;if(freezeDraft)freezeDraft(false);refreshFailedMedia=media;refreshFailedAddress=!media;captions.set(previewButton,"&Refresh...");previewButton->ShowWindow(SW_SHOW);previewButton->EnableWindow(TRUE);captions.literal(compactSize,refreshError);return;
     }
     refreshError.clear();prefetchTask.clearSelection();
     if(!refreshed.media){
@@ -529,7 +539,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
      if(advanced.useLogin){updatingLogin=true;struct RestoreLogin{bool& active;~RestoreLogin(){active=false;}} restoreLogin{updatingLogin};advanced.useLogin->SendMessage(BM_SETCHECK,initiallyBasic?BST_CHECKED:BST_UNCHECKED);advanced.user->SetWindowText(cs(initial.first));advanced.password->SetWindowText(cs(initial.second));advanced.remember->SendMessage(BM_SETCHECK,BST_UNCHECKED);advanced.page->SetWindowText(cs(refreshed.page));updateLoginControls();}
      draftLoginChanged=false;
     }
-    try{tryPrefetch(true,false,std::move(refreshed.selection));}catch(const std::exception& failure){refreshError=failure.what();pendingIntent=PendingIntent::None;if(freezeDraft)freezeDraft(false);compactSize->SetWindowText(cs(refreshError));}
+    try{tryPrefetch(true,false,std::move(refreshed.selection));}catch(const std::exception& failure){refreshError=failure.what();pendingIntent=PendingIntent::None;if(freezeDraft)freezeDraft(false);captions.literal(compactSize,refreshError);}
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
     if(fileInfoRefreshTestApplied)fileInfoRefreshTestApplied(dialog,refreshed);
 #endif
@@ -549,7 +559,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
       job=std::move(result.job);if(pendingBound)*pendingBound=true;if(pendingPresentation)*pendingPresentation=std::move(result.presentation);
       if(freezeDraft)freezeDraft(pendingIntent!=PendingIntent::None);
       for(auto control:acceptanceControls)control->EnableWindow(pendingIntent==PendingIntent::None);
-      if(pendingRetryControl){pendingRetryControl->SetWindowText(advanced.queue&&(advanced.queue->GetStyle()&WS_VISIBLE)?L"<< Less":L"More >>");pendingRetryControl->EnableWindow(pendingIntent==PendingIntent::None);}
+      if(pendingRetryControl){captions.set(pendingRetryControl,advanced.queue&&(advanced.queue->GetStyle()&WS_VISIBLE)?"<< Less":"More >>");pendingRetryControl->EnableWindow(pendingIntent==PendingIntent::None);}
       dialog.SetTimer(Form::pulseTimer,Form::pulseInterval,nullptr);
 #ifdef UDM_PRODUCTION_UI_TIMING_TEST
       nativeUiTraceRecord("pending-file-info-bound");
@@ -565,9 +575,9 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
     }
     if(!job){
      const auto message=pending->retrying()?"Retrying download admission...":pendingFailed?(pending->outcome()==PendingFileInfoInbox::Outcome::Accepted?"This download was already accepted. Check download history to continue.":pending->outcome()==PendingFileInfoInbox::Outcome::Rejected?(pending->supportsRetry()?"UDM could not accept this download. Your edits are retained; choose Retry.":"UDM could not accept this download. Your draft is retained; close this dialog to capture again."):"UDM could not confirm acceptance. Your draft is retained; check download history before capturing again."):pendingIntent==PendingIntent::Start?"Starting after the download is accepted...":pendingIntent==PendingIntent::Later?"Adding to the queue after acceptance...":"Preparing the download. You can edit the destination or start now.";
-     if(text(compactSize)!=message)compactSize->SetWindowText(cs(message));
+     captions.set(compactSize,message);
      if(pendingFailed&&freezeDraft)freezeDraft(true);
-     if(pendingRetryControl){const bool retry=pendingFailed&&pending->outcome()==PendingFileInfoInbox::Outcome::Rejected&&pending->supportsRetry();pendingRetryControl->SetWindowText(retry?L"&Retry":advanced.queue&&(advanced.queue->GetStyle()&WS_VISIBLE)?L"<< Less":L"More >>");pendingRetryControl->EnableWindow(retry&&pending->canRetry());}
+     if(pendingRetryControl){const bool retry=pendingFailed&&pending->outcome()==PendingFileInfoInbox::Outcome::Rejected&&pending->supportsRetry();captions.set(pendingRetryControl,retry?"&Retry":advanced.queue&&(advanced.queue->GetStyle()&WS_VISIBLE)?"<< Less":"More >>");pendingRetryControl->EnableWindow(retry&&pending->canRetry());}
      return;
     }
    }
@@ -626,7 +636,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
    if(!dialog.taskPulseActive())displayTask->request(m,job,draftLoginChanged);
    const auto view=displayResult.snapshot;
    if(!view||view->job!=job||view->draftLogin!=draftLoginChanged)return;
-   if(!view->member){if(freezeDraft)freezeDraft(true);compactSize->SetWindowText(L"This download is no longer available.");return;}
+   if(!view->member){if(freezeDraft)freezeDraft(true);captions.set(compactSize,"This download is no longer available.");return;}
    Json current=view->data;
    const bool active=view->active,canCheck=view->canCheck,replacementPending=view->replacementPending;
    const auto savedOutputSize=view->savedOutputSize,assembledOutputSize=view->assembledOutputSize;
@@ -652,157 +662,57 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
    if(preparingLookup)phase="Checking";else if(!previewLookupError.empty()){metadata={{"Status","Error"},{"Message",previewLookupError}};phase="Error";}
    if(!media){
     auto name=suggestedName(current,canCheck,metadata);
-    const auto label=name.empty()?(phase=="Checking"||(active&&yes(current,"ConfirmationPending"))?"Checking server filename...":"No server filename available."):"Server name: "+name;
-    if(text(serverName)!=label)serverName->SetWindowText(cs(label));
+    serverNameView->name=name;serverNameView->checking=name.empty()&&(phase=="Checking"||(active&&yes(current,"ConfirmationPending")));serverNameView->unavailable=name.empty()&&!serverNameView->checking;
+    const auto label=serverNameView->text();if(text(serverName)!=label)serverName->SetWindowText(cs(label));
     if(refreshNameActions)refreshNameActions();
    }
-   const bool hasResponseHeaders=hasDirectResponseHeaders(current);
-   // Admission clears the old response marker. A matching active HTTP
-   // response can report its length while the transfer validates the body.
-   const bool replacementHasHeaders=replacementPending&&matchingPrefetch&&hasResponseHeaders;
-   const bool addressPending=directResponse&&yes(current,"RefreshPendingValidation")&&!replacementHasHeaders;
-   i64 length=draftLoginChanged||addressPending?-1:num(current,"Size",-1);auto mime=draftLoginChanged?std::string{}:str(current,"ContentType");std::string status;
-   const bool showingPreview=!pendingHttpGzip(current)&&(draftLoginChanged||(!active&&!hasResponseHeaders));
-   const auto checkedSize=phase=="Ready"?num(metadata,"Size",-1):-1;
-   // Admission clears the response URL. Keep the HEAD size as a hint until
-   // the GET supplies its own headers, even when those headers omit a size.
-   const bool keepReportedSize=matchingPrefetch&&directResponse&&length<0&&
-    !hasResponseHeaders&&checkedSize>=0;
-   bool previewSize=false;
-   if((showingPreview&&phase=="Ready")||keepReportedSize){
-    if(checkedSize>=0||!directResponse)length=checkedSize;
-    previewSize=checkedSize>=0;
-    if(showingPreview)mime=str(metadata,"ContentType");
-    status=yes(metadata,"CalculatedMediaSize")?"Calculated final MP4: "+std::to_string(length)+" bytes from complete sample metadata and a codec probe.":checkedSize<0?"The metadata check did not return a size.":directResponse?"The server reported this size. The download response supplies the final size.":"File details checked. No file data has been saved.";
-   }
-   else if(showingPreview&&phase=="Checking")status=media?"Calculating final size from media headers. You can start now; calculation may take several minutes.":"Checking file details...";
-   else if(showingPreview&&phase=="Error")status=str(metadata,"Message");
-   else if(draftLoginChanged)status="Login changed. Refresh details to check this request.";
-   // An edited login describes a different request even though its URL has
-   // not changed. Keep the original prefetch available if the edit is undone.
-   const auto exactPrefetch=matchingPrefetch&&(directResponse||str(current,"MediaPhase")=="Waiting for confirmation")?num(current,"PrefetchedFinalSize",-1):-1;
-   const bool waitingForAssemblySize=media&&matchingPrefetch&&exactPrefetch<0&&
-    (str(current,"Status")=="Merging"||assembledOutputSize>=0);
-   if(waitingForAssemblySize!=fastSizePulse&&
-      dialog.SetTimer(Form::pulseTimer,waitingForAssemblySize?80:Form::pulseInterval,nullptr))
-    fastSizePulse=waitingForAssemblySize;
-   const auto measuredPrefetch=matchingPrefetch&&exactPrefetch<0?assembledOutputSize:-1;
-   if(exactPrefetch>=0){length=exactPrefetch;status=directResponse?
-    (num(current,"Received")<num(current,"Size")?
-     "Final size from the response. Background download is still receiving bytes.":
-     savingReceipt?"Final size is known. UDM is checking the downloaded data.":
-     "Final size checked against the prefetched response. Waiting for confirmation."):
-    "Exact final file: "+std::to_string(length)+" bytes. Prefetched and verified; waiting for confirmation.";}
-   else if(measuredPrefetch>=0){
-    length=measuredPrefetch;
-    status="Assembled file: "+std::to_string(length)+" bytes. Verification is in progress. You can start now.";
-   }
-   const bool calculatedSize=!active&&phase=="Ready"&&yes(metadata,"CalculatedMediaSize")&&length>=0;
-   const bool exactMediaSize=exactPrefetch>=0||measuredPrefetch>=0||calculatedSize;
-   const auto savedSize=exactMediaSize?-1:savedOutputSize;
-   if(savedSize>=0){
-    length=savedSize;
-    status="Saved output: "+std::to_string(length)+" bytes. UDM verifies the file before saving it to your destination.";
-   }
-   const bool preparingMedia=media&&active&&pending&&!exactMediaSize&&savedSize<0;
-   if(preparingMedia)status="Preparing exact final size by downloading and assembling the selected streams in the background. You can start now.";
-   const auto trackSize=!exactMediaSize&&savedSize<0?trackBytes(current):0;
-   // Once the GET has answered, only that response can establish its final size.
-   const auto reportedSize=directResponse&&!hasResponseHeaders&&!draftLoginChanged&&length<0?reportedDirectResponseSize(current):0;
-   const bool estimated=length<0&&!trackSize&&mediaSizeHint(current)>0;
-   auto sizeText=trackSize>0?bytes(trackSize):length>=0?bytes(length):draftLoginChanged||addressPending?bytes(-1):downloadSizeLabel(current);
-   const bool serverReportedSize=directResponse&&previewSize&&exactPrefetch<0;
-   const bool responseSize=directResponse&&length>=0&&!addressPending&&!serverReportedSize;
-   if(reportedSize>0)sizeText=bytes(reportedSize);
-   else if(length<0&&!trackSize&&!estimated&&waitingForSlot)sizeText="Waiting...";
-   else if(length<0&&!trackSize&&!estimated&&preparingMedia)sizeText="Preparing...";
-   else if(length<0&&phase=="Checking"&&!trackSize&&!estimated)sizeText="Checking...";
-   if(text(size)!=sizeText)size->SetWindowText(cs(sizeText));
-   if(trackSize>0)status="Selected tracks: "+std::to_string(trackSize)+" bytes. Final file size may differ."+(phase=="Checking"?" Calculating final size...":"");
-   else if(reportedSize>0&&status.empty())status="Size reported by the browser. The download response supplies the final size.";
-   else if(estimated)status="Approximate size from the selected media tracks. The final file size may differ after combining them.";
-   if(waitingForSlot)status="Waiting for a transfer slot to start downloading in the background.";
-   if(text(previewStatus)!=status)previewStatus->SetWindowText(cs(status));
-   const auto sizeCaption=exactPrefetch>=0?"Exact final size":measuredPrefetch>=0?"Assembled size":calculatedSize?"Calculated size":savedSize>=0?"Saved output size":trackSize>0?"Selected track size":reportedSize>0||serverReportedSize?"Reported size":estimated?"Estimated size":mime.empty()?extensionType:mime;
-   if(text(type)!=sizeCaption)type->SetWindowText(cs(sizeCaption));
-   std::string compactText;
-   if(!explicitRetryLabel.empty())compactText=explicitRetryLabel;
-   else if(sessionRejected)compactText=retainedLine(current);
-   else if(exactPrefetch>=0)compactText=byteLine("Exact final size",length);
-   else if(measuredPrefetch>=0)compactText=byteLine("Assembled size",length);
-   else if(calculatedSize)compactText=byteLine("Calculated final size",length);
-   else if(savedSize>=0)compactText=byteLine("Saved output",length);
-   else if(responseSize)compactText=byteLine(trimResponse||replacementHasHeaders?"Response size":"File size",length);
-   else if(serverReportedSize)compactText=byteLine("Server-reported size",length);
-   else if(trackSize>0)compactText=byteLine("Selected tracks",trackSize);
-   else if(reportedSize>0)compactText=byteLine("Browser-reported size",reportedSize);
-   else if(estimated)compactText=byteLine("Estimated size",mediaSizeHint(current));
-   else if(waitingForSlot)compactText="Waiting for a transfer slot";
-   else if(draftLoginChanged&&phase!="Checking")compactText="Size pending login validation";
-   else if(addressPending&&!draftLoginChanged)compactText="Size pending address validation";
-   else if(matchingPrefetch&&hasResponseHeaders&&length<0)compactText="Final size pending";
-   else if(preparingMedia)compactText="Preparing final size";
-   else if(ftpWaiting)compactText="Start Download to begin this FTP transfer";
-   else if(phase=="Checking")compactText="Checking size";
-   else if(!prefetchError.empty()&&!active&&!draftLoginChanged)compactText="Background download could not start";
-   if(prefetchFailed&&explicitRetryLabel.empty()&&!draftLoginChanged&&!sessionRejected){
-    if(!compactText.empty())compactText+="  |  ";
-    compactText+="Background download stopped";
-   }
-   if(text(compactSize)!=compactText)compactSize->SetWindowText(cs(compactText));
+   FileInfoSizeContext context{media,directResponse,draftLoginChanged,active,replacementPending,waitingForSlot,trimResponse,formRequest,savedOutputSize,assembledOutputSize,extensionType,initialDetail,previewLookupError,prefetchError};
+   const auto presentation=fileInfoSizeText(current,metadata,phase,context);
+   if(presentation.waitingForAssemblySize!=fastSizePulse&&dialog.SetTimer(Form::pulseTimer,presentation.waitingForAssemblySize?80:Form::pulseInterval,nullptr))fastSizePulse=presentation.waitingForAssemblySize;
+   captions.literal(size,presentation.amount);captions.literal(type,presentation.caption);captions.literal(previewStatus,presentation.status);captions.literal(compactSize,presentation.compact);const auto& mime=presentation.mime;
    const bool canRefresh=!prefetchTask.valid()&&!preparingLookup&&(refreshFailedMedia||(canCheck&&phase!="Checking"));
    auto refreshDetails=media?previewButton:advanced.refreshDetails;
    if(refreshDetails&&(refreshDetails->IsWindowEnabled()!=FALSE)!=canRefresh)refreshDetails->EnableWindow(canRefresh);
    refreshFailedAddress=directResponse&&!active&&!draftLoginChanged&&addressRejected(current)&&view->canRefreshAddress;
    const auto label=refreshFailedMedia||refreshFailedAddress?"&Refresh...":media?"Check si&ze":"&Preview";
-   if(text(previewButton)!=label)previewButton->SetWindowText(cs(label));
+   captions.set(previewButton,label);
    bool showPreview=refreshFailedMedia||canCheck;
    if(!media){
     showPreview=refreshFailedAddress||((!replacementPending||matchingPrefetch)&&canPreviewZip(view->zipInputs,mime,!draftLoginChanged));
    }
    if(((previewButton->GetStyle()&WS_VISIBLE)!=0)!=showPreview)previewButton->ShowWindow(showPreview?SW_SHOW:SW_HIDE);
    if(!media){const bool enabled=showPreview&&!prefetchTask.valid();if((previewButton->IsWindowEnabled()!=FALSE)!=enabled)previewButton->EnableWindow(enabled);}
-   if(status.empty()&&!previewLookupError.empty())status=previewLookupError;
-   auto detailText=status.empty()?initialDetail:status;
-   if(!explicitRetryLabel.empty())detailText=str(current,"Error",explicitRetryLabel);
-   else if(sessionRejected)detailText="Refresh the media session in your browser to continue.";
-   else if(prefetchFailed&&!draftLoginChanged)detailText="Background download stopped: "+str(current,"Error");
-   else if(ftpWaiting)detailText="This FTP server does not support resume. Start Download to begin.";
-   else if(replacementPending&&!waitingForSlot&&!matchingPrefetch&&!draftLoginChanged)
-    detailText="Start Download to check the replacement address and file size.";
-   else if(exactPrefetch<0&&matchingPrefetch)detailText="Downloaded: "+bytes(num(current,"Received"))+". Waiting for your confirmation.";
-   else if(!prefetchError.empty()&&!active&&!draftLoginChanged)detailText="Background download could not start: "+prefetchError;
-   if(advanced.detail&&text(advanced.detail)!=detailText)advanced.detail->SetWindowText(cs(detailText));
+   if(advanced.detail)captions.literal(advanced.detail,presentation.detail);
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
    if(fileInfoDisplayTestRendered)fileInfoDisplayTestRendered(dialog,view);
 #endif
-   if(!actionError.empty())compactSize->SetWindowText(cs(actionError));else if(!nameError.empty())compactSize->SetWindowText(cs(nameError));else if(!categoryError.empty())compactSize->SetWindowText(cs(categoryError));else if(categoryWaiting())compactSize->SetWindowText(L"Updating category folder...");
+   if(!actionError.empty())captions.literal(compactSize,actionError);else if(!nameError.empty())captions.literal(compactSize,nameError);else if(!categoryError.empty())captions.literal(compactSize,categoryError);else if(categoryWaiting())captions.set(compactSize,"Updating category folder...");
    if(refreshCategoryActions)refreshCategoryActions();
    if(pendingIntent!=PendingIntent::None&&!prefetchTask.valid()&&!nameTask.valid()&&!categoryWaiting()&&categoryError.empty()&&runPendingIntent)runPendingIntent();
   };
   auto buildAdvanced=[&,initialQueue,initialDetail,refreshLookup,loginChanged](const std::function<bool(CWnd*)>& schedule){
    if(advanced.queue)return;
    auto track=[&advanced](CWnd* w){advanced.controls.push_back(w);return w;};
-   advanced.links=track(dialog.button("Links...",319,91,50,[&]{if(job&&pendingIntent==PendingIntent::None&&!decisionTask.valid()&&!finishingDecision)downloadLinkDetails(&dialog,m,job);}));
+   advanced.links=track(captions.button("Links...",319,91,50,[&]{if(job&&pendingIntent==PendingIntent::None&&!decisionTask.valid()&&!finishingDecision)downloadLinkDetails(&dialog,m,job);}));
    acceptanceControls.push_back(advanced.links);advanced.links->EnableWindow(job!=nullptr);
    track(dialog.control(L"STATIC","",SS_ETCHEDHORZ,7,145+footerOffset,366,1));
-   track(dialog.label("Web page",7,157+footerOffset,51));
+   track(captions.label("Web page",7,157+footerOffset,51));
    auto page=advanced.page=track(dialog.edit(recoveryPage(data),64,154+footerOffset,244,14,true));
-   auto open=track(dialog.button("Open page",319,154+footerOffset,50,[&dialog,page]{Url u(text(page));if(u.scheme!="http"&&u.scheme!="https")throw std::runtime_error("No HTTP or HTTPS parent page is available.");openFile(&dialog,fs::path(wide(u.full)));}));
+   auto open=track(captions.button("Open page",319,154+footerOffset,50,[&dialog,page]{Url u(text(page));if(u.scheme!="http"&&u.scheme!="https")throw std::runtime_error("No HTTP or HTTPS parent page is available.");openFile(&dialog,fs::path(wide(u.full)));}));
    open->EnableWindow(!text(page).empty());
-   track(dialog.label("Queue",7,179+footerOffset,51));
+   track(captions.label("Queue",7,179+footerOffset,51));
    auto names=initialView->queues;if(names.empty())names.push_back(initialQueue);
-   auto queue=dialog.queueCombo(names,initialView->queueLabels,initialQueue,64,175+footerOffset,244);track(queue);
-   advanced.schedule=track(dialog.button("Schedule...",319,175+footerOffset,54,[&dialog,schedule]{if(schedule(&dialog))dialog.close();}));
+   QueueLabels translated;const auto& labels=activeUiLocale()==UiLocale::English?initialView->queueLabels:(translated=fileInfoQueueLabels(*initialView));auto queue=dialog.queueCombo(names,labels,initialQueue,64,175+footerOffset,244);track(queue);
+   advanced.schedule=track(captions.button("Schedule...",319,175+footerOffset,54,[&dialog,schedule]{if(schedule(&dialog))dialog.close();}));
    acceptanceControls.push_back(advanced.schedule);advanced.schedule->EnableWindow(job!=nullptr);
-   auto useLogin=advanced.useLogin=track(dialog.check("Use login and password",initiallyBasic,7,198+footerOffset,266));
+   auto useLogin=advanced.useLogin=track(captions.check("Use login and password",initiallyBasic,7,198+footerOffset,266));
    useLogin->EnableWindow(!media);
-   track(dialog.label("Login",7,219+footerOffset,51));
+   track(captions.label("Login",7,219+footerOffset,51));
    auto user=advanced.user=track(dialog.edit(initial.first,64,216+footerOffset,112));
-   track(dialog.label("Password",187,219+footerOffset,56));
+   track(captions.label("Password",187,219+footerOffset,56));
    auto password=advanced.password=track(dialog.edit(initial.second,247,216+footerOffset,126,14,false,false,true));
-   auto remember=advanced.remember=track(dialog.check("Remember for this site",false,64,238+footerOffset,180));
-   auto show=track(dialog.check("Show password",false,247,238+footerOffset,126));
+   auto remember=advanced.remember=track(captions.check("Remember for this site",false,64,238+footerOffset,180));
+   auto show=track(captions.check("Show password",false,247,238+footerOffset,126));
    const bool canRememberLogin=!media&&siteLoginScheme(Url(str(data,"Url")).scheme);
    auto enabled=[&dialog,media,useLogin,user,password,remember,show,canRememberLogin]{bool on=!media&&dialog.checked(useLogin);user->EnableWindow(on);password->EnableWindow(on);show->EnableWindow(on);remember->EnableWindow(on&&canRememberLogin);};
    updateLoginControls=enabled;
@@ -815,8 +725,8 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
    dialog.bind(useLogin,[enabled,loginEdited]{enabled();loginEdited();});enabled();
    dialog.bindChange(user,loginEdited);dialog.bindChange(password,loginEdited);
    dialog.bind(show,[&dialog,show,password]{password->SendMessage(EM_SETPASSWORDCHAR,dialog.checked(show)?0:0x25cf);password->Invalidate();});
-   advanced.detail=track(dialog.label(initialDetail,7,259+footerOffset,260,28));
-   if(!media){advanced.refreshDetails=track(dialog.button("Refresh details",279,259+footerOffset,94,refreshLookup));acceptanceControls.push_back(advanced.refreshDetails);advanced.refreshDetails->EnableWindow(job!=nullptr);}
+   advanced.detail=track(dialog.label(initialDetail,7,259+footerOffset,260,28));if(formRequest)captions.set(advanced.detail,"Form download (POST). Restarting submits the form again.");
+   if(!media){advanced.refreshDetails=track(captions.button("Refresh details",279,259+footerOffset,94,refreshLookup));acceptanceControls.push_back(advanced.refreshDetails);advanced.refreshDetails->EnableWindow(job!=nullptr);}
    advanced.queue=queue;
   };
   auto captureDecision=[&,selectedCategory,pathRule,categoryFolder,destination,description,selectedQueue,loginChanged](bool startNow,const DownloadQueueChoice* choice=nullptr,const ScheduledDownloadDraft* scheduled=nullptr,bool startQueue=false){
@@ -850,7 +760,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
   };
   prepareAction=[&,compactSize](bool starting,std::function<void(const FileInfoActionResult&)> completion){
    if(decisionTask.valid()||finishingDecision||actionCompleting||actionTask.valid())return;
-   actionControls.clear();EnumChildWindows(dialog.GetSafeHwnd(),[](HWND window,LPARAM context)->BOOL{wchar_t kind[40]{},label[64]{};GetClassNameW(window,kind,40);GetWindowTextW(window,label,64);if(wcscmp(label,L"&Cancel")&&(!_wcsicmp(kind,L"BUTTON")||!_wcsicmp(kind,L"EDIT")||!_wcsicmp(kind,L"COMBOBOX")))reinterpret_cast<std::vector<std::pair<HWND,BOOL>>*>(context)->push_back({window,IsWindowEnabled(window)});return TRUE;},reinterpret_cast<LPARAM>(&actionControls));
+   actionControls=fileInfoEditableControls(dialog,actionCancelControl);
    try{actionTask.start(m,job,dialog.taskNotifier()
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
     ,fileInfoActionTestObserver
@@ -859,7 +769,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
 #endif
     ,starting?FileInfoActionKind::Start:FileInfoActionKind::Later);}catch(...){actionControls.clear();throw;}
    actionCompletion=std::move(completion);actionError.clear();for(const auto& control:actionControls)::EnableWindow(control.first,FALSE);
-   compactSize->SetWindowText(starting?L"Preparing download...":L"Preparing queue selection...");dialog.SetTimer(Form::pulseTimer,40,nullptr);dialog.UpdateWindow();
+   captions.set(compactSize,starting?"Preparing download...":"Preparing queue selection...");dialog.SetTimer(Form::pulseTimer,40,nullptr);dialog.UpdateWindow();
   };
   auto apply=[&,captureDecision](bool startNow,const DownloadQueueChoice* choice=nullptr,bool startQueue=false){return dispatchDecision(captureDecision(startNow,choice,nullptr,startQueue));};
   auto schedule=[&m,&dialog,&job,&prefetchTask,&categoryWaiting,&categoryError,&nameTask,&decisionTask,&finishingDecision,&actionTask,&pendingIntent,destination,description,selectedCategory,pathRule,captureDecision](CWnd* owner){
@@ -871,8 +781,8 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
    if(decisionTask.valid()||finishingDecision||actionTask.valid()||actionCompleting||pendingIntent!=PendingIntent::None)return;
    if(!job){if(!pendingFailed){pendingIntent=PendingIntent::Start;if(freezeDraft)freezeDraft(true);}return;}
    if(nameTask.valid()||prefetchTask.valid()||refreshTask.valid()||categoryWaiting()){pendingIntent=PendingIntent::Start;if(freezeDraft)freezeDraft(true);return;}
-   if(!categoryError.empty()){compactSize->SetWindowText(cs(categoryError));return;}
-   if(!refreshError.empty()){compactSize->SetWindowText(cs(refreshError));return;}
+   if(!categoryError.empty()){captions.literal(compactSize,categoryError);return;}
+   if(!refreshError.empty()){captions.literal(compactSize,refreshError);return;}
    prepareAction(true,[&,apply,refreshMedia](const FileInfoActionResult& result){if(result.refreshSession){refreshMedia();return;}if(apply(true))dialog.close();});
   };
   dialog.cancel=[&]{
@@ -885,14 +795,14 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
   traceCapturePresentation("file-info-actions-start");
 #endif
   if(initiallyExpanded)buildAdvanced(schedule);
-  auto more=dialog.button(initiallyExpanded?"<< Less":"More >>",319,110+footerOffset,50,[]{});
+  auto more=captions.button(initiallyExpanded?"<< Less":"More >>",319,110+footerOffset,50,[]{});
   pendingRetryControl=more;
   more->EnableWindow(job!=nullptr);
   auto toggle=[&,more,previewStatus](bool expanded){
    const auto show=expanded?SW_SHOW:SW_HIDE;
    for(auto w:advanced.controls)w->ShowWindow(show);
    previewStatus->ShowWindow(show);
-   more->SetWindowText(expanded?L"<< Less":L"More >>");
+   captions.set(more,expanded?"<< Less":"More >>");
    dialog.resizeClient(380,(expanded?295:128)+footerOffset);
   };
   dialog.bind(more,[&,more,buildAdvanced,toggle,schedule,expanded=initiallyExpanded]() mutable{
@@ -906,23 +816,23 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
   });
   if(initiallyExpanded)toggle(true);
   else previewStatus->ShowWindow(SW_HIDE);
-  auto scheduleButton=dialog.button("Sche&dule...",7,110+footerOffset,51,[&dialog,schedule]{if(schedule(&dialog))dialog.close();});
+  auto scheduleButton=captions.button("Sche&dule...",7,110+footerOffset,51,[&dialog,schedule]{if(schedule(&dialog))dialog.close();});
   acceptanceControls.push_back(scheduleButton);scheduleButton->EnableWindow(job!=nullptr);
   refreshCategoryActions=[&,editCategory,scheduleButton]{const bool enabled=job&&!m.fileInfoDecisionPending&&!nameTask.valid()&&!categoryWaiting()&&!prefetchTask.valid()&&!refreshTask.valid()&&!decisionTask.valid()&&!finishingDecision&&pendingIntent==PendingIntent::None;editCategory->EnableWindow(enabled);scheduleButton->EnableWindow(enabled&&categoryError.empty());if(advanced.schedule)advanced.schedule->EnableWindow(enabled&&categoryError.empty());if(advanced.links)advanced.links->EnableWindow(enabled);};
   laterAction=[&,apply,selectedQueue,schedule,compactSize]{
    if(decisionTask.valid()||finishingDecision||actionTask.valid()||actionCompleting||pendingIntent!=PendingIntent::None)return;
    if(!job){if(!pendingFailed){pendingIntent=PendingIntent::Later;if(freezeDraft)freezeDraft(true);}return;}
    if(nameTask.valid()||prefetchTask.valid()||refreshTask.valid()||categoryWaiting()){pendingIntent=PendingIntent::Later;if(freezeDraft)freezeDraft(true);return;}
-   if(!categoryError.empty()){compactSize->SetWindowText(cs(categoryError));return;}
-   if(!refreshError.empty()){compactSize->SetWindowText(cs(refreshError));return;}
+   if(!categoryError.empty()){captions.literal(compactSize,categoryError);return;}
+   if(!refreshError.empty()){captions.literal(compactSize,refreshError);return;}
    prepareAction(false,[&,apply,selectedQueue,schedule](const FileInfoActionResult& result){
     std::optional<DownloadQueueChoice> choice;
     if(result.promptLater){bool scheduled=false;choice=chooseDownloadQueue(&dialog,m,selectedQueue(),false,[&](CWnd* owner){return scheduled=schedule(owner);},&result.queues);if(scheduled){dialog.close();return;}if(!choice)return;}
     if(decisionTask.valid())return;if(apply(false,choice?&*choice:nullptr,true))dialog.close();
    });
   };
-  auto later=dialog.button("Download &Later",64,110+footerOffset,74,laterAction);
-  auto start=dialog.button("&Start Download",149,110+footerOffset,74,dialog.accept);dialog.defaultButton(start);auto cancel=dialog.button("&Cancel",234,110+footerOffset,74,dialog.cancel);
+  auto later=captions.button("Download &Later",64,110+footerOffset,74,laterAction);
+  auto start=captions.button("&Start Download",149,110+footerOffset,74,dialog.accept);dialog.defaultButton(start);auto cancel=captions.button("&Cancel",234,110+footerOffset,74,dialog.cancel);actionCancelControl=cancel;
   freezeDraft=[&,cancel](bool frozen){
    if(frozen){draftControls.freeze(dialog.GetSafeHwnd(),cancel->GetSafeHwnd());return;}
    draftControls.restore();
@@ -937,7 +847,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
    try{decisionTask.start(m,job,std::move(draft),dialog.taskNotifier());}
    catch(...){decisionControls.clear();throw;}
    for(const auto& control:decisionControls)::EnableWindow(control.first,FALSE);
-   compactSize->SetWindowText(starting?L"Starting download...":L"Adding download to queue...");
+   captions.set(compactSize,starting?"Starting download...":"Adding download to queue...");
    dialog.SetTimer(Form::pulseTimer,40,nullptr);dialog.UpdateWindow();return false;
   };
   dispatchCancellation=[&,compactSize]{
@@ -950,7 +860,7 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
    },dialog.taskNotifier());}catch(...){decisionControls.clear();throw;}
    cancellingDecision=true;pendingIntent=PendingIntent::None;waitingForPrefetchSlot=false;admissionNeedsLookup=false;deferredLookup.reset();
    for(const auto& control:decisionControls)::EnableWindow(control.first,FALSE);
-   compactSize->SetWindowText(L"Stopping background download...");dialog.SetTimer(Form::pulseTimer,40,nullptr);dialog.UpdateWindow();
+   captions.set(compactSize,"Stopping background download...");dialog.SetTimer(Form::pulseTimer,40,nullptr);dialog.UpdateWindow();
   };
   runPendingIntent=[&]{
    const auto intent=pendingIntent;pendingIntent=PendingIntent::None;
@@ -982,52 +892,56 @@ inline bool downloadInfo(CWnd* parent,Manager& m,JobPtr job,bool properties=fals
  };
  dialog.init=[&]{
   if(!initialReady&&initialTask.ready()){
-   try{auto result=initialTask.take();if(!result.cancelled&&result.view){acceptInitialPreparation(std::move(result));dialog.resizeClient(380,128+footerOffset);}else initialPreparationError="Download details were not prepared. Retry or cancel.";}
+   try{auto result=initialTask.take();if(!result.cancelled&&result.view){acceptInitialPreparation(std::move(result));dialog.resizeClient(380,128+footerOffset);}else{initialPreparationUnavailable=true;initialPreparationError=fileInfoCaptionText("Download details were not prepared. Retry or cancel.");}}
    catch(const std::exception& failure){initialPreparationError=failure.what();}
   }
   if(initialReady){buildInitialControls();return;}
   const auto loading=fileInfoLoadingView(preparedView,job?job->id():preparedView->jobId);
-  dialog.control(L"STATIC","URL",SS_RIGHT,5,5,54,10);auto url=dialog.edit(loading.address,64,3,244,14,true);url->EnableWindow(FALSE);
-  const auto loadingCategory=loading.available?categoryDisplayName(loading.category):std::string{};
-  dialog.control(L"STATIC","Category",SS_RIGHT,5,22,54,10);dialog.combo(loading.available?std::vector<std::string>{loadingCategory}:std::vector<std::string>{},loadingCategory,64,22,116,false,64)->EnableWindow(FALSE);
-  dialog.control(L"STATIC","Save As",SS_RIGHT,5,40,54,10);dialog.combo({},loading.destination,64,38,244,true,86)->EnableWindow(FALSE);
-  dialog.control(L"STATIC",loading.amount,SS_CENTER,311,57,64,10);dialog.control(L"STATIC",loading.kind,SS_CENTER|SS_ENDELLIPSIS,311,69,64,8);
-  dialog.control(L"STATIC",loading.detail,SS_ENDELLIPSIS,7,74,300,10);
-  dialog.control(L"STATIC","Description",SS_RIGHT,5,92,54,10);dialog.edit(loading.description,64,91,244,14,true)->EnableWindow(FALSE);
-  if(!loading.serverName.empty()){dialog.control(L"STATIC","Server name: "+loading.serverName,SS_ENDELLIPSIS,7,112,266,10);dialog.button("Use server name",279,109,94,[]{})->EnableWindow(FALSE);}
-  auto status=dialog.label(initialPreparationError.empty()?"Checking current download details...":initialPreparationError,7,128,366,10);
-  dialog.button("Sche&dule...",7,142,51,[]{})->EnableWindow(FALSE);dialog.button("Download &Later",64,142,74,[]{})->EnableWindow(FALSE);
-  dialog.button("&Start Download",149,142,74,[]{})->EnableWindow(FALSE);
-  auto cancel=dialog.button("&Cancel",234,142,74,[]{});auto retry=dialog.button("&Retry",319,142,50,[]{});retry->ShowWindow(initialPreparationError.empty()?SW_HIDE:SW_SHOW);
+  captions.control("URL",SS_RIGHT,5,5,54,10);auto url=dialog.edit(loading.address,64,3,244,14,true);url->EnableWindow(FALSE);
+  const auto loadingCategory=loading.available?fileInfoCategoryLabels({loading.category},preparedView?preparedView->customCategoryOverrides:std::set<std::string>{}).front():std::string{};
+  captions.control("Category",SS_RIGHT,5,22,54,10);auto loadingCategoryControl=dialog.combo(loading.available?std::vector<std::string>{loadingCategory}:std::vector<std::string>{},loadingCategory,64,22,116,false,64);loadingCategoryControl->EnableWindow(FALSE);
+  refreshSelectors=[loadingCategoryControl,key=loading.category,available=loading.available,overrides=preparedView?preparedView->customCategoryOverrides:std::set<std::string>{},locale=activeUiLocale()]()mutable{const auto next=activeUiLocale();if(locale==next||!available||loadingCategoryControl->GetDroppedState())return;const auto labels=fileInfoCategoryLabels({key},overrides,next);populateDownloadCategories(*loadingCategoryControl,{key},0,&labels,next);locale=next;};
+  captions.control("Save As",SS_RIGHT,5,40,54,10);dialog.combo({},loading.destination,64,38,244,true,86)->EnableWindow(FALSE);
+  const auto loadingId=job?job->id():preparedView->jobId;
+  auto amount=dialog.control(L"STATIC",loading.amount,SS_CENTER,311,57,64,10);captions.bindValue(amount,[preparedView,loadingId](UiLocale locale){return fileInfoLoadingView(preparedView,loadingId,locale).amount;});
+  auto kind=dialog.control(L"STATIC",loading.kind,SS_CENTER|SS_ENDELLIPSIS,311,69,64,8);captions.bindValue(kind,[preparedView,loadingId](UiLocale locale){return fileInfoLoadingView(preparedView,loadingId,locale).kind;});
+  auto detail=dialog.control(L"STATIC",loading.detail,SS_ENDELLIPSIS,7,74,300,10);captions.bindValue(detail,[preparedView,loadingId](UiLocale locale){return fileInfoLoadingView(preparedView,loadingId,locale).detail;});
+  captions.control("Description",SS_RIGHT,5,92,54,10);dialog.edit(loading.description,64,91,244,14,true)->EnableWindow(FALSE);
+  if(!loading.serverName.empty()){auto name=dialog.control(L"STATIC",fileInfoCaptionText("Server name: ")+loading.serverName,SS_ENDELLIPSIS|SS_NOPREFIX,7,112,266,10);captions.bindValue(name,[value=loading.serverName](UiLocale locale){return fileInfoCaptionText("Server name: ",locale)+value;});captions.button("Use server name",279,109,94,[]{})->EnableWindow(FALSE);}
+  auto status=dialog.label(initialPreparationError.empty()?fileInfoCaptionText("Checking current download details..."):initialPreparationError,7,128,366,10);if(initialPreparationError.empty())captions.set(status,"Checking current download details...");else if(initialPreparationUnavailable)captions.set(status,"Download details were not prepared. Retry or cancel.");
+  captions.button("Sche&dule...",7,142,51,[]{})->EnableWindow(FALSE);captions.button("Download &Later",64,142,74,[]{})->EnableWindow(FALSE);
+  captions.button("&Start Download",149,142,74,[]{})->EnableWindow(FALSE);
+  auto cancel=captions.button("&Cancel",234,142,74,[]{});auto retry=captions.button("&Retry",319,142,50,[]{});retry->ShowWindow(initialPreparationError.empty()?SW_HIDE:SW_SHOW);
   const auto startInitial=[&,status,retry]{
-   if(initialTask.valid()||decisionTask.valid())return;retry->ShowWindow(SW_HIDE);status->SetWindowText(L"Checking current download details...");
-   try{startInitialPreparation(dialog.taskNotifier());}catch(const std::exception& failure){status->SetWindowText(cs(failure.what()));retry->ShowWindow(SW_SHOW);}
+   if(initialTask.valid()||decisionTask.valid())return;retry->ShowWindow(SW_HIDE);captions.set(status,"Checking current download details...");
+   try{startInitialPreparation(dialog.taskNotifier());}catch(const std::exception& failure){captions.literal(status,failure.what());retry->ShowWindow(SW_SHOW);}
   };
   dialog.bind(retry,startInitial);dialog.accept=[]{};
   dialog.cancel=[&,status,cancel,retry]{
    if(decisionTask.valid())return;initialTask.cancel();
    if(!job){pending->requestCancel();dialog.close(IDCANCEL);return;}
    try{decisionTask.startAction(m,[&,target=job,removeOffer=cancelNewOffer]{initialTask.finish();cancelFileInfoPrefetch(m,target,prefetchTask,removeOffer);return FileInfoDecisionResult{};},dialog.taskNotifier());}
-   catch(const std::exception& failure){status->SetWindowText(cs(failure.what()));retry->ShowWindow(SW_SHOW);return;}
-   cancel->EnableWindow(FALSE);retry->ShowWindow(SW_HIDE);status->SetWindowText(L"Stopping background download...");
+   catch(const std::exception& failure){captions.literal(status,failure.what());retry->ShowWindow(SW_SHOW);return;}
+   cancel->EnableWindow(FALSE);retry->ShowWindow(SW_HIDE);captions.set(status,"Stopping background download...");
   };dialog.bind(cancel,dialog.cancel);
   dialog.pulse=[&,status,cancel,retry]{
+   captions.refresh();if(refreshSelectors)refreshSelectors();
    if(decisionTask.valid()){
     if(!decisionTask.ready())return;
     try{decisionTask.get();decisionTask.release();dialog.close(IDCANCEL);}
-    catch(const std::exception& failure){decisionTask.release();cancel->EnableWindow(TRUE);retry->ShowWindow(SW_SHOW);status->SetWindowText(cs(failure.what()));}
+    catch(const std::exception& failure){decisionTask.release();cancel->EnableWindow(TRUE);retry->ShowWindow(SW_SHOW);captions.literal(status,failure.what());}
     return;
    }
    if(!initialTask.ready())return;
    FileInfoInitialResult result;
    try{result=initialTask.take();}
-   catch(const std::exception& failure){status->SetWindowText(cs(failure.what()));retry->ShowWindow(SW_SHOW);return;}
-   if(result.cancelled||!result.view){status->SetWindowText(L"Download details were not prepared. Retry or cancel.");retry->ShowWindow(SW_SHOW);return;}
+   catch(const std::exception& failure){captions.literal(status,failure.what());retry->ShowWindow(SW_SHOW);return;}
+   if(result.cancelled||!result.view){captions.set(status,"Download details were not prepared. Retry or cancel.");retry->ShowWindow(SW_SHOW);return;}
    dialog.afterCurrentPulse([&,result=std::move(result)]()mutable{
     try{
      const auto focus=::GetFocus();const bool focused=focus==dialog.GetSafeHwnd()||::IsChild(dialog.GetSafeHwnd(),focus);
      acceptInitialPreparation(std::move(result));
-     dialog.clearOwnedControls();dialog.resizeClient(380,128+footerOffset);buildInitialControls();dialog.refreshTheme();dialog.SetTimer(Form::pulseTimer,Form::pulseInterval,nullptr);
+     captions.clear();refreshSelectors={};actionCancelControl=nullptr;dialog.clearOwnedControls();dialog.resizeClient(380,128+footerOffset);buildInitialControls();dialog.refreshTheme();dialog.SetTimer(Form::pulseTimer,Form::pulseInterval,nullptr);
      if(focused)if(auto first=::GetNextDlgTabItem(dialog.GetSafeHwnd(),nullptr,FALSE))::SetFocus(first);
      dialog.PostMessage(WM_TIMER,initialPrefetchTimer,0);
     }catch(...){initialConstructionFailure=std::current_exception();dialog.close(IDCANCEL);}

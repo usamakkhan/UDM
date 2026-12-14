@@ -1,5 +1,27 @@
 # Release history
 
+## 12.1 / browser 0.75.65 — localized File Info selectors and accumulated presentation release
+
+Capture explicit queue roles and built-in category overrides in the immutable File Info view. Relabel closed selectors from cached metadata, preserve canonical selections/custom names and defer open dropdowns. Refuse editable queue relabeling. Include all 11.98, 11.99 and 12.0 changes since published 11.97. Five fresh native programs and matching manifests; see the [complete detailed changelog](docs/changelog-11.97-to-12.1.md), [selector implementation](docs/file-info-selectors-12.1.md) and [release notes and validation](docs/release-v12.1.md). Browser scripts and permissions are unchanged. Publishing does not install the app or establish IDM speed parity.
+
+## 12.0 / browser 0.75.64 - File Info size provenance and preparation messages
+
+Extract the existing size display into a pure synchronous projection and add 90 English/Spanish owned message resources. Preserve exact final/assembled/calculated/saved/track/reported/estimated distinctions, every numeric value, MIME and literal external errors. Bind initial/loading values and normal held preparation/cancellation phases without model reads; retire obsolete bindings on literal updates. Borrow context strings, return owned output and keep English literals on their fast path.
+
+All five programs build as 12.0.0.0. **20,873 focused checks pass**, including 17,884 native UI assertions and 24,576 separately reported projection matrix cases. Retain the frozen 11.99 display failure, private-baseline ADL compile correction and same-actor missing-tools rerun. Verify 450 source pins, 42 objects, prior sources/products and 91 installed files. Nested dialogs, selector relabeling and installed/IDM acceptance remain open. No installer or publication. [Implementation and evidence](docs/file-info-status-12.0.md).
+
+## 11.99 / browser 0.75.63 - File Info captions and control-identity cancellation
+
+Bind 27 owned File Info captions and literal category-path text to English/Spanish resources. Relabel existing loading/ready/expanded controls before task-dependent early returns, track dynamic command labels, and clear bindings on cohort replacement. Preserve edit/selector values, English geometry and canonical decisions. Keep Cancel enabled by HWND in advisory preparation and refreshed-request freezes instead of comparing its English caption.
+
+All five native programs build as 11.99.0.0. **10,979 targeted checks pass**, including 9,356 new UI checks and 124 existing construction checks in each language. Preserve/correct the test-only English-title trace filter and retain the frozen 11.98 failure. Verify 449 pins, 42 objects, artifacts and 91 unchanged installed files. Dynamic status/provenance/nested-dialog localization remains open. No installer, installation, release or IDM timing claim. [Implementation and evidence](docs/file-info-captions-11.99.md).
+
+## 11.98 / browser 0.75.62 - immediate localized quota warnings
+
+Initialize the warning from its captured notice, avoiding an empty message while a later model read is busy. Add English/Spanish title/message resources and refresh the same controls from cached observation before a nonblocking read when language changes. Preserve exact English output, countdown authority, quota accounting, one-warning ownership and original close rules; skip unchanged native text updates.
+
+All five programs build as 11.98.0.0. **4,421 targeted checks pass**: 1,244 native, 3,129 owned UI and 48 host. New suites pass 254/576; frozen 11.97 fails the sixth UI assertion. Verify 448 source pins, 42 Core objects, artifacts and 91 unchanged installed files. Source-only browser pair increment; no installer, installation, new release or IDM speed claim. [Implementation and evidence](docs/quota-warning-11.98.md).
+
 ## 11.97 / browser 0.75.61 - preserve complete initial text throughout native edits
 
 Create large EDIT controls empty and then load their complete values. Use a conservative 32,767 UTF-16-unit threshold; retain ordinary creation/notifications, non-edit controls, styles, IDs, callbacks and interactive typing limits. Fail explicitly if text initialization fails. Cover Unicode, format-like literal values, long CRLF and values through 2 MiB without truncation.

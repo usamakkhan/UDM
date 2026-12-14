@@ -1,5 +1,13 @@
 # Building the native desktop
 
+Release **UDM 12.1 / browser 0.75.65** includes the accumulated 11.98–12.1 native presentation improvements. Both browser manifests advance; browser scripts and permissions are unchanged. See the [release notes](../docs/release-v12.1.md) and [complete changelog](../docs/changelog-11.97-to-12.1.md). Reload existing unpacked extensions after updating their files. Historical candidate notes below retain their original qualification scope.
+
+Local candidate **12.0**, browser source **0.75.64**: File Info size/provenance and normal preparation text, with synchronous borrowed context and owned output. Five programs built; 20,873 focused checks and 24,576 separate matrix cases passed. [Implementation](../docs/file-info-status-12.0.md). Not installed or packaged.
+
+Previous local candidate **11.99**, browser source **0.75.63**: File Info caption binding and Cancel control identity; five programs built and 10,979 targeted checks passed. [Implementation](../docs/file-info-captions-11.99.md). Dynamic states/nested dialogs and installed/IDM timing remain open; no installer.
+
+Previous local candidate **11.98**, browser source **0.75.62**: immediate localized quota warnings with nonblocking relabeling; five native programs and 4,421 targeted checks pass. Published release remains 11.97. [Implementation](../docs/quota-warning-11.98.md). No installation or installer.
+
 Current native release **11.97**, paired browser integration **0.75.61**: shared long initial edit-text support, retaining short-field behavior; all five programs build and 4,351 targeted native/UI/host checks pass. [Implementation](../docs/form-text-11.97.md) · [Release](../docs/release-v11.97.md). Full backend/browser/IDM timing remain open.
 
 

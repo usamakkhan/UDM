@@ -1,6 +1,7 @@
 #pragma once
 #include "GuiModels.hpp"
 #include "QueueLabels.hpp"
+#include "FileInfoSelectorMetadata.hpp"
 #include <string_view>
 namespace udm {
 // Request identity is separate from render metadata. Keep protected values private,
@@ -48,10 +49,12 @@ struct FileInfoInitialView {
  const Json selection;
  const std::vector<std::string> queues;
  const QueueLabels queueLabels;
+ const std::map<std::string,std::string> queueRoles;
+ const std::set<std::string> customCategoryOverrides;
  FileInfoInitialView(std::string id,Json record,Json prefs,Json address,fs::path path,i64 saved,
-                     bool isMedia,bool direct,bool form,bool trim,std::vector<std::string> keys,std::string fingerprint={},Json requestSelection=Json::object(),std::vector<std::string> queueKeys={},QueueLabels labels={},int protocol=3,i64 assembled=-1,bool prefetch=false):
+                     bool isMedia,bool direct,bool form,bool trim,std::vector<std::string> keys,std::string fingerprint={},Json requestSelection=Json::object(),std::vector<std::string> queueKeys={},QueueLabels labels={},int protocol=3,i64 assembled=-1,bool prefetch=false,std::map<std::string,std::string> roles={},std::set<std::string> overrides={}):
   jobId(std::move(id)),data(std::move(record)),preferences(std::move(prefs)),addressInputs(std::move(address)),target(std::move(path)),
-  savedSize(saved),assembledSize(assembled),prefetchActive(prefetch),media(isMedia),directResponse(direct),formRequest(form),trimResponse(trim),categories(std::move(keys)),admissionFingerprint(std::move(fingerprint)),admissionProtocol(protocol),selection(std::move(requestSelection)),queues(std::move(queueKeys)),queueLabels(std::move(labels)){}
+  savedSize(saved),assembledSize(assembled),prefetchActive(prefetch),media(isMedia),directResponse(direct),formRequest(form),trimResponse(trim),categories(std::move(keys)),admissionFingerprint(std::move(fingerprint)),admissionProtocol(protocol),selection(std::move(requestSelection)),queues(std::move(queueKeys)),queueLabels(std::move(labels)),queueRoles(std::move(roles)),customCategoryOverrides(std::move(overrides)){}
 };
 // Forms require a validated two-phase producer and its private receipt identity.
 // This permits local draft editing without making preview/prefetch replay a POST.
@@ -70,15 +73,15 @@ inline std::shared_ptr<const FileInfoInitialView> captureFileInfoInitialView(Man
  for(const auto* key:{"SaveFolderHistory","CategoryRememberLast","DownloadFolder","CategoryPaths","CategoryFolders","IdmCategoryDefaults"})if(auto found=settings.find(key);found!=settings.end())prefs[key]=*found;
  if(!media)if(auto found=settings.find("SiteLogins");found!=settings.end())prefs["SiteLogins"]=*found;
  const bool direct=!media&&!source.contains("OfflineProject");
- std::vector<std::string> queues;for(const auto& queue:manager.state["Queues"])queues.push_back(str(queue,"Name"));
+ std::vector<std::string> queues;std::map<std::string,std::string> roles;for(const auto& queue:manager.state["Queues"]){const auto name=str(queue,"Name");queues.push_back(name);const auto role=queue.find("DefaultQueueRole");roles[name]=role!=queue.end()&&role->is_string()&&(role->get_ref<const std::string&>()=="Download"||role->get_ref<const std::string&>()=="Synchronization")?role->get_ref<const std::string&>():std::string{};}
  const auto member=std::find_if(manager.jobs.begin(),manager.jobs.end(),[&](const JobPtr& value){return value.get()==&job;});
  const bool prefetchActive=yes(source,"ConfirmationPending")&&member!=manager.jobs.end()&&manager.isActive(*member);
  return std::make_shared<const FileInfoInitialView>(job.id(),std::move(data),std::move(prefs),downloadAddressInputs(job),job.target(),savedMediaOutputSize(source),
-  media,direct,hasNonemptyString(source,"ProtectedRequest"),direct&&mayStripResponsePrefix(source),manager.categories(),std::move(fingerprint),fileInfoSelection(job),std::move(queues),queueDisplayLabels(manager.state["Queues"]),protocol,job.assembledPrefetchSize,prefetchActive);
+  media,direct,hasNonemptyString(source,"ProtectedRequest"),direct&&mayStripResponsePrefix(source),manager.categories(),std::move(fingerprint),fileInfoSelection(job),std::move(queues),queueDisplayLabels(manager.state["Queues"]),protocol,job.assembledPrefetchSize,prefetchActive,std::move(roles),fileInfoCustomCategoryOverrides(settings));
 }
 // Rendering-cache equality only. Receipt ownership is checked by the session.
 inline bool sameFileInfoInitialView(const FileInfoInitialView& a,const FileInfoInitialView& b){
  return a.jobId==b.jobId&&a.data==b.data&&a.preferences==b.preferences&&a.addressInputs==b.addressInputs&&a.target==b.target&&
-  a.savedSize==b.savedSize&&a.assembledSize==b.assembledSize&&a.prefetchActive==b.prefetchActive&&a.media==b.media&&a.directResponse==b.directResponse&&a.formRequest==b.formRequest&&a.trimResponse==b.trimResponse&&a.categories==b.categories&&a.queues==b.queues&&a.queueLabels==b.queueLabels;
+  a.savedSize==b.savedSize&&a.assembledSize==b.assembledSize&&a.prefetchActive==b.prefetchActive&&a.media==b.media&&a.directResponse==b.directResponse&&a.formRequest==b.formRequest&&a.trimResponse==b.trimResponse&&a.categories==b.categories&&a.queues==b.queues&&a.queueLabels==b.queueLabels&&a.queueRoles==b.queueRoles&&a.customCategoryOverrides==b.customCategoryOverrides;
 }
 }
