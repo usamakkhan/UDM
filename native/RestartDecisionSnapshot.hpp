@@ -4,8 +4,9 @@ namespace udm {
 // A captured-file observation, not publication acknowledgement or cleanup
 // authority. Only a live native creator can bind its complete saved generation.
 class RestartDecisionSnapshot {
- Json decisionValue,sourceValue;std::string originValue,jobValue,attemptValue;
- RestartDecisionSnapshot(Json decision,Json source,std::string origin,std::string job,std::string attempt):decisionValue(std::move(decision)),sourceValue(std::move(source)),originValue(std::move(origin)),jobValue(std::move(job)),attemptValue(std::move(attempt)){}
+ friend class RestartCatalogDisposition;
+ Json decisionValue,sourceValue;std::string originValue,jobValue,attemptValue;int schemaValue;
+ RestartDecisionSnapshot(Json decision,Json source,std::string origin,std::string job,std::string attempt,int schema):decisionValue(std::move(decision)),sourceValue(std::move(source)),originValue(std::move(origin)),jobValue(std::move(job)),attemptValue(std::move(attempt)),schemaValue(schema){}
  static Json decode(RecoveryJournal& catalog,const std::function<void()>& checkpoint){
   if(!catalog.isOpen()||!catalog.hasText()||catalog.text().size()>static_cast<size_t>(RecoveryFingerprint::maximumBytes))throw std::runtime_error("The original decision catalog snapshot is unavailable.");
   std::vector<std::set<std::string>> objects;
@@ -33,8 +34,9 @@ public:
   while(!pending.empty()){if(checkpoint)checkpoint();const auto* row=pending.back();pending.pop_back();const auto id=str(*row,"Id");if(!RecoveryFingerprint::hex(lower(id),32)||!identities.insert(lower(id)).second)throw std::runtime_error("Restart decision identities alias or are unsupported.");for(const char* key:{"Video","Audio"}){const auto child=row->find(key);if(child==row->end()||child->is_null())continue;if(!child->is_object())throw std::runtime_error("Invalid restart decision descendant.");pending.push_back(&*child);}}
   if(!selected)throw std::runtime_error("The native-created restart is not a unique top-level saved generation.");
   const auto generation=creator.continuationDigest(*selected,checkpoint),routing=routingDigest(state,*selected,checkpoint);Json decision={{"Catalog",catalog.fingerprint(checkpoint).json()},{"GenerationSha256",generation},{"RoutingSha256",routing}};
-  return RestartDecisionSnapshot(std::move(decision),creator.reference().at("Source"),expectedOrigin,job,attempt);
+  return RestartDecisionSnapshot(std::move(decision),creator.reference().at("Source"),expectedOrigin,job,attempt,static_cast<int>(num(state,"Schema")));
  }
+ int catalogSchema()const noexcept{return schemaValue;}
  const Json& decision()const noexcept{return decisionValue;}
  const Json& source()const noexcept{return sourceValue;}
  const std::string& origin()const noexcept{return originValue;}

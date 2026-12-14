@@ -385,6 +385,7 @@ Manager::~Manager(){
  CatalogDiskCredit::forget(*this);
  DuplicateChoicePersistence::forget(*this);
  PublicationCatalogProof::forgetHistoryAcknowledgements(*this);
+ PublicationCatalogProof::forgetRetainedRestarts(*this);
 }
 std::function<void(const Json&)> Manager::browserSessionPersistence(JobPtr job,Json expected,std::shared_ptr<const Cancel> cancel){
  if(expected.empty())return {};
@@ -405,7 +406,7 @@ std::function<void(const Json&)> Manager::browserSessionPersistence(JobPtr job,J
   try{manager->save();}catch(...){job->data["ProtectedBrowserSession"]=previous;throw;}expected=session;
  };
 }
-Json Manager::snapshot()const{Lock l(mutex);auto s=state;s["Downloads"]=Json::array();for(auto j:jobs)s["Downloads"].push_back(j->snapshot());admissionRegistry->requireCatalogFormat(requiredCatalogFormat(s));DuplicateChoicePersistence::prune(s);s["Schema"]=static_cast<int>(admissionRegistry->catalogFormat());admissionRegistry->validateRootCatalog(s);return s;}
+Json Manager::snapshot()const{Lock l(mutex);auto s=state;s["Downloads"]=Json::array();for(auto j:jobs)s["Downloads"].push_back(j->snapshot());admissionRegistry->requireCatalogFormat(requiredCatalogFormat(s));DuplicateChoicePersistence::prune(s);s["Schema"]=static_cast<int>(admissionRegistry->catalogFormat());admissionRegistry->validateRootCatalog(s);PublicationCatalogProof::projectRetainedRestarts(*this,s);return s;}
 void Manager::save(){saveCatalog(false);}
 void Manager::saveCatalog(bool changedOnly,const std::function<void(const char*)>* observation){
  struct NotifyPrefetchReaders{Manager& manager;~NotifyPrefetchReaders(){manager.prefetchReadSignal().wakeWaiters();}} notifyPrefetchReaders{*this};
@@ -469,7 +470,7 @@ void Manager::saveCatalog(bool changedOnly,const std::function<void(const char*)
  if(publicationProof.nonControl()&&checkpoint)checkpoint("publication-catalog-written");
  publicationProof.published(sequence);
  if(duplicateChoice&&checkpoint)checkpoint("duplicate-choice-catalog-written");
-Lock l(mutex);if(sequence==catalogSequence){checkpointState=std::move(current);checkpointText=std::move(serialized);checkpointSequence=sequence;storageError.clear();}}
+Lock l(mutex);if(sequence==catalogSequence){checkpointState=std::move(current);checkpointText=std::move(serialized);checkpointSequence=sequence;PublicationCatalogProof::projectRetainedRestarts(*this,state);storageError.clear();}}
  catch(const std::exception& e){Lock l(mutex);if(sequence==catalogSequence)storageError=e.what();throw;}
 }
 bool Manager::jobMatchesCheckpoint(const Job& job,const Json& saved){

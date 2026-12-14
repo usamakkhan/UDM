@@ -1,0 +1,10 @@
+--- a/native/PreparedRestartAcceptance.hpp
++++ b/native/PreparedRestartAcceptance.hpp
+@@ -45,7 +45,6 @@
+  const fs::path& stagePath()const noexcept{return writer->stagePath();}
+  const fs::path& finalPath()const noexcept{return writer->finalPath();}
+  bool isPrepared()const noexcept{return writer&&writer->isPrepared();}
+- bool publicationPinned()const noexcept{return isPrepared()&&!creators.empty()&&std::all_of(creators.begin(),creators.end(),[](const auto& source){return source&&source->publicationPinned();});}
+  size_t sourceCount()const noexcept{return creators.size();}
+ };
+ }

@@ -1,5 +1,21 @@
 [
   {
+    "source": "RestartWriterLifetimeTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartLiveFloorTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartCatalogDispositionTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "PreparedRestartAcceptanceTests",
+    "timeoutSeconds": 240
+  },
+  {
     "source": "RecoveryJournalStageTests",
     "timeoutSeconds": 240
   },

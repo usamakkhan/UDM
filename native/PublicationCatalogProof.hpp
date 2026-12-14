@@ -5,6 +5,7 @@
 #include "HistoryRemovalReceipt.hpp"
 #include "HistoryRemovalPlan.hpp"
 #include "CatalogAdmissionRegistry.hpp"
+#include "RestartCatalogDisposition.hpp"
 #include <limits>
 #include <unordered_map>
 #include <string_view>
@@ -17,6 +18,7 @@ class RemovalPreferencesPersistence;
 class PublicationCatalogProof {
  friend class HistoryRemovalPersistence;
  friend class RemovalPreferencesPersistence;
+ friend class RetainedRestartPublication;
 public:
  struct RecoveryRow {Json before,after;bool inCatalog=true;};
  // Exact mode binds the complete typed serialized job, including unchanged
@@ -82,8 +84,16 @@ private:
   while(!pending.empty()){const auto& row=*pending.back();pending.pop_back();if(!row.is_object())continue;if(IdEqual{}(str(row,"Id"),expected.id)){++count;matches=recoveryRowMatches(expected,row);}for(const char* key:{"Video","Audio"})if(row.contains(key)&&row.at(key).is_object())pending.push_back(&row.at(key));}
   return expected.inCatalog?count==1&&matches:count==0;
  }
- struct Entry {std::vector<RecoveryBinding> recovery;Json recoveryReceipt;Json retiredReceipts;Json controlQueues,controlRoot,controlProjects,controlCaptures,controlHistory,controlSettings;std::set<std::string> controlSettingsAbsent;std::set<std::string> controlRootAbsent;JobIds exactGraphIds,topLevelJobs;bool control=false;Json expected,related;std::string id,job,relatedJob;JobIds retirementJobs;std::set<std::string> ownedRoots;std::atomic<unsigned long long> durable{0};size_t captures=0;bool owner=true,resolving=false,receipt=false;std::shared_ptr<const HistoryRemovalPlan> privateRemoval;Json privateHistoryBefore;std::string privateHistoryId;bool privateHistoryInstalled=false,privateSettings=false;Json privateSettingsBefore;explicit Entry(Json row,bool privateReceipt):expected(std::move(row)),id(str(expected,"PublicationCommitId")),job(str(expected,"Id")),receipt(privateReceipt){};};
+ static constexpr const char* restartPreparationKey="RestartAcceptancePreparations";
+ struct RestartFloor {
+  std::shared_ptr<const RestartCatalogDisposition> disposition;Json descriptor;size_t bytes;unsigned long long accepted=0;
+  RestartFloor(std::shared_ptr<const RestartCatalogDisposition> value,const Json& record):disposition(std::move(value)),descriptor(record),bytes(record.dump().size()){}
+ };
+ struct RestartFloors {std::map<std::string,std::shared_ptr<RestartFloor>> rows;size_t bytes=0;};
+ struct Entry {std::shared_ptr<const void> restartOwner;std::shared_ptr<RestartFloor> restartFloor;std::shared_ptr<const RestartCatalogDisposition> restartDisposition;std::vector<RecoveryBinding> recovery;Json recoveryReceipt;Json retiredReceipts;Json controlQueues,controlRoot,controlProjects,controlCaptures,controlHistory,controlSettings;std::set<std::string> controlSettingsAbsent;std::set<std::string> controlRootAbsent;JobIds exactGraphIds,topLevelJobs;bool control=false;Json expected,related;std::string id,job,relatedJob;JobIds retirementJobs;std::set<std::string> ownedRoots;std::atomic<unsigned long long> durable{0};size_t captures=0;bool owner=true,resolving=false,receipt=false;std::shared_ptr<const HistoryRemovalPlan> privateRemoval;Json privateHistoryBefore;std::string privateHistoryId;bool privateHistoryInstalled=false,privateSettings=false;Json privateSettingsBefore;explicit Entry(Json row,bool privateReceipt):expected(std::move(row)),id(str(expected,"PublicationCommitId")),job(str(expected,"Id")),receipt(privateReceipt){};};
  static bool rootConflict(const Entry& left,const Entry& right){
+  const auto ledger=[](const Entry& entry){return entry.controlRoot.contains(restartPreparationKey)||entry.controlRootAbsent.count(restartPreparationKey);};
+  if((left.restartFloor&&ledger(right))||(right.restartFloor&&ledger(left))||(left.restartFloor&&right.restartFloor&&left.restartFloor->disposition->attempt==right.restartFloor->disposition->attempt))return true;
   const auto overlaps=[&](const std::string& key){const bool a=left.controlRoot.contains(key),b=right.controlRoot.contains(key);const bool absent=right.controlRootAbsent.count(key)!=0;if(!b&&!absent)return false;return left.ownedRoots.count(key)||right.ownedRoots.count(key)||a!=b||(a&&!sameRootValue(left.controlRoot.at(key),right.controlRoot.at(key)));};
   for(auto i=left.controlRoot.begin();i!=left.controlRoot.end();++i)if(overlaps(i.key()))return true;for(const auto& key:left.controlRootAbsent)if(overlaps(key))return true;return false;
  }
@@ -93,9 +103,23 @@ private:
  }
  static bool references(const Entry& entry,const std::string& job){return !job.empty()&&(IdEqual{}(entry.job,job)||IdEqual{}(entry.relatedJob,job)||entry.retirementJobs.count(job));}
  static bool overlaps(const Entry& left,const Entry& right){if(references(left,right.job)||references(left,right.relatedJob))return true;for(const auto& job:right.retirementJobs)if(references(left,job))return true;return false;}
- struct State {std::mutex mutex;std::condition_variable changed;std::map<const Manager*,std::map<std::string,std::shared_ptr<Entry>>> entries;std::atomic<size_t> removalCount{0};};
+ struct State {std::mutex mutex;std::condition_variable changed;std::map<const Manager*,std::map<std::string,std::shared_ptr<Entry>>> entries;std::atomic<size_t> removalCount{0},restartFloorCount{0};std::map<const Manager*,RestartFloors> restartFloors;};
  static State& state(){static auto* value=new State;return *value;}
- static void retire(State& state,const Manager* manager,const std::shared_ptr<Entry>& entry){if(entry->owner||entry->captures||(privatePending(*entry)&&!entry->privateHistoryInstalled&&entry->durable.load(std::memory_order_acquire)))return;auto found=state.entries.find(manager);if(found==state.entries.end())return;auto item=found->second.find(entry->id);if(item!=found->second.end()&&item->second==entry){if(entry->privateRemoval)state.removalCount.fetch_sub(1,std::memory_order_release);found->second.erase(item);}if(found->second.empty())state.entries.erase(found);}
+ static void retire(State& state,const Manager* manager,const std::shared_ptr<Entry>& entry){if(entry->owner||entry->captures||(privatePending(*entry)&&!entry->privateHistoryInstalled&&entry->durable.load(std::memory_order_acquire)))return;auto found=state.entries.find(manager);if(found==state.entries.end())return;auto item=found->second.find(entry->id);if(item!=found->second.end()&&item->second==entry){if(entry->privateRemoval)state.removalCount.fetch_sub(1,std::memory_order_release);found->second.erase(item);}if(found->second.empty())state.entries.erase(found);
+  if(entry->restartFloor&&!entry->restartFloor->accepted){auto floors=state.restartFloors.find(manager);if(floors!=state.restartFloors.end()){auto row=floors->second.rows.find(entry->restartFloor->disposition->attempt);if(row!=floors->second.rows.end()&&row->second==entry->restartFloor){floors->second.bytes-=row->second->bytes;floors->second.rows.erase(row);state.restartFloorCount.fetch_sub(1,std::memory_order_release);}if(floors->second.rows.empty())state.restartFloors.erase(floors);}}
+ }
+ // The registry mutex is held. All validation precedes any snapshot mutation.
+ static void requireRestartFloors(const State& shared,const Manager& manager,const Json& catalog){
+  auto found=shared.restartFloors.find(&manager);if(found==shared.restartFloors.end())return;
+  for(const auto& item:found->second.rows){const auto& row=*item.second;if(!row.accepted)continue;if(!row.disposition->matchesEnvelope(catalog))throw std::runtime_error("A retained restart cannot change its root contract.");auto ledger=catalog.find(restartPreparationKey);if(ledger==catalog.end()||!ledger->is_object())throw std::runtime_error("A snapshot cannot omit its accepted restart preparations.");auto current=ledger->find(item.first);if(current==ledger->end()||!sameRootValue(*current,row.descriptor))throw std::runtime_error("A snapshot cannot replace an accepted restart preparation.");}
+ }
+ static void projectRestartFloors(const State& shared,const Manager& manager,Json& catalog){
+  auto found=shared.restartFloors.find(&manager);if(found==shared.restartFloors.end())return;auto ledger=catalog.find(restartPreparationKey);bool missing=false,active=false;
+  for(const auto& item:found->second.rows){const auto& row=*item.second;if(!row.accepted)continue;active=true;if(!row.disposition->matchesEnvelope(catalog))throw std::runtime_error("A retained restart cannot change its root contract.");if(ledger==catalog.end()){missing=true;continue;}if(!ledger->is_object())throw std::runtime_error("Invalid retained restart preparation map.");auto current=ledger->find(item.first);if(current==ledger->end())missing=true;else if(!sameRootValue(*current,row.descriptor))throw std::runtime_error("An accepted restart preparation changed. Original retained.");}
+  if(!active||!missing)return;Json projected=ledger==catalog.end()?Json::object():*ledger;
+  for(const auto& item:found->second.rows)if(item.second->accepted&&!projected.contains(item.first))projected[item.first]=item.second->descriptor;
+  if(ledger==catalog.end())catalog.emplace(restartPreparationKey,std::move(projected));else ledger->swap(projected);
+ }
  static void validatePrivateHistory(const Json& catalog,const Entry& entry){
   if(entry.privateHistoryId.empty()||readCatalogFormat(catalog)<CatalogFormat::HistoryRetirements||entry.recovery.size()!=1||!containsRecoveryRow(catalog,entry.recovery.front()))throw std::runtime_error("Private history acknowledgement needs exact retired-row absence.");auto history=catalog.find("HistoryRemovals");if(history==catalog.end()||!history->is_object())throw std::runtime_error("The pending history acknowledgement is missing.");auto row=history->find(entry.privateHistoryId);if(row==history->end()||(*row!=entry.privateHistoryBefore&&*row!=entry.controlHistory.at(entry.privateHistoryId)))throw std::runtime_error("The pending history acknowledgement changed.");
  }
@@ -104,6 +128,7 @@ private:
   while(!pending.empty()){const auto& row=*pending.back();pending.pop_back();if(!row.is_object())continue;if(IdEqual{}(str(row,"Id"),str(expected,"Id"))){++matches;for(auto it=expected.begin();it!=expected.end();++it)if(!row.contains(it.key())||row.at(it.key())!=it.value())return false;}for(const char* child:{"Video","Audio"})if(row.contains(child)&&row.at(child).is_object())pending.push_back(&row.at(child));}return matches==1;
  }
  static bool containsControl(const Manager& manager,const Json& catalog,const Entry& entry,const CatalogAdmissionRegistry::Publication* admission){
+  if(entry.restartDisposition&&!entry.restartDisposition->matches(catalog))return false;
   if(!entry.recovery.empty()){
    auto downloads=catalog.find("Downloads");if(downloads==catalog.end()||!downloads->is_array())return false;
    struct Match{const RecoveryBinding* binding;size_t count=0;bool valid=false;};std::unordered_map<std::string_view,Match,IdHash,IdEqual> index;index.reserve(entry.recovery.size()+entry.exactGraphIds.size());for(const auto& row:entry.recovery)index.emplace(row.id,Match{&row});for(const auto& id:entry.exactGraphIds)index.emplace(id,Match{nullptr});
@@ -220,9 +245,9 @@ public:
   // Control proof is recorded before any fallible post-publication observer.
   // A containing control snapshot also proves its exact completion/recovery
   // groups. Completion-only observer ordering remains unchanged.
-  bool controlsPublished(unsigned long long sequence)noexcept{if(!sequence||entries.empty()||std::none_of(entries.begin(),entries.end(),[](const auto& e){return e->control;}))return false;auto& shared=state();std::lock_guard<std::mutex> lock(shared.mutex);for(const auto& entry:entries){auto previous=entry->durable.load(std::memory_order_relaxed);while(previous<sequence&&!entry->durable.compare_exchange_weak(previous,sequence,std::memory_order_release,std::memory_order_relaxed)){};}shared.changed.notify_all();return true;}
+  bool controlsPublished(unsigned long long sequence)noexcept{if(!sequence||entries.empty()||std::none_of(entries.begin(),entries.end(),[](const auto& e){return e->control;}))return false;auto& shared=state();std::lock_guard<std::mutex> lock(shared.mutex);for(const auto& entry:entries){auto previous=entry->durable.load(std::memory_order_relaxed);while(previous<sequence&&!entry->durable.compare_exchange_weak(previous,sequence,std::memory_order_release,std::memory_order_relaxed)){};if(entry->restartFloor)entry->restartFloor->accepted=std::max(entry->restartFloor->accepted,sequence);}shared.changed.notify_all();return true;}
   // Only after these exact snapshot bytes were successfully published.
-  void published(unsigned long long sequence)noexcept{if(!sequence||entries.empty())return;auto& shared=state();std::lock_guard<std::mutex> lock(shared.mutex);for(const auto& entry:entries){auto previous=entry->durable.load(std::memory_order_relaxed);while(previous<sequence&&!entry->durable.compare_exchange_weak(previous,sequence,std::memory_order_release,std::memory_order_relaxed)){};}shared.changed.notify_all();}
+  void published(unsigned long long sequence)noexcept{if(!sequence||entries.empty())return;auto& shared=state();std::lock_guard<std::mutex> lock(shared.mutex);for(const auto& entry:entries){auto previous=entry->durable.load(std::memory_order_relaxed);while(previous<sequence&&!entry->durable.compare_exchange_weak(previous,sequence,std::memory_order_release,std::memory_order_relaxed)){};if(entry->restartFloor)entry->restartFloor->accepted=std::max(entry->restartFloor->accepted,sequence);}shared.changed.notify_all();}
  };
  // Caller holds Manager::mutex while installing the complete row.
  // Complete byte counters are exact bounded integers, never unknown or
@@ -260,9 +285,10 @@ public:
  // Canonical control callers hold the model lock through this save. Bind
  // owned row deltas and the selected queue; do not infer acceptance from a
  // sequence, a status string, or an unrelated newer catalog write.
- static Lease prepareControl(const Manager& manager,const std::vector<ControlRow>& rows,const std::string& queue={},const Json* project=nullptr,const std::vector<ReceiptRow>& receipts={},const SettingsRow* settings=nullptr,const std::vector<ReceiptRow>& historyRows={},const std::vector<RootRow>& rootRows={},const std::vector<std::string>& queueNames={},const std::vector<std::string>& topLevelJobs={}){
+ static Lease prepareControl(const Manager& manager,const std::vector<ControlRow>& rows,const std::string& queue={},const Json* project=nullptr,const std::vector<ReceiptRow>& receipts={},const SettingsRow* settings=nullptr,const std::vector<ReceiptRow>& historyRows={},const std::vector<RootRow>& rootRows={},const std::vector<std::string>& queueNames={},const std::vector<std::string>& topLevelJobs={},const RestartCatalogDisposition* restartDisposition=nullptr){
   if(rows.empty()&&queue.empty()&&!project&&receipts.empty()&&!settings&&historyRows.empty()&&rootRows.empty()&&queueNames.empty())throw std::runtime_error("Missing native control binding.");
   auto entry=std::make_shared<Entry>(Json{{"Id",rows.empty()?std::string{}:str(rows.front().after,"Id")}},false);entry->id=guid();entry->control=true;JobIds ids;
+  if(restartDisposition){if(!restartDisposition->matches(manager.snapshot()))throw std::runtime_error("The containing restart disposition changed before catalog enrollment.");entry->restartDisposition=std::make_shared<const RestartCatalogDisposition>(*restartDisposition);}
   for(const auto& row:rows){auto binding=recoveryBinding(row,true,row.exact);if(!ids.insert(binding.id).second)throw std::runtime_error("Invalid native control row group.");entry->retirementJobs.insert(binding.id);entry->recovery.push_back(std::move(binding));
    if(row.exact&&row.inCatalog){std::vector<const Json*> pending{&row.after};JobIds graph;while(!pending.empty()){const auto& node=*pending.back();pending.pop_back();const auto id=str(node,"Id");if(!jobId(id)||!graph.insert(id).second)throw std::runtime_error("An exact control needs unique supported descendant identities.");entry->exactGraphIds.insert(id);entry->retirementJobs.insert(id);for(const auto* key:{"Video","Audio"})if(node.contains(key)&&!node.at(key).is_null()){if(!node.at(key).is_object())throw std::runtime_error("Invalid exact control descendant.");pending.push_back(&node.at(key));}}}
   }
@@ -311,6 +337,25 @@ public:
   if(found==shared.entries.end()){std::map<std::string,std::shared_ptr<Entry>> values;values.emplace(entry->id,entry);shared.entries.emplace(&manager,std::move(values));}else found->second.emplace(entry->id,entry);return Lease(manager,std::move(entry));
  }
  // Receipt absence is a distinct durable outcome, not a completed row binding.
+ // Additional opt-in lifetime floor. No persisted-row import or IO authority.
+ // Caller holds Manager::mutex; only a native prepared owner mints this DTO.
+private:
+ static Lease prepareRetainedRestart(const Manager& manager,const RestartCatalogDisposition& disposition,std::shared_ptr<const void> originalOwner){
+  if(!originalOwner)throw std::runtime_error("Retained restart publication requires its original native owner.");
+  const auto snapshot=manager.snapshot();if(!disposition.matches(snapshot))throw std::runtime_error("The retained restart disposition changed before enrollment.");
+  auto entry=std::make_shared<Entry>(Json{{"Id",disposition.job}},false);entry->id=guid();entry->control=true;entry->restartDisposition=std::make_shared<const RestartCatalogDisposition>(disposition);entry->restartFloor=std::make_shared<RestartFloor>(entry->restartDisposition,snapshot.at(restartPreparationKey).at(disposition.attempt));entry->restartOwner=std::move(originalOwner);
+  std::vector<const Json*> pending;for(const auto& row:snapshot.at("Downloads"))if(str(row,"Id")==disposition.job)pending.push_back(&row);while(!pending.empty()){const auto* row=pending.back();pending.pop_back();entry->retirementJobs.insert(str(*row,"Id"));for(const char* key:{"Video","Audio"}){auto child=row->find(key);if(child!=row->end()&&child->is_object())pending.push_back(&*child);}}
+  auto& shared=state();std::lock_guard<std::mutex> lock(shared.mutex);auto found=shared.entries.find(&manager);
+  if(found!=shared.entries.end())for(const auto& item:found->second){const auto& prior=*item.second;if((prior.owner||prior.captures)&&(!prior.control||!prior.durable.load(std::memory_order_acquire))&&(overlaps(prior,*entry)||rootConflict(prior,*entry)))throw std::runtime_error("Another publication owns this retained restart.");}
+  auto floors=shared.restartFloors.find(&manager);bool newRow=true;if(floors!=shared.restartFloors.end()){auto row=floors->second.rows.find(disposition.attempt);if(row!=floors->second.rows.end()){if(row->second->disposition->preparation!=disposition.preparation)throw std::runtime_error("An accepted or pending restart binding cannot be replaced.");entry->restartFloor=row->second;newRow=false;}else if(floors->second.rows.size()>=128||entry->restartFloor->bytes>8*1024*1024-floors->second.bytes)throw std::runtime_error("Retained restart preparations reached their supported bound.");}
+  if(found==shared.entries.end()){std::map<std::string,std::shared_ptr<Entry>> entries;entries.emplace(entry->id,entry);found=shared.entries.emplace(&manager,std::move(entries)).first;}else found->second.emplace(entry->id,entry);
+  try{if(newRow){if(floors==shared.restartFloors.end()){RestartFloors initial;initial.bytes=entry->restartFloor->bytes;initial.rows.emplace(disposition.attempt,entry->restartFloor);shared.restartFloors.emplace(&manager,std::move(initial));}else{floors->second.rows.emplace(disposition.attempt,entry->restartFloor);floors->second.bytes+=entry->restartFloor->bytes;}shared.restartFloorCount.fetch_add(1,std::memory_order_release);}}
+  catch(...){found->second.erase(entry->id);if(found->second.empty())shared.entries.erase(found);throw;}
+  return Lease(manager,std::move(entry));
+ }
+public:
+ static void projectRetainedRestarts(const Manager& manager,Json& catalog){auto& shared=state();if(!shared.restartFloorCount.load(std::memory_order_acquire))return;std::lock_guard<std::mutex> lock(shared.mutex);projectRestartFloors(shared,manager,catalog);}
+ static void forgetRetainedRestarts(const Manager& manager)noexcept{auto& shared=state();if(!shared.restartFloorCount.load(std::memory_order_acquire))return;std::lock_guard<std::mutex> lock(shared.mutex);auto found=shared.restartFloors.find(&manager);if(found==shared.restartFloors.end())return;shared.restartFloorCount.fetch_sub(found->second.rows.size(),std::memory_order_release);shared.restartFloors.erase(found);}
  static Lease prepareReceiptRetirement(const Manager& manager,const Json& receipts){
   if(!receipts.is_object()||receipts.empty())throw std::runtime_error("Missing receipt retirement bindings.");
   auto entry=std::make_shared<Entry>(Json{{"Id",""},{"PublicationCommitId",guid()}},false);entry->retiredReceipts=receipts;
@@ -334,10 +379,10 @@ public:
   for(const auto& item:found->second){const auto& entry=*item.second;if(!entry.owner||!entry.control||entry.durable.load(std::memory_order_acquire)||entry.controlCaptures.is_null())continue;for(auto row=entry.controlCaptures.begin();row!=entry.controlCaptures.end();++row)tokens.insert(row.key());}
   return tokens;
  }
- static Publication capture(const Manager& manager,const Json& catalog,const CatalogAdmissionRegistry::Publication* admission=nullptr){auto& shared=state();std::lock_guard<std::mutex> lock(shared.mutex);auto found=shared.entries.find(&manager);return found==shared.entries.end()?Publication{}:captureLocked(manager,catalog,found->second,admission);}
+ static Publication capture(const Manager& manager,const Json& catalog,const CatalogAdmissionRegistry::Publication* admission=nullptr){auto& shared=state();std::lock_guard<std::mutex> lock(shared.mutex);requireRestartFloors(shared,manager,catalog);auto found=shared.entries.find(&manager);return found==shared.entries.end()?Publication{}:captureLocked(manager,catalog,found->second,admission);}
  // Overlay and ticket enrollment share one registry lock. A projected snapshot
  // must never escape without its writer being counted by the resolver.
- static Publication capture(const Manager& manager,Json& catalog,const CatalogAdmissionRegistry::Publication* admission=nullptr){auto& shared=state();std::lock_guard<std::mutex> lock(shared.mutex);auto found=shared.entries.find(&manager);if(found==shared.entries.end())return {};
+ static Publication capture(const Manager& manager,Json& catalog,const CatalogAdmissionRegistry::Publication* admission=nullptr){auto& shared=state();std::lock_guard<std::mutex> lock(shared.mutex);projectRestartFloors(shared,manager,catalog);auto found=shared.entries.find(&manager);if(found==shared.entries.end())return {};
   for(const auto& item:found->second){const auto& entry=*item.second;if(!privatePending(entry)||entry.privateHistoryInstalled)continue;const bool durable=entry.durable.load(std::memory_order_acquire)!=0;if(!durable&&(!entry.owner||entry.resolving)){if(entry.captures)throw std::runtime_error("Private history acknowledgement is being reconciled.");continue;}if(entry.privateSettings)catalog.at("Settings")=projectRemovalPreferences(catalog.at("Settings"),entry);else if(entry.privateRemoval)catalog=entry.privateRemoval->apply(catalog);else{validatePrivateHistory(catalog,entry);catalog.at("HistoryRemovals").at(entry.privateHistoryId)=entry.controlHistory.at(entry.privateHistoryId);}}
   return captureLocked(manager,catalog,found->second,admission);
  }

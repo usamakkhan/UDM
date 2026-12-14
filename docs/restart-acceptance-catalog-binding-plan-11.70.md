@@ -1,5 +1,13 @@
 # Restart acceptance: catalog-bound publication plan — 11.70
 
+Published release **UDM 12.8 / browser 0.75.72** includes all 12.5–12.8 recovery safeguards. Five programs build; 712 focused native/host checks and 76 separate browser fixtures pass. Trusted startup import, normal final acceptance/retirement and IDM parity remain unfinished. Publishing does not install the app. Earlier candidate/release statements below are historical. [Complete changelog](changelog-12.4-to-12.8.md) · [Release and limits](release-v12.8.md).
+
+Implementation follow-up **12.7 / browser source 0.75.71**: [live accepted-preparation floor](restart-live-floor-12.7.md) keeps exact descriptor data through owner release, later writes and mutable rollback for this Manager lifetime. Real rejected/lost-reply and both writer-order cases, unchanged automatic checkpoints, the 128/129 bound and address reuse pass. This is not trusted startup import or a stage capability: the production coordinator still needs an owning writer/source handoff through all captured outcomes. Format-five/root admission, durable reopened acceptance, resolved ancestry and final publication/cleanup remain gates.
+
+Implementation follow-up **12.6 / browser source 0.75.70**: [exact containing disposition](restart-catalog-disposition-12.6.md) adds a small opt-in condition to the actual serialized writer proof for this native descriptor, full generation, routing and observed schema/origin. Real rejection/lost-reply/rollback tests pass. It does not turn the generic lease into a retained floor: a later save can still omit its released descriptor, explicitly demonstrated. Normal source/format activation, durable acceptance retention and retirement remain open.
+
+Implementation follow-up **12.5 / browser source 0.75.69**: [typed native-owned acceptance preparation](acceptance-stage-owner-12.5.md) constructs bounded proof data from the live original creator chain and captured decision, owns its actual flushed stage, and retains caller pins on failure for retry. The factory has no final-publication API. Acceptance-specific containing acknowledgement, retained dispositions, physical-root authority and retirement remain unimplemented.
+
 Implementation follow-up **12.3 / browser source 0.75.67**: [live recovery identity eligibility](restart-live-identities-12.3.md) rejects distinct-object ID aliases and unsupported/null live nodes before cleanup and after observer changes. The frozen live path retires the fixture inventory/receipt; the corrected 36-case path preserves it and converges after repair. This supplies no durable acceptance, physical-root or inventory-deletion authority and does not activate format five.
 
 Implementation follow-up **11.93 / browser sources 0.75.57**: [owned identity case-alias fences](identity-alias-11.93.md) count equivalent hexadecimal ID spellings in publication graphs and ownership conflicts, without rewriting stored IDs or granting physical alias/deletion authority. The earlier records below retain their historical scope.
@@ -95,3 +103,8 @@ These are protocol requirements, not a claim that a generic append-only map alon
 7. Install a qualified candidate and verify real desktop/browser responsiveness; compare IDM through publication, flush, joins and all background work. Focused native checks do not prove that installed performance requirement.
 
 12.4 implements the original-writer prepare/flush/nonreplacement-publish/rebind mechanism with 144 staging checks and five process-loss children. This closes only the staging mechanic in step 2: catalog-bound preparation, retained disposition, physical-root trust and retirement authority remain open. [Implementation](restart-stage-12.4.md).
+
+
+## 12.8 — owning captured restart publication
+
+UDM 12.8 / browser 0.75.72 retains the actual prepared stage and original creator cohort through every captured catalog writer, even after caller/lease abandonment. Data-only retained enrollment is private; accepted metadata outlives completed native handles. Ten native suites plus the isolated host pass 712 focused checks; separate release browser fixtures pass 76. This remains opt-in groundwork. Trusted startup import, fresh root/protocol admission, final publication, ancestry retirement and normal caller adoption remain gated. See [implementation](restart-writer-owner-12.8.md) and [release changelog](changelog-12.4-to-12.8.md).

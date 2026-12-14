@@ -4,7 +4,7 @@ UDM is a free, open-source download manager for Windows. It is built as an indep
 
 The goal is straightforward: give Windows users a capable download manager without a trial period, activation screen, or subscription.
 
-The current release is UDM **12.1** with browser integration **0.75.65**. See the [12.1 release notes](docs/release-v12.1.md), the [detailed changes since 11.97](docs/changelog-11.97-to-12.1.md), and the [earlier changes since 10.9](docs/changelog-10.9-to-11.92.md). Recent work adds NTLM proxy sign-in, PAC qualification, accurate media-size previews, content recognition, configurable browser capture rules, Windows-integrated sign-in, FTP gateway support, and download automation. Full IDM parity remains unfinished.
+The current release is UDM **12.8** with browser integration **0.75.72**. See the [release notes](docs/release-v12.8.md) and [complete changes since 12.4](docs/changelog-12.4-to-12.8.md). Recent work strengthens native restart-stage ownership, exact catalog binding and accepted-metadata retention. These protocol foundations are opt-in; trusted startup import and normal immutable acceptance/retirement remain unfinished. Full IDM parity remains unfinished.
 
 Every functional improvement gets a new application version under the [versioning policy](docs/versioning.md). Source versions, built candidates and published releases are tracked separately.
 

@@ -1,5 +1,13 @@
 # Building the native desktop
 
+Published release **UDM 12.8 / browser 0.75.72** includes all 12.5–12.8 recovery safeguards. Five programs build; 712 focused native/host checks and 76 separate browser fixtures pass. Trusted startup import, normal final acceptance/retirement and IDM parity remain unfinished. Publishing does not install the app. Earlier candidate/release statements below are historical. [Complete changelog](../docs/changelog-12.4-to-12.8.md) · [Release and limits](../docs/release-v12.8.md).
+
+Local build **12.7 / browser source 0.75.71** adds opt-in live accepted-preparation metadata retention. Five native programs build and 455 native/host checks pass. Stage ownership, trusted startup import, final acceptance publication and format five remain gated. [Implementation and qualification](../docs/restart-live-floor-12.7.md).
+
+Local build **12.6 / browser source 0.75.70** adds an exact containing-generation/routing/descriptor requirement to opt-in catalog proofs. All five programs build; 493 native/host checks pass. Generic lease retention, normal acceptance activation and format five remain open. [Implementation and evidence](../docs/restart-catalog-disposition-12.6.md).
+
+Local build **12.5** adds the typed unpublished acceptance preparation owner. All five programs build; 594 native/host checks pass. This protocol prerequisite does not activate normal recovery, final acceptance publication or format five. See [implementation](../docs/acceptance-stage-owner-12.5.md).
+
 Local source/build candidate **UDM 12.3 / browser 0.75.67** preserves restart inventory under ambiguous or unsupported live job identities. All five programs build; **922 focused native/host checks** pass. Source-only manifest increments; browser scripts/permissions are unchanged. No installer, installation or activation. Published boundary remains 12.1 / 0.75.65. [Implementation and evidence](../docs/restart-live-identities-12.3.md).
 
 Local source/build candidate **UDM 12.2 / browser 0.75.66** adds queue-picker language/role handling and verifies actual File Info open-dropdown behavior. All five native programs build; **21,022 focused checks** pass. Browser scripts/permissions are unchanged. Not packaged, installed or activated; published release stays 12.1 / 0.75.65. [Implementation and evidence](../docs/queue-dialog-language-12.2.md).
@@ -1525,3 +1533,8 @@ The staging ownership regressions are registered as `StagingAdmissionTests` and 
 # Current release build: 12.4
 
 All five production programs are stamped 12.4.0.0. RecoveryJournal now separates original-writer stage preparation and nonreplacement publication/rebind, with no new catalog acceptance authority or format activation. Thirteen focused native suites pass 1,168 assertions and the actual isolated messaging host passes 48. See [implementation](../docs/restart-stage-12.4.md), [detailed accumulated changelog](../docs/changelog-12.1-to-12.4.md) and [release package records](../docs/release-v12.4.md). Historical local-candidate statements below retain their original scope.
+
+
+## 12.8 — owning captured restart publication
+
+UDM 12.8 / browser 0.75.72 retains the actual prepared stage and original creator cohort through every captured catalog writer, even after caller/lease abandonment. Data-only retained enrollment is private; accepted metadata outlives completed native handles. Ten native suites plus the isolated host pass 712 focused checks; separate release browser fixtures pass 76. This remains opt-in groundwork. Trusted startup import, fresh root/protocol admission, final publication, ancestry retirement and normal caller adoption remain gated. See [implementation](../docs/restart-writer-owner-12.8.md) and [release changelog](../docs/changelog-12.4-to-12.8.md).

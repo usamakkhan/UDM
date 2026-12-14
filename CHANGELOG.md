@@ -1,5 +1,32 @@
 # Release history
 
+## 12.8 / browser 0.75.72 — original owners through captured writes
+
+Add a typed owning persistence handoff for the prepared stage and original creator cohort. Make data-only retained enrollment private. Keep native handles alive through caller/lease abandonment and every captured writer; retire them after the last terminal outcome while retaining accepted metadata independently. Refuse null/released owners without inventing a later acknowledgement. No new worker, source copy, timer or final-publication authority.
+
+All five programs build at 12.8.0.0. **712 focused native/host checks pass**, including 34 new assertions and a frozen 12.7 missing-owner counterexample. **76 separate browser fixtures pass** during release preparation. Publish accumulated 12.5–12.8 work with complete historical scope; no installation on this PC. Trusted startup import, normal acceptance producers, final publication and IDM parity remain open. [Implementation](docs/restart-writer-owner-12.8.md) · [Complete release changelog](docs/changelog-12.4-to-12.8.md).
+
+## 12.7 / browser source 0.75.71 — live accepted-preparation retention
+
+Add an opt-in live Manager metadata floor, separate from generic controls. Activate a preallocated row only through its actual captured catalog publication, before fallible reply observers. Preserve accepted descriptor data after lease release/model rollback; refuse conflicting replacement and restore omitted records in snapshots/writes. Allow current generations to evolve, reconcile only root metadata after the latest successful save, and remove the registry floor after shutdown. Provisional failures cannot become accepted through unrelated saves; 128-record bounds and same-address Manager reuse are covered.
+
+All five programs build at 12.7.0.0. **455 focused checks pass** (407 native, 48 actual host), including 41 new live-floor assertions and a frozen 12.6 rollback-loss counterexample. Verify 455 pins, 42 objects, 455 previous pins, seven old actors, prior programs and 91 installed hashes. Include source reconstruction patches. Move new metadata/test outputs to D: with the same 256 MiB target-volume reserve. Compress 262 reviewed reports/documents losslessly; automatic approval review blocked deleting 36 obsolete test objects, all retained and verified. No deletion, setup, installation or publication. Floor data does not own the stage capability; an owning handoff, trusted startup import and final publication remain gated. [Implementation, validation and next authority work](docs/restart-live-floor-12.7.md).
+
+
+## 12.6 / browser source 0.75.70 — exact containing restart disposition
+
+Add an opt-in, body-free serialized-snapshot requirement to the actual catalog publication proof. Bind the native stage's exact descriptor digest, complete top-level generation, unique graph identities, queue/capture routing and captured root schema/origin. Reject nonfinite/binary values before hashing. Copy small requirements rather than borrowing source owners or retaining protected rows. Preserve existing generic control checks and wire format; a successful lease still grants no retained acceptance or cleanup right.
+
+All five programs build at 12.6.0.0. **493 focused checks pass** (445 native, 48 actual host); 73 new assertions cover actual fresh origin-bound roots, changed snapshots, rejected writes, lost replies, rollback, descriptor substitution and retry. Frozen 12.5 generic proof admits changed generation metadata; its first record matches before the expected refusal fails. Verify 455 pins, 42 Core objects, 454 previous pins/products and 91 installed content hashes. Retain the no-report first actor, fixture correction and stopped intermediate compiler. Lossless compression preserves 42 reviewed files; no deletion, installer, installation, normal format-five activation or publication. [Implementation, evidence and missing retention floor](docs/restart-catalog-disposition-12.6.md).
+
+
+## 12.5 / browser source 0.75.69 — native-owned unpublished acceptance preparation
+
+Construct the candidate payload, complete source chain, stage names and acceptance fingerprint from live native original creators, a captured catalog decision and the actual flushed writer. Keep the writer and creator cohort private, expose no final-publication API, and transfer source ownership only after successful preparation. Refusal/cancellation retains the caller's exact capabilities and supports same-owner retry without reopening or rebasing sources. Preserve abandoned stages and foreign final records.
+
+All five programs build at 12.5.0.0. **594 focused checks pass**: 546 native and 48 actual host. New ownership coverage passes 99 assertions, including actual 1/2/8/128-generation chains, thirteen refusal modes and four cancellation/same-owner retries. Verify 454 source pins, 42 Core objects, all 453 previous pins/products, retained intermediate actors and 91 unchanged installed file hashes. Preserve the original snapshot-sharing fixture failure and superseded 78-check cohort. This is a typed protocol prerequisite, not normal recovery activation or durable acceptance. No installer, install, publication or IDM timing claim. [Implementation, validation and next binding gate](docs/acceptance-stage-owner-12.5.md).
+
+
 ## 12.4 / browser 0.75.68 — original-writer staging and accumulated release
 
 Split recovery stage preparation from nonreplacement publication through a live, noncopyable original-writer capability. Pin the parent, flush and fingerprint original bytes, retain exact object identity through rename/close/rebind, and require byte-for-byte readback before adopting the cached fingerprint. Preserve foreign targets, retryable pre-rename collisions and failed/abandoned stages. Keep existing createNew callers and legacy event order; acceptance-purpose naming grants no catalog or retirement authority.

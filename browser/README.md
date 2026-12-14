@@ -1,5 +1,13 @@
 # UDM browser integration
 
+Published release **UDM 12.8 / browser 0.75.72** includes all 12.5–12.8 recovery safeguards. Five programs build; 712 focused native/host checks and 76 separate browser fixtures pass. Trusted startup import, normal final acceptance/retirement and IDM parity remain unfinished. Publishing does not install the app. Earlier candidate/release statements below are historical. [Complete changelog](../docs/changelog-12.4-to-12.8.md) · [Release and limits](../docs/release-v12.8.md).
+
+Local paired source **0.75.71 / UDM 12.7** accounts for the live retention milestone. Browser scripts, permissions and capture algorithms are unchanged; installed files are not updated. [Implementation and scope](../docs/restart-live-floor-12.7.md).
+
+Local paired source **0.75.70 / UDM 12.6** accounts for containing restart-disposition validation. Runtime scripts, permissions and capture algorithms are unchanged; installed files are not updated. [Implementation and scope](../docs/restart-catalog-disposition-12.6.md).
+
+Local paired source version **0.75.69 / UDM 12.5** accounts for the native acceptance-owner milestone. Runtime scripts, permissions and capture algorithms are unchanged; the installed extension is not updated. See [implementation and scope](../docs/acceptance-stage-owner-12.5.md).
+
 Local source/build candidate **UDM 12.3 / browser 0.75.67** preserves restart inventory under ambiguous or unsupported live job identities. All five programs build; **922 focused native/host checks** pass. Source-only manifest increments; browser scripts/permissions are unchanged. No installer, installation or activation. Published boundary remains 12.1 / 0.75.65. [Implementation and evidence](../docs/restart-live-identities-12.3.md).
 
 Local source/build candidate **UDM 12.2 / browser 0.75.66** adds queue-picker language/role handling and verifies actual File Info open-dropdown behavior. All five native programs build; **21,022 focused checks** pass. Browser scripts/permissions are unchanged. Not packaged, installed or activated; published release stays 12.1 / 0.75.65. [Implementation and evidence](../docs/queue-dialog-language-12.2.md).
@@ -252,3 +260,8 @@ Start manual sign-in from Site Grabber’s Advanced authorization settings. Sign
 # Release 0.75.68 / UDM 12.4
 
 Both manifest versions advance with the 12.2–12.4 native milestones. Browser runtime scripts, permissions and capture algorithms are unchanged since release 0.75.65. Reload existing unpacked integrations after upgrading their installed files and confirm 0.75.68. See [the complete release changelog](../docs/changelog-12.1-to-12.4.md) and [release validation](../docs/release-v12.4.md); a manifest increment does not establish live browser acceptance.
+
+
+## 12.8 — owning captured restart publication
+
+UDM 12.8 / browser 0.75.72 retains the actual prepared stage and original creator cohort through every captured catalog writer, even after caller/lease abandonment. Data-only retained enrollment is private; accepted metadata outlives completed native handles. Ten native suites plus the isolated host pass 712 focused checks; separate release browser fixtures pass 76. This remains opt-in groundwork. Trusted startup import, fresh root/protocol admission, final publication, ancestry retirement and normal caller adoption remain gated. See [implementation](../docs/restart-writer-owner-12.8.md) and [release changelog](../docs/changelog-12.4-to-12.8.md).

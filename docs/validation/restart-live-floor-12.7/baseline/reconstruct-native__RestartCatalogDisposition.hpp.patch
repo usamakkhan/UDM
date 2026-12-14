@@ -1,0 +1,25 @@
+--- a/native/RestartCatalogDisposition.hpp
++++ b/native/RestartCatalogDisposition.hpp
+@@ -6,21 +6,17 @@
+ // Retain only identities/digests; never full job or request/routing bodies.
+ class RestartCatalogDisposition {
+  friend class PreparedRestartAcceptance;
+- friend class PublicationCatalogProof;
+  std::string origin,job,attempt,generation,routing,preparation;int schema;
+  explicit RestartCatalogDisposition(const RestartDecisionSnapshot& captured,const Json& descriptor):origin(captured.origin()),job(captured.job()),attempt(captured.attempt()),generation(str(captured.decision(),"GenerationSha256")),routing(str(captured.decision(),"RoutingSha256")),preparation(RecoveryFingerprint::digestBytes(descriptor.dump())),schema(captured.catalogSchema()){}
+  static void supported(const Json& root){
+   std::vector<const Json*> pending{&root};while(!pending.empty()){const auto& value=*pending.back();pending.pop_back();if(value.is_binary()||value.is_discarded()||(value.is_number_float()&&!std::isfinite(value.get<double>())))throw std::runtime_error("Unsupported restart disposition value.");if(value.is_structured())for(const auto& child:value)pending.push_back(&child);}
+- }
+- bool matchesEnvelope(const Json& state)const{
+-  return state.is_object()&&RestartDecisionSnapshot::integer(state,"Schema",schema)&&RestartDecisionSnapshot::integer(state,"RootProtocol",1)&&(schema!=5||RestartDecisionSnapshot::integer(state,"RestartProtocol",1))&&str(state,"RootOrigin")==origin;
+  }
+ public:
+  RestartCatalogDisposition(const RestartCatalogDisposition&)=default;
+  RestartCatalogDisposition(RestartCatalogDisposition&&) noexcept=default;
+  bool matches(const Json& state)const{
+   try{
+-   if(!matchesEnvelope(state))return false;
++   if(!state.is_object()||!RestartDecisionSnapshot::integer(state,"Schema",schema)||!RestartDecisionSnapshot::integer(state,"RootProtocol",1)||(RestartDecisionSnapshot::integer(state,"Schema",5)&&!RestartDecisionSnapshot::integer(state,"RestartProtocol",1))||str(state,"RootOrigin")!=origin)return false;
+    for(const char* key:{"Settings","Downloads","Queues"})if(!state.contains(key))return false;
+    if(!state.at("Settings").is_object()||!state.at("Downloads").is_array()||!state.at("Queues").is_array())return false;
+    const auto anchors=state.find("RestartAcceptancePreparations");if(anchors==state.end()||!anchors->is_object())return false;const auto retained=anchors->find(attempt);if(retained==anchors->end()||!retained->is_object())return false;supported(*retained);const auto prepared=retained->dump();if(prepared.size()>64*1024||RecoveryFingerprint::digestBytes(prepared)!=preparation)return false;
