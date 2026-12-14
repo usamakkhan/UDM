@@ -248,8 +248,11 @@ Storage cleanup was not part of this release request. Earlier rejected deletion 
 
 The first development launcher encountered an existing-folder error through the C: development junction. Resolving the actual D: metadata root fixed that launcher path; fresh-root admission was not relaxed. The first package staging attempt refused a cross-volume hard link for a small third-party license file. The corrected packager copies only sub-1-MiB non-executable top-level support files on that specific error; production executables remain verified hard links and media/runtime trees remain links. No application change or version increment was needed for these private packaging corrections. All final five resource versions, 456 source pins, 42 Core objects and product/actor inputs are checked again before commit.
 
+Git checkout normalized generated reconstruction patches from CRLF to LF. Preserve those patches as exact bytes through `.gitattributes`, restore their recorded hashes, and verify all sixteen patches. This release-record correction changes no native behavior, browser code, binary or version.
+
 ## Changed-file inventory
 
+- `.gitattributes`
 - `CHANGELOG.md`
 - `README.md`
 - `browser/README.md`

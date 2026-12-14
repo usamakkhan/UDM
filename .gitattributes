@@ -4,3 +4,6 @@ docs/validation/** text eol=lf
 docs/validation/**/source-snapshot/*.txt -text
 LICENSE text eol=lf
 NOTICE text eol=lf
+
+# Preserve exact reconstruction-patch bytes recorded in validation manifests.
+docs/validation/**/baseline/*.patch -text
