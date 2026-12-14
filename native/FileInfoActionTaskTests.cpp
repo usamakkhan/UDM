@@ -8,7 +8,7 @@ int wmain(int argc,wchar_t** argv){
  try{
   Manager manager(root/L"catalog");auto job=manager.add("https://files.example.test/file.bin",utf8((root/L"files").wstring()),"file.bin","Main queue",true);manager.state["Settings"]["QueuePromptLater"]=true;manager.save();
   FileInfoActionTask task;const auto read=[&](JobPtr target,FileInfoActionKind kind=FileInfoActionKind::Later,FileInfoActionObserver observe={}){task.start(manager,std::move(target),{},std::move(observe),kind);if(!until([&]{return task.ready();}))throw std::runtime_error("Action preparation did not settle");return task.take();};
-  const auto before=manager.snapshot();const auto disk=readText(manager.root/L"state.json");auto initial=read(job);
+  const auto before=manager.snapshot();const auto disk=readText(manager.root/L"state.json");auto initial=read(job);check(initial.queues.roles==captureQueueChoiceView(manager.state["Queues"]).roles,"Prepared queue roles belong to the same captured catalog cohort");
   check(initial.error.empty()&&!initial.cancelled&&initial.promptLater&&!initial.refreshSession,"Current queue policy and session state are prepared together");
   check(initial.queues.names.size()==manager.state["Queues"].size()&&initial.queues.labels==queueDisplayLabels(manager.state["Queues"]),"Queue names and display labels come from the same current cohort");
   check(manager.snapshot()==before&&readText(manager.root/L"state.json")==disk&&!manager.fileInfoDecisionPending,"Advisory preparation changes no catalog, transfer or accepted-command guard");

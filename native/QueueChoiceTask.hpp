@@ -2,7 +2,10 @@
 #include "QueueLabels.hpp"
 #include <future>
 namespace udm {
-struct QueueChoiceView {std::vector<std::string> names;QueueLabels labels;};
+struct QueueChoiceView {std::vector<std::string> names;QueueLabels labels;std::map<std::string,std::string> roles;};
+inline QueueChoiceView captureQueueChoiceView(const Json& queues){
+ QueueChoiceView view;view.labels=queueDisplayLabels(queues);for(const auto& queue:queues){auto name=str(queue,"Name");view.names.push_back(name);const auto role=queue.find("DefaultQueueRole");if(role!=queue.end()&&role->is_string()){const auto& key=role->get_ref<const std::string&>();if(key=="Download"||key=="Synchronization")view.roles.emplace(std::move(name),key);}}return view;
+}
 struct QueueChoiceResult {QueueChoiceView view;bool cancelled=false;std::string error;};
 using QueueChoiceObserver=std::function<void(const char*)>;
 // Read-only selector preparation. Names and labels belong to one catalog cohort;
@@ -26,7 +29,7 @@ public:
      if(cancelled){result.cancelled=true;break;}
      if(!manager.fileInfoDecisionPending){
      if(observe)observe("before-read");const auto& queues=manager.state["Queues"];
-     for(const auto& queue:queues)result.view.names.push_back(str(queue,"Name"));result.view.labels=queueDisplayLabels(queues);break;
+     result.view=captureQueueChoiceView(queues);break;
     }
     lock.unlock();if(observe)observe("waiting-model");const auto ticket=manager.fileInfoDecisionPending.waitTicket();
      if(manager.fileInfoDecisionPending&&!manager.fileInfoDecisionPending.waitForChange(ticket,[this]{return cancelled.load();})){result.cancelled=true;break;}

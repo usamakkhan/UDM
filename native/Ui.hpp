@@ -35,6 +35,7 @@
 #include "FileInfoCaptionText.hpp"
 #include "FileInfoStatusText.hpp"
 #include "FileInfoSelectorText.hpp"
+#include "QueueChoiceText.hpp"
 #include "QueueLabels.hpp"
 #include "QueueRetry.hpp"
 #include "CaptureExclusions.hpp"

@@ -1,5 +1,23 @@
 # Release history
 
+## 12.4 / browser 0.75.68 — original-writer staging and accumulated release
+
+Split recovery stage preparation from nonreplacement publication through a live, noncopyable original-writer capability. Pin the parent, flush and fingerprint original bytes, retain exact object identity through rename/close/rebind, and require byte-for-byte readback before adopting the cached fingerprint. Preserve foreign targets, retryable pre-rename collisions and failed/abandoned stages. Keep existing createNew callers and legacy event order; acceptance-purpose naming grants no catalog or retirement authority.
+
+All five programs build at 12.4.0.0. **1,216 current native/host checks pass**, including 144 staging assertions and five actual process-loss children. Verify 453 source pins, 42 Core objects, product/actor inputs and 91 unchanged installed content hashes. Release includes all 12.2 queue-dialog localization and 12.3 live-ID ambiguity work since published 12.1. See the [complete detailed changelog](docs/changelog-12.1-to-12.4.md), [staging architecture](docs/restart-stage-12.4.md) and [release qualification](docs/release-v12.4.md). No full-backend, installed-browser or IDM speed-parity claim.
+
+## 12.3 / browser source 0.75.67 — preserve restart inventory under ambiguous live IDs
+
+Validate supported hexadecimal job IDs with comparison-only ASCII case folding in immutable input capture and both live recovery graph walks. Refuse null/unsupported IDs and distinct objects sharing a namespace before cleanup and after observer changes. Preserve original stored spelling, shared/cyclic object references, exact generation comparison and ordinary retry.
+
+All five programs build as 12.3.0.0. **922 focused checks pass** (874 native, 48 host), including 216 assertions in 36 actual recovery cases. Frozen 12.2 reproduces file/receipt retirement in the aliased live graph; its first seven records match before the failing eighth check. Verify 453 pins, 42 objects, previous sources/products/actors and 91 installed content hashes. Preserve the disk-reserve link stop and verified completed-object resume; lossless compression deletes nothing. No installer, installation, publication, new format activation or IDM speed claim. [Implementation, evidence and remaining authority](docs/restart-live-identities-12.3.md).
+
+## 12.2 / browser source 0.75.66 — localized queue-choice workflow
+
+Localize the nested queue picker and its name prompt across loading, retry, prepared and ready states. Capture explicit queue roles together with names/labels in all four advisory producers. Preserve canonical identities, local create/start/remember flags and English geometry. Relabel from cached cohorts, defer open dropdowns and keep edited drafts intact without another model read.
+
+All five programs build at 12.2.0.0. **21,022 focused checks pass**: 1,565 native, 19,409 owned UI and 48 host. New language/main-selector UI suites pass 1,184/260; frozen 12.1 reproduces the title-language failure. Existing 17,884 status records match. Verify 453 pins, 42 objects, prior sources/products and 91 matching installed-file hashes. Retain the test API correction, memory failures and verified independent relink. Compress reviewed artifacts losslessly; deletion was rejected and no files were removed. No installer, installation or publication. [Implementation, evidence and remaining work](docs/queue-dialog-language-12.2.md).
+
 ## 12.1 / browser 0.75.65 — localized File Info selectors and accumulated presentation release
 
 Capture explicit queue roles and built-in category overrides in the immutable File Info view. Relabel closed selectors from cached metadata, preserve canonical selections/custom names and defer open dropdowns. Refuse editable queue relabeling. Include all 11.98, 11.99 and 12.0 changes since published 11.97. Five fresh native programs and matching manifests; see the [complete detailed changelog](docs/changelog-11.97-to-12.1.md), [selector implementation](docs/file-info-selectors-12.1.md) and [release notes and validation](docs/release-v12.1.md). Browser scripts and permissions are unchanged. Publishing does not install the app or establish IDM speed parity.

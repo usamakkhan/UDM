@@ -12,6 +12,22 @@ inline UiLocale activeUiLocale()noexcept{return currentUiLocale.load();}
 inline void setActiveUiLocale(UiLocale value)noexcept{currentUiLocale=value;}
 struct UiResource {const char* id;const wchar_t* english;const wchar_t* spanish;};
 inline const auto& uiResources(){static constexpr UiResource values[]={
+  {"queue-choice.title",L"Select a queue",L"Seleccionar cola"},
+  {"queue-choice.reading",L"Reading queues...",L"Leyendo colas..."},
+  {"queue-choice.ready",L"Add files to the queue:",L"Añadir archivos a la cola:"},
+  {"queue-choice.unavailable",L"Queue list unavailable.",L"Lista de colas no disponible."},
+  {"queue-choice.run",L"Start queue processing",L"Iniciar procesamiento de cola"},
+  {"queue-choice.remember",L"Don't ask me again",L"No volver a preguntar"},
+  {"queue-choice.ok",L"OK",L"Aceptar"},
+  {"queue-choice.cancel",L"Cancel",L"Cancelar"},
+  {"queue-choice.retry",L"Retry",L"Reintentar"},
+  {"queue-choice.schedule",L"&Schedule...",L"&Programar..."},
+  {"queue-choice.create",L"Create queue",L"Crear cola"},
+  {"queue-choice.name",L"Name",L"Nombre"},
+  {"queue-choice.invalid-name",L"Enter a name up to 80 characters.",L"Introduzca un nombre de hasta 80 caracteres."},
+  {"queue-choice.duplicate",L"That queue already exists.",L"Esa cola ya existe."},
+  {"queue-choice.choose",L"Choose a queue.",L"Elija una cola."},
+
   {"file-info.message.check-name",L"Checking name...",L"Comprobando nombre..."},
   {"file-info.message.01",L"Unknown",L"Desconocido"},
   {"file-info.message.02",L"Waiting...",L"En espera..."},

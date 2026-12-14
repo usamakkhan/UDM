@@ -1,5 +1,9 @@
 # Building the native desktop
 
+Local source/build candidate **UDM 12.3 / browser 0.75.67** preserves restart inventory under ambiguous or unsupported live job identities. All five programs build; **922 focused native/host checks** pass. Source-only manifest increments; browser scripts/permissions are unchanged. No installer, installation or activation. Published boundary remains 12.1 / 0.75.65. [Implementation and evidence](../docs/restart-live-identities-12.3.md).
+
+Local source/build candidate **UDM 12.2 / browser 0.75.66** adds queue-picker language/role handling and verifies actual File Info open-dropdown behavior. All five native programs build; **21,022 focused checks** pass. Browser scripts/permissions are unchanged. Not packaged, installed or activated; published release stays 12.1 / 0.75.65. [Implementation and evidence](../docs/queue-dialog-language-12.2.md).
+
 Release **UDM 12.1 / browser 0.75.65** includes the accumulated 11.98–12.1 native presentation improvements. Both browser manifests advance; browser scripts and permissions are unchanged. See the [release notes](../docs/release-v12.1.md) and [complete changelog](../docs/changelog-11.97-to-12.1.md). Reload existing unpacked extensions after updating their files. Historical candidate notes below retain their original qualification scope.
 
 Local candidate **12.0**, browser source **0.75.64**: File Info size/provenance and normal preparation text, with synchronous borrowed context and owned output. Five programs built; 20,873 focused checks and 24,576 separate matrix cases passed. [Implementation](../docs/file-info-status-12.0.md). Not installed or packaged.
@@ -1518,3 +1522,6 @@ Candidate validation is recorded in `docs/validation/rendered-discovery-ipc-2026
 The staging ownership regressions are registered as `StagingAdmissionTests` and `StagingLinkReuseTests` in `backend-tests.json`. Both run real loopback HTTP transfers in a new, explicitly supplied test folder. They never operate on the installed catalog.
 
 `GzipStageOwnershipTests` is registered in `backend-tests.json`. It requires one fresh result root and hosts its own small loopback gzip origin. The larger `HttpGzipTransferTests` workflow uses `tests/http-gzip.native-live.cjs` to supply independently generated responses and check reuse/resume request counts.
+# Current release build: 12.4
+
+All five production programs are stamped 12.4.0.0. RecoveryJournal now separates original-writer stage preparation and nonreplacement publication/rebind, with no new catalog acceptance authority or format activation. Thirteen focused native suites pass 1,168 assertions and the actual isolated messaging host passes 48. See [implementation](../docs/restart-stage-12.4.md), [detailed accumulated changelog](../docs/changelog-12.1-to-12.4.md) and [release package records](../docs/release-v12.4.md). Historical local-candidate statements below retain their original scope.

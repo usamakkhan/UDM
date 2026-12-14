@@ -9,7 +9,7 @@ int wmain(int argc,wchar_t** argv){
   Manager manager(root/L"catalog");manager.state["Queues"]=Json::array({Json{{"Name","Stored default"},{"DefaultQueueRole","Download"}},Json{{"Name","Main download queue"}},Json{{"Name","Other"}}});manager.save();
   const auto state=manager.snapshot();const auto disk=readText(manager.root/L"state.json");QueueChoiceTask task;
   const auto read=[&](QueueChoiceObserver observer={}){task.start(manager,{},std::move(observer));if(!until([&]{return task.ready();}))throw std::runtime_error("Queue read deadline");return task.take();};
-  auto first=read();check(!first.cancelled&&first.error.empty(),"Queue preparation publishes a successful owned result");
+  auto first=read();check(first.view.roles==captureQueueChoiceView(manager.state["Queues"]).roles,"Prepared queue roles belong to the same captured catalog cohort");check(!first.cancelled&&first.error.empty(),"Queue preparation publishes a successful owned result");
   check(first.view.names==std::vector<std::string>{"Stored default","Main download queue","Other"},"Stored queue identities retain catalog order");
   check(first.view.labels==queueDisplayLabels(state["Queues"])&&first.view.labels.at("Main download queue")=="Main download queue (custom)","One cohort preserves localized-role labels and custom-name collision resolution");
   check(manager.snapshot()==state&&readText(manager.root/L"state.json")==disk&&!manager.fileInfoDecisionPending,"Preparing choices never writes catalog or acquires accepted-command ownership");

@@ -28,7 +28,7 @@ public:
      if(observe)observe("before-read");
      if(!job||std::find(manager.jobs.begin(),manager.jobs.end(),job)==manager.jobs.end())throw std::runtime_error("This download is no longer available. Close File Info and choose another download.");
      result.refreshSession=yes(job->data,"SabrSessionRefreshRequired");result.promptLater=yes(manager.state["Settings"],"QueuePromptLater",true);
-     if(kind==FileInfoActionKind::Later&&result.promptLater){const auto& queues=manager.state["Queues"];for(const auto& queue:queues)result.queues.names.push_back(str(queue,"Name"));result.queues.labels=queueDisplayLabels(queues);}break;
+     if(kind==FileInfoActionKind::Later&&result.promptLater){const auto& queues=manager.state["Queues"];result.queues=captureQueueChoiceView(queues);}break;
     }
     lock.unlock();if(observe)observe("waiting-model");const auto ticket=manager.fileInfoDecisionPending.waitTicket();
     if(manager.fileInfoDecisionPending&&!manager.fileInfoDecisionPending.waitForChange(ticket,stopping)){result.cancelled=true;break;}

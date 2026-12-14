@@ -2,6 +2,8 @@
 #include "Core.hpp"
 #include "RetainedMediaPath.hpp"
 #include "WindowsPath.hpp"
+#include <string_view>
+#include <unordered_set>
 namespace udm {
 // Read-only decision. Caller retains the model lock through handle deletion;
 // unreadable, malformed or ambiguous live ownership must retain the inventory.
@@ -9,6 +11,10 @@ class RestartLiveProtection {
  static bool same(const fs::path& a,const fs::path& b){if(!a.is_absolute()||!b.is_absolute())throw std::runtime_error("Invalid live cleanup path.");if(windowsPath::equal(windowsPath::key(a),windowsPath::key(b)))return true;std::error_code error;const bool equal=fs::equivalent(a,b,error);if(error&&error!=std::errc::no_such_file_or_directory)throw std::runtime_error("Cannot inspect live cleanup identity.");return equal;}
  static bool owns(const fs::path& folder,const fs::path& leaf){if(same(folder,leaf)||windowsPath::descendant(windowsPath::key(leaf),windowsPath::key(folder)))return true;unsigned depth=0;for(auto parent=leaf.parent_path();!parent.empty();parent=parent.parent_path()){if(same(folder,parent))return true;if(parent==parent.root_path())break;if(++depth>256)throw std::runtime_error("Cannot inspect live cleanup ancestry.");}return false;}
 public:
+ // Comparison key only. Preserve the original serialized/job identity.
+ static std::optional<std::string> jobIdentityKey(std::string_view id){
+  if(id.size()!=32)return std::nullopt;std::string key(id);for(auto& byte:key){if(byte>='A'&&byte<='F')byte=static_cast<char>(byte+('a'-'A'));else if(!((byte>='a'&&byte<='f')||(byte>='0'&&byte<='9')))return std::nullopt;}return key;
+ }
  class Image {
   friend class RestartLiveProtection;
   struct Node {
@@ -34,8 +40,8 @@ public:
  // paths, never mutable Job data; retained pointers prevent identity reuse.
  static Image capture(const fs::path& root,const std::vector<JobPtr>& jobs)noexcept{try{
   std::vector<Image::Node> nodes;
-  auto pending=jobs;std::set<const Job*> seen;
-  while(!pending.empty()){auto job=pending.back();pending.pop_back();if(!job)return Image();if(!seen.insert(job.get()).second)continue;const auto& row=job->data;
+  auto pending=jobs;std::set<const Job*> seen;std::unordered_set<std::string> identities;
+  while(!pending.empty()){auto job=pending.back();pending.pop_back();if(!job)return Image();if(!seen.insert(job.get()).second)continue;auto identity=jobIdentityKey(job->id());if(!identity||!identities.insert(std::move(*identity)).second)return Image();const auto& row=job->data;
    const auto name=str(row,"FileName");if(name.empty()||safeName(name)!=name)return Image();
    Image::Node node;node.owner=job;node.video=job->video;node.audio=job->audio;node.id=job->id();node.target=job->target();if(!node.target.is_absolute())return Image();
    for(const char* field:{"PreviousPath","PartsFolder","MediaFolder"}){const auto value=row.find(field);if(value!=row.end()&&!value->is_string())return Image();}

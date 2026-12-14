@@ -1,5 +1,7 @@
 # Restart acceptance: catalog-bound publication plan — 11.70
 
+Implementation follow-up **12.3 / browser source 0.75.67**: [live recovery identity eligibility](restart-live-identities-12.3.md) rejects distinct-object ID aliases and unsupported/null live nodes before cleanup and after observer changes. The frozen live path retires the fixture inventory/receipt; the corrected 36-case path preserves it and converges after repair. This supplies no durable acceptance, physical-root or inventory-deletion authority and does not activate format five.
+
 Implementation follow-up **11.93 / browser sources 0.75.57**: [owned identity case-alias fences](identity-alias-11.93.md) count equivalent hexadecimal ID spellings in publication graphs and ownership conflicts, without rewriting stored IDs or granting physical alias/deletion authority. The earlier records below retain their historical scope.
 
 Implementation follow-up **11.92 / browser sources 0.75.56**: [top-level acknowledgement requirements](root-position-11.92.md) bind opted-in exact rows to the Downloads top level in the actual duplicate/enclosing save path. This closes the scoped logical-position gap; durable acceptance/retirement and physical root/alias/adoption authority remain open. Prior findings below retain their historical scope.
@@ -91,3 +93,5 @@ These are protocol requirements, not a claim that a generic append-only map alon
 5. Migrate the sixteen caller families with explicit input-adoption/publication fences and managed work lifetimes. Begin with the audited maintenance handoff, then constructor, accepted admissions, rollback/unwinding, capture and synchronization. No implicit unlock contract.
 6. Move bounded destructive IO off-lock only after those owners and consuming scopes are fenced. Stop must cancel and join actual work without waiting while holding the model lock. Guard pruning/staged-body phases retain separate authority.
 7. Install a qualified candidate and verify real desktop/browser responsiveness; compare IDM through publication, flush, joins and all background work. Focused native checks do not prove that installed performance requirement.
+
+12.4 implements the original-writer prepare/flush/nonreplacement-publish/rebind mechanism with 144 staging checks and five process-loss children. This closes only the staging mechanic in step 2: catalog-bound preparation, retained disposition, physical-root trust and retirement authority remain open. [Implementation](restart-stage-12.4.md).

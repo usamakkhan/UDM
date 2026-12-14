@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "checks": 76,
+  "scripts": [
+    {
+      "script": "tests/media-receipt-errors.test.cjs",
+      "sha256": "d2f0147777073e1e74e7a174ae16bad8a981686b5a33d1cc052c104d7358f2cb",
+      "checks": 8,
+      "exitCode": 0
+    },
+    {
+      "script": "tests/post-auto-capture.test.cjs",
+      "sha256": "48d256c3038b3e246f517851c8b334cfe287c65ce7518f400899a38ed32c2cc1",
+      "checks": 40,
+      "exitCode": 0
+    },
+    {
+      "script": "tests/post-context.test.cjs",
+      "sha256": "ba280362976e1275467ecc25a0b2e46487d02d404970bdcf07526cb70da81afe",
+      "checks": 28,
+      "exitCode": 0
+    }
+  ],
+  "scope": "Fresh Node memory/VM fixtures; not installed browser acceptance. Run completed before this receipt was written."
+}

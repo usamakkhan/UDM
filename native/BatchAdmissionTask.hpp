@@ -36,7 +36,7 @@ public:
      if(observe)observe("before-read");const auto& queues=manager.state["Queues"];result.queue=browser?primaryDownloadQueueName(queues):initial;
      if(result.queue.empty())throw std::runtime_error("Choose or create a download queue in Scheduler.");
      result.prompt=!browser&&yes(manager.state["Settings"],"QueuePromptBatch",true);
-     if(result.prompt){for(const auto& queue:queues)result.queues.names.push_back(str(queue,"Name"));result.queues.labels=queueDisplayLabels(queues);}break;
+     if(result.prompt){result.queues=captureQueueChoiceView(queues);}break;
     }
     lock.unlock();if(observe)observe("waiting-model");const auto ticket=manager.fileInfoDecisionPending.waitTicket();
     if(manager.fileInfoDecisionPending&&!manager.fileInfoDecisionPending.waitForChange(ticket,[this]{return cancelled.load();})){result.cancelled=true;break;}

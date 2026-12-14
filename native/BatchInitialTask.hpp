@@ -26,7 +26,7 @@ public:
     if(cancelled){result.cancelled=true;break;}
     if(!manager.fileInfoDecisionPending){
      if(observe)observe("before-read");result.settings=manager.state["Settings"];
-     if(kind==BatchInitialKind::Initial){result.categories=manager.categories();const auto& queues=manager.state["Queues"];for(const auto& queue:queues)result.queues.names.push_back(str(queue,"Name"));result.queues.labels=queueDisplayLabels(queues);}break;
+     if(kind==BatchInitialKind::Initial){result.categories=manager.categories();const auto& queues=manager.state["Queues"];result.queues=captureQueueChoiceView(queues);}break;
     }
     lock.unlock();if(observe)observe("waiting-model");const auto ticket=manager.fileInfoDecisionPending.waitTicket();
     if(manager.fileInfoDecisionPending&&!manager.fileInfoDecisionPending.waitForChange(ticket,[this]{return cancelled.load();})){result.cancelled=true;break;}

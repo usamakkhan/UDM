@@ -287,8 +287,8 @@ void Manager::recoverRestarts(){try{
  };
  const auto sameGeneration=[&](const Json& left,const Json& right){return str(left,"Id")==str(right,"Id")&&str(left,"RestartAttempt")==str(right,"RestartAttempt")&&str(left,"Restarted")==str(right,"Restarted")&&windowsPath::equal(windowsPath::key(partsOf(left)),windowsPath::key(partsOf(right)));};
  std::vector<JobPtr> live;std::unordered_map<std::string,JobPtr> jobsById;std::set<const Job*> seen;
- auto pending=jobs;while(!pending.empty()){auto job=pending.back();pending.pop_back();if(!seen.insert(job.get()).second)continue;
-  if(!jobsById.emplace(job->id(),job).second)return;live.push_back(job);if(job->video)pending.push_back(job->video);if(job->audio)pending.push_back(job->audio);
+ auto pending=jobs;while(!pending.empty()){auto job=pending.back();pending.pop_back();if(!job)return;if(!seen.insert(job.get()).second)continue;
+  auto identity=RestartLiveProtection::jobIdentityKey(job->id());if(!identity||!jobsById.emplace(std::move(*identity),job).second)return;live.push_back(job);if(job->video)pending.push_back(job->video);if(job->audio)pending.push_back(job->audio);
  }
  const auto ancestry=RestartAncestry::valid(entries,byAttempt,generation,unavailable);
  std::vector<bool> accepted(entries.size()),rejected(entries.size()),unresolved(entries.size());
@@ -311,7 +311,7 @@ void Manager::recoverRestarts(){try{
  std::unordered_map<std::string,std::vector<size_t>> children;std::vector<size_t> rejectionQueue;
  for(size_t i=0;i<entries.size();++i){const auto& entry=entries[i];const auto& before=entry.operation.at("Before");const auto previous=str(before,"RestartAttempt");
   if(!previous.empty()&&generation(before,entry.id,previous))children[lower(previous)].push_back(i);
-  auto liveJob=jobsById.find(entry.id);if(!accepted[i]&&!unresolved[i]&&liveJob!=jobsById.end()&&sameGeneration(liveJob->second->data,before)){rejected[i]=true;rejectionQueue.push_back(i);}
+  auto liveJob=jobsById.find(lower(entry.id));if(!accepted[i]&&!unresolved[i]&&liveJob!=jobsById.end()&&sameGeneration(liveJob->second->data,before)){rejected[i]=true;rejectionQueue.push_back(i);}
  }
  for(size_t at=0;at<rejectionQueue.size();++at){const auto parent=rejectionQueue[at];auto found=children.find(lower(entries[parent].attempt));if(found==children.end())continue;
   for(const auto child:found->second)if(!accepted[child]&&!unresolved[child]&&!rejected[child]&&entries[child].id==entries[parent].id){rejected[child]=true;rejectionQueue.push_back(child);}
@@ -327,8 +327,8 @@ void Manager::recoverRestarts(){try{
  windowsPath::Keys occupiedParts,protectedTargets;std::vector<fs::path> occupied;
  // Observer callbacks can register or attach another job. Protect the current
  // graph, not the earlier graph used to establish restart ancestry.
- auto protectionJobs=jobs;std::set<const Job*> protectedSeen;
- while(!protectionJobs.empty()){auto job=protectionJobs.back();protectionJobs.pop_back();if(!protectedSeen.insert(job.get()).second)continue;
+ auto protectionJobs=jobs;std::set<const Job*> protectedSeen;std::unordered_set<std::string> protectedIdentities;
+ while(!protectionJobs.empty()){auto job=protectionJobs.back();protectionJobs.pop_back();if(!job)return;if(!protectedSeen.insert(job.get()).second)continue;auto identity=RestartLiveProtection::jobIdentityKey(job->id());if(!identity||!protectedIdentities.insert(std::move(*identity)).second)return;
   const auto parts=partsOf(job->data);occupiedParts.insert(windowsPath::key(parts));occupied.push_back(parts);protectedTargets.insert(windowsPath::key(job->target()));
   if(job->video)protectionJobs.push_back(job->video);if(job->audio)protectionJobs.push_back(job->audio);
  }

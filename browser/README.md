@@ -1,5 +1,9 @@
 # UDM browser integration
 
+Local source/build candidate **UDM 12.3 / browser 0.75.67** preserves restart inventory under ambiguous or unsupported live job identities. All five programs build; **922 focused native/host checks** pass. Source-only manifest increments; browser scripts/permissions are unchanged. No installer, installation or activation. Published boundary remains 12.1 / 0.75.65. [Implementation and evidence](../docs/restart-live-identities-12.3.md).
+
+Local source/build candidate **UDM 12.2 / browser 0.75.66** adds queue-picker language/role handling and verifies actual File Info open-dropdown behavior. All five native programs build; **21,022 focused checks** pass. Browser scripts/permissions are unchanged. Not packaged, installed or activated; published release stays 12.1 / 0.75.65. [Implementation and evidence](../docs/queue-dialog-language-12.2.md).
+
 Release **UDM 12.1 / browser 0.75.65** includes the accumulated 11.98–12.1 native presentation improvements. Both browser manifests advance; browser scripts and permissions are unchanged. See the [release notes](../docs/release-v12.1.md) and [complete changelog](../docs/changelog-11.97-to-12.1.md). Reload existing unpacked extensions after updating their files. Historical candidate notes below retain their original qualification scope.
 
 Current source candidate **0.75.64** accompanies native **12.0** File Info size/preparation presentation. Both manifests advance; runtime scripts and permissions are unchanged. Not packaged, installed or activated. Published release remains UDM 11.97 / browser 0.75.61. [Details](../docs/file-info-status-12.0.md).
@@ -245,3 +249,6 @@ Separate RepresentationIndex resources can supply consecutive independent SIDX r
 ## Site Grabber browser sign-in (0.41.0)
 
 Start manual sign-in from Site Grabber’s Advanced authorization settings. Sign in in a regular browser window, return to the project website, open UDM’s popup and choose **Use this signed-in session**. Cookie permission is requested for this explicit handoff. Values are sent to the desktop for Windows-protected storage and are not saved in extension storage. The request expires after 15 minutes. Firefox uses the selected tab’s container; private-window sessions are not saved. Reload existing unpacked extensions after updating.
+# Release 0.75.68 / UDM 12.4
+
+Both manifest versions advance with the 12.2–12.4 native milestones. Browser runtime scripts, permissions and capture algorithms are unchanged since release 0.75.65. Reload existing unpacked integrations after upgrading their installed files and confirm 0.75.68. See [the complete release changelog](../docs/changelog-12.1-to-12.4.md) and [release validation](../docs/release-v12.4.md); a manifest increment does not establish live browser acceptance.
