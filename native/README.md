@@ -1,5 +1,20 @@
 # Building the native desktop
 
+Current native release **11.97**, paired browser integration **0.75.61**: shared long initial edit-text support, retaining short-field behavior; all five programs build and 4,351 targeted native/UI/host checks pass. [Implementation](../docs/form-text-11.97.md) · [Release](../docs/release-v11.97.md). Full backend/browser/IDM timing remain open.
+
+
+## 11.96 / browser 0.75.60 - complete long scanner diagnostics safely
+
+Create the completion scanner edit empty before loading its full text. A hidden Win32 probe reproduces failed initial creation with 65,590 characters, while setting that text after creation succeeds. The complete completion-language GUI cohort now passes, including long literal diagnostics, both themes, simulated DPI, exact sizes and original commands. Preserve English/reference geometry and existing address-read behavior.
+
+All five native programs build as 11.96.0.0. **3,574 targeted checks pass**: 973 native, 2,553 actual UI and 48 host. Verify 447 production pins, 42 Core objects, artifacts and 91 unchanged installed files. No installer, installation, publication or IDM timing claim. [Implementation and failures](../docs/completion-language-11.96.md).
+
+## 11.95 / browser 0.75.59 - completion language candidate; GUI qualification failed
+
+Add explicit English/Spanish completion captions, exact-byte summaries and structured scanner-state presentation, with literal URLs/paths/messages and cached same-window relabeling. Add native/UI fixtures and correct the suppression-task fixture's writer lifetime without weakening the writer lock. Preserve single-pass initial caption creation.
+
+All five programs built and 973 native assertions passed. The GUI cohort terminated during long scanner-message control creation and did not qualify. Retain the failed actors and observed 0xc0000409; the separate fix is version 11.96. This milestone was not installed, packaged, committed or released independently. [Evidence and follow-up](../docs/completion-language-11.96.md).
+
 ## 11.94 / browser 0.75.58 - release qualification and writer-lifetime fixtures
 
 Correct commit/history-removal reopen fixtures to destroy the original Manager before opening another writer; disarm the callback cleanup guard before destruction. Add five checks preserving writer exclusion and exact checkpoint bytes. Keep runtime publication behavior unchanged beyond version stamping. Make installer-test staging handle cross-volume/protected source files without changing production setup logic.

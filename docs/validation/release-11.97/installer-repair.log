@@ -1,0 +1,1100 @@
+2026-12-14 08:33:22.106   Log opened. (Time zone: UTC-08:00)
+2026-12-14 08:33:22.110   Setup version: Inno Setup version 6.7.3
+2026-12-14 08:33:22.110   Original Setup EXE: <development-area>\form-text-11.97\package-lifecycle\source\fixture-out\PackageFixture.exe
+2026-12-14 08:33:22.110   Setup command line: /SL5="$320712,233151191,893952,<development-area>\form-text-11.97\package-lifecycle\source\fixture-out\PackageFixture.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR=<development-area>\form-text-11.97\package-lifecycle\installed /UDMLOCKNAME=Local\UDMPackageFixturec1019b4f6ae44f37a778a34bb8b837f2 /LOG=<development-area>\form-text-11.97\package-lifecycle\repair.log
+2026-12-14 08:33:22.112   Compatibility mode: Yes (DetectorsAppHealth)
+2026-12-14 08:33:22.112   Windows version: 10.0.26100
+2026-12-14 08:33:22.112   Windows architecture: x64 (64-bit)
+2026-12-14 08:33:22.112   Machine types supported by system: x86 x64
+2026-12-14 08:33:22.112   User privileges: None
+2026-12-14 08:33:22.114   Administrative install mode: No
+2026-12-14 08:33:22.114   Install mode root key: HKEY_CURRENT_USER
+2026-12-14 08:33:22.114   64-bit install mode: Yes
+2026-12-14 08:33:22.114   RedirectionGuard status for current process: Enabled in enforcing mode
+2026-12-14 08:33:22.118   Created temporary directory: <user-home>\AppData\Local\Temp\is-GK1APQTGA3.tmp
+2026-12-14 08:33:22.120   -- DLL function import --
+2026-12-14 08:33:22.120   Function and DLL name: CreateMutexW@kernel32.dll
+2026-12-14 08:33:22.120   Importing the DLL function. Dest DLL name: kernel32.dll
+2026-12-14 08:33:22.120   Successfully imported the DLL function. Delay loaded? No
+2026-12-14 08:33:22.120   -- DLL function import --
+2026-12-14 08:33:22.120   Function and DLL name: WaitForSingleObject@kernel32.dll
+2026-12-14 08:33:22.120   Importing the DLL function. Dest DLL name: kernel32.dll
+2026-12-14 08:33:22.120   Successfully imported the DLL function. Delay loaded? No
+2026-12-14 08:33:22.120   -- DLL function import --
+2026-12-14 08:33:22.120   Function and DLL name: ReleaseMutex@kernel32.dll
+2026-12-14 08:33:22.120   Importing the DLL function. Dest DLL name: kernel32.dll
+2026-12-14 08:33:22.120   Successfully imported the DLL function. Delay loaded? No
+2026-12-14 08:33:22.120   -- DLL function import --
+2026-12-14 08:33:22.120   Function and DLL name: CloseHandle@kernel32.dll
+2026-12-14 08:33:22.120   Importing the DLL function. Dest DLL name: kernel32.dll
+2026-12-14 08:33:22.120   Successfully imported the DLL function. Delay loaded? No
+2026-12-14 08:33:22.120   -- DLL function import --
+2026-12-14 08:33:22.120   Function and DLL name: MoveFileExW@kernel32.dll
+2026-12-14 08:33:22.120   Importing the DLL function. Dest DLL name: kernel32.dll
+2026-12-14 08:33:22.120   Successfully imported the DLL function. Delay loaded? No
+2026-12-14 08:33:22.359   Found 8 files to register with RestartManager.
+2026-12-14 08:33:22.359   Calling RestartManager's RmGetList.
+2026-12-14 08:33:23.207   RmGetList finished successfully.
+2026-12-14 08:33:23.207   RestartManager found no applications using one of our files.
+2026-12-14 08:33:23.214   Starting the installation process.
+2026-12-14 08:33:23.219   Directory for uninstall files: <development-area>\form-text-11.97\package-lifecycle\installed
+2026-12-14 08:33:23.219   Will append to existing uninstall log: <development-area>\form-text-11.97\package-lifecycle\installed\unins000.dat
+2026-12-14 08:33:23.223   -- File entry --
+2026-12-14 08:33:23.223   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\unins000.exe
+2026-12-14 08:33:23.223   Non-default bitness: 32-bit
+2026-12-14 08:33:23.227   Time stamp of our file: 2026-12-14 08:33:21.637
+2026-12-14 08:33:23.227   Dest file exists.
+2026-12-14 08:33:23.227   Time stamp of existing file: 2026-12-14 08:33:17.212
+2026-12-14 08:33:23.227   Version of our file: 51.1054.0.0
+2026-12-14 08:33:23.229   Version of existing file: 51.1054.0.0
+2026-12-14 08:33:23.229   Installing the file.
+2026-12-14 08:33:23.237   Leaving temporary file in place for now.
+2026-12-14 08:33:23.239   -- File entry --
+2026-12-14 08:33:23.239   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\LICENSE
+2026-12-14 08:33:23.239   Time stamp of our file: 2026-10-05 23:02:20.000
+2026-12-14 08:33:23.239   Dest file exists.
+2026-12-14 08:33:23.239   Time stamp of existing file: 2026-10-05 23:02:20.000
+2026-12-14 08:33:23.239   Installing the file.
+2026-12-14 08:33:23.241   Successfully installed the file.
+2026-12-14 08:33:23.241   -- File entry --
+2026-12-14 08:33:23.241   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\NOTICE
+2026-12-14 08:33:23.241   Time stamp of our file: 2026-12-11 21:48:06.000
+2026-12-14 08:33:23.241   Dest file exists.
+2026-12-14 08:33:23.241   Time stamp of existing file: 2026-12-11 21:48:06.000
+2026-12-14 08:33:23.241   Installing the file.
+2026-12-14 08:33:23.243   Successfully installed the file.
+2026-12-14 08:33:23.243   -- File entry --
+2026-12-14 08:33:23.243   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\UDM.exe
+2026-12-14 08:33:23.243   Time stamp of our file: 2026-12-14 08:25:10.000
+2026-12-14 08:33:23.243   Dest file exists.
+2026-12-14 08:33:23.243   Time stamp of existing file: 2026-12-14 08:25:10.000
+2026-12-14 08:33:23.243   Installing the file.
+2026-12-14 08:33:23.403   Successfully installed the file.
+2026-12-14 08:33:23.403   -- File entry --
+2026-12-14 08:33:23.403   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\Udm.NativeHost.exe
+2026-12-14 08:33:23.403   Time stamp of our file: 2026-12-14 08:25:22.000
+2026-12-14 08:33:23.403   Dest file exists.
+2026-12-14 08:33:23.403   Time stamp of existing file: 2026-12-14 08:25:22.000
+2026-12-14 08:33:23.403   Installing the file.
+2026-12-14 08:33:23.425   Successfully installed the file.
+2026-12-14 08:33:23.425   -- File entry --
+2026-12-14 08:33:23.427   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\Udm.Monitor.exe
+2026-12-14 08:33:23.427   Time stamp of our file: 2026-12-14 08:25:24.000
+2026-12-14 08:33:23.427   Dest file exists.
+2026-12-14 08:33:23.427   Time stamp of existing file: 2026-12-14 08:25:24.000
+2026-12-14 08:33:23.427   Installing the file.
+2026-12-14 08:33:23.461   Successfully installed the file.
+2026-12-14 08:33:23.461   -- File entry --
+2026-12-14 08:33:23.461   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\Udm.Automation.exe
+2026-12-14 08:33:23.461   Time stamp of our file: 2026-12-14 08:25:40.000
+2026-12-14 08:33:23.461   Dest file exists.
+2026-12-14 08:33:23.463   Time stamp of existing file: 2026-12-14 08:25:40.000
+2026-12-14 08:33:23.463   Installing the file.
+2026-12-14 08:33:23.491   Successfully installed the file.
+2026-12-14 08:33:23.491   -- File entry --
+2026-12-14 08:33:23.491   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\Udm.Automation.tlb
+2026-12-14 08:33:23.492   Time stamp of our file: 2026-12-11 21:33:36.000
+2026-12-14 08:33:23.492   Dest file exists.
+2026-12-14 08:33:23.492   Time stamp of existing file: 2026-12-11 21:33:36.000
+2026-12-14 08:33:23.492   Installing the file.
+2026-12-14 08:33:23.492   Successfully installed the file.
+2026-12-14 08:33:23.492   -- File entry --
+2026-12-14 08:33:23.492   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\nghttp2-LICENSE.txt
+2026-12-14 08:33:23.494   Time stamp of our file: 2026-07-29 04:29:36.000
+2026-12-14 08:33:23.494   Dest file exists.
+2026-12-14 08:33:23.494   Time stamp of existing file: 2026-07-29 04:29:36.000
+2026-12-14 08:33:23.494   Installing the file.
+2026-12-14 08:33:23.494   Successfully installed the file.
+2026-12-14 08:33:23.494   -- File entry --
+2026-12-14 08:33:23.494   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\Brotli-LICENSE.txt
+2026-12-14 08:33:23.496   Time stamp of our file: 2025-10-27 05:07:48.000
+2026-12-14 08:33:23.496   Dest file exists.
+2026-12-14 08:33:23.496   Time stamp of existing file: 2025-10-27 05:07:48.000
+2026-12-14 08:33:23.496   Installing the file.
+2026-12-14 08:33:23.496   Successfully installed the file.
+2026-12-14 08:33:23.496   -- File entry --
+2026-12-14 08:33:23.500   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\zlib-LICENSE.txt
+2026-12-14 08:33:23.502   Time stamp of our file: 2026-02-17 04:47:06.000
+2026-12-14 08:33:23.502   Dest file exists.
+2026-12-14 08:33:23.502   Time stamp of existing file: 2026-02-17 04:47:06.000
+2026-12-14 08:33:23.502   Installing the file.
+2026-12-14 08:33:23.502   Successfully installed the file.
+2026-12-14 08:33:23.502   -- File entry --
+2026-12-14 08:33:23.504   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\curl-LICENSE.txt
+2026-12-14 08:33:23.504   Time stamp of our file: 2026-09-02 04:47:46.000
+2026-12-14 08:33:23.504   Dest file exists.
+2026-12-14 08:33:23.504   Time stamp of existing file: 2026-09-02 04:47:46.000
+2026-12-14 08:33:23.504   Installing the file.
+2026-12-14 08:33:23.505   Successfully installed the file.
+2026-12-14 08:33:23.505   -- File entry --
+2026-12-14 08:33:23.505   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\mime-db-LICENSE.txt
+2026-12-14 08:33:23.505   Time stamp of our file: 2026-10-27 22:35:48.000
+2026-12-14 08:33:23.505   Dest file exists.
+2026-12-14 08:33:23.505   Time stamp of existing file: 2026-10-27 22:35:48.000
+2026-12-14 08:33:23.505   Installing the file.
+2026-12-14 08:33:23.512   Successfully installed the file.
+2026-12-14 08:33:23.512   -- File entry --
+2026-12-14 08:33:23.512   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\add.png
+2026-12-14 08:33:23.512   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.512   Dest file exists.
+2026-12-14 08:33:23.512   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.512   Installing the file.
+2026-12-14 08:33:23.514   Successfully installed the file.
+2026-12-14 08:33:23.514   -- File entry --
+2026-12-14 08:33:23.514   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\all.png
+2026-12-14 08:33:23.514   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.514   Dest file exists.
+2026-12-14 08:33:23.514   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.514   Installing the file.
+2026-12-14 08:33:23.516   Successfully installed the file.
+2026-12-14 08:33:23.516   -- File entry --
+2026-12-14 08:33:23.516   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\app.png
+2026-12-14 08:33:23.516   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.516   Dest file exists.
+2026-12-14 08:33:23.516   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.516   Installing the file.
+2026-12-14 08:33:23.518   Successfully installed the file.
+2026-12-14 08:33:23.518   -- File entry --
+2026-12-14 08:33:23.518   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\archives.png
+2026-12-14 08:33:23.518   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.518   Dest file exists.
+2026-12-14 08:33:23.518   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.518   Installing the file.
+2026-12-14 08:33:23.520   Successfully installed the file.
+2026-12-14 08:33:23.520   -- File entry --
+2026-12-14 08:33:23.520   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\browser.png
+2026-12-14 08:33:23.520   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.520   Dest file exists.
+2026-12-14 08:33:23.520   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.520   Installing the file.
+2026-12-14 08:33:23.522   Successfully installed the file.
+2026-12-14 08:33:23.522   -- File entry --
+2026-12-14 08:33:23.522   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\complete.png
+2026-12-14 08:33:23.522   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.522   Dest file exists.
+2026-12-14 08:33:23.522   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.522   Installing the file.
+2026-12-14 08:33:23.524   Successfully installed the file.
+2026-12-14 08:33:23.524   -- File entry --
+2026-12-14 08:33:23.524   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\documents.png
+2026-12-14 08:33:23.524   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.524   Dest file exists.
+2026-12-14 08:33:23.524   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.524   Installing the file.
+2026-12-14 08:33:23.526   Successfully installed the file.
+2026-12-14 08:33:23.526   -- File entry --
+2026-12-14 08:33:23.526   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\export.png
+2026-12-14 08:33:23.526   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.526   Dest file exists.
+2026-12-14 08:33:23.526   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.526   Installing the file.
+2026-12-14 08:33:23.528   Successfully installed the file.
+2026-12-14 08:33:23.528   -- File entry --
+2026-12-14 08:33:23.528   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\failed.png
+2026-12-14 08:33:23.528   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.528   Dest file exists.
+2026-12-14 08:33:23.528   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.528   Installing the file.
+2026-12-14 08:33:23.530   Successfully installed the file.
+2026-12-14 08:33:23.530   -- File entry --
+2026-12-14 08:33:23.530   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\folder.png
+2026-12-14 08:33:23.530   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.530   Dest file exists.
+2026-12-14 08:33:23.530   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.530   Installing the file.
+2026-12-14 08:33:23.532   Successfully installed the file.
+2026-12-14 08:33:23.532   -- File entry --
+2026-12-14 08:33:23.532   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\grabber.png
+2026-12-14 08:33:23.532   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.532   Dest file exists.
+2026-12-14 08:33:23.532   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.532   Installing the file.
+2026-12-14 08:33:23.534   Successfully installed the file.
+2026-12-14 08:33:23.534   -- File entry --
+2026-12-14 08:33:23.538   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\icon-preview.png
+2026-12-14 08:33:23.538   Time stamp of our file: 2026-09-18 08:43:06.000
+2026-12-14 08:33:23.538   Dest file exists.
+2026-12-14 08:33:23.538   Time stamp of existing file: 2026-09-18 08:43:06.000
+2026-12-14 08:33:23.538   Installing the file.
+2026-12-14 08:33:23.540   Successfully installed the file.
+2026-12-14 08:33:23.540   -- File entry --
+2026-12-14 08:33:23.540   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\images.png
+2026-12-14 08:33:23.540   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.540   Dest file exists.
+2026-12-14 08:33:23.540   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.540   Installing the file.
+2026-12-14 08:33:23.547   Successfully installed the file.
+2026-12-14 08:33:23.547   -- File entry --
+2026-12-14 08:33:23.547   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\import.png
+2026-12-14 08:33:23.549   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.549   Dest file exists.
+2026-12-14 08:33:23.549   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.549   Installing the file.
+2026-12-14 08:33:23.549   Successfully installed the file.
+2026-12-14 08:33:23.549   -- File entry --
+2026-12-14 08:33:23.549   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\info.png
+2026-12-14 08:33:23.551   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.551   Dest file exists.
+2026-12-14 08:33:23.551   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.551   Installing the file.
+2026-12-14 08:33:23.552   Successfully installed the file.
+2026-12-14 08:33:23.552   -- File entry --
+2026-12-14 08:33:23.552   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\link.png
+2026-12-14 08:33:23.552   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.552   Dest file exists.
+2026-12-14 08:33:23.552   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.552   Installing the file.
+2026-12-14 08:33:23.554   Successfully installed the file.
+2026-12-14 08:33:23.554   -- File entry --
+2026-12-14 08:33:23.554   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\music.png
+2026-12-14 08:33:23.554   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.554   Dest file exists.
+2026-12-14 08:33:23.554   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.554   Installing the file.
+2026-12-14 08:33:23.556   Successfully installed the file.
+2026-12-14 08:33:23.556   -- File entry --
+2026-12-14 08:33:23.556   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\other.png
+2026-12-14 08:33:23.556   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.556   Dest file exists.
+2026-12-14 08:33:23.556   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.556   Installing the file.
+2026-12-14 08:33:23.558   Successfully installed the file.
+2026-12-14 08:33:23.558   -- File entry --
+2026-12-14 08:33:23.558   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\pause.png
+2026-12-14 08:33:23.558   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.558   Dest file exists.
+2026-12-14 08:33:23.558   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.558   Installing the file.
+2026-12-14 08:33:23.560   Successfully installed the file.
+2026-12-14 08:33:23.560   -- File entry --
+2026-12-14 08:33:23.560   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\programs.png
+2026-12-14 08:33:23.560   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.560   Dest file exists.
+2026-12-14 08:33:23.560   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.560   Installing the file.
+2026-12-14 08:33:23.562   Successfully installed the file.
+2026-12-14 08:33:23.562   -- File entry --
+2026-12-14 08:33:23.562   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\Public-Suffix-LICENSE.txt
+2026-12-14 08:33:23.562   Time stamp of our file: 2026-09-28 03:15:26.000
+2026-12-14 08:33:23.562   Dest file exists.
+2026-12-14 08:33:23.562   Time stamp of existing file: 2026-09-28 03:15:26.000
+2026-12-14 08:33:23.562   Installing the file.
+2026-12-14 08:33:23.564   Successfully installed the file.
+2026-12-14 08:33:23.564   -- File entry --
+2026-12-14 08:33:23.564   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\public_suffix_list.dat
+2026-12-14 08:33:23.564   Time stamp of our file: 2026-09-28 13:01:32.000
+2026-12-14 08:33:23.564   Dest file exists.
+2026-12-14 08:33:23.564   Time stamp of existing file: 2026-09-28 13:01:32.000
+2026-12-14 08:33:23.564   Installing the file.
+2026-12-14 08:33:23.568   Successfully installed the file.
+2026-12-14 08:33:23.570   -- File entry --
+2026-12-14 08:33:23.570   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\queue.png
+2026-12-14 08:33:23.570   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.570   Dest file exists.
+2026-12-14 08:33:23.570   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.570   Installing the file.
+2026-12-14 08:33:23.570   Successfully installed the file.
+2026-12-14 08:33:23.572   -- File entry --
+2026-12-14 08:33:23.572   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\remove.png
+2026-12-14 08:33:23.572   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.572   Dest file exists.
+2026-12-14 08:33:23.572   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.572   Installing the file.
+2026-12-14 08:33:23.572   Successfully installed the file.
+2026-12-14 08:33:23.574   -- File entry --
+2026-12-14 08:33:23.582   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\resume.png
+2026-12-14 08:33:23.582   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.582   Dest file exists.
+2026-12-14 08:33:23.582   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.582   Installing the file.
+2026-12-14 08:33:23.584   Successfully installed the file.
+2026-12-14 08:33:23.584   -- File entry --
+2026-12-14 08:33:23.584   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\schedule.png
+2026-12-14 08:33:23.584   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.584   Dest file exists.
+2026-12-14 08:33:23.584   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.584   Installing the file.
+2026-12-14 08:33:23.586   Successfully installed the file.
+2026-12-14 08:33:23.586   -- File entry --
+2026-12-14 08:33:23.586   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\settings.png
+2026-12-14 08:33:23.586   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.586   Dest file exists.
+2026-12-14 08:33:23.586   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.586   Installing the file.
+2026-12-14 08:33:23.594   Successfully installed the file.
+2026-12-14 08:33:23.594   -- File entry --
+2026-12-14 08:33:23.594   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\startqueue.png
+2026-12-14 08:33:23.594   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.594   Dest file exists.
+2026-12-14 08:33:23.594   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.594   Installing the file.
+2026-12-14 08:33:23.596   Successfully installed the file.
+2026-12-14 08:33:23.596   -- File entry --
+2026-12-14 08:33:23.596   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\stop.png
+2026-12-14 08:33:23.596   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.596   Dest file exists.
+2026-12-14 08:33:23.596   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.596   Installing the file.
+2026-12-14 08:33:23.598   Successfully installed the file.
+2026-12-14 08:33:23.598   -- File entry --
+2026-12-14 08:33:23.598   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\stopall.png
+2026-12-14 08:33:23.598   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.598   Dest file exists.
+2026-12-14 08:33:23.598   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.598   Installing the file.
+2026-12-14 08:33:23.599   Successfully installed the file.
+2026-12-14 08:33:23.599   -- File entry --
+2026-12-14 08:33:23.599   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\stopqueue.png
+2026-12-14 08:33:23.599   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.599   Dest file exists.
+2026-12-14 08:33:23.599   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.599   Installing the file.
+2026-12-14 08:33:23.601   Successfully installed the file.
+2026-12-14 08:33:23.601   -- File entry --
+2026-12-14 08:33:23.601   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\udm.ico
+2026-12-14 08:33:23.601   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.601   Dest file exists.
+2026-12-14 08:33:23.601   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.601   Installing the file.
+2026-12-14 08:33:23.603   Successfully installed the file.
+2026-12-14 08:33:23.603   -- File entry --
+2026-12-14 08:33:23.603   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\assets\video.png
+2026-12-14 08:33:23.603   Time stamp of our file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.603   Dest file exists.
+2026-12-14 08:33:23.603   Time stamp of existing file: 2026-09-18 22:24:36.000
+2026-12-14 08:33:23.603   Installing the file.
+2026-12-14 08:33:23.605   Successfully installed the file.
+2026-12-14 08:33:23.605   -- File entry --
+2026-12-14 08:33:23.605   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\tools\ffmpeg.exe
+2026-12-14 08:33:23.605   Time stamp of our file: 2026-08-12 11:27:52.000
+2026-12-14 08:33:23.605   Dest file exists.
+2026-12-14 08:33:23.605   Time stamp of existing file: 2026-08-12 11:27:52.000
+2026-12-14 08:33:23.605   Installing the file.
+2026-12-14 08:33:24.671   Successfully installed the file.
+2026-12-14 08:33:24.671   -- File entry --
+2026-12-14 08:33:24.671   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\tools\ffprobe.exe
+2026-12-14 08:33:24.671   Time stamp of our file: 2026-08-12 11:27:52.000
+2026-12-14 08:33:24.671   Dest file exists.
+2026-12-14 08:33:24.671   Time stamp of existing file: 2026-08-12 11:27:52.000
+2026-12-14 08:33:24.671   Installing the file.
+2026-12-14 08:33:26.027   Successfully installed the file.
+2026-12-14 08:33:26.027   -- File entry --
+2026-12-14 08:33:26.028   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\tools\FFmpeg-LICENSE.txt
+2026-12-14 08:33:26.028   Time stamp of our file: 2026-08-12 11:27:52.000
+2026-12-14 08:33:26.028   Dest file exists.
+2026-12-14 08:33:26.028   Time stamp of existing file: 2026-08-12 11:27:52.000
+2026-12-14 08:33:26.028   Installing the file.
+2026-12-14 08:33:26.030   Successfully installed the file.
+2026-12-14 08:33:26.030   -- File entry --
+2026-12-14 08:33:26.030   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\awesome-downloader-LICENSE.txt
+2026-12-14 08:33:26.030   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.030   Dest file exists.
+2026-12-14 08:33:26.031   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.031   Installing the file.
+2026-12-14 08:33:26.032   Successfully installed the file.
+2026-12-14 08:33:26.032   -- File entry --
+2026-12-14 08:33:26.036   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\background.js
+2026-12-14 08:33:26.038   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.038   Dest file exists.
+2026-12-14 08:33:26.038   Time stamp of existing file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.038   Installing the file.
+2026-12-14 08:33:26.040   Successfully installed the file.
+2026-12-14 08:33:26.040   -- File entry --
+2026-12-14 08:33:26.040   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\browser-controls.js
+2026-12-14 08:33:26.040   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.040   Dest file exists.
+2026-12-14 08:33:26.040   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.040   Installing the file.
+2026-12-14 08:33:26.042   Successfully installed the file.
+2026-12-14 08:33:26.042   -- File entry --
+2026-12-14 08:33:26.044   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\capture-recovery.js
+2026-12-14 08:33:26.044   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.044   Dest file exists.
+2026-12-14 08:33:26.044   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.044   Installing the file.
+2026-12-14 08:33:26.046   Successfully installed the file.
+2026-12-14 08:33:26.046   -- File entry --
+2026-12-14 08:33:26.046   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\capture-rules.js
+2026-12-14 08:33:26.046   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.046   Dest file exists.
+2026-12-14 08:33:26.046   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.046   Installing the file.
+2026-12-14 08:33:26.048   Successfully installed the file.
+2026-12-14 08:33:26.048   -- File entry --
+2026-12-14 08:33:26.054   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\capture.js
+2026-12-14 08:33:26.054   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.054   Dest file exists.
+2026-12-14 08:33:26.054   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.054   Installing the file.
+2026-12-14 08:33:26.056   Successfully installed the file.
+2026-12-14 08:33:26.056   -- File entry --
+2026-12-14 08:33:26.056   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\chromium-proxy.js
+2026-12-14 08:33:26.056   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.056   Dest file exists.
+2026-12-14 08:33:26.056   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.056   Installing the file.
+2026-12-14 08:33:26.058   Successfully installed the file.
+2026-12-14 08:33:26.058   -- File entry --
+2026-12-14 08:33:26.058   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\content.js
+2026-12-14 08:33:26.058   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.058   Dest file exists.
+2026-12-14 08:33:26.058   Time stamp of existing file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.058   Installing the file.
+2026-12-14 08:33:26.060   Successfully installed the file.
+2026-12-14 08:33:26.060   -- File entry --
+2026-12-14 08:33:26.060   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\diagnostics.html
+2026-12-14 08:33:26.060   Time stamp of our file: 2026-10-17 01:40:02.000
+2026-12-14 08:33:26.060   Dest file exists.
+2026-12-14 08:33:26.060   Time stamp of existing file: 2026-10-17 01:40:02.000
+2026-12-14 08:33:26.060   Installing the file.
+2026-12-14 08:33:26.073   Successfully installed the file.
+2026-12-14 08:33:26.073   -- File entry --
+2026-12-14 08:33:26.073   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\diagnostics.js
+2026-12-14 08:33:26.073   Time stamp of our file: 2026-10-17 01:40:02.000
+2026-12-14 08:33:26.073   Dest file exists.
+2026-12-14 08:33:26.073   Time stamp of existing file: 2026-10-17 01:40:02.000
+2026-12-14 08:33:26.073   Installing the file.
+2026-12-14 08:33:26.075   Successfully installed the file.
+2026-12-14 08:33:26.075   -- File entry --
+2026-12-14 08:33:26.085   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\download-session.js
+2026-12-14 08:33:26.085   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.085   Dest file exists.
+2026-12-14 08:33:26.085   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.085   Installing the file.
+2026-12-14 08:33:26.085   Successfully installed the file.
+2026-12-14 08:33:26.087   -- File entry --
+2026-12-14 08:33:26.087   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\file-recognition.js
+2026-12-14 08:33:26.087   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.087   Dest file exists.
+2026-12-14 08:33:26.087   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.087   Installing the file.
+2026-12-14 08:33:26.089   Successfully installed the file.
+2026-12-14 08:33:26.089   -- File entry --
+2026-12-14 08:33:26.089   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\formats.js
+2026-12-14 08:33:26.089   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.089   Dest file exists.
+2026-12-14 08:33:26.089   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.089   Installing the file.
+2026-12-14 08:33:26.091   Successfully installed the file.
+2026-12-14 08:33:26.091   -- File entry --
+2026-12-14 08:33:26.091   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\forms.js
+2026-12-14 08:33:26.091   Time stamp of our file: 2026-10-05 09:02:54.000
+2026-12-14 08:33:26.091   Dest file exists.
+2026-12-14 08:33:26.091   Time stamp of existing file: 2026-10-05 09:02:54.000
+2026-12-14 08:33:26.091   Installing the file.
+2026-12-14 08:33:26.093   Successfully installed the file.
+2026-12-14 08:33:26.093   -- File entry --
+2026-12-14 08:33:26.093   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\grabber-rendered.js
+2026-12-14 08:33:26.093   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.093   Dest file exists.
+2026-12-14 08:33:26.093   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.093   Installing the file.
+2026-12-14 08:33:26.095   Successfully installed the file.
+2026-12-14 08:33:26.095   -- File entry --
+2026-12-14 08:33:26.109   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\grabber-session.js
+2026-12-14 08:33:26.111   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.111   Dest file exists.
+2026-12-14 08:33:26.111   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.111   Installing the file.
+2026-12-14 08:33:26.111   Successfully installed the file.
+2026-12-14 08:33:26.111   -- File entry --
+2026-12-14 08:33:26.113   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\icon.png
+2026-12-14 08:33:26.113   Time stamp of our file: 2026-09-18 08:40:22.000
+2026-12-14 08:33:26.113   Dest file exists.
+2026-12-14 08:33:26.113   Time stamp of existing file: 2026-09-18 08:40:22.000
+2026-12-14 08:33:26.113   Installing the file.
+2026-12-14 08:33:26.113   Successfully installed the file.
+2026-12-14 08:33:26.113   -- File entry --
+2026-12-14 08:33:26.115   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\key-capture.js
+2026-12-14 08:33:26.115   Time stamp of our file: 2026-10-05 03:43:24.000
+2026-12-14 08:33:26.115   Dest file exists.
+2026-12-14 08:33:26.115   Time stamp of existing file: 2026-10-05 03:43:24.000
+2026-12-14 08:33:26.115   Installing the file.
+2026-12-14 08:33:26.121   Successfully installed the file.
+2026-12-14 08:33:26.121   -- File entry --
+2026-12-14 08:33:26.123   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\links.css
+2026-12-14 08:33:26.123   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.123   Dest file exists.
+2026-12-14 08:33:26.123   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.123   Installing the file.
+2026-12-14 08:33:26.123   Successfully installed the file.
+2026-12-14 08:33:26.123   -- File entry --
+2026-12-14 08:33:26.125   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\links.html
+2026-12-14 08:33:26.125   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.125   Dest file exists.
+2026-12-14 08:33:26.125   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.125   Installing the file.
+2026-12-14 08:33:26.125   Successfully installed the file.
+2026-12-14 08:33:26.125   -- File entry --
+2026-12-14 08:33:26.127   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\links.js
+2026-12-14 08:33:26.127   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.127   Dest file exists.
+2026-12-14 08:33:26.127   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.127   Installing the file.
+2026-12-14 08:33:26.127   Successfully installed the file.
+2026-12-14 08:33:26.127   -- File entry --
+2026-12-14 08:33:26.129   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\manifest.json
+2026-12-14 08:33:26.129   Time stamp of our file: 2026-12-14 08:16:52.000
+2026-12-14 08:33:26.129   Dest file exists.
+2026-12-14 08:33:26.129   Time stamp of existing file: 2026-12-14 08:16:52.000
+2026-12-14 08:33:26.129   Installing the file.
+2026-12-14 08:33:26.145   Successfully installed the file.
+2026-12-14 08:33:26.145   -- File entry --
+2026-12-14 08:33:26.145   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\media-receipts.js
+2026-12-14 08:33:26.146   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.146   Dest file exists.
+2026-12-14 08:33:26.146   Time stamp of existing file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.146   Installing the file.
+2026-12-14 08:33:26.146   Successfully installed the file.
+2026-12-14 08:33:26.146   -- File entry --
+2026-12-14 08:33:26.146   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\media-recovery.html
+2026-12-14 08:33:26.148   Time stamp of our file: 2026-10-01 00:20:56.000
+2026-12-14 08:33:26.148   Dest file exists.
+2026-12-14 08:33:26.148   Time stamp of existing file: 2026-10-01 00:20:56.000
+2026-12-14 08:33:26.148   Installing the file.
+2026-12-14 08:33:26.148   Successfully installed the file.
+2026-12-14 08:33:26.148   -- File entry --
+2026-12-14 08:33:26.156   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\media-recovery.js
+2026-12-14 08:33:26.156   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.156   Dest file exists.
+2026-12-14 08:33:26.156   Time stamp of existing file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.156   Installing the file.
+2026-12-14 08:33:26.158   Successfully installed the file.
+2026-12-14 08:33:26.158   -- File entry --
+2026-12-14 08:33:26.158   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\media.js
+2026-12-14 08:33:26.158   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.158   Dest file exists.
+2026-12-14 08:33:26.158   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.158   Installing the file.
+2026-12-14 08:33:26.160   Successfully installed the file.
+2026-12-14 08:33:26.160   -- File entry --
+2026-12-14 08:33:26.160   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\mime-db-LICENSE.txt
+2026-12-14 08:33:26.168   Time stamp of our file: 2026-09-29 01:21:58.000
+2026-12-14 08:33:26.168   Dest file exists.
+2026-12-14 08:33:26.168   Time stamp of existing file: 2026-09-29 01:21:58.000
+2026-12-14 08:33:26.168   Installing the file.
+2026-12-14 08:33:26.170   Successfully installed the file.
+2026-12-14 08:33:26.170   -- File entry --
+2026-12-14 08:33:26.170   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\multipart.js
+2026-12-14 08:33:26.170   Time stamp of our file: 2026-10-06 11:35:36.000
+2026-12-14 08:33:26.170   Dest file exists.
+2026-12-14 08:33:26.170   Time stamp of existing file: 2026-10-06 11:35:36.000
+2026-12-14 08:33:26.170   Installing the file.
+2026-12-14 08:33:26.172   Successfully installed the file.
+2026-12-14 08:33:26.172   -- File entry --
+2026-12-14 08:33:26.172   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\native-bridge.js
+2026-12-14 08:33:26.172   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.172   Dest file exists.
+2026-12-14 08:33:26.172   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.172   Installing the file.
+2026-12-14 08:33:26.174   Successfully installed the file.
+2026-12-14 08:33:26.174   -- File entry --
+2026-12-14 08:33:26.175   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\navigation.js
+2026-12-14 08:33:26.175   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.175   Dest file exists.
+2026-12-14 08:33:26.175   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.175   Installing the file.
+2026-12-14 08:33:26.175   Successfully installed the file.
+2026-12-14 08:33:26.175   -- File entry --
+2026-12-14 08:33:26.177   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\page-observer.js
+2026-12-14 08:33:26.177   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.177   Dest file exists.
+2026-12-14 08:33:26.177   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.177   Installing the file.
+2026-12-14 08:33:26.178   Successfully installed the file.
+2026-12-14 08:33:26.178   -- File entry --
+2026-12-14 08:33:26.178   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\panels-diagnostics.html
+2026-12-14 08:33:26.178   Time stamp of our file: 2026-09-24 20:50:00.000
+2026-12-14 08:33:26.178   Dest file exists.
+2026-12-14 08:33:26.178   Time stamp of existing file: 2026-09-24 20:50:00.000
+2026-12-14 08:33:26.178   Installing the file.
+2026-12-14 08:33:26.180   Successfully installed the file.
+2026-12-14 08:33:26.180   -- File entry --
+2026-12-14 08:33:26.187   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\panels-diagnostics.js
+2026-12-14 08:33:26.187   Time stamp of our file: 2026-09-24 20:55:32.000
+2026-12-14 08:33:26.187   Dest file exists.
+2026-12-14 08:33:26.187   Time stamp of existing file: 2026-09-24 20:55:32.000
+2026-12-14 08:33:26.187   Installing the file.
+2026-12-14 08:33:26.189   Successfully installed the file.
+2026-12-14 08:33:26.189   -- File entry --
+2026-12-14 08:33:26.189   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\popup.css
+2026-12-14 08:33:26.189   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.189   Dest file exists.
+2026-12-14 08:33:26.189   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.189   Installing the file.
+2026-12-14 08:33:26.191   Successfully installed the file.
+2026-12-14 08:33:26.191   -- File entry --
+2026-12-14 08:33:26.193   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\popup.html
+2026-12-14 08:33:26.193   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.193   Dest file exists.
+2026-12-14 08:33:26.193   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.194   Installing the file.
+2026-12-14 08:33:26.194   Successfully installed the file.
+2026-12-14 08:33:26.194   -- File entry --
+2026-12-14 08:33:26.194   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\popup.js
+2026-12-14 08:33:26.194   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.194   Dest file exists.
+2026-12-14 08:33:26.196   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.196   Installing the file.
+2026-12-14 08:33:26.196   Successfully installed the file.
+2026-12-14 08:33:26.196   -- File entry --
+2026-12-14 08:33:26.196   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\recovery.css
+2026-12-14 08:33:26.198   Time stamp of our file: 2026-10-01 00:40:00.000
+2026-12-14 08:33:26.198   Dest file exists.
+2026-12-14 08:33:26.198   Time stamp of existing file: 2026-10-01 00:40:00.000
+2026-12-14 08:33:26.198   Installing the file.
+2026-12-14 08:33:26.198   Successfully installed the file.
+2026-12-14 08:33:26.198   -- File entry --
+2026-12-14 08:33:26.198   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\recovery.html
+2026-12-14 08:33:26.198   Time stamp of our file: 2026-10-11 03:50:30.000
+2026-12-14 08:33:26.198   Dest file exists.
+2026-12-14 08:33:26.198   Time stamp of existing file: 2026-10-11 03:50:30.000
+2026-12-14 08:33:26.200   Installing the file.
+2026-12-14 08:33:26.200   Successfully installed the file.
+2026-12-14 08:33:26.200   -- File entry --
+2026-12-14 08:33:26.200   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\recovery.js
+2026-12-14 08:33:26.200   Time stamp of our file: 2026-10-11 08:12:14.000
+2026-12-14 08:33:26.200   Installing the file.
+2026-12-14 08:33:26.202   Successfully installed the file.
+2026-12-14 08:33:26.202   -- File entry --
+2026-12-14 08:33:26.202   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\request-context.js
+2026-12-14 08:33:26.204   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.204   Dest file exists.
+2026-12-14 08:33:26.204   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.204   Installing the file.
+2026-12-14 08:33:26.204   Successfully installed the file.
+2026-12-14 08:33:26.204   -- File entry --
+2026-12-14 08:33:26.206   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\selection.js
+2026-12-14 08:33:26.206   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.206   Dest file exists.
+2026-12-14 08:33:26.206   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.206   Installing the file.
+2026-12-14 08:33:26.206   Successfully installed the file.
+2026-12-14 08:33:26.206   -- File entry --
+2026-12-14 08:33:26.208   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\site-access.js
+2026-12-14 08:33:26.208   Time stamp of our file: 2026-09-24 15:03:22.000
+2026-12-14 08:33:26.208   Dest file exists.
+2026-12-14 08:33:26.208   Time stamp of existing file: 2026-09-24 15:03:22.000
+2026-12-14 08:33:26.208   Installing the file.
+2026-12-14 08:33:26.214   Successfully installed the file.
+2026-12-14 08:33:26.214   -- File entry --
+2026-12-14 08:33:26.214   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\sites.js
+2026-12-14 08:33:26.214   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.214   Dest file exists.
+2026-12-14 08:33:26.214   Time stamp of existing file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.214   Installing the file.
+2026-12-14 08:33:26.216   Successfully installed the file.
+2026-12-14 08:33:26.216   -- File entry --
+2026-12-14 08:33:26.218   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\streaming-capture.js
+2026-12-14 08:33:26.218   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.218   Dest file exists.
+2026-12-14 08:33:26.218   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.218   Installing the file.
+2026-12-14 08:33:26.219   Successfully installed the file.
+2026-12-14 08:33:26.219   -- File entry --
+2026-12-14 08:33:26.219   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\toolbar-disabled.png
+2026-12-14 08:33:26.219   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.219   Dest file exists.
+2026-12-14 08:33:26.219   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.219   Installing the file.
+2026-12-14 08:33:26.219   Successfully installed the file.
+2026-12-14 08:33:26.221   -- File entry --
+2026-12-14 08:33:26.221   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\toolbar.png
+2026-12-14 08:33:26.221   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.221   Dest file exists.
+2026-12-14 08:33:26.221   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.221   Installing the file.
+2026-12-14 08:33:26.221   Successfully installed the file.
+2026-12-14 08:33:26.221   -- File entry --
+2026-12-14 08:33:26.223   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\chromium\ump.js
+2026-12-14 08:33:26.223   Time stamp of our file: 2026-09-18 20:18:54.000
+2026-12-14 08:33:26.223   Dest file exists.
+2026-12-14 08:33:26.223   Time stamp of existing file: 2026-09-18 20:18:54.000
+2026-12-14 08:33:26.223   Installing the file.
+2026-12-14 08:33:26.223   Successfully installed the file.
+2026-12-14 08:33:26.223   -- File entry --
+2026-12-14 08:33:26.230   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\awesome-downloader-LICENSE.txt
+2026-12-14 08:33:26.232   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.232   Dest file exists.
+2026-12-14 08:33:26.232   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.232   Installing the file.
+2026-12-14 08:33:26.232   Successfully installed the file.
+2026-12-14 08:33:26.232   -- File entry --
+2026-12-14 08:33:26.232   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\background.js
+2026-12-14 08:33:26.234   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.234   Dest file exists.
+2026-12-14 08:33:26.234   Time stamp of existing file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.234   Installing the file.
+2026-12-14 08:33:26.236   Successfully installed the file.
+2026-12-14 08:33:26.236   -- File entry --
+2026-12-14 08:33:26.245   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\browser-controls.js
+2026-12-14 08:33:26.247   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.247   Dest file exists.
+2026-12-14 08:33:26.247   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.247   Installing the file.
+2026-12-14 08:33:26.247   Successfully installed the file.
+2026-12-14 08:33:26.247   -- File entry --
+2026-12-14 08:33:26.249   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\capture-recovery.js
+2026-12-14 08:33:26.249   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.249   Dest file exists.
+2026-12-14 08:33:26.249   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.249   Installing the file.
+2026-12-14 08:33:26.249   Successfully installed the file.
+2026-12-14 08:33:26.251   -- File entry --
+2026-12-14 08:33:26.251   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\capture-rules.js
+2026-12-14 08:33:26.251   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.251   Dest file exists.
+2026-12-14 08:33:26.251   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.251   Installing the file.
+2026-12-14 08:33:26.251   Successfully installed the file.
+2026-12-14 08:33:26.251   -- File entry --
+2026-12-14 08:33:26.253   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\capture.js
+2026-12-14 08:33:26.253   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.253   Dest file exists.
+2026-12-14 08:33:26.253   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.253   Installing the file.
+2026-12-14 08:33:26.255   Successfully installed the file.
+2026-12-14 08:33:26.255   -- File entry --
+2026-12-14 08:33:26.255   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\chromium-proxy.js
+2026-12-14 08:33:26.255   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.255   Dest file exists.
+2026-12-14 08:33:26.255   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.255   Installing the file.
+2026-12-14 08:33:26.257   Successfully installed the file.
+2026-12-14 08:33:26.257   -- File entry --
+2026-12-14 08:33:26.261   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\content.js
+2026-12-14 08:33:26.261   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.261   Dest file exists.
+2026-12-14 08:33:26.261   Time stamp of existing file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.261   Installing the file.
+2026-12-14 08:33:26.263   Successfully installed the file.
+2026-12-14 08:33:26.263   -- File entry --
+2026-12-14 08:33:26.264   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\diagnostics.html
+2026-12-14 08:33:26.264   Time stamp of our file: 2026-10-17 01:40:02.000
+2026-12-14 08:33:26.264   Dest file exists.
+2026-12-14 08:33:26.264   Time stamp of existing file: 2026-10-17 01:40:02.000
+2026-12-14 08:33:26.264   Installing the file.
+2026-12-14 08:33:26.264   Successfully installed the file.
+2026-12-14 08:33:26.264   -- File entry --
+2026-12-14 08:33:26.264   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\diagnostics.js
+2026-12-14 08:33:26.264   Time stamp of our file: 2026-10-17 01:40:02.000
+2026-12-14 08:33:26.264   Dest file exists.
+2026-12-14 08:33:26.264   Time stamp of existing file: 2026-10-17 01:40:02.000
+2026-12-14 08:33:26.264   Installing the file.
+2026-12-14 08:33:26.279   Successfully installed the file.
+2026-12-14 08:33:26.279   -- File entry --
+2026-12-14 08:33:26.279   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\download-session.js
+2026-12-14 08:33:26.281   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.281   Dest file exists.
+2026-12-14 08:33:26.281   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.281   Installing the file.
+2026-12-14 08:33:26.281   Successfully installed the file.
+2026-12-14 08:33:26.281   -- File entry --
+2026-12-14 08:33:26.283   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\file-recognition.js
+2026-12-14 08:33:26.283   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.283   Dest file exists.
+2026-12-14 08:33:26.283   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.283   Installing the file.
+2026-12-14 08:33:26.285   Successfully installed the file.
+2026-12-14 08:33:26.285   -- File entry --
+2026-12-14 08:33:26.285   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\formats.js
+2026-12-14 08:33:26.285   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.285   Dest file exists.
+2026-12-14 08:33:26.285   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.285   Installing the file.
+2026-12-14 08:33:26.287   Successfully installed the file.
+2026-12-14 08:33:26.287   -- File entry --
+2026-12-14 08:33:26.287   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\forms.js
+2026-12-14 08:33:26.287   Time stamp of our file: 2026-10-05 09:02:54.000
+2026-12-14 08:33:26.287   Dest file exists.
+2026-12-14 08:33:26.287   Time stamp of existing file: 2026-10-05 09:02:54.000
+2026-12-14 08:33:26.287   Installing the file.
+2026-12-14 08:33:26.288   Successfully installed the file.
+2026-12-14 08:33:26.288   -- File entry --
+2026-12-14 08:33:26.288   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\grabber-rendered.js
+2026-12-14 08:33:26.288   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.288   Dest file exists.
+2026-12-14 08:33:26.288   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.288   Installing the file.
+2026-12-14 08:33:26.318   Successfully installed the file.
+2026-12-14 08:33:26.318   -- File entry --
+2026-12-14 08:33:26.318   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\grabber-session.js
+2026-12-14 08:33:26.318   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.318   Dest file exists.
+2026-12-14 08:33:26.318   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.318   Installing the file.
+2026-12-14 08:33:26.320   Successfully installed the file.
+2026-12-14 08:33:26.320   -- File entry --
+2026-12-14 08:33:26.320   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\icon.png
+2026-12-14 08:33:26.320   Time stamp of our file: 2026-09-18 08:40:22.000
+2026-12-14 08:33:26.320   Dest file exists.
+2026-12-14 08:33:26.320   Time stamp of existing file: 2026-09-18 08:40:22.000
+2026-12-14 08:33:26.320   Installing the file.
+2026-12-14 08:33:26.322   Successfully installed the file.
+2026-12-14 08:33:26.322   -- File entry --
+2026-12-14 08:33:26.322   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\key-capture.js
+2026-12-14 08:33:26.322   Time stamp of our file: 2026-10-05 03:43:24.000
+2026-12-14 08:33:26.322   Dest file exists.
+2026-12-14 08:33:26.322   Time stamp of existing file: 2026-10-05 03:43:24.000
+2026-12-14 08:33:26.322   Installing the file.
+2026-12-14 08:33:26.324   Successfully installed the file.
+2026-12-14 08:33:26.324   -- File entry --
+2026-12-14 08:33:26.324   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\links.css
+2026-12-14 08:33:26.324   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.324   Dest file exists.
+2026-12-14 08:33:26.324   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.324   Installing the file.
+2026-12-14 08:33:26.326   Successfully installed the file.
+2026-12-14 08:33:26.326   -- File entry --
+2026-12-14 08:33:26.326   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\links.html
+2026-12-14 08:33:26.326   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.326   Dest file exists.
+2026-12-14 08:33:26.326   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.326   Installing the file.
+2026-12-14 08:33:26.328   Successfully installed the file.
+2026-12-14 08:33:26.328   -- File entry --
+2026-12-14 08:33:26.340   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\links.js
+2026-12-14 08:33:26.340   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.340   Dest file exists.
+2026-12-14 08:33:26.340   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.340   Installing the file.
+2026-12-14 08:33:26.340   Successfully installed the file.
+2026-12-14 08:33:26.340   -- File entry --
+2026-12-14 08:33:26.342   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\manifest.json
+2026-12-14 08:33:26.342   Time stamp of our file: 2026-12-14 08:16:52.000
+2026-12-14 08:33:26.342   Dest file exists.
+2026-12-14 08:33:26.342   Time stamp of existing file: 2026-12-14 08:16:52.000
+2026-12-14 08:33:26.342   Installing the file.
+2026-12-14 08:33:26.342   Successfully installed the file.
+2026-12-14 08:33:26.342   -- File entry --
+2026-12-14 08:33:26.344   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\media-receipts.js
+2026-12-14 08:33:26.344   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.344   Dest file exists.
+2026-12-14 08:33:26.344   Time stamp of existing file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.344   Installing the file.
+2026-12-14 08:33:26.357   Successfully installed the file.
+2026-12-14 08:33:26.357   -- File entry --
+2026-12-14 08:33:26.357   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\media-recovery.html
+2026-12-14 08:33:26.357   Time stamp of our file: 2026-10-01 00:20:56.000
+2026-12-14 08:33:26.357   Dest file exists.
+2026-12-14 08:33:26.357   Time stamp of existing file: 2026-10-01 00:20:56.000
+2026-12-14 08:33:26.357   Installing the file.
+2026-12-14 08:33:26.359   Successfully installed the file.
+2026-12-14 08:33:26.359   -- File entry --
+2026-12-14 08:33:26.359   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\media-recovery.js
+2026-12-14 08:33:26.359   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.359   Dest file exists.
+2026-12-14 08:33:26.359   Time stamp of existing file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.359   Installing the file.
+2026-12-14 08:33:26.361   Successfully installed the file.
+2026-12-14 08:33:26.361   -- File entry --
+2026-12-14 08:33:26.361   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\media.js
+2026-12-14 08:33:26.361   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.361   Dest file exists.
+2026-12-14 08:33:26.361   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.361   Installing the file.
+2026-12-14 08:33:26.430   Successfully installed the file.
+2026-12-14 08:33:26.430   -- File entry --
+2026-12-14 08:33:26.430   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\mime-db-LICENSE.txt
+2026-12-14 08:33:26.430   Time stamp of our file: 2026-09-29 01:21:58.000
+2026-12-14 08:33:26.430   Dest file exists.
+2026-12-14 08:33:26.430   Time stamp of existing file: 2026-09-29 01:21:58.000
+2026-12-14 08:33:26.430   Installing the file.
+2026-12-14 08:33:26.432   Successfully installed the file.
+2026-12-14 08:33:26.432   -- File entry --
+2026-12-14 08:33:26.432   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\multipart.js
+2026-12-14 08:33:26.432   Time stamp of our file: 2026-10-06 11:35:36.000
+2026-12-14 08:33:26.432   Dest file exists.
+2026-12-14 08:33:26.432   Time stamp of existing file: 2026-10-06 11:35:36.000
+2026-12-14 08:33:26.432   Installing the file.
+2026-12-14 08:33:26.434   Successfully installed the file.
+2026-12-14 08:33:26.434   -- File entry --
+2026-12-14 08:33:26.442   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\native-bridge.js
+2026-12-14 08:33:26.442   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.442   Dest file exists.
+2026-12-14 08:33:26.442   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.442   Installing the file.
+2026-12-14 08:33:26.444   Successfully installed the file.
+2026-12-14 08:33:26.444   -- File entry --
+2026-12-14 08:33:26.444   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\navigation.js
+2026-12-14 08:33:26.444   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.444   Dest file exists.
+2026-12-14 08:33:26.444   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.444   Installing the file.
+2026-12-14 08:33:26.446   Successfully installed the file.
+2026-12-14 08:33:26.446   -- File entry --
+2026-12-14 08:33:26.446   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\page-observer.js
+2026-12-14 08:33:26.446   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.446   Dest file exists.
+2026-12-14 08:33:26.446   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.446   Installing the file.
+2026-12-14 08:33:26.448   Successfully installed the file.
+2026-12-14 08:33:26.448   -- File entry --
+2026-12-14 08:33:26.448   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\panels-diagnostics.html
+2026-12-14 08:33:26.448   Time stamp of our file: 2026-09-24 20:50:00.000
+2026-12-14 08:33:26.448   Dest file exists.
+2026-12-14 08:33:26.448   Time stamp of existing file: 2026-09-24 20:50:00.000
+2026-12-14 08:33:26.448   Installing the file.
+2026-12-14 08:33:26.450   Successfully installed the file.
+2026-12-14 08:33:26.450   -- File entry --
+2026-12-14 08:33:26.451   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\panels-diagnostics.js
+2026-12-14 08:33:26.451   Time stamp of our file: 2026-09-24 20:55:32.000
+2026-12-14 08:33:26.451   Dest file exists.
+2026-12-14 08:33:26.451   Time stamp of existing file: 2026-09-24 20:55:32.000
+2026-12-14 08:33:26.451   Installing the file.
+2026-12-14 08:33:26.451   Successfully installed the file.
+2026-12-14 08:33:26.451   -- File entry --
+2026-12-14 08:33:26.451   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\popup.css
+2026-12-14 08:33:26.453   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.453   Dest file exists.
+2026-12-14 08:33:26.453   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.453   Installing the file.
+2026-12-14 08:33:26.453   Successfully installed the file.
+2026-12-14 08:33:26.453   -- File entry --
+2026-12-14 08:33:26.462   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\popup.html
+2026-12-14 08:33:26.462   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.462   Dest file exists.
+2026-12-14 08:33:26.462   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.462   Installing the file.
+2026-12-14 08:33:26.464   Successfully installed the file.
+2026-12-14 08:33:26.464   -- File entry --
+2026-12-14 08:33:26.464   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\popup.js
+2026-12-14 08:33:26.464   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.464   Dest file exists.
+2026-12-14 08:33:26.464   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.464   Installing the file.
+2026-12-14 08:33:26.466   Successfully installed the file.
+2026-12-14 08:33:26.466   -- File entry --
+2026-12-14 08:33:26.469   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\recovery.css
+2026-12-14 08:33:26.469   Time stamp of our file: 2026-10-01 00:40:00.000
+2026-12-14 08:33:26.469   Dest file exists.
+2026-12-14 08:33:26.469   Time stamp of existing file: 2026-10-01 00:40:00.000
+2026-12-14 08:33:26.469   Installing the file.
+2026-12-14 08:33:26.471   Successfully installed the file.
+2026-12-14 08:33:26.471   -- File entry --
+2026-12-14 08:33:26.471   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\recovery.html
+2026-12-14 08:33:26.471   Time stamp of our file: 2026-10-11 03:50:30.000
+2026-12-14 08:33:26.471   Dest file exists.
+2026-12-14 08:33:26.471   Time stamp of existing file: 2026-10-11 03:50:30.000
+2026-12-14 08:33:26.471   Installing the file.
+2026-12-14 08:33:26.471   Successfully installed the file.
+2026-12-14 08:33:26.473   -- File entry --
+2026-12-14 08:33:26.473   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\recovery.js
+2026-12-14 08:33:26.473   Time stamp of our file: 2026-10-11 08:12:14.000
+2026-12-14 08:33:26.473   Dest file exists.
+2026-12-14 08:33:26.473   Time stamp of existing file: 2026-10-11 08:12:14.000
+2026-12-14 08:33:26.473   Installing the file.
+2026-12-14 08:33:26.473   Successfully installed the file.
+2026-12-14 08:33:26.475   -- File entry --
+2026-12-14 08:33:26.475   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\request-context.js
+2026-12-14 08:33:26.475   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.475   Dest file exists.
+2026-12-14 08:33:26.475   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.475   Installing the file.
+2026-12-14 08:33:26.477   Successfully installed the file.
+2026-12-14 08:33:26.477   -- File entry --
+2026-12-14 08:33:26.478   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\selection.js
+2026-12-14 08:33:26.478   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.478   Dest file exists.
+2026-12-14 08:33:26.478   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.478   Installing the file.
+2026-12-14 08:33:26.478   Successfully installed the file.
+2026-12-14 08:33:26.478   -- File entry --
+2026-12-14 08:33:26.480   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\site-access.js
+2026-12-14 08:33:26.480   Time stamp of our file: 2026-09-24 15:03:22.000
+2026-12-14 08:33:26.480   Dest file exists.
+2026-12-14 08:33:26.480   Time stamp of existing file: 2026-09-24 15:03:22.000
+2026-12-14 08:33:26.480   Installing the file.
+2026-12-14 08:33:26.480   Successfully installed the file.
+2026-12-14 08:33:26.480   -- File entry --
+2026-12-14 08:33:26.488   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\sites.js
+2026-12-14 08:33:26.490   Time stamp of our file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.490   Dest file exists.
+2026-12-14 08:33:26.490   Time stamp of existing file: 2026-12-11 21:48:40.000
+2026-12-14 08:33:26.490   Installing the file.
+2026-12-14 08:33:26.490   Successfully installed the file.
+2026-12-14 08:33:26.492   -- File entry --
+2026-12-14 08:33:26.492   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\streaming-capture.js
+2026-12-14 08:33:26.492   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.492   Dest file exists.
+2026-12-14 08:33:26.492   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.492   Installing the file.
+2026-12-14 08:33:26.520   Successfully installed the file.
+2026-12-14 08:33:26.520   -- File entry --
+2026-12-14 08:33:26.520   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\toolbar-disabled.png
+2026-12-14 08:33:26.522   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.522   Dest file exists.
+2026-12-14 08:33:26.522   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.522   Installing the file.
+2026-12-14 08:33:26.523   Successfully installed the file.
+2026-12-14 08:33:26.523   -- File entry --
+2026-12-14 08:33:26.523   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\toolbar.png
+2026-12-14 08:33:26.523   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.523   Dest file exists.
+2026-12-14 08:33:26.523   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.523   Installing the file.
+2026-12-14 08:33:26.525   Successfully installed the file.
+2026-12-14 08:33:26.525   -- File entry --
+2026-12-14 08:33:26.525   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\firefox\ump.js
+2026-12-14 08:33:26.526   Time stamp of our file: 2026-09-18 20:18:54.000
+2026-12-14 08:33:26.526   Dest file exists.
+2026-12-14 08:33:26.526   Time stamp of existing file: 2026-09-18 20:18:54.000
+2026-12-14 08:33:26.526   Installing the file.
+2026-12-14 08:33:26.526   Successfully installed the file.
+2026-12-14 08:33:26.526   -- File entry --
+2026-12-14 08:33:26.526   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\browser\extension-setup.html
+2026-12-14 08:33:26.528   Time stamp of our file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.528   Dest file exists.
+2026-12-14 08:33:26.528   Time stamp of existing file: 2026-12-11 21:48:10.000
+2026-12-14 08:33:26.528   Installing the file.
+2026-12-14 08:33:26.529   Successfully installed the file.
+2026-12-14 08:33:26.529   -- File entry --
+2026-12-14 08:33:26.529   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\network\Udm.Network.exe
+2026-12-14 08:33:26.529   Time stamp of our file: 2026-11-07 22:35:50.000
+2026-12-14 08:33:26.529   Dest file exists.
+2026-12-14 08:33:26.529   Time stamp of existing file: 2026-11-07 22:35:50.000
+2026-12-14 08:33:26.529   Installing the file.
+2026-12-14 08:33:26.542   Successfully installed the file.
+2026-12-14 08:33:26.542   -- File entry --
+2026-12-14 08:33:26.542   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\network\runtime\WinDivert.dll
+2026-12-14 08:33:26.544   Time stamp of our file: 2022-09-20 19:06:40.000
+2026-12-14 08:33:26.544   Dest file exists.
+2026-12-14 08:33:26.544   Time stamp of existing file: 2022-09-20 19:06:40.000
+2026-12-14 08:33:26.544   Installing the file.
+2026-12-14 08:33:26.544   Successfully installed the file.
+2026-12-14 08:33:26.546   -- File entry --
+2026-12-14 08:33:26.546   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\network\runtime\WinDivert64.sys
+2026-12-14 08:33:26.546   Time stamp of our file: 2022-09-20 19:06:40.000
+2026-12-14 08:33:26.546   Dest file exists.
+2026-12-14 08:33:26.546   Time stamp of existing file: 2022-09-20 19:06:40.000
+2026-12-14 08:33:26.546   Installing the file.
+2026-12-14 08:33:26.548   Successfully installed the file.
+2026-12-14 08:33:26.548   -- File entry --
+2026-12-14 08:33:26.552   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\network\runtime\WinDivert-LICENSE.txt
+2026-12-14 08:33:26.552   Time stamp of our file: 2022-09-20 19:06:40.000
+2026-12-14 08:33:26.552   Dest file exists.
+2026-12-14 08:33:26.552   Time stamp of existing file: 2022-09-20 19:06:40.000
+2026-12-14 08:33:26.552   Installing the file.
+2026-12-14 08:33:26.554   Successfully installed the file.
+2026-12-14 08:33:26.554   -- File entry --
+2026-12-14 08:33:26.554   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\network\WinDivert-2.2.2-Source.zip
+2026-12-14 08:33:26.556   Time stamp of our file: 2026-09-27 01:19:56.000
+2026-12-14 08:33:26.556   Dest file exists.
+2026-12-14 08:33:26.556   Time stamp of existing file: 2026-09-27 01:19:56.000
+2026-12-14 08:33:26.556   Installing the file.
+2026-12-14 08:33:26.559   Successfully installed the file.
+2026-12-14 08:33:26.559   -- File entry --
+2026-12-14 08:33:26.572   Dest filename: <development-area>\form-text-11.97\package-lifecycle\installed\network\README.md
+2026-12-14 08:33:26.574   Time stamp of our file: 2026-10-08 22:21:00.000
+2026-12-14 08:33:26.574   Dest file exists.
+2026-12-14 08:33:26.574   Time stamp of existing file: 2026-10-08 22:21:00.000
+2026-12-14 08:33:26.574   Installing the file.
+2026-12-14 08:33:26.574   Successfully installed the file.
+2026-12-14 08:33:26.576   Saving uninstall information.
+2026-12-14 08:33:26.576   Renaming uninstaller.
+2026-12-14 08:33:26.671   Installation process succeeded.
+2026-12-14 08:33:26.934   Extracting temporary file: <user-home>\AppData\Local\Temp\is-GK1APQTGA3.tmp\Udm.SetupHelper.exe
+2026-12-14 08:33:27.604   {"createConfiguration":false,"dataDirectory":"<development-area>\\form-text-11.97\\package-lifecycle\\custom-history","disposition":"existing","installationDirectory":"<development-area>\\form-text-11.97\\package-lifecycle\\installed","ok":true,"sources":[{"dataDirectory":"<development-area>\\form-text-11.97\\package-lifecycle\\custom-history","host":"<development-area>\\form-text-11.97\\package-lifecycle\\installed\\Udm.NativeHost.exe","manifest":"<development-area>\\form-text-11.97\\package-lifecycle\\installed\\native-messaging\\chromium.json"},{"dataDirectory":"<development-area>\\form-text-11.97\\package-lifecycle\\custom-history","host":"<development-area>\\form-text-11.97\\package-lifecycle\\installed\\Udm.NativeHost.exe","manifest":"<development-area>\\form-text-11.97\\package-lifecycle\\installed\\native-messaging\\firefox.json"}],"version":"11.97"}
+2026-12-14 08:33:27.611   Need to restart Windows? No
+2026-12-14 08:33:27.613   Deinitializing Setup.
+2026-12-14 08:33:27.621   Log closed.

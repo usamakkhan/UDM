@@ -1,0 +1,41 @@
+PASS chromium: Paused in_progress retains exact POST after request abort
+PASS chromium: Paused interrupted retains exact POST after request abort
+PASS chromium: Download announced before webRequest waits for the matching POST
+PASS chromium: Unknown request is never guessed to be GET
+PASS chromium: Unsupported multipart never pauses or replays
+PASS chromium: Oversized request keeps the original browser transfer
+PASS chromium: Native refusal releases paused browser download
+PASS chromium: Desktop capture disabled leaves the browser running
+PASS chromium: Unavailable native host releases paused download
+PASS chromium: Older desktop cannot turn larger POST into GET
+PASS chromium: Unpaused browser download is not duplicated
+PASS chromium: Firefox with an older desktop preserves the original response
+PASS chromium: Chromium browser API alias is not mistaken for Firefox zero-byte pause
+PASS chromium: Removed browser download is not handed off
+PASS chromium: Unexpected paused state is released
+PASS chromium: Authenticated POST stays in browser when credential sharing is disabled
+PASS chromium: Authenticated POST stays in browser when credential permission is denied
+PASS chromium: Permitted credentials survive aborted browser request
+PASS chromium: Failed browser cancel does not replay an accepted job
+PASS chromium: Request body is never written into extension storage
+PASS firefox: Paused in_progress retains exact POST after request abort
+PASS firefox: Paused interrupted retains exact POST after request abort
+PASS firefox: Download announced before webRequest waits for the matching POST
+PASS firefox: Unknown request is never guessed to be GET
+PASS firefox: Unsupported multipart never pauses or replays
+PASS firefox: Oversized request keeps the original browser transfer
+PASS firefox: Native refusal releases paused browser download
+PASS firefox: Desktop capture disabled leaves the browser running
+PASS firefox: Unavailable native host releases paused download
+PASS firefox: Older desktop cannot turn larger POST into GET
+PASS firefox: Unpaused browser download is not duplicated
+PASS firefox: Firefox with an older desktop preserves the original response
+PASS firefox: Chromium browser API alias is not mistaken for Firefox zero-byte pause
+PASS firefox: Removed browser download is not handed off
+PASS firefox: Unexpected paused state is released
+PASS firefox: Authenticated POST stays in browser when credential sharing is disabled
+PASS firefox: Authenticated POST stays in browser when credential permission is denied
+PASS firefox: Permitted credentials survive aborted browser request
+PASS firefox: Failed browser cancel does not replay an accepted job
+PASS firefox: Request body is never written into extension storage
+ALL 40 AUTOMATIC CAPTURE CHECKS PASSED

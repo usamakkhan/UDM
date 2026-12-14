@@ -1,0 +1,29 @@
+PASS Raw binary POST is reconstructed exactly and transport metadata is separate from credentials
+PASS Repeated UTF-8 URL-encoded fields retain all values
+PASS Multipart form dictionaries are not reconstructed as urlencoded data
+PASS Multi-chunk raw bodies preserve exact ordering and bytes
+PASS Unavailable, file-backed and oversized bodies remain in the browser
+PASS Zero-byte POST bodies remain explicit POST requests
+PASS Only successful attachment responses offer replay
+PASS Empty form dictionaries with a nonzero upload length cannot become empty native POSTs
+PASS Truncated raw and form bodies fail the request Content-Length check
+PASS An explicitly empty request needs a verified zero upload length
+PASS Matching upload length preserves raw bytes without forwarding Content-Length
+PASS Context-menu URL clicks never replay a prior form submission
+PASS Different POST bodies in one live document are rejected rather than guessed
+PASS Ambiguous request identity cannot silently turn POST into GET
+PASS Same-origin 307 continuation retains a body omitted by the browser
+PASS Cross-origin continuation never inherits a missing request body
+PASS 303 GET continuation discards previous POST metadata
+PASS Tab closure erases sensitive request bodies
+PASS CORS preflight cannot obscure the actual authenticated GET
+PASS Large raw bodies preserve every byte through the 4 MiB boundary
+PASS Percent-encoded Unicode crosses the inline boundary into exact staged bytes
+PASS Raw multipart envelopes remain in the browser because file/blob bytes may be omitted
+PASS Cached POST bodies stay within 128 MiB and evicted records cannot become GET
+PASS An explicitly unavailable redirected body never falls back to an earlier submission
+PASS Large conflicting submissions are rejected by byte identity
+PASS Refreshing an existing request keeps only its current body in the cache budget
+PASS Request contexts expire without persisting bodies
+PASS Firefox and Chromium use the identical request-capture implementation
+ALL 28 POST CONTEXT CHECKS PASSED

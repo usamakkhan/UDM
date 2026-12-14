@@ -1,6 +1,10 @@
 # UDM browser integration
 
-Current source version **0.75.58** accompanies native **11.94** and its [release package](../docs/release-v11.94.md). Both variants are included in setup; existing unpacked extensions still need reloading to activate updated files.
+Current release **0.75.61** accompanies UDM **11.97**. Both Chromium and Firefox manifests account for the shared native edit-text improvement; runtime JavaScript and permissions are unchanged. Setup includes both bundles; reload existing unpacked extensions to activate the new manifest. [Release](../docs/release-v11.97.md).
+
+Previous source version **0.75.60** accompanies the native **11.96** completion-dialog candidate. Version 0.75.59 accounts for the preceding 11.95 language milestone. These are paired manifest increments; browser runtime and permissions are unchanged. Neither candidate was installed or released. [Details](../docs/completion-language-11.96.md).
+
+Previous source version **0.75.58** accompanies native **11.94** and its [release package](../docs/release-v11.94.md). Both variants are included in setup; existing unpacked extensions still need reloading to activate updated files.
 
 Previous source version **0.75.57** accompanies native **11.93** and [owned identity alias fences](../docs/identity-alias-11.93.md). Runtime extension code and permissions are unchanged; these manifests are not installed or reloaded.
 

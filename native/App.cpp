@@ -56,6 +56,8 @@
 #include "MainShellText.hpp"
 #include "DownloadStatusText.hpp"
 #include "ProgressStatusText.hpp"
+#include "CompletionText.hpp"
+#include <tuple>
 #include "ProgressCaptionText.hpp"
 #include "DownloadListTooltip.hpp"
 #include "ModalSizeRefresh.hpp"
@@ -1400,16 +1402,7 @@ class MainWindow:public CFrameWnd {
   for(auto& request:progressOpeningRequests)if(request.job==job){request.explicitOpen=request.explicitOpen||explicitOpen;return;}
   progressOpeningRequests.push_back({std::move(job),explicitOpen});pollProgressOpenings();
  }
- static std::string completionSizeText(i64 size){
-  if(size<0)return {};
-  const auto exact=std::to_string(size)+" Bytes";
-  if(size<1024)return exact;
-  static constexpr const char* units[]={"KB","MB","GB","TB"};
-  i64 divisor=1024;size_t unit=0;
-  while(unit+1<std::size(units)&&size/divisor>=1024){divisor*=1024;++unit;}
-  const auto hundredths=(size%divisor)*100/divisor;
-  return std::to_string(size/divisor)+"."+(hundredths<10?"0":"")+std::to_string(hundredths)+"  "+units[unit]+" ("+exact+")";
- }
+ static std::string completionSizeText(i64 size){return completionOutputSizeText(size,UiLocale::English);}
  // The caller holds the catalog lock. Track sizes describe the completed input
  // files and exclude repeated requests, preflight bytes and muxing overhead.
  static i64 completionTrackBytes(const Job& job){
@@ -1544,7 +1537,7 @@ class MainWindow:public CFrameWnd {
   fs::path target;
   i64 fileSize,trackBytes;bool suppressed;
   std::string publicationId;
-  std::optional<std::string> scanSummary;
+  std::shared_ptr<const Json> scanInputs;
   {
    std::unique_lock lock(manager.mutex,std::try_to_lock);if(!lock.owns_lock())return false;
    if(publication){
@@ -1561,7 +1554,7 @@ class MainWindow:public CFrameWnd {
    fileSize=num(job->data,"Size",-1);
    trackBytes=completionTrackBytes(*job);
    suppressed=yes(manager.state["Settings"],"SuppressCompletionDialog");
-   if(job->data.contains("ScanResult"))scanSummary=scannerSummary(job->data);
+   if(job->data.contains("ScanResult"))scanInputs=std::make_shared<const Json>(Json{{"ScanResult",job->data.at("ScanResult")}});
   }
   // IDM 6.43 "Download complete" (resource dialog 286, docs/reference/completion-dialog.json):
   // the file-type icon, the two-line "Download complete / Downloaded X MB (N Bytes)" text,
@@ -1572,15 +1565,16 @@ class MainWindow:public CFrameWnd {
   std::string address;bool addressUnavailable=false;
   const bool deferredAddress=CompletionAddressReader::requiresRead(addressInputs);
   if(!deferredAddress)try{address=downloadAddress(addressInputs);}catch(const std::exception&){addressUnavailable=true;}
-  const int extra=scanSummary?33:0;
-  auto dialog=std::make_unique<Form>("Download complete",303,132+extra,this);auto d=dialog.get();d->modeless=true;d->dialogUnits=true;
-  d->init=[this,d,job,address=std::move(address),addressUnavailable,target=std::move(target),fileSize,trackBytes,suppressed,scanSummary=std::move(scanSummary),extra,addressInputs=std::move(addressInputs),deferredAddress]()mutable{
+  const int extra=scanInputs?33:0;
+  auto dialog=std::make_unique<Form>(completionUiText("completion.title","Download complete"),303,132+extra,this);auto d=dialog.get();d->modeless=true;d->dialogUnits=true;
+  d->init=[this,d,job,address=std::move(address),addressUnavailable,target=std::move(target),fileSize,trackBytes,suppressed,scanInputs=std::move(scanInputs),extra,addressInputs=std::move(addressInputs),deferredAddress]()mutable{
+   const auto initialLocale=activeUiLocale();
    // The reference puts the file actions and suppression checkbox before the read-only edits in tab order.
-   auto openButton=d->button("Open",7,96+extra,61,{});
-   auto openWithButton=d->button("Open with...",76,96+extra,61,{});
-   auto folderButton=d->button("Open folder",145,96+extra,61,{});
-   auto closeButton=d->button("Close",235,96+extra,61,{});
-   auto suppress=d->check("Don't show this dialog again",suppressed,16,117+extra,238);
+   auto openButton=d->button(completionUiText("completion.open","Open",initialLocale),7,96+extra,61,{});
+   auto openWithButton=d->button(completionUiText("completion.open-with","Open with...",initialLocale),76,96+extra,61,{});
+   auto folderButton=d->button(completionUiText("completion.folder","Open folder",initialLocale),145,96+extra,61,{});
+   auto closeButton=d->button(completionUiText("completion.close","Close",initialLocale),235,96+extra,61,{});
+   auto suppress=d->check(completionUiText("completion.suppress","Don't show this dialog again",initialLocale),suppressed,16,117+extra,238);
    auto preferenceView=std::make_shared<CompletionPreferenceView>(CompletionPreferenceView{d,suppress,suppressed});
    auto actionState=std::make_shared<CompletionActionState>();completionPhysicalActions.push_back(actionState);
    const auto formWake=d->taskNotifier(),mainWake=maintenanceSignal->notifier();
@@ -1596,14 +1590,10 @@ class MainWindow:public CFrameWnd {
     catch(...){suppress->SendMessage(BM_SETCHECK,preferenceView->confirmed?BST_CHECKED:BST_UNCHECKED);throw;}
    });
    auto icon=d->make<FileDragIcon>(0,7,7,21,20);icon->setReadyNotification(d->taskNotifier());icon->setPath(target);
-   std::string result="Download complete";
-   if(fileSize>=0){
-    result+="\r\nDownloaded "+completionSizeText(trackBytes?trackBytes:fileSize);
-    if(trackBytes&&trackBytes!=fileSize)result+="\r\nSaved file: "+completionSizeText(fileSize);
-   }
-   d->label(result,34,7,262,32);
+   auto summary=d->label(completionSummaryText(fileSize,trackBytes,initialLocale),34,7,262,32);
    constexpr DWORD fieldStyle=WS_BORDER|WS_TABSTOP|ES_AUTOHSCROLL|ES_READONLY;
-   auto addressLabel=d->label(addressUnavailable?"Address (unavailable)":"Address",7,38,289);
+   auto addressMissing=std::make_shared<bool>(addressUnavailable);
+   auto addressLabel=d->label(utf8(completionAddressCaption(addressUnavailable)),7,38,289);
    auto addressField=d->control(L"EDIT",address,fieldStyle,7,48,289,14);
    if(deferredAddress)try{
 #ifdef UDM_TOOLBAR_COMPONENT_TEST
@@ -1611,10 +1601,18 @@ class MainWindow:public CFrameWnd {
 #else
     *addressTicket=completionAddresses.request(std::move(addressInputs),formWake);
 #endif
-   }catch(...){addressLabel->SetWindowText(L"Address (unavailable)");}
-   d->label("The file saved as",7,66,289);
+   }catch(...){*addressMissing=true;addressLabel->SetWindowText(completionAddressCaption(true));}
+   auto savedLabel=d->label(completionUiText("completion.saved-as","The file saved as",initialLocale),7,66,289);
    auto location=d->control(L"EDIT",utf8(target.wstring()),fieldStyle,7,76,289,14);
-   if(scanSummary)d->control(L"EDIT","Virus check: "+*scanSummary,WS_TABSTOP|ES_READONLY|ES_MULTILINE|ES_AUTOVSCROLL|WS_VSCROLL,7,94,289,29,WS_EX_CLIENTEDGE);
+   // Long external text must not enter CreateWindowEx as its initial name.
+   CWnd* scanner=nullptr;if(scanInputs){scanner=d->control(L"EDIT","",WS_TABSTOP|ES_READONLY|ES_MULTILINE|ES_AUTOVSCROLL|WS_VSCROLL,7,94,289,29,WS_EX_CLIENTEDGE);scanner->SetWindowText(cs(completionScannerText(*scanInputs,initialLocale)));}
+   auto captionLocale=std::make_shared<std::optional<UiLocale>>(initialLocale);
+   auto refreshCaptions=[d,openButton,openWithButton,folderButton,closeButton,suppress,summary,addressLabel,addressMissing,savedLabel,scanner,scanInputs,fileSize,trackBytes,captionLocale]{
+    const auto locale=activeUiLocale();if(*captionLocale&&**captionLocale==locale)return;
+    d->SetWindowText(uiText("completion.title",L"Download complete",locale));
+    for(const auto& item:std::initializer_list<std::tuple<CWnd*,const char*,const wchar_t*>>{{openButton,"completion.open",L"Open"},{openWithButton,"completion.open-with",L"Open with..."},{folderButton,"completion.folder",L"Open folder"},{closeButton,"completion.close",L"Close"},{suppress,"completion.suppress",L"Don't show this dialog again"},{savedLabel,"completion.saved-as",L"The file saved as"}})std::get<0>(item)->SetWindowText(uiText(std::get<1>(item),std::get<2>(item),locale));
+    summary->SetWindowText(cs(completionSummaryText(fileSize,trackBytes,locale)));addressLabel->SetWindowText(completionAddressCaption(*addressMissing,locale));if(scanner)scanner->SetWindowText(cs(completionScannerText(*scanInputs,locale)));*captionLocale=locale;
+   };
    auto drag=d->make<FileDragList>(WS_TABSTOP,276,115+extra,18,12);drag->setPath(target);
    struct CompletionTarget {fs::path path;bool canOpen=false;};
    auto syncTarget=[this,d,job,location,icon,drag,openButton,openWithButton,folderButton,suppress,preferenceView,actionState]()->std::optional<CompletionTarget>{
@@ -1748,7 +1746,7 @@ class MainWindow:public CFrameWnd {
    d->bind(openButton,[request]{request(CompletionAction::Open);});
    d->bind(openWithButton,[request]{request(CompletionAction::OpenWith);});
    d->bind(folderButton,[request]{request(CompletionAction::Folder);});
-   d->pulse=[d,syncTarget,drain,icon,actionState,addressTicket,addressLabel,addressField]{if(!d->GetSafeHwnd()){if(*addressTicket)(*addressTicket)->cancel();actionState->pending.reset();return;}if(*addressTicket)if(auto result=(*addressTicket)->take()){addressLabel->SetWindowText(result->unavailable?L"Address (unavailable)":L"Address");addressField->SetWindowText(cs(result->address));addressTicket->reset();}syncTarget();drain();if(d->GetSafeHwnd())icon->refreshIcon();};
+   d->pulse=[d,syncTarget,drain,icon,actionState,addressTicket,addressLabel,addressField,addressMissing,refreshCaptions]{if(!d->GetSafeHwnd()){if(*addressTicket)(*addressTicket)->cancel();actionState->pending.reset();return;}refreshCaptions();if(*addressTicket)if(auto result=(*addressTicket)->take()){*addressMissing=result->unavailable;addressLabel->SetWindowText(completionAddressCaption(result->unavailable));addressField->SetWindowText(cs(result->address));addressTicket->reset();}syncTarget();drain();if(d->GetSafeHwnd())icon->refreshIcon();};
    d->accept=[openButton,openWithButton,folderButton,closeButton,close]{
     // Owner-drawn buttons can leave Enter on the dialog's IDOK path.
     const auto focused=::GetFocus();
@@ -1760,7 +1758,7 @@ class MainWindow:public CFrameWnd {
     close();
    };
    d->cancel=close;
-   if(scanSummary)d->resizeClient(303,132+extra);
+   if(scanInputs)d->resizeClient(303,132+extra);
   };if(!d->Create(101,this))throw std::runtime_error("Cannot open the completion dialog.");d->ShowWindow(requested?SW_SHOW:SW_SHOWNOACTIVATE);if(requested){d->BringWindowToTop();d->SetForegroundWindow();}completions.push_back(std::move(dialog));
   if(publication)presentedPublications.insert(std::move(publicationId));
   return true;

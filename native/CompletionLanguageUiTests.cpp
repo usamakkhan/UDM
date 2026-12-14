@@ -1,0 +1,66 @@
+#define UDM_TOOLBAR_COMPONENT_TEST
+#ifdef UDM_COMPLETION_LANGUAGE_BASELINE
+#include UDM_COMPLETION_LANGUAGE_BASELINE
+#else
+#include "App.cpp"
+#endif
+#include <future>
+namespace udm {
+static fs::path output;static Json checks=Json::array();static std::string failure;
+static void check(bool ok,const char* name){checks.push_back({{"name",name},{"passed",ok}});if(!ok){if(!output.empty())atomicText(output/L"failed-check.json",Json{{"name",name},{"count",checks.size()}}.dump(),false);throw std::runtime_error(name);}}
+static std::wstring text(HWND window){const int count=GetWindowTextLengthW(window);std::wstring result(count+1,L'\0');GetWindowTextW(window,result.data(),count+1);result.resize(count);return result;}
+static HWND named(HWND parent,const wchar_t* name){for(auto child=GetWindow(parent,GW_CHILD);child;child=GetWindow(child,GW_HWNDNEXT))if(text(child)==name)return child;throw std::runtime_error("Missing owned completion language control");}
+static CRect bounds(HWND window){CRect result;GetWindowRect(window,&result);return result;}
+static void render(HWND window,const fs::path& path){ShowWindow(window,SW_SHOWNOACTIVATE);RedrawWindow(window,nullptr,nullptr,RDW_INVALIDATE|RDW_ALLCHILDREN|RDW_UPDATENOW);const auto r=bounds(window);CImage image;image.Create(r.Width(),r.Height(),32);auto dc=image.GetDC();SendMessageW(window,WM_PRINT,(WPARAM)dc,PRF_NONCLIENT|PRF_CLIENT|PRF_ERASEBKGND|PRF_CHILDREN);image.ReleaseDC();if(FAILED(image.Save(path.c_str())))throw std::runtime_error("Cannot render completion language fixture");}
+struct LanguageModelGate {
+ std::promise<void> release;std::thread worker;std::atomic_bool held=false,expired=false;bool opened=false;
+ explicit LanguageModelGate(Manager& manager){auto ready=release.get_future().share();worker=std::thread([this,&manager,ready]{Lock lock(manager.mutex);held=true;expired=ready.wait_for(std::chrono::seconds(5))!=std::future_status::ready;});const auto end=GetTickCount64()+3000;while(!held&&GetTickCount64()<end)Sleep(1);if(!held){release.set_value();worker.join();throw std::runtime_error("Owned language model gate expired");}}
+ void open(){if(!opened){opened=true;release.set_value();}if(worker.joinable())worker.join();}~LanguageModelGate(){open();}
+};
+class ToolbarComponentTest {
+ static void fits(HWND control,int dpi){auto value=text(control);CRect r;GetClientRect(control,&r);wchar_t kind[32]{};GetClassNameW(control,kind,32);const bool button=!_wcsicmp(kind,L"Button");CClientDC dc(CWnd::FromHandle(control));auto previous=dc.SelectObject(CFont::FromHandle((HFONT)SendMessageW(control,WM_GETFONT,0,0)));CRect needed(0,0,r.Width()-(button?MulDiv(18,dpi,96):0),0);DrawTextW(dc.m_hDC,value.c_str(),(int)value.size(),&needed,DT_CALCRECT|DT_NOPREFIX|(button?DT_SINGLELINE:DT_WORDBREAK));dc.SelectObject(previous);check(needed.Width()<=r.Width()&&needed.Height()<=r.Height(),"Translated completion caption fits its actual native rectangle");}
+public:static void run(MainWindow& frame){auto& manager=frame.manager;frame.modelMaintenance.stop();frame.presentationAcks.stop();
+ for(const bool dark:{false,true})for(const std::string mode:{"plain","tracks","scanner","unknown-scanner","damaged"}){
+  uiDark=dark;setActiveUiLocale(UiLocale::English);auto job=manager.add("https://example.invalid/Download%20complete?x=%7Bcount%7D&y=1","","A & B {Downloaded} Ω-"+mode+(dark?"-dark":"")+".bin","Main queue",true);fs::create_directories(job->target().parent_path());atomicText(job->target(),"done",false);job->data["Status"]="Complete";job->data["Size"]=4;job->data["Received"]=4;
+  const bool scanned=mode=="scanner"||mode=="unknown-scanner";const std::string diagnostic="Download complete & {count} %s Ω\r\n"+std::string(65536,'x');
+  if(scanned)job->data["ScanResult"]={{"Status",mode=="scanner"?"Finished":"Opaque & {phase}"},{"Message",diagnostic},{"ExitCode",0}};
+  if(mode=="tracks"){auto child=job->snapshot();child["Id"]=guid();child["Size"]=6;child["Sha256"]=std::string(64,'a');job->video=std::make_shared<Job>(child);}
+  if(mode=="damaged")job->data["ProtectedAdaptiveDisplayAddress"]="not valid protected metadata";
+  manager.save();const auto jobBefore=job->snapshot();const auto disk=readText(manager.root/L"state.json");const auto stamp=fs::last_write_time(manager.root/L"state.json");const auto previousDialogs=frame.completions.size();atomicText(output/L"current-case.json",Json{{"mode",mode},{"dark",dark},{"stage","requesting-completion"}}.dump(),false);frame.showCompletionDialog(job,true);const auto creationEnd=GetTickCount64()+5000;while((frame.completions.size()<=previousDialogs||!frame.completions.back()->GetSafeHwnd())&&GetTickCount64()<creationEnd){frame.pollCompletionWork();Sleep(1);}if(frame.completions.size()<=previousDialogs||!frame.completions.back()->GetSafeHwnd())throw std::runtime_error("Owned completion admission did not create a new dialog");atomicText(output/L"current-case.json",Json{{"mode",mode},{"dark",dark},{"stage","completion-created"}}.dump(),false);auto* form=frame.completions.back().get();const auto window=form->GetSafeHwnd();check(window&&IsWindow(window),"Create the actual completion window on an isolated completed job");form->KillTimer(Form::pulseTimer);
+  const auto open=named(window,L"Open"),openWith=named(window,L"Open with..."),folder=named(window,L"Open folder"),close=named(window,L"Close"),suppress=named(window,L"Don't show this dialog again"),saved=named(window,L"The file saved as");
+  std::vector<HWND> edits;for(auto child=GetWindow(window,GW_CHILD);child;child=GetWindow(child,GW_HWNDNEXT)){wchar_t kind[32]{};GetClassNameW(child,kind,32);if(!_wcsicmp(kind,L"Edit"))edits.push_back(child);}check(edits.size()==(scanned?3:2),"Language support retains the original source, target and optional scanner controls");
+  if(mode=="damaged"){const auto end=GetTickCount64()+5000;while(text(edits[0]).empty()&&GetTickCount64()<end){form->SendMessage(WM_TIMER,Form::pulseTimer);bool unavailable=false;for(auto c=GetWindow(window,GW_CHILD);c;c=GetWindow(c,GW_HWNDNEXT))unavailable=unavailable||text(c)==L"Address (unavailable)";if(unavailable)break;Sleep(1);}}
+  const auto source=text(edits[0]),destination=text(edits[1]);const auto suppression=SendMessageW(suppress,BM_GETCHECK,0,0);
+  for(int dpi:{96,144,192}){auto suggested=bounds(window);SendMessageW(window,WM_DPICHANGED,MAKEWPARAM(dpi,dpi),(LPARAM)&suggested);const auto geometry=bounds(window);std::vector<std::pair<HWND,CRect>> rectangles;for(auto c=GetWindow(window,GW_CHILD);c;c=GetWindow(c,GW_HWNDNEXT))rectangles.push_back({c,bounds(c)});
+   for(const auto locale:{UiLocale::Spanish,UiLocale::English,UiLocale::Spanish}){const bool es=locale==UiLocale::Spanish;SetFocus(close);{LanguageModelGate gate(manager);setActiveUiLocale(locale);form->SendMessage(WM_TIMER,Form::pulseTimer);check(!gate.expired&&text(window)==(es?L"Descarga completada":L"Download complete"),"An open completion changes language while another thread owns the model");gate.open();}
+    check(text(open)==(es?L"Abrir":L"Open")&&text(openWith)==(es?L"Abrir con...":L"Open with...")&&text(folder)==(es?L"Abrir carpeta":L"Open folder")&&text(close)==(es?L"Cerrar":L"Close"),"Translated action labels retain their original native controls");
+    check(text(suppress)==(es?L"No volver a mostrar este diálogo":L"Don't show this dialog again")&&text(saved)==(es?L"Archivo guardado como":L"The file saved as"),"Completion preference and saved-path captions use explicit resources");
+    const auto summary=mode=="tracks"?(es?L"Descarga completada\r\nDescargado 6 bytes\r\nArchivo guardado: 4 bytes":L"Download complete\r\nDownloaded 6 Bytes\r\nSaved file: 4 Bytes"):(es?L"Descarga completada\r\nDescargado 4 bytes":L"Download complete\r\nDownloaded 4 Bytes");auto summaryControl=named(window,summary);check(summaryControl!=nullptr,"Completion displays exact track/final byte counts in both languages");
+    check(text(edits[0])==source&&text(edits[1])==destination&&destination==job->target().wstring(),"Address and Unicode path with ampersands and braces remain literal");
+    const auto address=mode=="damaged"?(es?L"Dirección (no disponible)":L"Address (unavailable)"):(es?L"Dirección":L"Address");check(named(window,address)!=nullptr,"Unavailable address state stays translated without inventing a URL");
+    if(scanned){const auto prefix=es?(mode=="scanner"?L"Análisis antivirus: Finalizado: ":L"Análisis antivirus: Opaque & {phase}: "):(mode=="scanner"?L"Virus check: Finished: ":L"Virus check: Opaque & {phase}: ");check(text(edits[2])==std::wstring(prefix)+wide(diagnostic),"Long scanner diagnostics and unknown states remain complete literal text");}
+    for(auto c:{open,openWith,folder,close,suppress,saved,summaryControl})fits(c,dpi);
+    check(GetFocus()==close&&SendMessageW(suppress,BM_GETCHECK,0,0)==suppression&&bounds(window)==geometry,"Caption refresh preserves focus, checkbox selection and window geometry");
+    for(const auto& [control,rectangle]:rectangles)check(IsWindow(control)&&bounds(control)==rectangle,"Language refresh preserves every existing control handle and rectangle");
+    check(job->snapshot()==jobBefore&&readText(manager.root/L"state.json")==disk&&fs::last_write_time(manager.root/L"state.json")==stamp,"Presentation-only updates preserve complete job data and durable catalog bytes/time");
+   }
+   if(mode=="plain"||mode=="tracks"||mode=="scanner")render(window,output/(wide(mode)+(dark?L"-dark-":L"-light-")+std::to_wstring(dpi)+L".png"));
+  }
+  if(mode=="plain"){
+   SendMessageW(suppress,BM_CLICK,0,0);const auto preferenceEnd=GetTickCount64()+5000;while(frame.completionSettingsTask.valid()&&GetTickCount64()<preferenceEnd){frame.pollCompletionSettings();Sleep(1);}form->SendMessage(WM_TIMER,Form::pulseTimer);
+   check(!frame.completionSettingsTask.valid()&&yes(manager.state["Settings"],"SuppressCompletionDialog")&&SendMessageW(suppress,BM_GETCHECK,0,0)==BST_CHECKED,"The translated suppression checkbox persists its original canonical preference");
+   SendMessageW(suppress,BM_CLICK,0,0);const auto resetEnd=GetTickCount64()+5000;while(frame.completionSettingsTask.valid()&&GetTickCount64()<resetEnd){frame.pollCompletionSettings();Sleep(1);}form->SendMessage(WM_TIMER,Form::pulseTimer);
+   check(!yes(manager.state["Settings"],"SuppressCompletionDialog")&&job->snapshot()==jobBefore,"Reversing the translated preference preserves the complete saved job");
+   bool canonical=false;std::atomic_uint launches=0;frame.completionActionObserver=[&](const char* action,const fs::path& path){canonical=std::string(action)=="Open"&&path==job->target();};frame.completionPhysicalProbe=[](const fs::path& path){return fs::is_regular_file(path);};frame.completionPhysicalLauncher=[&](const fs::path&){++launches;};SendMessageW(open,BM_CLICK,0,0);const auto end=GetTickCount64()+5000;while(IsWindow(window)&&GetTickCount64()<end){form->SendMessage(WM_TIMER,Form::pulseTimer);Sleep(1);}check(!IsWindow(window)&&canonical&&launches==1,"The translated Open action executes its original command once through an owned stub launcher");frame.completionActionObserver={};frame.completionPhysicalProbe={};frame.completionPhysicalLauncher={};}
+  else{SendMessageW(close,BM_CLICK,0,0);check(!IsWindow(window),"The translated Close action retires the original dialog normally");}
+ }
+ setActiveUiLocale(UiLocale::English);uiDark=false;frame.completionAddresses.stop();
+ }
+};
+class CompletionLanguageApplication:public CWinApp {
+ int result=1;bool started=false;std::unique_ptr<Manager> manager;MainWindow* frame=nullptr;
+ void finish(){if(frame){closeOwnedMainWindow(frame);frame=nullptr;m_pMainWnd=nullptr;}manager.reset();setActiveUiLocale(UiLocale::English);if(!output.empty())atomicText(output/L"results.json",Json{{"passed",result==0},{"checks",checks},{"error",failure},{"scope","Actual completion controls with synthetic isolated catalog, language round trips, simulated DPI, literal data and stubbed file launch. No installed/browser or IDM timing comparison."}}.dump(2),false);}
+public:BOOL InitInstance()override{CWinApp::InitInstance();INITCOMMONCONTROLSEX common{sizeof(common),ICC_WIN95_CLASSES|ICC_DATE_CLASSES};InitCommonControlsEx(&common);AfxOleInit();int argc=0;auto argv=CommandLineToArgvW(GetCommandLineW(),&argc);try{if(!argv||argc!=2)throw std::runtime_error("Pass fresh output");output=fs::absolute(argv[1]);if(fs::exists(output)){output.clear();throw std::runtime_error("Use fresh output");}fs::create_directories(output);manager=std::make_unique<Manager>(output/L"state");auto prefs=manager->state["Settings"];prefs["DownloadFolder"]=utf8((output/L"files").wstring());prefs["CategoryFolders"]=false;prefs["ClipboardMonitor"]=false;prefs["Sound"]=false;prefs["CloseToTray"]=false;manager->setSettings(prefs);frame=new MainWindow(*manager);m_pMainWnd=frame;frame->KillTimer(1);}catch(const std::exception& e){failure=e.what();if(argv)LocalFree(argv);finish();return FALSE;}LocalFree(argv);return TRUE;}
+ BOOL OnIdle(LONG)override{if(started)return FALSE;started=true;try{ToolbarComponentTest::run(*frame);result=0;}catch(const std::exception& e){failure=e.what();}finish();PostQuitMessage(result);return FALSE;}int ExitInstance()override{AfxOleTerm(FALSE);return result;}
+};CompletionLanguageApplication application;
+}
