@@ -1,0 +1,32 @@
+--- a/native/FreshCatalogRoot.hpp
++++ b/native/FreshCatalogRoot.hpp
+@@ -45,18 +45,9 @@
+   }
+   if(found.size()!=children.size())throw std::runtime_error("Unexpected root contents. Private stage preserved.");for(const auto& c:children){auto it=found.find(c.name);if(it==found.end()||memcmp(it->second.Identifier,c.id.FileId.Identifier,16))throw std::runtime_error("Root child identity changed before publication.");}
+  }
+- static void publish(HANDLE directory,HANDLE parent,const std::wstring& leaf,const fs::path& target,const std::function<void()>& busy){
++ static void publish(HANDLE directory,HANDLE parent,const std::wstring& leaf){
+   std::vector<BYTE> buffer(offsetof(FILE_RENAME_INFO,FileName)+leaf.size()*sizeof(wchar_t));auto* info=reinterpret_cast<FILE_RENAME_INFO*>(buffer.data());info->ReplaceIfExists=FALSE;info->RootDirectory=parent;info->FileNameLength=static_cast<DWORD>(leaf.size()*sizeof(wchar_t));memcpy(info->FileName,leaf.data(),info->FileNameLength);
+-  using Set=NTSTATUS(NTAPI*)(HANDLE,PIO_STATUS_BLOCK,PVOID,ULONG,FILE_INFORMATION_CLASS);auto api=reinterpret_cast<Set>(GetProcAddress(GetModuleHandleW(L"ntdll.dll"),"NtSetInformationFile"));if(!api)throw std::runtime_error("Fresh-root publication is unavailable. Nothing was replaced.");const auto deadline=GetTickCount64()+100;unsigned retries=0;
+-  for(;;){IO_STATUS_BLOCK io{};const auto status=api(directory,&io,info,static_cast<ULONG>(buffer.size()),static_cast<FILE_INFORMATION_CLASS>(10));if(status>=0)return;
+-   const auto fail=[&]{using Error=ULONG(NTAPI*)(NTSTATUS);auto convert=reinterpret_cast<Error>(GetProcAddress(GetModuleHandleW(L"ntdll.dll"),"RtlNtStatusToDosError"));throw std::runtime_error("Fresh-root publication refused an occupied or unavailable destination (Windows error "+std::to_string(convert?convert(status):0)+", native status "+std::to_string(static_cast<unsigned long>(status))+"). Nothing was replaced.");};
+-   if((status!=static_cast<NTSTATUS>(0xC0000022L)&&status!=static_cast<NTSTATUS>(0xC0000043L))||GetTickCount64()>=deadline)fail();
+-   // Never retry an occupied/unknown target, adopt a stage by path or replace
+-   // a foreign directory. Only the original held publisher can continue.
+-   if(GetFileAttributesW(target.c_str())!=INVALID_FILE_ATTRIBUTES||GetLastError()!=ERROR_FILE_NOT_FOUND)fail();
+-   if(busy)busy();if(GetTickCount64()>=deadline)fail();
+-   if(retries++)Sleep(static_cast<DWORD>(std::min<ULONGLONG>(5,deadline-GetTickCount64())));
+-  }
++  using Set=NTSTATUS(NTAPI*)(HANDLE,PIO_STATUS_BLOCK,PVOID,ULONG,FILE_INFORMATION_CLASS);auto api=reinterpret_cast<Set>(GetProcAddress(GetModuleHandleW(L"ntdll.dll"),"NtSetInformationFile"));IO_STATUS_BLOCK io{};if(!api||api(directory,&io,info,static_cast<ULONG>(buffer.size()),static_cast<FILE_INFORMATION_CLASS>(10))<0)throw std::runtime_error("Fresh-root publication refused an occupied or unavailable destination. Nothing was replaced.");
+  }
+ public:
+  // Returns a fully published, pending-initialization root. Manager performs the
+@@ -75,7 +66,7 @@
+   Json features=Json::array({"origin-bound-root-v1"});if(format==CatalogFormat::ImmutableRestart)features.push_back("immutable-restart-acceptance-v1");children.push_back(child(directory.h,L".udm-catalog-compatibility.json",Json{{"Schema",1},{"MinimumCatalogSchema",static_cast<int>(format)},{"RequiredFeatures",features}}.dump(),owner));notify("fresh-compatibility-flushed",stage);
+   Origin::setAcl(directory.h,Origin::securityPolicy(owner,false));notify("fresh-stage-sealed",stage);exactChildren(directory.h,children);
+   for(auto& c:children){if(!CloseHandle(c.file.h))throw std::runtime_error("Cannot retire a fresh-root writer. Stage preserved.");c.file.h=INVALID_HANDLE_VALUE;}notify("fresh-writers-retired",stage);exactChildren(directory.h,children);
+-  publish(directory.h,parent.handle(),target.filename().wstring(),target,[&]{notify("fresh-root-publication-busy",stage);exactChildren(directory.h,children);if(Origin::physicalIdentity(directory.h)!=identity||!Origin::aclMatches(directory.h,Origin::securityPolicy(owner,false)))throw std::runtime_error("The original sealed root changed while publication was busy. Stage preserved.");});notify("fresh-root-published",target);
++  publish(directory.h,parent.handle(),target.filename().wstring());notify("fresh-root-published",target);
+   // Original directory handle still excludes namespace retirement. Reopen each
+   // child via that capability, then validate both object identity and raw bytes.
+   std::vector<Handle> pins;for(const auto& c:children){auto pin=Origin::nativeOpen(directory.h,c.name,GENERIC_READ,false,1);if(!Origin::same(id(pin.h),c.id)||readPinnedCatalogText(pin.h,1024*1024)!=c.bytes)throw std::runtime_error("Published root contents changed. Root preserved for inspection.");pins.push_back(std::move(pin));}

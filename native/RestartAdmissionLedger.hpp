@@ -7,6 +7,7 @@ class CatalogRootOrigin;
 class RestartAdmissionLedger {
  friend class CatalogRootOrigin;
  const std::string rootOrigin;
+ const Json rootIdentity;
  const Json records;
  static std::string object(const Json& fp){return fp.at("Volume").dump()+":"+str(fp,"FileId");}
  static Json validate(const Json& catalog,const FILE_ID_INFO& current){
@@ -29,12 +30,13 @@ class RestartAdmissionLedger {
   }
   return *ledger;
  }
- RestartAdmissionLedger(const Json& catalog,const FILE_ID_INFO& current):rootOrigin(str(catalog,"RootOrigin")),records(validate(catalog,current)){}
+ RestartAdmissionLedger(const Json& catalog,const FILE_ID_INFO& current,Json physicalRoot):rootOrigin(str(catalog,"RootOrigin")),rootIdentity(std::move(physicalRoot)),records(validate(catalog,current)){}
 public:
  // Structural validation returns no admission or creator capability.
  static void validateRows(const Json& catalog){FILE_ID_INFO unknown{};validate(catalog,unknown);}
  RestartAdmissionLedger(const RestartAdmissionLedger&)=delete;
  const std::string& origin()const noexcept{return rootOrigin;}
+ const Json& physicalRoot()const noexcept{return rootIdentity;}
  const Json& preparations()const noexcept{return records;}
 };
 }

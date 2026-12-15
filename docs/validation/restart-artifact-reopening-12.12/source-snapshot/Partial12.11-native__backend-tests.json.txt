@@ -1,0 +1,1197 @@
+[
+  {
+    "source": "RestartArtifactReopeningTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartFinalPublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartRootAdmissionTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartWriterLifetimeTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartLiveFloorTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartCatalogDispositionTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "PreparedRestartAcceptanceTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RecoveryJournalStageTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartLiveIdentityTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "QueueChoiceTextTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "FileInfoSelectorTextTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "FileInfoSizeTextTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "FileInfoCaptionTextTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "QuotaWarningTextTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "CompletionTextTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "PublicationIdentityAliasTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "TopLevelControlPublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartDecisionSnapshotTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartAcceptanceAnchorTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "ProgressDiagnosticTextTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "ProgressValueTextTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "ProgressCaptionTextTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "UiTextFormatTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "ProgressStatusTextTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "DownloadStatusTextTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "LocalizationTaskTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "MainShellTextTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "ToolbarSkinReadTaskTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "PreparedFileInfoDetailsTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "CompletionAddressReaderTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "UnownedRestartTransactionTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "SynchronizationRestartCrashTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "SynchronizationRestartGuardTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "CaptureControlResolutionTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "CaptureProjectionWitnessTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "CapturePreviewSelectionTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "CaptureControlOutcomeTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "PendingDuplicateRecoveryTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "DetachedRemovalCoordinatorTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "ExistingCancelPublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "SynchronizationPublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "FallbackAdmissionTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "DuplicateSavePublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartChainTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "BatchPublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "CliAdmissionPublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "ScheduledAdmissionPublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "NewDownloadPublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "CaptureStorePublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "CaptureReviewPublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "ResponseReservationPublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "ProjectPublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "ControlPublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "ExistingOfferIntentTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "AcknowledgementBindingTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "DuplicateAcknowledgementTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "DuplicateRetirementTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "RetiringCaptureAdmissionTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "DuplicateRemovalPersistenceTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "NativeRemovalValidationTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "StagedPostBodyRetentionTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "DuplicateReplacementPersistenceTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "DuplicateChoicePersistenceTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "AddAddressHistoryTaskTests",
+    "timeoutSeconds": 45
+  },
+  {
+    "source": "FileInfoDisplaySignalTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "FileCompletionFileTaskTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "ModelMutexTests",
+    "timeoutSeconds": 45
+  },
+  {
+    "source": "ListedFileTaskTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "DashResourceTransportTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "HttpRouteRetentionTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "DashPendingVersionTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "DashMetadataTransportTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "GaplessAacTailTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "ProductLinkTaskTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "PublishedReleaseTaskTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "ShellAddressTaskTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "ShellFolderTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "CompletionModalFenceTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "CompletionCountdownWakeTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "QueueCompletionCountdownTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "CompletionCountdownTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "CompletionClaimTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "HttpInitialRangePlanTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "HttpReadReservationTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "CompletionReadinessTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "CompletionSettingsTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "RetiredDashBoundaryTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "FixedVolumeTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "AdvisoryPublicationTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "VerifiedMediaHandoffTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "RelocationOwnershipTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "GzipStageOwnershipTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "TransferStageCleanupTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "StagingLinkReuseTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "StagingAdmissionTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "PreparedCleanupHttpTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "PreparedCleanupTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "PublicationFailureLifetimeTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "PublicationOverlapTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "PublicationAvailabilityTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "LaunchFailureTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "BrowserIntegrationTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "SelectionCommandSnapshotTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "HistoryNavigationTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "MainClosePolicyTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "BatchSingleRefreshTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "BatchRefreshApplyTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "BatchRefreshProjectionTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "BatchRowProjectionTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "BatchInitialTaskTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "BatchAdmissionTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "QueueChoiceTaskTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "FileInfoActionTaskTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "SchedulePreparationTaskTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "FileInfoLoadingViewTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "FileInfoNameTaskTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "ImmediateOptionsCommitTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "CategoryPropertiesTaskTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "FileInfoCategoryTaskTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "FileInfoRefreshTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "DownloadRefreshTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "ZipCompletionTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "FileInfoZipTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "PrefetchedZipReadTaskTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "FileInfoPreviewTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "FileInfoInitialTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "BrowserPresentationAcksTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "FileInfoBindingTaskTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "IndependentFinishingTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "FileInfoPrefetchTaskTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "FileInfoDisplayTaskTests",
+    "timeoutSeconds": 45
+  },
+  {
+    "source": "AsyncDialLookupTests",
+    "timeoutSeconds": 45
+  },
+  {
+    "source": "FileInfoDecisionTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "UiTaskSignalTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "PendingFileInfoRetryTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "PendingFileInfoConcurrentRetryTests",
+    "timeoutSeconds": 90,
+    "requiresMediaHelpers": true
+  },
+  {
+    "source": "PendingFileInfoCancellationTests",
+    "timeoutSeconds": 120,
+    "requiresMediaHelpers": true
+  },
+  {
+    "source": "DetachedMediaAdmissionTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "CatalogAdmissionRegistryTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "CatalogAdmissionReservationTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "CatalogCommitCoordinatorTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "CatalogCheckpointTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "PinnedCatalogReadTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "CatalogDiskCreditTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "WrittenDiskCheckpointTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "OrderedBodyWriterTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "CompletedCheckpointTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "WrittenBodyCacheTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "ModalSizeRefreshTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "DownloadListTooltipTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "WrittenPrefixTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "PrefinishWritebackTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "DataOnlyWritebackTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "PublicationPreparationTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "EarlyPublicationRecoveryTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "RecoveryJournalTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "RecoveryCatalogTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "RecoveryCommandTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "RecoveryByteIoTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "ReplacementMetadataRecoveryTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RecoveryDiscoveryTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RecoveryCleanupTests",
+    "timeoutSeconds": 360
+  },
+  {
+    "source": "CapturePresentationModelTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "PublicationCommitTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "ReplacementCommitTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "PublicationOwnershipTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "HttpGzipDecoderTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "ContentSniffNamingTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "ContentSniffNoticeTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "ProgressRecordViewTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "FindFilterCacheTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "FindAddressTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "PropertiesRequestDraftTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "PropertiesDecisionTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "ProgressRateHistoryTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "HttpAdmissionTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "Id3v2Tests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "AudioMetadataTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "GrabberExploreSignatureTests",
+    "timeoutSeconds": 30,
+    "omitDataArgument": true
+  },
+  {
+    "source": "GrabberRenderedTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "QuotaDraftTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "DateParsingTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "SortKeyCacheTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "SchedulerNumberTests",
+    "timeoutSeconds": 30,
+    "omitDataArgument": true
+  },
+  {
+    "source": "PresentationLookupTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "AutomationTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "name": "AutomationRunningServer",
+    "source": "AutomationTests",
+    "arguments": [
+      "--running-server"
+    ],
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "MediaSizeTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "ClipboardSnapshotTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "PlayerAdTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "PauseTransactionTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "LaunchQueueTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "PublicationRecoveryTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "AtomicStateTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "IdleCheckpointTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "SyncProbeTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "ServerRetryTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "QueueRetryPolicyTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "QueueRetryLiveTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "SyncRetryLiveTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "SyncReplacementRecoveryTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "QueueFinishPolicyTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "QueueCompletionCycleTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "QueueMultiSelectionTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "TerminalActionTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "RecoveryIoTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "BackupTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "RestoreTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "RestoreTests",
+    "name": "RestoreResume",
+    "arguments": [
+      "--resume"
+    ],
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "SyncMembershipTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "PeriodicSyncLiveTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "ServerConnectionsTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "SiteLoginProtocolsTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "StreamingContinuationTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "LiveAudioMetadataTests",
+    "requiresMediaHelpers": true,
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "LiveSubtitleTests",
+    "requiresMediaHelpers": true,
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "LegacyExistingCaptureTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "LegacyCaptureAdmissionTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "ReplacementAutomaticRefreshTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "StoppedFileInfoResponseTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "OriginalResponseResumeTests",
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "OriginalResponseTests",
+    "omitDataArgument": true,
+    "timeoutSeconds": 60
+  },
+  {
+    "source": "MonitorReconnectTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "CssReferenceTests",
+    "timeoutSeconds": 15
+  },
+  {
+    "source": "BrokerExchangeTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "StartupPerformanceTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "ContentDispositionNameTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "RecordedHlsMapTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "FileHashTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "RecoveryPruningTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "QueueSnapshotTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "CatalogLoadTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "FilenameValidationTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "UnicodeFilenameWorkflowTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "HistoryReadSnapshotTests",
+    "timeoutSeconds": 30
+  },
+  {
+    "source": "ModelMaintenanceTests",
+    "timeoutSeconds": 45
+  },
+  {
+    "source": "AutomaticPromptSnapshotTests",
+    "timeoutSeconds": 45
+  },
+  {
+    "source": "AuthenticationPromptTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "AuthenticationLoginTaskTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "RequestedAuthenticationTaskTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "ResumeSelectionTaskTests",
+    "timeoutSeconds": 150
+  },
+  {
+    "source": "DuplicateDecisionTaskTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "NetworkCaptureSessionTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "DownloadMenuTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "MainExitLayoutTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "ManagedModelWorkTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "ManagerModelWorkTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "ColumnSettingsTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "GlobalLimitSettingsTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "GlobalLimitToggleTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "ToolbarImageCacheTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "AppearanceSettingsTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "ToolbarSettingsTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "ProgressOpeningTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "ProgressCloseTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "ShellFolderReadTaskTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "LegacyRefreshCaptureTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "RetainCaptureReviewTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "DuplicateVerificationTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "DuplicateDecisionRetentionTests",
+    "timeoutSeconds": 90
+  },
+  {
+    "source": "DuplicateRemovalPlanTests",
+    "timeoutSeconds": 120
+  },
+  {
+    "source": "CatalogFormatTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "HistoryMaintenanceResponsivenessTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "RemovalSelectionTaskTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "HistoryAcknowledgementTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "HistoryAcknowledgementErrorTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "HistoryRemovalDetachedTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "RemovalPreferencesTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "HistoryGuardInspectionTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "HistoryGuardOwnershipTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "HistoryGuardFolderAliasTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "MoveJournalOwnershipTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "RestartLiveProtectionTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "RestartOwnershipTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "RestartInputImageTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "RestartDiscoveryTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "RestartAncestryTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "RestartRejectedReceiptTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "RestartCommittedReceiptTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "RestartUnavailableAncestryTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "CatalogRootOwnershipTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "CatalogCompatibilityTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "CatalogAmbiguityTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "CatalogBoundaryTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "CatalogOriginTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "FreshCatalogRootTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartRecordTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RootControlPublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "StartupQueuePublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartAcceptanceDescriptorTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartDraftCreationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "ExactControlRowPublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "CreatedRestartGenerationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "EnclosingRestartScopeTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartScopeOwnershipTests",
+    "timeoutSeconds": 240
+  }
+]

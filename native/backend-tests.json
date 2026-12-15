@@ -1,5 +1,17 @@
 [
   {
+    "source": "RecoveredRestartPublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "FreshRootPublicationBusyTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartArtifactReopeningTests",
+    "timeoutSeconds": 240
+  },
+  {
     "source": "RestartFinalPublicationTests",
     "timeoutSeconds": 240
   },

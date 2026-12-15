@@ -1,0 +1,72 @@
+--- a/native/RecoveryJournal.hpp
++++ b/native/RecoveryJournal.hpp
+@@ -5,16 +5,13 @@
+ #include <type_traits>
+ namespace udm {
+ class PreparedRestartAcceptance;
+-class RecoveredRestartPublication;
+ // A discovery snapshot denies byte writers but permits namespace replacement.
+ // Retirement requires a same-object exclusive claim, never a pathname guess.
+ class RecoveryJournal {
+ public:
+  enum class StagePurpose {RestartDraft,AcceptanceCandidate};
+  class Prepared;
+- class PinnedPublication;
+ private:
+- friend class RecoveredRestartPublication;
+  enum class StageEvent {Created,Flushed,Published,WriterClosed,Bound};
+  static const char* stageEvent(StagePurpose purpose,StageEvent event){
+   static constexpr const char* draft[]={"restart-draft-created","restart-draft-flushed","restart-draft-published","restart-draft-writer-closed","restart-draft-bound"};
+@@ -24,7 +21,6 @@
+  enum class Access {Owned,Snapshot,Claim,ReadPin};
+  Handle file;std::string contents;LONGLONG rawLength=0;FILE_ID_INFO identity{};size_t bound;bool retirementAllowed=false,claimAllowed=false,payloadAvailable=false,utf8Bom=false;std::optional<RecoveryFingerprint> capturedFingerprint;
+  explicit RecoveryJournal(size_t limit):bound(limit){}
+- static std::unique_ptr<PinnedPublication> preparePinnedPublication(std::unique_ptr<RecoveryJournal>&,Handle&&,fs::path,fs::path,bool);
+  RecoveryJournal(const fs::path& path,size_t limit,Access access,const std::function<void(const char*)>& observation):file(CreateFileW(path.c_str(),GENERIC_READ|((access==Access::Snapshot||access==Access::ReadPin)?0:DELETE),FILE_SHARE_READ|(access==Access::Snapshot?FILE_SHARE_DELETE:0),nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr)),bound(limit),retirementAllowed(access==Access::Owned||access==Access::Claim),claimAllowed(access==Access::Snapshot){
+   if(!file){const auto failure=GetLastError();if(access==Access::Snapshot)throw std::system_error(static_cast<int>(failure),std::system_category(),"Cannot read the recovery journal snapshot. Its files were preserved.");throw std::runtime_error("Cannot own the recovery journal. Close programs holding it and retry; its files were preserved.");}
+   BY_HANDLE_FILE_INFORMATION information{};
+@@ -99,44 +95,6 @@
+   if(observation)observation("recovery-journal-retired");
+  }
+ };
+-// Private continuation of an independently qualified original read pin. This
+-// never manufactures a CreatedRestartDraft or exposes a retirement capability.
+-class RecoveryJournal::PinnedPublication {
+- friend class RecoveryJournal;
+- friend class RecoveredRestartPublication;
+- Handle parent,rename;
+- std::unique_ptr<RecoveryJournal> bridge,stable;
+- const fs::path stage,final;
+- const RecoveryFingerprint original;
+- bool published=false,pinned=false;
+- PinnedPublication(Handle&& directory,std::unique_ptr<RecoveryJournal>&& held,fs::path&& from,fs::path&& to,RecoveryFingerprint&& fingerprint,bool wasPublished)noexcept
+-  :parent(std::move(directory)),bridge(std::move(held)),stage(std::move(from)),final(std::move(to)),original(std::move(fingerprint)),published(wasPublished),pinned(wasPublished){}
+- void finish(const std::function<void(const char*)>& observe,const std::function<void()>& authorize){
+-  if(pinned)return;
+-  try{
+-   if(!published){
+-    stable.reset();if(observe)observe("recovered-acceptance-read-pin-retired");if(authorize)authorize();
+-    rename.h=ReOpenFile(bridge->file.h,GENERIC_READ|DELETE,FILE_SHARE_READ,0);if(!rename)throw std::runtime_error("The original acceptance has another reader or unavailable rename rights. It was preserved.");
+-    // The DELETE handle excludes other namespace claims before verifying the
+-    // original stage name. The bridge keeps the original object alive throughout.
+-    Handle named(CreateFileW(stage.c_str(),FILE_READ_ATTRIBUTES,7,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));FILE_ID_INFO id{};FILE_ATTRIBUTE_TAG_INFO attributes{};LARGE_INTEGER size{};
+-    if(!named||!GetFileInformationByHandleEx(named.h,FileAttributeTagInfo,&attributes,sizeof(attributes))||(attributes.FileAttributes&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT))||!GetFileInformationByHandleEx(named.h,FileIdInfo,&id,sizeof(id))||!GetFileSizeEx(named.h,&size)||id.VolumeSerialNumber!=bridge->identity.VolumeSerialNumber||memcmp(id.FileId.Identifier,bridge->identity.FileId.Identifier,16)||size.QuadPart!=bridge->rawLength)throw std::runtime_error("The original acceptance stage name changed. Both objects were preserved.");
+-    const auto leaf=final.filename().wstring();std::vector<BYTE> bytes(offsetof(FILE_RENAME_INFO,FileName)+leaf.size()*sizeof(wchar_t));auto* info=reinterpret_cast<FILE_RENAME_INFO*>(bytes.data());info->ReplaceIfExists=FALSE;info->RootDirectory=parent.h;info->FileNameLength=static_cast<DWORD>(leaf.size()*sizeof(wchar_t));memcpy(info->FileName,leaf.data(),info->FileNameLength);
+-    using Set=NTSTATUS(NTAPI*)(HANDLE,PIO_STATUS_BLOCK,PVOID,ULONG,FILE_INFORMATION_CLASS);auto set=reinterpret_cast<Set>(GetProcAddress(GetModuleHandleW(L"ntdll.dll"),"NtSetInformationFile"));IO_STATUS_BLOCK io{};
+-    if(authorize)authorize();if(!set||set(rename.h,&io,info,static_cast<ULONG>(bytes.size()),static_cast<FILE_INFORMATION_CLASS>(10))<0)throw std::runtime_error("A competing acceptance prevented recovered publication. Both objects were preserved.");published=true;if(observe)observe("recovered-acceptance-published");
+-   }
+-   if(rename){if(!CloseHandle(rename.h))throw std::runtime_error("Cannot retire the original acceptance rename handle.");rename.h=INVALID_HANDLE_VALUE;if(observe)observe("recovered-acceptance-rename-handle-closed");}
+-   if(observe)observe("recovered-acceptance-before-final-pin");stable=RecoveryJournal::pinRead(final,*bridge);pinned=true;if(observe)observe("recovered-acceptance-pinned");
+-  }catch(...){if(!published){Handle released;std::swap(released.h,rename.h);}throw;}
+- }
+-};
+-inline std::unique_ptr<RecoveryJournal::PinnedPublication> RecoveryJournal::preparePinnedPublication(std::unique_ptr<RecoveryJournal>& pin,Handle&& parent,fs::path stage,fs::path final,bool published){
+- if(!pin||!pin->file||pin->retirementAllowed||pin->claimAllowed||pin->payloadAvailable||!pin->capturedFingerprint)throw std::runtime_error("Recovered publication requires its actual qualified body-free read pin.");
+- auto fingerprint=*pin->capturedFingerprint;auto bridge=std::unique_ptr<RecoveryJournal>(new RecoveryJournal(pin->bound));bridge->identity=pin->identity;bridge->rawLength=pin->rawLength;bridge->capturedFingerprint=fingerprint;bridge->claimAllowed=true;
+- bridge->file.h=ReOpenFile(pin->file.h,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_DELETE,0);if(!bridge->file||!bridge->sameObject(*pin))throw std::runtime_error("Cannot retain the original acceptance bridge. Read ownership was preserved.");
+- static_assert(std::is_nothrow_move_constructible_v<RecoveryFingerprint>&&std::is_nothrow_move_constructible_v<fs::path>,"Original pin transfer must not throw.");
+- auto result=std::unique_ptr<PinnedPublication>(new PinnedPublication(std::move(parent),std::move(bridge),std::move(stage),std::move(final),std::move(fingerprint),published));result->stable=std::move(pin);return result;
+-}
+ // A live original-writer capability. Its fingerprint is descriptive data;
+ // neither preparation nor publication proves catalog/root acceptance.
+ class RecoveryJournal::Prepared {

@@ -1,0 +1,75 @@
+#pragma once
+#include "CatalogAdmissionRegistry.hpp"
+#include "RestartAcceptanceDescriptor.hpp"
+#include "WindowsPath.hpp"
+namespace udm {
+// A qualified read-only artifact cohort. Reopening is not original creation,
+// current consumer adoption, final publication or inventory retirement.
+class ReopenedRestartAcceptance {
+ friend class RecoveredRestartPublication;
+public:
+ enum class Placement {PreparedStage,PublishedFinal};
+private:
+ std::unique_ptr<CatalogRootOrigin> rootPin;
+ std::vector<Handle> ancestry;
+ Handle acceptanceDirectory,restartDirectory;
+ const RestartAcceptanceDescriptor description;
+ const fs::path artifactPath;
+ const Placement location;
+ std::unique_ptr<RecoveryJournal> acceptance;
+ std::vector<std::unique_ptr<RecoveryJournal>> sources;
+ ReopenedRestartAcceptance(std::unique_ptr<CatalogRootOrigin> root,std::vector<Handle> parents,Handle&& accepts,Handle&& restarts,RestartAcceptanceDescriptor descriptor,fs::path path,Placement placement,std::unique_ptr<RecoveryJournal> artifact,std::vector<std::unique_ptr<RecoveryJournal>> cohort)
+  :rootPin(std::move(root)),ancestry(std::move(parents)),acceptanceDirectory(std::move(accepts)),restartDirectory(std::move(restarts)),description(std::move(descriptor)),artifactPath(std::move(path)),location(placement),acceptance(std::move(artifact)),sources(std::move(cohort)){}
+ static Handle directory(const fs::path& path){Handle value(CreateFileW(path.c_str(),FILE_LIST_DIRECTORY|FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,nullptr));FILE_ATTRIBUTE_TAG_INFO attributes{};if(!value||!GetFileInformationByHandleEx(value.h,FileAttributeTagInfo,&attributes,sizeof(attributes))||!(attributes.FileAttributes&FILE_ATTRIBUTE_DIRECTORY)||(attributes.FileAttributes&FILE_ATTRIBUTE_REPARSE_POINT))throw std::runtime_error("Restart reopening needs its ordinary pinned namespaces. Files preserved.");return value;}
+ static bool exists(const fs::path& path){const auto attributes=GetFileAttributesW(path.c_str());if(attributes!=INVALID_FILE_ATTRIBUTES)return true;const auto error=GetLastError();if(error==ERROR_FILE_NOT_FOUND)return false;throw std::system_error(static_cast<int>(error),std::system_category(),"Cannot inspect a restart artifact name. Files preserved.");}
+ static bool sameDirectory(HANDLE a,HANDLE b){FILE_ID_INFO left{},right{};return GetFileInformationByHandleEx(a,FileIdInfo,&left,sizeof(left))&&GetFileInformationByHandleEx(b,FileIdInfo,&right,sizeof(right))&&left.VolumeSerialNumber==right.VolumeSerialNumber&&!memcmp(left.FileId.Identifier,right.FileId.Identifier,16);}
+ static void validatePublication(Manager& manager,const ReopenedRestartAcceptance& facts){
+  if(manager.stopping)throw Cancelled();const auto admitted=CatalogAdmissionRegistry::admittedRestartsOf(manager);const auto& data=facts.description.json();
+  if(!admitted||admitted->physicalRoot().dump()!=facts.rootPin->admittedRestarts()->physicalRoot().dump()||admitted->origin()!=str(data,"RootOrigin"))throw std::runtime_error("Recovered publication requires this same admitted physical root.");
+  auto name=directory(manager.root);auto current=RecoveryJournal::snapshot(manager.root/L"state.json");auto inspected=CatalogRootOrigin::inspect(manager.root,parseCatalogDocument(current->text()));
+  if(!inspected||!inspected->admittedRestarts()||inspected->admittedRestarts()->physicalRoot().dump()!=admitted->physicalRoot().dump()||inspected->admittedRestarts()->origin()!=admitted->origin()||!inspected->admittedRestarts()->preparations().contains(str(data,"Attempt"))||inspected->admittedRestarts()->preparations().at(str(data,"Attempt")).dump()!=data.dump())throw std::runtime_error("The actual containing recovery preparation changed before publication.");
+  if(!std::all_of(facts.sources.begin(),facts.sources.end(),[](const auto& source){return source&&source->isOpen()&&!source->hasText();}))throw std::runtime_error("The original recovered source cohort lost its pins.");
+ }
+ static std::vector<Handle> pinAncestry(const fs::path& logical,HANDLE root){
+  std::vector<Handle> pins;std::set<std::wstring> seen;
+  auto pin=[&](fs::path path){for(;!path.empty();){if(seen.insert(windowsPath::key(path)).second){if(pins.size()>=512)throw std::runtime_error("Restart reopening ancestry exceeds its supported bound.");Handle held(CreateFileW(path.c_str(),FILE_LIST_DIRECTORY|FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,nullptr));FILE_ATTRIBUTE_TAG_INFO attributes{};if(!held||!GetFileInformationByHandleEx(held.h,FileAttributeTagInfo,&attributes,sizeof(attributes))||!(attributes.FileAttributes&FILE_ATTRIBUTE_DIRECTORY))throw std::runtime_error("Cannot pin restart namespace ancestry.");if(attributes.FileAttributes&FILE_ATTRIBUTE_REPARSE_POINT){Handle fixed(CreateFileW(path.c_str(),FILE_LIST_DIRECTORY|FILE_READ_ATTRIBUTES,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,nullptr));if(!fixed)throw std::runtime_error("Restart namespace alias is changing.");std::swap(held.h,fixed.h);}pins.push_back(std::move(held));}auto parent=path.parent_path();const auto text=parent.wstring();if(text.rfind(L"\\\\?\\",0)==0&&text.size()==6&&text[5]==L':')parent+=wchar_t(92);if(parent==path)break;path=std::move(parent);}};
+  const auto count=GetFinalPathNameByHandleW(root,nullptr,0,VOLUME_NAME_DOS);if(!count||count>32768)throw std::runtime_error("Cannot inspect original restart namespace ancestry.");std::vector<wchar_t> name(count+1);const auto size=GetFinalPathNameByHandleW(root,name.data(),static_cast<DWORD>(name.size()),VOLUME_NAME_DOS);if(!size||size>=name.size())throw std::runtime_error("Restart namespace ancestry changed.");pin(logical.parent_path());pin(fs::path(std::wstring(name.data(),size)).parent_path());return pins;
+ }
+public:
+ ReopenedRestartAcceptance(const ReopenedRestartAcceptance&)=delete;
+ // A Manager's physical admission and the independently inspected actual
+ // containing catalog supply the descriptor. Caller JSON/generic proofs cannot.
+ static std::unique_ptr<ReopenedRestartAcceptance> open(Manager& manager,const std::string& attempt,const std::function<void()>& checkpoint={},const std::function<void(const char*)>& observe={}){
+  Lock model(manager.mutex);if(manager.stopping)throw Cancelled();if(checkpoint)checkpoint();
+  const auto admitted=CatalogAdmissionRegistry::admittedRestartsOf(manager);if(!admitted||!RecoveryFingerprint::hex(attempt,32))throw std::runtime_error("No admitted physical protocol root authorizes this restart reopen.");
+  const auto root=manager.root;if(!root.is_absolute())throw std::runtime_error("Restart reopening needs its admitted absolute root.");auto rootName=directory(root);auto parents=pinAncestry(root,rootName.h);
+  auto catalog=RecoveryJournal::snapshot(root/L"state.json");const auto current=parseCatalogDocument(catalog->text());auto physical=CatalogRootOrigin::inspect(root,current);
+  if(!physical||physical->catalogFormat()!=CatalogFormat::ImmutableRestart||!physical->admittedRestarts()||physical->admittedRestarts()->physicalRoot().dump()!=admitted->physicalRoot().dump()||physical->admittedRestarts()->origin()!=admitted->origin()||!physical->admittedRestarts()->preparations().contains(attempt)||(admitted->preparations().contains(attempt)&&physical->admittedRestarts()->preparations().at(attempt).dump()!=admitted->preparations().at(attempt).dump()))throw std::runtime_error("The restart preparation no longer belongs to this admitted physical root.");
+  auto descriptor=RestartAcceptanceDescriptor::parse(physical->admittedRestarts()->preparations().at(attempt).dump(),checkpoint);const auto& data=descriptor.json();
+  auto accepts=directory(root/L"acceptances"),restarts=directory(root/L"restarts");const auto stage=root/L"acceptances"/wide(str(data,"Stage")),final=root/L"acceptances"/wide(str(data,"Final"));
+  const bool hasStage=exists(stage),hasFinal=exists(final);if(hasStage==hasFinal)throw std::runtime_error("Restart acceptance names are missing or ambiguous. Both are preserved.");const auto placement=hasFinal?Placement::PublishedFinal:Placement::PreparedStage;const auto path=hasFinal?final:stage,other=hasFinal?stage:final;
+  if(observe)observe("restart-reopen-before-artifact");if(checkpoint)checkpoint();auto artifact=RecoveryJournal::snapshot(path,RestartAcceptanceDescriptor::maximumBytes);if(!artifact->fingerprint(checkpoint).same(RecoveryFingerprint::parse(data.at("Acceptance"))))throw std::runtime_error("The named restart acceptance is not its recorded original object.");
+  auto artifactPin=RecoveryJournal::pinRead(path,*artifact);if(observe)observe("restart-reopen-acceptance-pinned");
+  std::vector<std::unique_ptr<RecoveryJournal>> pins;pins.reserve(data.at("Chain").size());
+  // Read one source body at a time, then retain only its actual stable pin.
+  // Never retain a complete source cohort's protected request/inventory bodies.
+  for(const auto& node:data.at("Chain")){
+   if(checkpoint)checkpoint();const auto sourcePath=root/L"restarts"/wide(str(node,"Attempt")+".json");auto source=RecoveryJournal::snapshot(sourcePath);const auto proof=RestartDraftFingerprint::capture(*source,checkpoint);
+   if(proof.job()!=str(data,"Job")||proof.attempt()!=str(node,"Attempt")||proof.previous()!=str(node,"Previous")||!proof.fingerprint().same(RecoveryFingerprint::parse(node.at("Source"))))throw std::runtime_error("An original restart ancestor is missing, changed or foreign. All files preserved.");
+   pins.push_back(RecoveryJournal::pinRead(sourcePath,*source));if(observe)observe("restart-reopen-source-pinned");
+  }
+  // Validate the acceptance payload against the exact retained descriptor.
+  const auto payload=RestartAcceptanceDescriptor::parsePayload(artifact->text(),checkpoint);for(const auto key:{"Schema","RootOrigin","Job","Attempt","Source","Chain","Decision"})if(payload.at(key).dump()!=data.at(key).dump())throw std::runtime_error("Restart acceptance payload disagrees with its admitted preparation.");
+  if(observe)observe("restart-reopen-before-result");if(checkpoint)checkpoint();if(manager.stopping||!windowsPath::equal(windowsPath::key(manager.root),windowsPath::key(root))||exists(other))throw std::runtime_error("The reopening namespace or Manager changed before completion. Files preserved.");
+  auto namedRoot=directory(root);if(!sameDirectory(rootName.h,namedRoot.h))throw std::runtime_error("The original restart root name changed before result publication.");
+  // No source/catalog body, creator, mutable lease or Manager pointer escapes.
+  return std::unique_ptr<ReopenedRestartAcceptance>(new ReopenedRestartAcceptance(std::move(physical),std::move(parents),std::move(accepts),std::move(restarts),std::move(descriptor),path,placement,std::move(artifactPin),std::move(pins)));
+ }
+ Placement placement()const noexcept{return location;}
+ const fs::path& path()const noexcept{return artifactPath;}
+ const RestartAcceptanceDescriptor& descriptor()const noexcept{return description;}
+ const RecoveryFingerprint& fingerprint()const{return acceptance->fingerprint();}
+ size_t sourceCount()const noexcept{return sources.size();}
+ bool isPinned()const noexcept{return rootPin&&!ancestry.empty()&&acceptance&&acceptance->isOpen()&&!acceptance->hasText()&&std::all_of(sources.begin(),sources.end(),[](const auto& source){return source&&source->isOpen()&&!source->hasText();});}
+};
+}

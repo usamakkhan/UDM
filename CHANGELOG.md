@@ -1,5 +1,21 @@
 # Release history
 
+## 12.13 / browser 0.75.77 — recovered original acceptance publication and accumulated release
+
+Add a separate original-object publisher consuming only a qualified reopened acceptance/source cohort. Retain the actual object bridge before retiring the local read pin; claim DELETE against that object, verify the named stage/full ID and rename without replacement. Revalidate the actual admitted root and saved descriptor before commit. Preserve the original bridge and real Published/Pinned phases through cancellation, lost replies, collisions and allocation failure. Retain executing shared ownership and refuse callback-destroyed preparation input. Keep generic publication one-shot, format-four defaults and cleanup/adoption gates unchanged.
+
+All five programs build at 12.13.0.0. **1,500 focused native/host/process checks pass**, including 114 new assertions and six new actual process-loss exits; all eighteen overlapping 12.12 assertion arrays match. Verify 460 pins, 42 Core objects, current/prior artifacts and 91 unchanged installed hashes. Pair both extension manifests at 0.75.77; capture scripts and permissions are unchanged. Release includes the distinct 12.11 partial candidate and fully built 12.12 fix, without claiming a five-program 12.11 build. See [complete detailed changelog](docs/changelog-12.10-to-12.13.md), [implementation and remaining gates](docs/recovered-restart-publication-12.13.md), and [release/package scope](docs/release-v12.13.md). Publishing does not install the app or establish IDM speed parity.
+
+## 12.12 / browser source 0.75.76 — qualified reopening and busy-root publication
+
+Complete original stage/final and source-cohort readonly reopening from independently admitted actual root/catalog bytes. Preserve exact original identities, body-free pins and namespace lifetime across Manager shutdown. Add a separate bounded original-directory retry for a reproduced metadata-reader rename conflict, preserving nonreplacement, cancellation, sealed metadata and abandoned stages. Report native/Windows error codes; change no wire format or default-root activation.
+
+All five programs build at 12.12.0.0. **1,386 focused checks pass**: 1,290 native, 39 separate root process-loss and 57 actual host. New suites pass 110/26; frozen pre-fix publication fails the first controlled-reader assertion. All sixteen previous native assertion arrays match. Verify 459 pins, 42 objects, previous inputs/programs/actors and 91 installed hashes. Preserve partial 12.11 evidence. No installer, install, commit, push or release. Recovered acceptance publication, ancestor retirement, normal activation and full IDM parity remain open. [Implementation, failures and next gates](docs/restart-artifact-reopening-12.12.md).
+
+## 12.11 / browser source 0.75.75 — readonly artifact candidate; qualification incomplete
+
+Add physically anchored exact-original stage/final/source reopening, body-free readonly ownership and ancestor namespace lifetime. Its standalone 110-check suite passed, but overall regression qualification encountered an existing fresh-root access-denied failure. Core/test candidate only: no five matching programs, installer, installation, commit or publication. The separate 12.12 fix completes the combined build. [Candidate scope](docs/restart-artifact-reopening-12.11.md).
+
 ## 12.10 / browser 0.75.74 — original-owner final acceptance publication
 
 Publish the exact original native stage only through its own acknowledged containing write and independently admitted format-five root. Pin original sources and namespaces; preserve exact object identity through nonreplacement rename, write-handle retirement, raw readback and final-name binding. Retain explicit Prepared/Published/Pinned phases, a readonly owning result and same-owner continuation after lost replies or allocation failure. Preserve the generic one-shot API and refuse foreign/equal-byte successors, borrowed owners, cancellation before commit and unacknowledged leases.

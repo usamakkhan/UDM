@@ -1,0 +1,11 @@
+--- a/native/CatalogRootOrigin.hpp
++++ b/native/CatalogRootOrigin.hpp
+@@ -71,7 +71,7 @@
+   // Independently pin this physical root's current catalog. Caller JSON alone
+   // cannot mint a trusted ledger or initialize another file's root contract.
+   std::unique_ptr<Document> containing;
+-  if(format==CatalogFormat::ImmutableRestart){containing=Document::pin(root/L"state.json",32*1024*1024);if(containing->value.dump()!=state.dump())throw std::runtime_error("The admitted restart catalog changed during capture. Data preserved.");if(catalog){FILE_ID_INFO actual{};if(!GetFileInformationByHandleEx(catalog,FileIdInfo,&actual,sizeof(actual))||!same(actual,containing->identity))throw std::runtime_error("The admitted restart catalog belongs to another object. Data preserved.");}else if(initialize)throw std::runtime_error("Restart-root initialization requires its pinned containing catalog.");result->restartLedger=std::shared_ptr<const RestartAdmissionLedger>(new RestartAdmissionLedger(state,containing->identity,result->identity));}
++  if(format==CatalogFormat::ImmutableRestart){containing=Document::pin(root/L"state.json",32*1024*1024);if(containing->value.dump()!=state.dump())throw std::runtime_error("The admitted restart catalog changed during capture. Data preserved.");if(catalog){FILE_ID_INFO actual{};if(!GetFileInformationByHandleEx(catalog,FileIdInfo,&actual,sizeof(actual))||!same(actual,containing->identity))throw std::runtime_error("The admitted restart catalog belongs to another object. Data preserved.");}else if(initialize)throw std::runtime_error("Restart-root initialization requires its pinned containing catalog.");result->restartLedger=std::shared_ptr<const RestartAdmissionLedger>(new RestartAdmissionLedger(state,containing->identity));}
+   result->ready=Document::pin(root/L".udm-root-ready.json",4096,true);if(result->ready)validateReady(result->ready->value,record);else{if(!initialize)throw std::runtime_error("Open UDM to complete this root's initialization before browser lookup.");result->finish(root,catalog,state,observe);}return result;
+  }
+  static std::unique_ptr<CatalogRootOrigin> activate(const fs::path& root,const Json& state,HANDLE catalog,const std::function<void(const char*)>& observe={}){return load(root,state,catalog,true,observe);}

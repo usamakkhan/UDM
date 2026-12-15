@@ -38,3 +38,6 @@ native/CaptureExclusions.cpp text eol=lf
 native/QuotaWarningText.hpp text eol=lf
 native/FileInfoSelectorMetadata.hpp text eol=lf
 native/FileInfoSelectorText.hpp text eol=lf
+
+# Keep the qualified restart writer lifetime fixture byte-identical on checkout.
+native/RestartWriterLifetimeTests.cpp text eol=lf
