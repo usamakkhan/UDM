@@ -19,7 +19,7 @@ try {
  $udmCiSummary.compilerVersion=(Get-Item -LiteralPath $udmCiSummary.compiler).VersionInfo.FileVersion
  $udmCiSummary.windowsSdk=$env:WindowsSDKVersion
  $udmCiSummary.image=$env:ImageVersion
- $udmCiInputs=@(& git -C $udmCiRepo ls-files native browser assets | Where-Object {$_ -match '\.(c|cpp|h|hpp|rc|ico|png|tlb)$' -or $_ -in @('browser/chromium/manifest.json','browser/firefox/manifest.json','native/backend-tests.json')} | ForEach-Object { @{path=$_;sha256=(Get-FileHash -LiteralPath (Join-Path $udmCiRepo $_) -Algorithm SHA256).Hash.ToLowerInvariant()} })
+ $udmCiInputs=@(& git -C $udmCiRepo ls-files native browser assets tools/ci-windows-native.ps1 | Where-Object {$_ -match '\.(c|cpp|h|hpp|rc|ico|png|tlb|ps1)$' -or $_ -in @('browser/chromium/manifest.json','browser/firefox/manifest.json','native/backend-tests.json')} | ForEach-Object { @{path=$_;sha256=(Get-FileHash -LiteralPath (Join-Path $udmCiRepo $_) -Algorithm SHA256).Hash.ToLowerInvariant()} })
  Save-UdmCiJson 'sources.json' $udmCiInputs
  & (Join-Path $udmCiRepo 'native/build.ps1') -UseInstalledToolchain -ProductionOnly -OmitDebugSymbols -OutputRoot $udmCiBuild *> (Join-Path $udmCiEvidence 'production-build.log')
  if($LASTEXITCODE){throw 'The production build failed.'}

@@ -104,8 +104,15 @@ $udmCommon+=@('/DCURL_STATICLIB',('/I'+(Join-Path $udmCurl 'include')),('/I'+$ud
 $udmMidl=Join-Path (Split-Path $udmResourceCompiler) 'midl.exe'
 if(!(Test-Path -LiteralPath $udmMidl)){$udmMidlCommand=Get-Command midl.exe -ErrorAction SilentlyContinue;if($udmMidlCommand){$udmMidl=$udmMidlCommand.Source}}
 if(!(Test-Path -LiteralPath $udmMidl)){throw 'Missing midl.exe for the automation type library.'}
-& $udmMidl /nologo /env x64 /cpp_cmd $udmCompiler /out $udmOut /h 'Udm.Automation_h.h' /iid 'Udm.Automation_i.c' /tlb (Join-Path $udmRelease 'Udm.Automation.tlb') (Join-Path $PSScriptRoot 'Udm.Automation.idl')
-if($LASTEXITCODE){throw 'Automation type library compilation failed.'}
+# MIDL launches the C preprocessor itself. Its /cpp_cmd value does not retain
+# an unquoted Visual Studio path containing spaces. Resolve the exact selected
+# compiler through a temporary first PATH entry instead of nesting shell quotes.
+$udmMidlSavedPath=$env:PATH
+try {
+ $env:PATH=(Split-Path $udmCompiler)+';'+$udmMidlSavedPath
+ & $udmMidl /nologo /env x64 /cpp_cmd ([IO.Path]::GetFileName($udmCompiler)) /out $udmOut /h 'Udm.Automation_h.h' /iid 'Udm.Automation_i.c' /tlb (Join-Path $udmRelease 'Udm.Automation.tlb') (Join-Path $PSScriptRoot 'Udm.Automation.idl')
+ if($LASTEXITCODE){throw 'Automation type library compilation failed.'}
+} finally {$env:PATH=$udmMidlSavedPath}
 $udmCommon+=@(('/I'+(Join-Path $PSScriptRoot 'vendor\brotli\c\include')))
 $udmCore=@('Core','PacProxy','Queue','FileWorkflows','Duplicates','Transfer','Grabber','GrabberLinks','Streaming','Adaptive','DashManifest','YouTubePlayer','Bridge','Network','SocksProxy','OfflineSite','DialUp','Ftp','DownloadPreview','ZipPreview','QueueWake','Scanner','CaptureExclusions','CaptureAdmission')
 if($CoreOnly){$udmCore=@('Core','PacProxy','Transfer','Grabber','GrabberLinks','SocksProxy','OfflineSite','DialUp','Ftp','DownloadPreview','ZipPreview','QueueWake','Scanner')}
