@@ -1,0 +1,13 @@
+--- a/native/EnclosingRestartCatalogImage.hpp
++++ b/native/EnclosingRestartCatalogImage.hpp
+@@ -6,9 +6,7 @@
+ // The exact in-memory buffer from the real catalog serializer. It is neither
+ // a file fingerprint nor a durable acknowledgement. Only Manager can freeze it.
+ class EnclosingRestartCatalogImage {
+- friend class Manager;friend class RestartDraftScope;friend class EnclosingRestartCatalogObservation;
+- mutable bool observationOpen=true,observationTaken=false;
+- void closeObservation()const noexcept{observationOpen=false;}
++ friend class Manager;friend class RestartDraftScope;
+  struct Capture {
+   Manager& manager;fs::path root;std::weak_ptr<const void> frame;
+   bool frozen=false;std::shared_ptr<const std::function<void(const Json*)>> validate;std::function<void(std::shared_ptr<const EnclosingRestartCatalogImage>)> captured;

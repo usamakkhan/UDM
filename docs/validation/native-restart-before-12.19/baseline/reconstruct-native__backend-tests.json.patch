@@ -1,0 +1,12 @@
+--- a/native/backend-tests.json
++++ b/native/backend-tests.json
+@@ -1221,9 +1221,5 @@
+   {
+     "source": "RestartScopeOwnershipTests",
+     "timeoutSeconds": 240
+-  },
+-  {
+-    "source": "RestartBeforeOwnershipTests",
+-    "timeoutSeconds": 180
+   }
+ ]

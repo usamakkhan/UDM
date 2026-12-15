@@ -1,0 +1,10 @@
+--- a/native/RecoveryJournal.hpp
++++ b/native/RecoveryJournal.hpp
+@@ -16,7 +16,6 @@
+  class PinnedRetirement;
+ private:
+  friend class RecoveredRestartPublication;
+- friend class EnclosingRestartCatalogObservation;
+  friend class RestartSourceRetirement;
+  enum class StageEvent {Created,Flushed,Published,WriterClosed,Bound};
+  static const char* stageEvent(StagePurpose purpose,StageEvent event){

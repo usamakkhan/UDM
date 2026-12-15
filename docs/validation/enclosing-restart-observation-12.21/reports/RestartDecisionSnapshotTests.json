@@ -1,0 +1,406 @@
+{
+  "cases": [
+    {
+      "mismatch": "root"
+    },
+    {
+      "mismatch": "job"
+    },
+    {
+      "mismatch": "attempt"
+    },
+    {
+      "mismatch": "source"
+    },
+    {
+      "mismatch": "catalog"
+    },
+    {
+      "mismatch": "generation"
+    },
+    {
+      "mismatch": "routing"
+    },
+    {
+      "refusal": "schema-old"
+    },
+    {
+      "refusal": "schema-float"
+    },
+    {
+      "refusal": "root-protocol"
+    },
+    {
+      "refusal": "restart-protocol"
+    },
+    {
+      "refusal": "origin"
+    },
+    {
+      "refusal": "settings"
+    },
+    {
+      "refusal": "downloads"
+    },
+    {
+      "refusal": "queues"
+    },
+    {
+      "refusal": "missing-root"
+    },
+    {
+      "refusal": "duplicate-root"
+    },
+    {
+      "refusal": "child-only"
+    },
+    {
+      "refusal": "duplicate-child"
+    },
+    {
+      "refusal": "case-alias"
+    },
+    {
+      "refusal": "bad-child"
+    },
+    {
+      "refusal": "attempt"
+    },
+    {
+      "refusal": "parts"
+    },
+    {
+      "refusal": "missing-queue"
+    },
+    {
+      "refusal": "duplicate-queue"
+    },
+    {
+      "refusal": "queue-case-alias"
+    },
+    {
+      "refusal": "bad-routing"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Capturing the saved generation changes no physical bytes, names, sizes or timestamps",
+      "passed": true
+    },
+    {
+      "name": "Saved generation retains its live native creator source, attempt, job and expected origin",
+      "passed": true
+    },
+    {
+      "name": "Decision catalog raw object and complete typed generation digest are captured exactly",
+      "passed": true
+    },
+    {
+      "name": "The decision description contains only bounded hashes and object identity, not request bodies or routing copies",
+      "passed": true
+    },
+    {
+      "name": "A descriptor matches the native-created row and routing observed in its actual captured catalog",
+      "passed": true
+    },
+    {
+      "name": "Equal catalog bytes in a new physical object cannot impersonate the recorded decision catalog",
+      "passed": true
+    },
+    {
+      "name": "Changed recorded root, generation, source, catalog or routing reports its distinct mismatch",
+      "passed": true
+    },
+    {
+      "name": "Changed recorded root, generation, source, catalog or routing reports its distinct mismatch",
+      "passed": true
+    },
+    {
+      "name": "Changed recorded root, generation, source, catalog or routing reports its distinct mismatch",
+      "passed": true
+    },
+    {
+      "name": "Changed recorded root, generation, source, catalog or routing reports its distinct mismatch",
+      "passed": true
+    },
+    {
+      "name": "Changed recorded root, generation, source, catalog or routing reports its distinct mismatch",
+      "passed": true
+    },
+    {
+      "name": "Changed recorded root, generation, source, catalog or routing reports its distinct mismatch",
+      "passed": true
+    },
+    {
+      "name": "Changed recorded root, generation, source, catalog or routing reports its distinct mismatch",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Malformed, ambiguous, misplaced or changed generation/routing refuses captured-decision construction",
+      "passed": true
+    },
+    {
+      "name": "Every refused decision preserves the exact physical fixture inventory",
+      "passed": true
+    },
+    {
+      "name": "Raw decision decoding refuses duplicate decoded keys, malformed data and excessive depth",
+      "passed": true
+    },
+    {
+      "name": "Raw decision decoding refuses duplicate decoded keys, malformed data and excessive depth",
+      "passed": true
+    },
+    {
+      "name": "Raw decision decoding refuses duplicate decoded keys, malformed data and excessive depth",
+      "passed": true
+    },
+    {
+      "name": "Raw decision decoding refuses duplicate decoded keys, malformed data and excessive depth",
+      "passed": true
+    },
+    {
+      "name": "Raw decision decoding refuses duplicate decoded keys, malformed data and excessive depth",
+      "passed": true
+    },
+    {
+      "name": "Final containing metadata retains the actual original creator source",
+      "passed": true
+    },
+    {
+      "name": "Final row metadata changes only the complete-generation digest",
+      "passed": true
+    },
+    {
+      "name": "Final containing metadata retains the actual original creator source",
+      "passed": true
+    },
+    {
+      "name": "Changed capture or queue representation changes routing without changing the generation",
+      "passed": true
+    },
+    {
+      "name": "Final containing metadata retains the actual original creator source",
+      "passed": true
+    },
+    {
+      "name": "Changed capture or queue representation changes routing without changing the generation",
+      "passed": true
+    },
+    {
+      "name": "Final containing metadata retains the actual original creator source",
+      "passed": true
+    },
+    {
+      "name": "Changed capture or queue representation changes routing without changing the generation",
+      "passed": true
+    },
+    {
+      "name": "Final containing metadata retains the actual original creator source",
+      "passed": true
+    },
+    {
+      "name": "Changed capture or queue representation changes routing without changing the generation",
+      "passed": true
+    },
+    {
+      "name": "Final containing metadata retains the actual original creator source",
+      "passed": true
+    },
+    {
+      "name": "Changed capture or queue representation changes routing without changing the generation",
+      "passed": true
+    },
+    {
+      "name": "Final containing metadata retains the actual original creator source",
+      "passed": true
+    },
+    {
+      "name": "Prototype envelope/BOM differences retain identical typed generation and routing digests",
+      "passed": true
+    },
+    {
+      "name": "Final containing metadata retains the actual original creator source",
+      "passed": true
+    },
+    {
+      "name": "Prototype envelope/BOM differences retain identical typed generation and routing digests",
+      "passed": true
+    },
+    {
+      "name": "Absent, present-null and present-empty capture routing have three distinct digests",
+      "passed": true
+    },
+    {
+      "name": "A discarded original catalog body cannot be reconstructed from a filename",
+      "passed": true
+    },
+    {
+      "name": "Cancellation propagates through source-bound decision decoding",
+      "passed": true
+    },
+    {
+      "name": "Descriptive source metadata cannot replace the released native creator guard",
+      "passed": true
+    },
+    {
+      "name": "A retained past observation remains descriptive and does not resurrect the released creator or grant IO rights",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "scope": "Actual native-created original source and captured saved-row/routing observations. No containing-writer acknowledgement, independent root trust, durable acceptance/retention, cleanup authority, installed workflow or catalog-five activation."
+}

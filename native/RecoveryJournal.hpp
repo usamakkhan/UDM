@@ -16,6 +16,7 @@ public:
  class PinnedRetirement;
 private:
  friend class RecoveredRestartPublication;
+ friend class EnclosingRestartCatalogObservation;
  friend class RestartSourceRetirement;
  enum class StageEvent {Created,Flushed,Published,WriterClosed,Bound};
  static const char* stageEvent(StagePurpose purpose,StageEvent event){

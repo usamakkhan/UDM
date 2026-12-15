@@ -1,0 +1,17 @@
+--- a/native/Core.cpp
++++ b/native/Core.cpp
+@@ -1,4 +1,4 @@
+-#include "EnclosingRestartCatalogObservation.hpp"
++#include "EnclosingRestartCatalogImage.hpp"
+ #include <optional>
+ #include "PreparedTransferCommit.hpp"
+ #include "ServerConnections.hpp"
+@@ -449,7 +449,7 @@
+  // saves under the manager lock may be waiting for this write to finish.
+  try{
+  if(enclosingImage&&checkpoint)checkpoint("restart-catalog-image-frozen");
+- if(enclosingImage){enclosingImage->validate(*this);enclosingImage->closeObservation();}
++ if(enclosingImage)enclosingImage->validate(*this);
+  if(checkpoint)checkpoint("snapshot-prepared");
+  if(enclosingImage)enclosingImage->validate(*this);
+ #ifdef UDM_PRODUCTION_UI_TIMING_TEST

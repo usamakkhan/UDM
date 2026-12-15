@@ -1,0 +1,282 @@
+{
+  "cases": [
+    {
+      "inventoryPreserved": true,
+      "kind": "cleanup",
+      "managed": false,
+      "muxExistsAfterRetry": false,
+      "nested": false,
+      "partExistsAfterRetry": false,
+      "refused": true,
+      "retried": true,
+      "savedTextAfterRetry": "saved final bytes"
+    },
+    {
+      "inventoryPreserved": true,
+      "kind": "cleanup",
+      "managed": false,
+      "muxExistsAfterRetry": false,
+      "nested": true,
+      "partExistsAfterRetry": false,
+      "refused": true,
+      "retried": true,
+      "savedTextAfterRetry": "saved final bytes"
+    },
+    {
+      "inventoryPreserved": true,
+      "kind": "cleanup",
+      "managed": true,
+      "muxExistsAfterRetry": false,
+      "nested": false,
+      "partExistsAfterRetry": false,
+      "refused": true,
+      "retried": true,
+      "savedTextAfterRetry": "saved final bytes"
+    },
+    {
+      "inventoryPreserved": true,
+      "kind": "cleanup",
+      "managed": true,
+      "muxExistsAfterRetry": false,
+      "nested": true,
+      "partExistsAfterRetry": false,
+      "refused": true,
+      "retried": true,
+      "savedTextAfterRetry": "saved final bytes"
+    },
+    {
+      "inventoryPreserved": true,
+      "kind": "recovery-image",
+      "mode": "state-schema",
+      "refused": true,
+      "restoreRefused": true
+    },
+    {
+      "inventoryPreserved": true,
+      "kind": "recovery-image",
+      "mode": "state-settings",
+      "refused": true,
+      "restoreRefused": true
+    },
+    {
+      "inventoryPreserved": true,
+      "kind": "recovery-image",
+      "mode": "manifest-version",
+      "refused": true,
+      "restoreRefused": true
+    },
+    {
+      "inventoryPreserved": true,
+      "kind": "recovery-image",
+      "mode": "manifest-files",
+      "refused": true,
+      "restoreRefused": true
+    },
+    {
+      "kind": "catalog-import",
+      "mode": "format",
+      "refused": true
+    },
+    {
+      "kind": "catalog-import",
+      "mode": "version",
+      "refused": true
+    },
+    {
+      "kind": "catalog-import",
+      "mode": "escaped",
+      "refused": true
+    },
+    {
+      "kind": "catalog-import",
+      "mode": "job-url",
+      "refused": true
+    },
+    {
+      "kind": "catalog-import",
+      "mode": "job-file",
+      "refused": true
+    },
+    {
+      "kind": "catalog-import",
+      "mode": "equal",
+      "refused": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "Ambiguous accepted catalog refuses both canonical and retained maintenance cleanup",
+      "passed": true
+    },
+    {
+      "name": "Cleanup refusal preserves exact pending catalog, backups, temporary and saved inventory",
+      "passed": true
+    },
+    {
+      "name": "Refused proof neither acknowledges deletion nor changes live accepted intent, and work joins",
+      "passed": true
+    },
+    {
+      "name": "Explicitly repaired proof permits exact pending cleanup without losing the saved file",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous accepted catalog refuses both canonical and retained maintenance cleanup",
+      "passed": true
+    },
+    {
+      "name": "Cleanup refusal preserves exact pending catalog, backups, temporary and saved inventory",
+      "passed": true
+    },
+    {
+      "name": "Refused proof neither acknowledges deletion nor changes live accepted intent, and work joins",
+      "passed": true
+    },
+    {
+      "name": "Explicitly repaired proof permits exact pending cleanup without losing the saved file",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous accepted catalog refuses both canonical and retained maintenance cleanup",
+      "passed": true
+    },
+    {
+      "name": "Cleanup refusal preserves exact pending catalog, backups, temporary and saved inventory",
+      "passed": true
+    },
+    {
+      "name": "Refused proof neither acknowledges deletion nor changes live accepted intent, and work joins",
+      "passed": true
+    },
+    {
+      "name": "Explicitly repaired proof permits exact pending cleanup without losing the saved file",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous accepted catalog refuses both canonical and retained maintenance cleanup",
+      "passed": true
+    },
+    {
+      "name": "Cleanup refusal preserves exact pending catalog, backups, temporary and saved inventory",
+      "passed": true
+    },
+    {
+      "name": "Refused proof neither acknowledges deletion nor changes live accepted intent, and work joins",
+      "passed": true
+    },
+    {
+      "name": "Explicitly repaired proof permits exact pending cleanup without losing the saved file",
+      "passed": true
+    },
+    {
+      "name": "Unmodified recovery image is valid before the ambiguity-only mutation",
+      "passed": true
+    },
+    {
+      "name": "Hash-consistent ambiguous recovery state or manifest is refused by the actual image verifier",
+      "passed": true
+    },
+    {
+      "name": "Actual restore refuses before journals or destination writes and preserves every inventoried image/source file",
+      "passed": true
+    },
+    {
+      "name": "Unmodified recovery image is valid before the ambiguity-only mutation",
+      "passed": true
+    },
+    {
+      "name": "Hash-consistent ambiguous recovery state or manifest is refused by the actual image verifier",
+      "passed": true
+    },
+    {
+      "name": "Actual restore refuses before journals or destination writes and preserves every inventoried image/source file",
+      "passed": true
+    },
+    {
+      "name": "Unmodified recovery image is valid before the ambiguity-only mutation",
+      "passed": true
+    },
+    {
+      "name": "Hash-consistent ambiguous recovery state or manifest is refused by the actual image verifier",
+      "passed": true
+    },
+    {
+      "name": "Actual restore refuses before journals or destination writes and preserves every inventoried image/source file",
+      "passed": true
+    },
+    {
+      "name": "Unmodified recovery image is valid before the ambiguity-only mutation",
+      "passed": true
+    },
+    {
+      "name": "Hash-consistent ambiguous recovery state or manifest is refused by the actual image verifier",
+      "passed": true
+    },
+    {
+      "name": "Actual restore refuses before journals or destination writes and preserves every inventoried image/source file",
+      "passed": true
+    },
+    {
+      "name": "Serialized import preparation refuses duplicate decoded names before accepting records",
+      "passed": true
+    },
+    {
+      "name": "Refused import preparation preserves live and saved download history without creating destinations",
+      "passed": true
+    },
+    {
+      "name": "Serialized import preparation refuses duplicate decoded names before accepting records",
+      "passed": true
+    },
+    {
+      "name": "Refused import preparation preserves live and saved download history without creating destinations",
+      "passed": true
+    },
+    {
+      "name": "Serialized import preparation refuses duplicate decoded names before accepting records",
+      "passed": true
+    },
+    {
+      "name": "Refused import preparation preserves live and saved download history without creating destinations",
+      "passed": true
+    },
+    {
+      "name": "Serialized import preparation refuses duplicate decoded names before accepting records",
+      "passed": true
+    },
+    {
+      "name": "Refused import preparation preserves live and saved download history without creating destinations",
+      "passed": true
+    },
+    {
+      "name": "Serialized import preparation refuses duplicate decoded names before accepting records",
+      "passed": true
+    },
+    {
+      "name": "Refused import preparation preserves live and saved download history without creating destinations",
+      "passed": true
+    },
+    {
+      "name": "Serialized import preparation refuses duplicate decoded names before accepting records",
+      "passed": true
+    },
+    {
+      "name": "Refused import preparation preserves live and saved download history without creating destinations",
+      "passed": true
+    },
+    {
+      "name": "Unambiguous exported catalog still prepares and imports an actual paused record",
+      "passed": true
+    },
+    {
+      "name": "Serialized import preparation enforces its 16 MiB bound before parsing",
+      "passed": true
+    },
+    {
+      "name": "Unsupported import versions refuse before presenting the import workflow",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true
+}

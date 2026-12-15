@@ -1221,5 +1221,17 @@
   {
     "source": "RestartScopeOwnershipTests",
     "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartBeforeOwnershipTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "EnclosingRestartCatalogImageTests",
+    "timeoutSeconds": 180
+  },
+  {
+    "source": "EnclosingRestartCatalogObservationTests",
+    "timeoutSeconds": 180
   }
 ]

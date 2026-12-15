@@ -1,3 +1,4 @@
+#include "EnclosingRestartCatalogObservation.hpp"
 #include <optional>
 #include "PreparedTransferCommit.hpp"
 #include "ServerConnections.hpp"
@@ -419,6 +420,7 @@ void Manager::saveCatalog(bool changedOnly,const std::function<void(const char*)
  std::string serialized;Json current;unsigned long long sequence=0;std::function<void(const char*)> checkpoint;
  CatalogAdmissionRegistry::Publication publication;PublicationCatalogProof::Publication publicationProof;CatalogDiskCredit::Publication diskCredit;DuplicateChoicePersistence::Publication duplicateChoice;
  {Lock l(mutex);if(changedOnly&&stopping)return;if(catalogTransaction){if(catalogCheckpoint)catalogCheckpoint("deferred-save");return;}
+  EnclosingRestartCatalogImage::validateRequest(*this);
   // Recheck automatic checkpoint necessity in the same lock as its snapshot.
   // An explicit commit can supersede a worker's earlier dirty observation.
   // Forced saves and retries after a storage failure still perform durable IO.
@@ -439,11 +441,17 @@ void Manager::saveCatalog(bool changedOnly,const std::function<void(const char*)
  if(checkpoint)nativeUiTraceRecord("save-serialized");
  nativeUiTraceSaveRecord("save-serialized");
 #endif
+ std::shared_ptr<const EnclosingRestartCatalogImage> enclosingImage;
+ try{enclosingImage=EnclosingRestartCatalogImage::freeze(*this,current,serialized,sequence);}catch(const std::exception& e){Lock l(mutex);if(sequence==catalogSequence)storageError=e.what();throw;}
+ const auto& output=enclosingImage?enclosingImage->bytes():serialized;
  // Publish the cached checkpoint only after its file replacement succeeds.
  // The manager lock is never taken while the write mutex is held: a worker that
  // saves under the manager lock may be waiting for this write to finish.
  try{
+ if(enclosingImage&&checkpoint)checkpoint("restart-catalog-image-frozen");
+ if(enclosingImage){enclosingImage->validate(*this);enclosingImage->closeObservation();}
  if(checkpoint)checkpoint("snapshot-prepared");
+ if(enclosingImage)enclosingImage->validate(*this);
 #ifdef UDM_PRODUCTION_UI_TIMING_TEST
  if(checkpoint)nativeUiTraceRecord("save-write-wait");
  nativeUiTraceSaveRecord("save-write-wait");
@@ -451,8 +459,8 @@ void Manager::saveCatalog(bool changedOnly,const std::function<void(const char*)
  CatalogCommitCoordinator coordinator(catalogWriteMutex,catalogWritten);
  const auto result=coordinator.commit(sequence,[&]{
   admissionRegistry->validateRootCatalog(current);auto compatibility=admissionRegistry->checkCompatibility(root,static_cast<int>(num(current,"Schema")));
-  const auto guardedCheckpoint=[&](const char* phase){if(checkpoint)checkpoint(phase);if(std::string_view(phase)=="temporary-flushed"){auto final=admissionRegistry->checkCompatibility(root,static_cast<int>(num(current,"Schema")));if(compatibility&&(!final||!compatibility->sameRecord(*final)))admissionRegistry->refuseCompatibility();compatibility=std::move(final);}};
-  atomicText(root/L"state.json",serialized,true,guardedCheckpoint);
+  const auto guardedCheckpoint=[&](const char* phase){if(checkpoint){checkpoint(phase);if(enclosingImage)enclosingImage->validate(*this);}if(std::string_view(phase)=="temporary-flushed"){auto final=admissionRegistry->checkCompatibility(root,static_cast<int>(num(current,"Schema")));if(compatibility&&(!final||!compatibility->sameRecord(*final)))admissionRegistry->refuseCompatibility();compatibility=std::move(final);}};
+  atomicText(root/L"state.json",output,true,guardedCheckpoint);
  },[&](CatalogCommitStage stage)noexcept{
 #ifdef UDM_PRODUCTION_UI_TIMING_TEST
   const auto label=stage==CatalogCommitStage::Acquired?"save-write-acquired":stage==CatalogCommitStage::Published?"save-file-published":"save-write-released";
@@ -470,7 +478,7 @@ void Manager::saveCatalog(bool changedOnly,const std::function<void(const char*)
  if(publicationProof.nonControl()&&checkpoint)checkpoint("publication-catalog-written");
  publicationProof.published(sequence);
  if(duplicateChoice&&checkpoint)checkpoint("duplicate-choice-catalog-written");
-Lock l(mutex);if(sequence==catalogSequence){checkpointState=std::move(current);checkpointText=std::move(serialized);checkpointSequence=sequence;PublicationCatalogProof::projectRetainedRestarts(*this,state);storageError.clear();}}
+Lock l(mutex);if(sequence==catalogSequence){checkpointState=std::move(current);if(enclosingImage)checkpointText=output;else checkpointText=std::move(serialized);checkpointSequence=sequence;PublicationCatalogProof::projectRetainedRestarts(*this,state);storageError.clear();}}
  catch(const std::exception& e){Lock l(mutex);if(sequence==catalogSequence)storageError=e.what();throw;}
 }
 bool Manager::jobMatchesCheckpoint(const Job& job,const Json& saved){

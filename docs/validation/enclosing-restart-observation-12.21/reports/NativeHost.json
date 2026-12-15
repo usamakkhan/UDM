@@ -1,0 +1,563 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "passed": true,
+      "name": "Actual native host reports the built 12.21 version"
+    },
+    {
+      "passed": true,
+      "name": "Native host refuses ambiguous/unsupported preference catalogs before browser media lookup"
+    },
+    {
+      "passed": true,
+      "name": "Refused native command preserves raw catalog bytes/timestamp and sends no loopback media request"
+    },
+    {
+      "passed": true,
+      "name": "Native host refuses ambiguous/unsupported preference catalogs before browser media lookup"
+    },
+    {
+      "passed": true,
+      "name": "Refused native command preserves raw catalog bytes/timestamp and sends no loopback media request"
+    },
+    {
+      "passed": true,
+      "name": "Native host refuses ambiguous/unsupported preference catalogs before browser media lookup"
+    },
+    {
+      "passed": true,
+      "name": "Refused native command preserves raw catalog bytes/timestamp and sends no loopback media request"
+    },
+    {
+      "passed": true,
+      "name": "Native host refuses ambiguous/unsupported preference catalogs before browser media lookup"
+    },
+    {
+      "passed": true,
+      "name": "Refused native command preserves raw catalog bytes/timestamp and sends no loopback media request"
+    },
+    {
+      "passed": true,
+      "name": "Native host refuses ambiguous/unsupported preference catalogs before browser media lookup"
+    },
+    {
+      "passed": true,
+      "name": "Refused native command preserves raw catalog bytes/timestamp and sends no loopback media request"
+    },
+    {
+      "passed": true,
+      "name": "Native host refuses ambiguous/unsupported preference catalogs before browser media lookup"
+    },
+    {
+      "passed": true,
+      "name": "Refused native command preserves raw catalog bytes/timestamp and sends no loopback media request"
+    },
+    {
+      "passed": true,
+      "name": "Native host refuses ambiguous/unsupported preference catalogs before browser media lookup"
+    },
+    {
+      "passed": true,
+      "name": "Refused native command preserves raw catalog bytes/timestamp and sends no loopback media request"
+    },
+    {
+      "passed": true,
+      "name": "Native host refuses ambiguous/unsupported preference catalogs before browser media lookup"
+    },
+    {
+      "passed": true,
+      "name": "Refused native command preserves raw catalog bytes/timestamp and sends no loopback media request"
+    },
+    {
+      "passed": true,
+      "name": "Native host refuses ambiguous/unsupported preference catalogs before browser media lookup"
+    },
+    {
+      "passed": true,
+      "name": "Refused native command preserves raw catalog bytes/timestamp and sends no loopback media request"
+    },
+    {
+      "passed": true,
+      "name": "Native host refuses ambiguous/unsupported preference catalogs before browser media lookup"
+    },
+    {
+      "passed": true,
+      "name": "Refused native command preserves raw catalog bytes/timestamp and sends no loopback media request"
+    },
+    {
+      "passed": true,
+      "name": "Native host refuses ambiguous/unsupported preference catalogs before browser media lookup"
+    },
+    {
+      "passed": true,
+      "name": "Refused native command preserves raw catalog bytes/timestamp and sends no loopback media request"
+    },
+    {
+      "passed": true,
+      "name": "Native host refuses ambiguous/unsupported preference catalogs before browser media lookup"
+    },
+    {
+      "passed": true,
+      "name": "Refused native command preserves raw catalog bytes/timestamp and sends no loopback media request"
+    },
+    {
+      "passed": true,
+      "name": "Unambiguous preference catalog reaches the actual loopback DASH request path"
+    },
+    {
+      "passed": true,
+      "name": "Actual host refuses pending, foreign or conflicting origin-bound preference roots"
+    },
+    {
+      "passed": true,
+      "name": "Bound-root host refusal preserves metadata/catalog bytes and timestamps without loopback requests"
+    },
+    {
+      "passed": true,
+      "name": "Actual host refuses pending, foreign or conflicting origin-bound preference roots"
+    },
+    {
+      "passed": true,
+      "name": "Bound-root host refusal preserves metadata/catalog bytes and timestamps without loopback requests"
+    },
+    {
+      "passed": true,
+      "name": "Actual host refuses pending, foreign or conflicting origin-bound preference roots"
+    },
+    {
+      "passed": true,
+      "name": "Bound-root host refusal preserves metadata/catalog bytes and timestamps without loopback requests"
+    },
+    {
+      "passed": true,
+      "name": "Actual host refuses pending, foreign or conflicting origin-bound preference roots"
+    },
+    {
+      "passed": true,
+      "name": "Bound-root host refusal preserves metadata/catalog bytes and timestamps without loopback requests"
+    },
+    {
+      "passed": true,
+      "name": "Actual host refuses pending, foreign or conflicting origin-bound preference roots"
+    },
+    {
+      "passed": true,
+      "name": "Bound-root host refusal preserves metadata/catalog bytes and timestamps without loopback requests"
+    },
+    {
+      "passed": true,
+      "name": "Actual host refuses pending, foreign or conflicting origin-bound preference roots"
+    },
+    {
+      "passed": true,
+      "name": "Bound-root host refusal preserves metadata/catalog bytes and timestamps without loopback requests"
+    },
+    {
+      "passed": true,
+      "name": "Actual host refuses pending, foreign or conflicting origin-bound preference roots"
+    },
+    {
+      "passed": true,
+      "name": "Bound-root host refusal preserves metadata/catalog bytes and timestamps without loopback requests"
+    },
+    {
+      "passed": true,
+      "name": "Actual host refuses pending, foreign or conflicting origin-bound preference roots"
+    },
+    {
+      "passed": true,
+      "name": "Bound-root host refusal preserves metadata/catalog bytes and timestamps without loopback requests"
+    },
+    {
+      "passed": true,
+      "name": "A completed origin-bound root reaches actual DASH HTTP without rewriting root metadata"
+    },
+    {
+      "passed": true,
+      "name": "Classic-root direct host lookup honors announced unsupported features"
+    },
+    {
+      "passed": true,
+      "name": "Unsupported classic-root host lookup preserves its announced metadata and avoids media HTTP"
+    },
+    {
+      "passed": true,
+      "name": "Classic-root direct host lookup honors announced unsupported features"
+    },
+    {
+      "passed": true,
+      "name": "Unsupported classic-root host lookup preserves its announced metadata and avoids media HTTP"
+    },
+    {
+      "passed": true,
+      "name": "Missing primary cannot silently default over a higher announced root requirement"
+    },
+    {
+      "passed": true,
+      "name": "A ready format-five root reaches actual DASH HTTP without changing its admitted ledger"
+    },
+    {
+      "passed": true,
+      "name": "Both actual host media readers refuse malformed or uninitialized format-five preference roots"
+    },
+    {
+      "passed": true,
+      "name": "Format-five host refusal preserves every root byte/timestamp and makes no media HTTP request"
+    },
+    {
+      "passed": true,
+      "name": "Both actual host media readers refuse malformed or uninitialized format-five preference roots"
+    },
+    {
+      "passed": true,
+      "name": "Format-five host refusal preserves every root byte/timestamp and makes no media HTTP request"
+    },
+    {
+      "passed": true,
+      "name": "Both actual host media readers refuse malformed or uninitialized format-five preference roots"
+    },
+    {
+      "passed": true,
+      "name": "Format-five host refusal preserves every root byte/timestamp and makes no media HTTP request"
+    },
+    {
+      "passed": true,
+      "name": "Both actual host media readers refuse malformed or uninitialized format-five preference roots"
+    },
+    {
+      "passed": true,
+      "name": "Format-five host refusal preserves every root byte/timestamp and makes no media HTTP request"
+    }
+  ],
+  "cases": [
+    {
+      "action": "dash-live-period",
+      "mode": "duplicate-schema",
+      "reply": {
+        "error": "Ambiguous UDM catalog fields. Original preserved; restore an unambiguous catalog before reopening.",
+        "ok": false,
+        "requestId": 7
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "dash-live-period",
+      "mode": "duplicate-settings",
+      "reply": {
+        "error": "Ambiguous UDM catalog fields. Original preserved; restore an unambiguous catalog before reopening.",
+        "ok": false,
+        "requestId": 7
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "dash-live-period",
+      "mode": "nested-setting",
+      "reply": {
+        "error": "Ambiguous UDM catalog fields. Original preserved; restore an unambiguous catalog before reopening.",
+        "ok": false,
+        "requestId": 7
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "dash-live-period",
+      "mode": "escaped-key",
+      "reply": {
+        "error": "Ambiguous UDM catalog fields. Original preserved; restore an unambiguous catalog before reopening.",
+        "ok": false,
+        "requestId": 7
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "dash-live-period",
+      "mode": "future-schema",
+      "reply": {
+        "error": "This UDM catalog requires a different application version. Original preserved.",
+        "ok": false,
+        "requestId": 7
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "dash-live-period",
+      "mode": "invalid-layout",
+      "reply": {
+        "error": "Invalid UDM catalog layout. Original preserved.",
+        "ok": false,
+        "requestId": 7
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "youtube-player",
+      "mode": "duplicate-schema",
+      "reply": {
+        "error": "Ambiguous UDM catalog fields. Original preserved; restore an unambiguous catalog before reopening.",
+        "ok": false,
+        "requestId": 7
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "youtube-player",
+      "mode": "duplicate-settings",
+      "reply": {
+        "error": "Ambiguous UDM catalog fields. Original preserved; restore an unambiguous catalog before reopening.",
+        "ok": false,
+        "requestId": 7
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "youtube-player",
+      "mode": "nested-setting",
+      "reply": {
+        "error": "Ambiguous UDM catalog fields. Original preserved; restore an unambiguous catalog before reopening.",
+        "ok": false,
+        "requestId": 7
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "youtube-player",
+      "mode": "escaped-key",
+      "reply": {
+        "error": "Ambiguous UDM catalog fields. Original preserved; restore an unambiguous catalog before reopening.",
+        "ok": false,
+        "requestId": 7
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "youtube-player",
+      "mode": "future-schema",
+      "reply": {
+        "error": "This UDM catalog requires a different application version. Original preserved.",
+        "ok": false,
+        "requestId": 7
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "youtube-player",
+      "mode": "invalid-layout",
+      "reply": {
+        "error": "Invalid UDM catalog layout. Original preserved.",
+        "ok": false,
+        "requestId": 7
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "dash-live-period",
+      "mode": "valid-positive",
+      "requestsAdded": 1,
+      "reply": {
+        "error": "The DASH presentation is no longer live; refresh its formats.",
+        "ok": false
+      }
+    },
+    {
+      "action": "dash-live-period",
+      "mode": "custom-pending",
+      "reply": {
+        "error": "Open UDM to complete this root's initialization before browser lookup.",
+        "ok": false,
+        "requestId": 11
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "youtube-player",
+      "mode": "custom-pending",
+      "reply": {
+        "error": "Open UDM to complete this root's initialization before browser lookup.",
+        "ok": false,
+        "requestId": 11
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "dash-live-period",
+      "mode": "refuse/nonce",
+      "reply": {
+        "error": "Invalid or unsupported root origin. Data preserved.",
+        "ok": false,
+        "requestId": 11
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "youtube-player",
+      "mode": "refuse/nonce",
+      "reply": {
+        "error": "Invalid or unsupported root origin. Data preserved.",
+        "ok": false,
+        "requestId": 11
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "dash-live-period",
+      "mode": "copy-target",
+      "reply": {
+        "error": "This origin record belongs to a different physical root or owner. Data preserved.",
+        "ok": false,
+        "requestId": 11
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "youtube-player",
+      "mode": "copy-target",
+      "reply": {
+        "error": "This origin record belongs to a different physical root or owner. Data preserved.",
+        "ok": false,
+        "requestId": 11
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "dash-live-period",
+      "mode": "refuse/future-ready",
+      "reply": {
+        "error": "Conflicting or unsupported root readiness record. Original preserved.",
+        "ok": false,
+        "requestId": 11
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "youtube-player",
+      "mode": "refuse/future-ready",
+      "reply": {
+        "error": "Conflicting or unsupported root readiness record. Original preserved.",
+        "ok": false,
+        "requestId": 11
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "dash-live-period",
+      "mode": "bound-positive",
+      "requestsAdded": 1,
+      "reply": {
+        "error": "The DASH presentation is no longer live; refresh its formats.",
+        "ok": false
+      }
+    },
+    {
+      "action": "dash-live-period",
+      "mode": "classic-unsupported-feature",
+      "reply": {
+        "error": "This data folder requires unsupported UDM features. Close UDM and reopen with a compatible version.",
+        "ok": false,
+        "requestId": 12
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "youtube-player",
+      "mode": "classic-unsupported-feature",
+      "reply": {
+        "error": "This data folder requires unsupported UDM features. Close UDM and reopen with a compatible version.",
+        "ok": false,
+        "requestId": 12
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "dash-live-period",
+      "mode": "missing-state-announcement",
+      "reply": {
+        "error": "This data folder requires a newer catalog format. Close UDM and reopen with a compatible version.",
+        "ok": false
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "dash-live-period",
+      "mode": "format-five-positive",
+      "reply": {
+        "error": "The DASH presentation is no longer live; refresh its formats.",
+        "ok": false
+      },
+      "requestsAdded": 1
+    },
+    {
+      "action": "dash-live-period",
+      "mode": "format-five-refusal",
+      "reply": {
+        "error": "Unsupported admitted restart ledger. Original preserved.",
+        "ok": false,
+        "requestId": 13
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "youtube-player",
+      "mode": "format-five-refusal",
+      "reply": {
+        "error": "Unsupported admitted restart ledger. Original preserved.",
+        "ok": false,
+        "requestId": 13
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "dash-live-period",
+      "mode": "format-five-refusal",
+      "reply": {
+        "error": "Open UDM to complete this root's initialization before browser lookup.",
+        "ok": false,
+        "requestId": 13
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    },
+    {
+      "action": "youtube-player",
+      "mode": "format-five-refusal",
+      "reply": {
+        "error": "Open UDM to complete this root's initialization before browser lookup.",
+        "ok": false,
+        "requestId": 13
+      },
+      "catalogUnchanged": true,
+      "loopbackRequestsAdded": 0
+    }
+  ],
+  "host": {
+    "path": "<user-home>\\AppData\\Local\\UDM-Development\\restart-observation-12.21\\native-host-probe\\Udm.NativeHost.exe",
+    "sha256": "f4b2a133e5c9ac8e0bebdb5b1d1f864318078f70ebd83bfbf1e7490ebea4c42f"
+  },
+  "scope": "Actual built native messaging host, isolated configuration and loopback server. Negative DASH/YouTube preference reads, positive DASH HTTP handoff and protocol request IDs. No browser UI or external video download."
+}

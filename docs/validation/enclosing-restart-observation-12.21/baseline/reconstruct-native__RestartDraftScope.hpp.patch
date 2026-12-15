@@ -1,0 +1,10 @@
+--- a/native/RestartDraftScope.hpp
++++ b/native/RestartDraftScope.hpp
+@@ -7,7 +7,6 @@
+ // Synchronous enclosing model owner only. No durable decision, detached work
+ // lifetime or destructive recovery permission can be reconstructed from it.
+ class RestartDraftScope {
+- friend class EnclosingRestartCatalogObservation;
+ public:
+  // In-process native producer observation only. This is not a saved BEFORE,
+  // catalog acknowledgement, adoption capability or retirement permission.

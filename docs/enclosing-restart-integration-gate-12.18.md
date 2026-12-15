@@ -1,5 +1,7 @@
 # Next enclosing restart integration gate — current 12.18 evidence
 
+Follow-up **12.20 / 0.75.84** adds actual serializer-buffer ownership, root/graph/frame pre-publication fences and a proven late-substitution fix over the 12.19 captured native BEFORE. **510 focused checks** pass; the same durable-acceptance assertion still fails separately. The memory image supplies no file fingerprint or acknowledgement: materialization/observation contract, atomic intermediate generations and native containing acceptance remain the next steps. [Current implementation, measured evidence and explicit remaining order](enclosing-restart-image-12.20.md). This original 12.18 witness/plan remains historical evidence.
+
 This is an implementation plan derived from the current UDM source and executed native counterexample. IDM internals have not been established by this audit. The application/extension sources remain 12.18 / 0.75.82; this follow-up changes qualification and planning, not application behavior.
 
 ## Executed gap

@@ -1,0 +1,30 @@
+--- a/native/Duplicates.cpp
++++ b/native/Duplicates.cpp
+@@ -223,7 +223,6 @@
+  if(fs::exists(existing->target()))throw std::runtime_error("Another file occupies this unfinished download's destination. Choose a numbered copy or another file name.");
+  for(auto job:jobs)if(str(job->data,"ReplacementOf")==existing->id())throw std::runtime_error("A pending replacement already uses this download.");
+  recoverRestarts();auto before=existing->data,after=candidate->data;auto previousJobs=jobs;
+- auto nativeBefore=RestartDraftScope::captureBefore(*this,existing,catalogCheckpoint);
+  auto attempt=guid();auto temporary=str(state["Settings"],"TemporaryFolder");
+  auto fresh=(temporary.empty()?root/L"parts":fs::path(wide(temporary))/L"UDM-parts")/wide(attempt);
+  if(!fresh.is_absolute()||fs::exists(fresh))throw std::runtime_error("Cannot reserve a new temporary folder for the overwrite.");
+@@ -238,13 +237,13 @@
+  after.erase("DuplicateOf");after["Status"]=yes(after,"DuplicateQueue")?"Queued":"Paused";after.erase("DuplicateQueue");after["PartsFolder"]=utf8(fresh.wstring());after["RestartAttempt"]=attempt;after["Restarted"]=date();
+  auto journal=root/L"restarts"/(wide(attempt)+L".json");
+  auto operation=Json{{"Schema",1},{"Id",existing->id()},{"Attempt",attempt},{"Parts",utf8(prior.wstring())},{"Files",files},{"Before",before},{"Committed",false}};
+- std::unique_ptr<CreatedRestartDraft> createdDraft;const auto removed=candidate->snapshot();auto captures=state.value("BrowserCaptures",Json());
+- try{{auto generation=after;generation["Video"]=existing->video?existing->video->snapshot():Json();generation["Audio"]=existing->audio?existing->audio->snapshot():Json();
+- fs::create_directories(journal.parent_path());createdDraft=CreatedRestartDraft::create(journal,operation,generation);if(nativeBefore){createdDraft->pinGeneration(generation);RestartDraftScope::bindBefore(*this,*nativeBefore,*createdDraft,operation);}}
++ std::unique_ptr<CreatedRestartDraft> createdDraft;{auto generation=after;generation["Video"]=existing->video?existing->video->snapshot():Json();generation["Audio"]=existing->audio?existing->audio->snapshot():Json();
++ fs::create_directories(journal.parent_path());createdDraft=CreatedRestartDraft::create(journal,operation,generation);}operation=Json();
+  if(catalogCheckpoint)catalogCheckpoint("restart-journal-written");
+- if(nativeBefore)RestartDraftScope::bindBefore(*this,*nativeBefore,*createdDraft,operation);operation=Json();
+- retargetCapturePresentations(state,candidate->id(),existing->id(),"download");existing->data=after;jobs.erase(std::remove(jobs.begin(),jobs.end(),candidate),jobs.end());
+- const auto record=existing->snapshot();createdDraft->pinGeneration(record);if(catalogTransaction){save();if(!RestartDraftScope::retain(*this,std::move(createdDraft),candidate->id(),std::move(nativeBefore)))throw std::runtime_error("The enclosing catalog operation has no active restart owner. The previous download was preserved.");}else saveDuplicateCatalog(*this,{{before,record,true},{removed,removed,false}},&captures);}catch(...){existing->data=before;jobs=previousJobs;restoreCaptureRows(state,captures);if(createdDraft)createdDraft->rollback();throw;}
++ const auto removed=candidate->snapshot();
++ auto captures=state.value("BrowserCaptures",Json());retargetCapturePresentations(state,candidate->id(),existing->id(),"download");
++ existing->data=after;jobs.erase(std::remove(jobs.begin(),jobs.end(),candidate),jobs.end());
++ try{const auto record=existing->snapshot();createdDraft->pinGeneration(record);if(catalogTransaction){save();if(!RestartDraftScope::retain(*this,std::move(createdDraft),candidate->id()))throw std::runtime_error("The enclosing catalog operation has no active restart owner. The previous download was preserved.");}else saveDuplicateCatalog(*this,{{before,record,true},{removed,removed,false}},&captures);}catch(...){existing->data=before;jobs=previousJobs;restoreCaptureRows(state,captures);if(createdDraft)createdDraft->rollback();throw;}
+  createdDraft.reset();
+  existing->workers.clear();existing->speed=0;existing->speedMeter.reset(0);existing->sessionLimit.reset();existingOffers.erase(existing->id());
+  if(!catalogTransaction)discardRetainedMediaOutput(*this,before);

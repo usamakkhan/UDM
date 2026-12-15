@@ -1,5 +1,23 @@
 # Release history
 
+## 12.21 / browser 0.75.85 - genuine native proposed-catalog observation
+
+Add exclusive exact-byte native file observations, real identity/readback, final-head decision binding and single-use pre-writer capture. Kernel cleanup covers four actual process exits; ordinary downloads remain unchanged. **477 current native/host checks pass**, with five matching programs and complete source pins. The broader durable-acceptance gate remains open. [Detailed cumulative changelog since 12.18](docs/changelog-12.18-to-12.21.md).
+
+## 12.20 / browser source 0.75.84 - exact enclosing serializer ownership and final input fence
+
+Freeze the actual bounded catalog serializer buffer in a native-only immutable image and let the real writer use those same bytes. Guard final producer/child identity, job metadata, root metadata/routing, top-level membership, thread/root and frame lifetime through every pre-publication callback. Refuse reentrant capture before allocating another writer sequence; make capture enrollment private. Preserve default-root behavior, ordinary checkpoint moves and acknowledged lost-reply outcomes. Add no preliminary catalog save, image file, media request or deletion authority.
+
+The genuine 12.19 counterexample accepts an equal-JSON producer swap and returns the displaced object; current code refuses before any containing write and restores original catalog/producer/partial bytes. Five programs build at 12.20.0.0. **510 focused checks pass**, including 171 new assertions, with **469 production pins**, 42 Core objects and 91 unchanged installed hashes. Correct the inherited source-pin inventory, rebuild/relink and rerun final checks against it. Preserve preliminary evidence and the separately failing durable-acceptance witness. Recover about 203 MiB through verified lossless static-file compression; automatic review blocked fixture deletion, which was not retried. No installer, installation, commit, release or complete IDM parity is claimed. [Implementation, evidence, costs and remaining execution order](docs/enclosing-restart-image-12.20.md).
+
+
+## 12.19 / browser source 0.75.83 - captured native enclosing BEFORE ownership
+
+Bind immutable enclosing restart sources to the actual original producer, complete old nested pointer/data graph, thread, Manager/root and live frame before mutation. Match the operation's actual original-source body fingerprint; retain both owners through enrollment and recheck native identity even after preparation. Reject copied objects, callback changes, foreign/expired scopes and metadata-only enrollment while preserving exact caller rollback. Keep legacy roots allocation/hash/callback-free for the new capture and restore the short-lived serializer buffer before the containing save.
+
+All five native programs build at 12.19.0.0. **875 focused native/host checks pass**, including 52 new assertions. Reverify 468 source pins, 42 Core objects, all product/actor inputs, prior artifacts and 91 unchanged installed hashes. Preserve the missing-helper fixture failure and unchanged-actor rerun. The same actual enclosing-admission witness still fails durable acceptance binding and is excluded from the passing count. No saved BEFORE, adoption, retirement, activation, installer, installation, commit or publication is claimed. [Implementation, evidence and next serializer/acknowledgement gates](docs/native-restart-before-12.19.md).
+
+
 ### 12.18 validation follow-up — production maintenance and enclosing-admission gate
 
 Verify the exact production GUI's automatic background maintenance in a fresh isolated root: five additional checks preserve the original final/source identities and actual catalog bytes, for 327 distinct passing checks including the original 322. Separately reproduce the missing ordinary immutable acceptance binding; retain its failing desired assertion and current source/actor rather than calling it implemented. Add the detailed atomic integration/qualification plan. Installed desktop remains 8.68; installed visual/browser/IDM timing is still open. Losslessly compress static build/SDK files with byte/identity/time checks and zero deletion. Application and extension source versions remain 12.18 / 0.75.82. [Evidence and next implementation gates](docs/enclosing-restart-integration-gate-12.18.md).
