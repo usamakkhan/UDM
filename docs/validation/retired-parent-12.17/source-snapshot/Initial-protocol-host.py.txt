@@ -1,0 +1,44 @@
+from pathlib import Path
+import json,subprocess,struct,hashlib,threading,http.server,os
+a=Path(__file__).parent.resolve();r=a.parent.parent;out=r/'.media-cache/build-12.17-objects';read=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
+def sha(p):
+ with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+assert read(a/'reports.json')['RestartSourceRetirementTests']['passed']
+checks=[];cases=[];requests=[]
+def check(ok,name):checks.append(dict(passed=bool(ok),name=name));assert ok,name
+class Handler(http.server.BaseHTTPRequestHandler):
+ def do_GET(self):
+  requests.append(self.path);body=b'<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" mediaPresentationDuration="PT1S"><Period id="test" duration="PT1S"/></MPD>';self.send_response(200);self.send_header('Content-Length',str(len(body)));self.send_header('Content-Type','application/dash+xml');self.end_headers();self.wfile.write(body)
+ def log_message(self,*args):pass
+server=http.server.HTTPServer(('127.0.0.1',0),Handler);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+def tree(root):return {str(p.relative_to(root)):(sha(p),p.stat().st_mtime_ns) for p in root.rglob('*') if p.is_file()}
+dash=dict(action='dash-live-period',url=f'http://127.0.0.1:{server.server_port}/manifest.mpd');youtube=dict(action='youtube-player',videoId='ZUjiBTaltvQ',formatId='137',height=1080)
+targets={}
+for label,source in [('current',a/'release-native/Udm.NativeHost.exe'),('previous',a.parent/'metadata-source-retirement-12.16/release-native/Udm.NativeHost.exe')]:
+ b=read((a if label=='current' else a.parent/'metadata-source-retirement-12.16')/'build-result.json');entry=next(e for e in b['outputs'] if Path(e['path']).name=='Udm.NativeHost.exe');assert sha(source).lower()==entry['sha256'].lower()
+ probe=out/('protocol-seven-host-'+label);assert not probe.exists();probe.mkdir();host=probe/'Udm.NativeHost.exe';os.link(source,host)
+ for name in ['tools','assets']:
+  link=probe/name;target=Path('C:/Program Files/UDM')/name;subprocess.run(['pwsh','-NoProfile','-Command',"New-Item -ItemType Junction -Path '"+str(link)+"' -Target '"+str(target)+"' | Out-Null"],check=True,capture_output=True)
+ targets[label]=(host,probe/'udm-data.json')
+def send(label,root,request):
+ host,config=targets[label];config.write_text(json.dumps(dict(dataDirectory=str(root))),encoding='utf-8');body=json.dumps(request).encode();reply=subprocess.run([str(host)],input=struct.pack('<I',len(body))+body,capture_output=True,timeout=15);assert reply.returncode==0 and len(reply.stdout)>=4;length=struct.unpack('<I',reply.stdout[:4])[0];assert len(reply.stdout)==length+4;return json.loads(reply.stdout[4:])
+sourceRoot=a/'checks/RestartSourceRetirementTests-parent-regression-serial';sourceRoot=sourceRoot if sourceRoot.exists() else a/'checks/RestartSourceRetirementTests-parent-regression'
+valid=sourceRoot/'lengths/1/state';future=sourceRoot/'future-retirement/state';pendingRoot=sourceRoot/'format-seven-cuts/fresh-fresh-stage-sealed';pending=list(pendingRoot.glob('.udm-new-root-*.stage'));assert len(pending)==1
+try:
+ for label,version in [('current','12.17'),('previous','12.16')]:check(send(label,valid,dict(action='hello')).get('version')==version,'Actual current/prior built host identity matches its qualified version')
+ before=tree(valid);count=len(requests);reply=send('current',valid,dash);check(len(requests)==count+1,'Current actual host reaches controlled DASH HTTP through a ready format-seven resolution ledger');check(tree(valid)==before,'Current format-seven preference lookup preserves every source, acceptance and root byte/timestamp');cases.append(dict(mode='format-seven-positive',reply=reply))
+ for label,target,expected in [('previous',valid,'different application version'),('current',future,'source disposition'),('current',pending[0],'open udm')]:
+  for request in [dash,youtube]:
+   before=tree(target);count=len(requests);reply=send(label,target,dict(request,requestId=29));check(reply.get('ok') is False and reply.get('requestId')==29 and expected in reply.get('error','').lower(),'Prior readers or current unsupported/pending protocol-seven roots refuse before media lookup');check(tree(target)==before and len(requests)==count,'Format-six refusal preserves exact files/timestamps and makes no loopback media request');cases.append(dict(host=label,mode=expected,action=request['action'],reply=reply))
+ six=a/'checks/RestartInventoryResolutionTests-source-retirement-correct-bound/lengths/1/state'
+ for label in ['current','previous']:
+  before=tree(six);count=len(requests);reply=send(label,six,dash);check(len(requests)==count+1,'Actual current and preserved prior host still reach controlled DASH through supported format six');check(tree(six)==before,'Backward-compatible format-six preference reads preserve every byte and timestamp')
+ primary=valid/'state.json';kept=valid/'state.protocol-test-kept';assert not kept.exists();original=(sha(primary),primary.stat().st_mtime_ns);primary.rename(kept)
+ try:
+  for label in ['current','previous']:
+   before=tree(valid);count=len(requests);reply=send(label,valid,dash);check(reply.get('ok') is False and 'newer catalog format' in reply.get('error','').lower() and tree(valid)==before and len(requests)==count,'Both actual readers honor the format-seven announcement when primary state is absent')
+ finally:kept.rename(primary)
+ assert (sha(primary),primary.stat().st_mtime_ns)==original
+finally:server.shutdown();server.server_close();thread.join()
+record=dict(passed=all(e['passed'] for e in checks),checks=checks,cases=cases,hosts=[dict(label=label,path=str(value[0]),sha256=sha(value[0])) for label,value in targets.items()],scope='Actual 12.17 and preserved 12.16 native hosts against current real format-seven and retained format-six roots, strict unsupported/pending refusal, missing-primary announcement and controlled loopback DASH. No browser UI or external media download.')
+(a/'protocol-host-report.json').write_text(json.dumps(record,indent=2),encoding='utf-8');print(len(checks),'actual current/prior format-seven host checks passed')

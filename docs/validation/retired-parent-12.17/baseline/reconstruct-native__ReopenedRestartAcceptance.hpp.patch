@@ -1,0 +1,20 @@
+--- a/native/ReopenedRestartAcceptance.hpp
++++ b/native/ReopenedRestartAcceptance.hpp
+@@ -20,7 +20,7 @@
+  const Placement location;
+  std::unique_ptr<RecoveryJournal> acceptance;
+  std::vector<std::unique_ptr<RecoveryJournal>> sources;
+- bool retiring=false;Json retirementIntents=Json::object();std::function<void(Manager&)> retiredValidation;
++ bool retiring=false;Json retirementIntents=Json::object();
+  ReopenedRestartAcceptance(std::unique_ptr<CatalogRootOrigin> root,std::vector<Handle> parents,Handle&& accepts,Handle&& restarts,RestartAcceptanceDescriptor descriptor,fs::path path,Placement placement,std::unique_ptr<RecoveryJournal> artifact,std::vector<std::unique_ptr<RecoveryJournal>> cohort)
+   :rootPin(std::move(root)),ancestry(std::move(parents)),acceptanceDirectory(std::move(accepts)),restartDirectory(std::move(restarts)),description(std::move(descriptor)),artifactPath(std::move(path)),location(placement),acceptance(std::move(artifact)),sources(std::move(cohort)){}
+  static Handle directory(const fs::path& path){Handle value(CreateFileW(path.c_str(),FILE_LIST_DIRECTORY|FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,nullptr));FILE_ATTRIBUTE_TAG_INFO attributes{};if(!value||!GetFileInformationByHandleEx(value.h,FileAttributeTagInfo,&attributes,sizeof(attributes))||!(attributes.FileAttributes&FILE_ATTRIBUTE_DIRECTORY)||(attributes.FileAttributes&FILE_ATTRIBUTE_REPARSE_POINT))throw std::runtime_error("Restart reopening needs its ordinary pinned namespaces. Files preserved.");return value;}
+@@ -31,7 +31,7 @@
+   if(!admitted||admitted->physicalRoot().dump()!=facts.rootPin->admittedRestarts()->physicalRoot().dump()||admitted->origin()!=str(data,"RootOrigin"))throw std::runtime_error("Recovered publication requires this same admitted physical root.");
+   auto name=directory(manager.root);auto current=RecoveryJournal::snapshot(manager.root/L"state.json");auto inspected=CatalogRootOrigin::inspect(manager.root,parseCatalogDocument(current->text()));
+   if(!inspected||!inspected->admittedRestarts()||inspected->admittedRestarts()->physicalRoot().dump()!=admitted->physicalRoot().dump()||inspected->admittedRestarts()->origin()!=admitted->origin()||!inspected->admittedRestarts()->preparations().contains(str(data,"Attempt"))||inspected->admittedRestarts()->preparations().at(str(data,"Attempt")).dump()!=data.dump())throw std::runtime_error("The actual containing recovery preparation changed before publication.");
+-  for(auto row=facts.retirementIntents.begin();row!=facts.retirementIntents.end();++row)if(!inspected->admittedRestarts()->sourceRetirements().contains(row.key())||inspected->admittedRestarts()->sourceRetirements().at(row.key()).dump()!=row->dump())throw std::runtime_error("A source retirement lost its durable containing intent.");if(facts.retiredValidation)facts.retiredValidation(manager);if(!facts.sourcePinsValid())throw std::runtime_error("The original recovered source cohort lost its pins.");
++  for(auto row=facts.retirementIntents.begin();row!=facts.retirementIntents.end();++row)if(!inspected->admittedRestarts()->sourceRetirements().contains(row.key())||inspected->admittedRestarts()->sourceRetirements().at(row.key()).dump()!=row->dump())throw std::runtime_error("A source retirement lost its durable containing intent.");if(!facts.sourcePinsValid())throw std::runtime_error("The original recovered source cohort lost its pins.");
+  }
+  static std::vector<Handle> pinAncestry(const fs::path& logical,HANDLE root){
+   std::vector<Handle> pins;std::set<std::wstring> seen;

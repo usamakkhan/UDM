@@ -1,0 +1,74 @@
+--- a/native/ReopenedRestartAcceptance.hpp
++++ b/native/ReopenedRestartAcceptance.hpp
+@@ -8,7 +8,6 @@
+ class ReopenedRestartAcceptance {
+  friend class RecoveredRestartPublication;
+  friend class AcceptedRestartChain;
+- friend class RestartSourceRetirement;
+ public:
+  enum class Placement {PreparedStage,PublishedFinal};
+ private:
+@@ -20,7 +19,6 @@
+  const Placement location;
+  std::unique_ptr<RecoveryJournal> acceptance;
+  std::vector<std::unique_ptr<RecoveryJournal>> sources;
+- bool retiring=false;Json retirementIntents=Json::object();
+  ReopenedRestartAcceptance(std::unique_ptr<CatalogRootOrigin> root,std::vector<Handle> parents,Handle&& accepts,Handle&& restarts,RestartAcceptanceDescriptor descriptor,fs::path path,Placement placement,std::unique_ptr<RecoveryJournal> artifact,std::vector<std::unique_ptr<RecoveryJournal>> cohort)
+   :rootPin(std::move(root)),ancestry(std::move(parents)),acceptanceDirectory(std::move(accepts)),restartDirectory(std::move(restarts)),description(std::move(descriptor)),artifactPath(std::move(path)),location(placement),acceptance(std::move(artifact)),sources(std::move(cohort)){}
+  static Handle directory(const fs::path& path){Handle value(CreateFileW(path.c_str(),FILE_LIST_DIRECTORY|FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,nullptr));FILE_ATTRIBUTE_TAG_INFO attributes{};if(!value||!GetFileInformationByHandleEx(value.h,FileAttributeTagInfo,&attributes,sizeof(attributes))||!(attributes.FileAttributes&FILE_ATTRIBUTE_DIRECTORY)||(attributes.FileAttributes&FILE_ATTRIBUTE_REPARSE_POINT))throw std::runtime_error("Restart reopening needs its ordinary pinned namespaces. Files preserved.");return value;}
+@@ -31,7 +29,7 @@
+   if(!admitted||admitted->physicalRoot().dump()!=facts.rootPin->admittedRestarts()->physicalRoot().dump()||admitted->origin()!=str(data,"RootOrigin"))throw std::runtime_error("Recovered publication requires this same admitted physical root.");
+   auto name=directory(manager.root);auto current=RecoveryJournal::snapshot(manager.root/L"state.json");auto inspected=CatalogRootOrigin::inspect(manager.root,parseCatalogDocument(current->text()));
+   if(!inspected||!inspected->admittedRestarts()||inspected->admittedRestarts()->physicalRoot().dump()!=admitted->physicalRoot().dump()||inspected->admittedRestarts()->origin()!=admitted->origin()||!inspected->admittedRestarts()->preparations().contains(str(data,"Attempt"))||inspected->admittedRestarts()->preparations().at(str(data,"Attempt")).dump()!=data.dump())throw std::runtime_error("The actual containing recovery preparation changed before publication.");
+-  for(auto row=facts.retirementIntents.begin();row!=facts.retirementIntents.end();++row)if(!inspected->admittedRestarts()->sourceRetirements().contains(row.key())||inspected->admittedRestarts()->sourceRetirements().at(row.key()).dump()!=row->dump())throw std::runtime_error("A source retirement lost its durable containing intent.");if(!facts.sourcePinsValid())throw std::runtime_error("The original recovered source cohort lost its pins.");
++  if(!std::all_of(facts.sources.begin(),facts.sources.end(),[](const auto& source){return source&&source->isOpen()&&!source->hasText();}))throw std::runtime_error("The original recovered source cohort lost its pins.");
+  }
+  static std::vector<Handle> pinAncestry(const fs::path& logical,HANDLE root){
+   std::vector<Handle> pins;std::set<std::wstring> seen;
+@@ -42,24 +40,22 @@
+  ReopenedRestartAcceptance(const ReopenedRestartAcceptance&)=delete;
+  // A Manager's physical admission and the independently inspected actual
+  // containing catalog supply the descriptor. Caller JSON/generic proofs cannot.
+- static std::unique_ptr<ReopenedRestartAcceptance> open(Manager& manager,const std::string& attempt,const std::function<void()>& checkpoint={},const std::function<void(const char*)>& observe={}){return openImpl(manager,attempt,checkpoint,observe,false);}
+-private:
+- static std::unique_ptr<ReopenedRestartAcceptance> openImpl(Manager& manager,const std::string& attempt,const std::function<void()>& checkpoint,const std::function<void(const char*)>& observe,bool retirement){
++ static std::unique_ptr<ReopenedRestartAcceptance> open(Manager& manager,const std::string& attempt,const std::function<void()>& checkpoint={},const std::function<void(const char*)>& observe={}){
+   Lock model(manager.mutex);if(manager.stopping)throw Cancelled();if(checkpoint)checkpoint();
+   const auto admitted=CatalogAdmissionRegistry::admittedRestartsOf(manager);if(!admitted||!RecoveryFingerprint::hex(attempt,32))throw std::runtime_error("No admitted physical protocol root authorizes this restart reopen.");
+   const auto root=manager.root;if(!root.is_absolute())throw std::runtime_error("Restart reopening needs its admitted absolute root.");auto rootName=directory(root);auto parents=pinAncestry(root,rootName.h);
+   auto catalog=RecoveryJournal::snapshot(root/L"state.json");const auto current=parseCatalogDocument(catalog->text());auto physical=CatalogRootOrigin::inspect(root,current);
+-  if(!physical||(physical->catalogFormat()!=CatalogFormat::ImmutableRestart&&physical->catalogFormat()!=CatalogFormat::ResolvedRestart&&physical->catalogFormat()!=CatalogFormat::RetiredRestart)||!physical->admittedRestarts()||physical->admittedRestarts()->physicalRoot().dump()!=admitted->physicalRoot().dump()||physical->admittedRestarts()->origin()!=admitted->origin()||!physical->admittedRestarts()->preparations().contains(attempt)||(admitted->preparations().contains(attempt)&&physical->admittedRestarts()->preparations().at(attempt).dump()!=admitted->preparations().at(attempt).dump()))throw std::runtime_error("The restart preparation no longer belongs to this admitted physical root.");
++  if(!physical||(physical->catalogFormat()!=CatalogFormat::ImmutableRestart&&physical->catalogFormat()!=CatalogFormat::ResolvedRestart)||!physical->admittedRestarts()||physical->admittedRestarts()->physicalRoot().dump()!=admitted->physicalRoot().dump()||physical->admittedRestarts()->origin()!=admitted->origin()||!physical->admittedRestarts()->preparations().contains(attempt)||(admitted->preparations().contains(attempt)&&physical->admittedRestarts()->preparations().at(attempt).dump()!=admitted->preparations().at(attempt).dump()))throw std::runtime_error("The restart preparation no longer belongs to this admitted physical root.");
+   auto descriptor=RestartAcceptanceDescriptor::parse(physical->admittedRestarts()->preparations().at(attempt).dump(),checkpoint);const auto& data=descriptor.json();
+   auto accepts=directory(root/L"acceptances"),restarts=directory(root/L"restarts");const auto stage=root/L"acceptances"/wide(str(data,"Stage")),final=root/L"acceptances"/wide(str(data,"Final"));
+   const bool hasStage=exists(stage),hasFinal=exists(final);if(hasStage==hasFinal)throw std::runtime_error("Restart acceptance names are missing or ambiguous. Both are preserved.");const auto placement=hasFinal?Placement::PublishedFinal:Placement::PreparedStage;const auto path=hasFinal?final:stage,other=hasFinal?stage:final;
+   if(observe)observe("restart-reopen-before-artifact");if(checkpoint)checkpoint();auto artifact=RecoveryJournal::snapshot(path,RestartAcceptanceDescriptor::maximumBytes);if(!artifact->fingerprint(checkpoint).same(RecoveryFingerprint::parse(data.at("Acceptance"))))throw std::runtime_error("The named restart acceptance is not its recorded original object.");
+   auto artifactPin=RecoveryJournal::pinRead(path,*artifact);if(observe)observe("restart-reopen-acceptance-pinned");
+-  std::vector<std::unique_ptr<RecoveryJournal>> pins;pins.reserve(data.at("Chain").size());Json intents=Json::object();const auto& durableIntents=physical->admittedRestarts()->sourceRetirements();const auto& durableOutcomes=physical->admittedRestarts()->retiredSources();
++  std::vector<std::unique_ptr<RecoveryJournal>> pins;pins.reserve(data.at("Chain").size());
+   // Read one source body at a time, then retain only its actual stable pin.
+   // Never retain a complete source cohort's protected request/inventory bodies.
+   for(const auto& node:data.at("Chain")){
+-   if(checkpoint)checkpoint();const auto key=str(node,"Attempt");const auto sourcePath=root/L"restarts"/wide(key+".json");const bool authorized=retirement&&durableIntents.contains(key);if(authorized){intents[key]=durableIntents.at(key);if(durableOutcomes.contains(key)){pins.push_back(nullptr);continue;}}std::unique_ptr<RecoveryJournal> source;try{source=RecoveryJournal::snapshot(sourcePath);}catch(const std::system_error& e){if(!authorized||(e.code().value()!=ERROR_FILE_NOT_FOUND&&e.code().value()!=ERROR_PATH_NOT_FOUND))throw;pins.push_back(nullptr);continue;}if(authorized&&!source->fingerprint(checkpoint).same(RecoveryFingerprint::parse(node.at("Source")))){pins.push_back(nullptr);continue;}const auto proof=RestartDraftFingerprint::capture(*source,checkpoint);
++   if(checkpoint)checkpoint();const auto sourcePath=root/L"restarts"/wide(str(node,"Attempt")+".json");auto source=RecoveryJournal::snapshot(sourcePath);const auto proof=RestartDraftFingerprint::capture(*source,checkpoint);
+    if(proof.job()!=str(data,"Job")||proof.attempt()!=str(node,"Attempt")||proof.previous()!=str(node,"Previous")||!proof.fingerprint().same(RecoveryFingerprint::parse(node.at("Source"))))throw std::runtime_error("An original restart ancestor is missing, changed or foreign. All files preserved.");
+    pins.push_back(RecoveryJournal::pinRead(sourcePath,*source));if(observe)observe("restart-reopen-source-pinned");
+   }
+@@ -68,15 +64,13 @@
+   if(observe)observe("restart-reopen-before-result");if(checkpoint)checkpoint();if(manager.stopping||!windowsPath::equal(windowsPath::key(manager.root),windowsPath::key(root))||exists(other))throw std::runtime_error("The reopening namespace or Manager changed before completion. Files preserved.");
+   auto namedRoot=directory(root);if(!sameDirectory(rootName.h,namedRoot.h))throw std::runtime_error("The original restart root name changed before result publication.");
+   // No source/catalog body, creator, mutable lease or Manager pointer escapes.
+-  auto result=std::unique_ptr<ReopenedRestartAcceptance>(new ReopenedRestartAcceptance(std::move(physical),std::move(parents),std::move(accepts),std::move(restarts),std::move(descriptor),path,placement,std::move(artifactPin),std::move(pins)));result->retiring=retirement;result->retirementIntents=std::move(intents);return result;
++  return std::unique_ptr<ReopenedRestartAcceptance>(new ReopenedRestartAcceptance(std::move(physical),std::move(parents),std::move(accepts),std::move(restarts),std::move(descriptor),path,placement,std::move(artifactPin),std::move(pins)));
+  }
+- bool sourcePinsValid()const noexcept{if(sources.size()!=description.json().at("Chain").size())return false;for(size_t i=0;i<sources.size();++i)if(sources[i]?!sources[i]->isOpen()||sources[i]->hasText():!retiring||!retirementIntents.contains(description.json().at("Chain").at(i).at("Attempt").get_ref<const std::string&>()))return false;return true;}
+-public:
+  Placement placement()const noexcept{return location;}
+  const fs::path& path()const noexcept{return artifactPath;}
+  const RestartAcceptanceDescriptor& descriptor()const noexcept{return description;}
+  const RecoveryFingerprint& fingerprint()const{return acceptance->fingerprint();}
+  size_t sourceCount()const noexcept{return sources.size();}
+- bool isPinned()const noexcept{return rootPin&&!ancestry.empty()&&acceptance&&acceptance->isOpen()&&!acceptance->hasText()&&sourcePinsValid();}
++ bool isPinned()const noexcept{return rootPin&&!ancestry.empty()&&acceptance&&acceptance->isOpen()&&!acceptance->hasText()&&std::all_of(sources.begin(),sources.end(),[](const auto& source){return source&&source->isOpen()&&!source->hasText();});}
+ };
+ }

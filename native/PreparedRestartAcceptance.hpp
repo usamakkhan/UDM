@@ -1,6 +1,7 @@
 #pragma once
 #include "RestartAcceptanceDescriptor.hpp"
 #include "RestartCatalogDisposition.hpp"
+#include "RetiredRestartParent.hpp"
 #include <type_traits>
 namespace udm {
 // An unpublished acceptance candidate owned together with its original native
@@ -17,6 +18,7 @@ private:
  std::vector<std::unique_ptr<CreatedRestartDraft>> creators;
  std::shared_ptr<const CreatedRestartDraft> nextCreator;
  std::shared_ptr<const PreparedRestartAcceptance> previousOwner;
+ std::shared_ptr<const RetiredRestartParent> retiredParent;
  std::unique_ptr<RecoveryJournal::Prepared> writer;
  const RestartAcceptanceDescriptor description;
  const RestartCatalogDisposition disposition;
@@ -30,10 +32,12 @@ private:
   ~PublicationGuard(){owner.publishing.store(false,std::memory_order_release);}
  };
  template<class F>void eachSource(F&& visit)const{for(const auto& source:creators)visit(*source);if(nextCreator)visit(*nextCreator);if(previousOwner)previousOwner->eachSource(visit);}
- bool sourcesPinned()const noexcept{return !creators.empty()?std::all_of(creators.begin(),creators.end(),[](const auto& source){return source&&source->publicationPinned();}):nextCreator&&nextCreator->publicationPinned()&&previousOwner&&previousOwner->phase()==PublicationPhase::Pinned&&previousOwner->sourcesPinned();}
+ bool sourcesPinned()const noexcept{return !creators.empty()?std::all_of(creators.begin(),creators.end(),[](const auto& source){return source&&source->publicationPinned();}):nextCreator&&nextCreator->publicationPinned()&&((previousOwner&&previousOwner->phase()==PublicationPhase::Pinned&&previousOwner->sourcesPinned())||(retiredParent&&retiredParent->isPinned()));}
+ bool hasRetiredParent()const noexcept{return bool(retiredParent)||(previousOwner&&previousOwner->hasRetiredParent());}
+ void validateRetiredParent(Manager& manager)const{if(retiredParent)retiredParent->validate(manager);if(previousOwner)previousOwner->validateRetiredParent(manager);}
  void requireNamespace(const fs::path& root,HANDLE acceptanceDirectory)const{
   if(!windowsPath::equal(windowsPath::key(finalPath().parent_path()),windowsPath::key(root/L"acceptances"))||!writer->sameParent(acceptanceDirectory))throw std::runtime_error("The prepared stage belongs to another acceptance namespace.");
-  eachSource([&](const CreatedRestartDraft& source){if(!windowsPath::equal(windowsPath::key(source.journalPath().parent_path()),windowsPath::key(root/L"restarts")))throw std::runtime_error("An original creator belongs to another restart namespace.");});if(previousOwner)previousOwner->requireNamespace(root,acceptanceDirectory);
+  eachSource([&](const CreatedRestartDraft& source){if(!windowsPath::equal(windowsPath::key(source.journalPath().parent_path()),windowsPath::key(root/L"restarts")))throw std::runtime_error("An original creator belongs to another restart namespace.");});if(previousOwner)previousOwner->requireNamespace(root,acceptanceDirectory);if(retiredParent)retiredParent->requireNamespace(root,acceptanceDirectory);
  }
  std::vector<std::unique_ptr<RecoveryJournal>> pinSourceNames()const{if(!sourcesPinned())throw std::runtime_error("The original restart creator cohort lost its pins.");std::vector<std::unique_ptr<RecoveryJournal>> pins;pins.reserve(sourceCount());eachSource([&](const CreatedRestartDraft& source){pins.push_back(source.pinOriginalName());});return pins;}
  void finishPublication(const std::function<void(const char*)>& observe)const{
@@ -46,6 +50,8 @@ private:
   :creators(std::move(originals)),writer(std::move(prepared)),description(std::move(descriptor)),disposition(std::move(requirements)){}
  PreparedRestartAcceptance(std::shared_ptr<const CreatedRestartDraft>&& head,std::shared_ptr<const PreparedRestartAcceptance>&& parent,std::unique_ptr<RecoveryJournal::Prepared>&& prepared,RestartAcceptanceDescriptor&& descriptor,RestartCatalogDisposition&& requirements) noexcept
   :nextCreator(std::move(head)),previousOwner(std::move(parent)),writer(std::move(prepared)),description(std::move(descriptor)),disposition(std::move(requirements)){}
+ PreparedRestartAcceptance(std::shared_ptr<const CreatedRestartDraft>&& head,std::shared_ptr<const RetiredRestartParent>&& parent,std::unique_ptr<RecoveryJournal::Prepared>&& prepared,RestartAcceptanceDescriptor&& descriptor,RestartCatalogDisposition&& requirements) noexcept
+  :nextCreator(std::move(head)),retiredParent(std::move(parent)),writer(std::move(prepared)),description(std::move(descriptor)),disposition(std::move(requirements)){}
 public:
  PreparedRestartAcceptance(const PreparedRestartAcceptance&)=delete;PreparedRestartAcceptance& operator=(const PreparedRestartAcceptance&)=delete;
  // Consume the original cohort only on success; all failures keep caller pins.
@@ -77,13 +83,18 @@ public:
   if(checkpoint)checkpoint();if(!directory.is_absolute()||directory.filename()!=L"acceptances"||!head||!head->publicationPinned()||!parent||parent->phase()!=PublicationPhase::Pinned||!parent->sourcesPinned()||parent->sourceCount()>=RestartAcceptanceDescriptor::maximumChain||str(parent->description.json(),"RootOrigin")!=expectedOrigin||!windowsPath::equal(windowsPath::key(parent->finalPath().parent_path()),windowsPath::key(directory)))throw std::runtime_error("A next restart needs a new native creator and its separately published original parent.");
   std::vector<const CreatedRestartDraft*> sources{head.get()};sources.reserve(parent->sourceCount()+1);parent->eachSource([&](const CreatedRestartDraft& source){sources.push_back(&source);});
   const auto restarts=directory.parent_path()/L"restarts";for(size_t i=0;i<sources.size();++i){if(checkpoint)checkpoint();const auto& source=*sources[i];if(!source.publicationPinned()||!windowsPath::equal(windowsPath::key(source.journalPath().parent_path()),windowsPath::key(restarts))||(i&&!sources[i-1]->follows(source)))throw std::runtime_error("The next restart lost its complete original creator ancestry.");}
-  if(!str(sources.back()->reference(),"Previous").empty())throw std::runtime_error("Missing ancestry needs its own durable disposition.");
-  const auto decision=RestartDecisionSnapshot::capture(catalog,*head,expectedOrigin,checkpoint);Json chain=Json::array();for(const auto* source:sources){const auto& reference=source->reference();chain.push_back({{"Attempt",reference.at("Attempt")},{"Previous",reference.at("Previous")},{"Source",reference.at("Source")}});}
+  if(!str(sources.back()->reference(),"Previous").empty()&&!parent->hasRetiredParent())throw std::runtime_error("Missing ancestry needs its own durable disposition.");
+  const auto decision=RestartDecisionSnapshot::capture(catalog,*head,expectedOrigin,checkpoint);const auto& reference=head->reference();Json chain=Json::array({Json{{"Attempt",reference.at("Attempt")},{"Previous",reference.at("Previous")},{"Source",reference.at("Source")}}});for(const auto& node:parent->description.json().at("Chain"))chain.push_back(node);
   Json payload={{"Schema",1},{"Kind","UDM immutable restart acceptance"},{"RootOrigin",decision.origin()},{"Job",decision.job()},{"Attempt",decision.attempt()},{"Source",decision.source()},{"Chain",std::move(chain)},{"Decision",decision.decision()}};const auto bytes=payload.dump();RestartAcceptanceDescriptor::parsePayload(bytes,checkpoint);
   auto prepared=RecoveryJournal::prepareNew(directory/wide(decision.attempt()+".json"),bytes,[&](const char* phase){if(checkpoint)checkpoint();if(observe)observe(phase);},RecoveryJournal::StagePurpose::AcceptanceCandidate);
   auto value=std::move(payload);value["Kind"]="UDM restart acceptance preparation";value["Acceptance"]=prepared->fingerprint().json();value["Stage"]=utf8(prepared->stagePath().filename().wstring());value["Final"]=utf8(prepared->finalPath().filename().wstring());auto descriptor=RestartAcceptanceDescriptor::parse(value.dump(),checkpoint);if(descriptor.matchDecisionSnapshot(decision)!=RestartAcceptanceDescriptor::DecisionMatch::RecordedSnapshot)throw std::runtime_error("The next acceptance changed its captured decision.");RestartCatalogDisposition requirements(decision,descriptor.json());
   if(!head->publicationPinned()||!parent->sourcesPinned())throw std::runtime_error("The original next-generation cohort lost its pins before handoff.");
   return std::unique_ptr<PreparedRestartAcceptance>(new PreparedRestartAcceptance(std::move(head),std::move(parent),std::move(prepared),std::move(descriptor),std::move(requirements)));
+ }
+ // Only a native capture of the actually saved BEFORE generation can bridge
+ // a new creator to durably retired ancestry. No old creator is reconstructed.
+ static std::unique_ptr<PreparedRestartAcceptance> prepareNextFromRetired(Manager& manager,RecoveryJournal& catalog,std::shared_ptr<const CreatedRestartDraft> head,std::shared_ptr<const RetiredRestartParent> parent,const std::function<void(const char*)>& observe={},const std::function<void()>& checkpoint={}){
+  Lock model(manager.mutex);if(checkpoint)checkpoint();if(!head||!parent||!parent->isPinned()||parent->sourceCount()>=RestartAcceptanceDescriptor::maximumChain)throw std::runtime_error("A retired-parent restart needs its native capture and bounded new creator.");parent->validate(manager);parent->matchHead(*head,checkpoint);auto current=RecoveryJournal::snapshot(manager.root/L"state.json");if(!current->fingerprint(checkpoint).same(catalog.fingerprint(checkpoint)))throw std::runtime_error("The new decision catalog is not the actual current containing object.");const auto origin=str(parent->descriptor().json(),"RootOrigin");const auto decision=RestartDecisionSnapshot::capture(catalog,*head,origin,checkpoint);if(head->continuationDigest(parent->producer->snapshot(),checkpoint)!=str(decision.decision(),"GenerationSha256"))throw std::runtime_error("The captured producer does not hold the actual saved new generation.");const auto& reference=head->reference();Json chain=Json::array({Json{{"Attempt",reference.at("Attempt")},{"Previous",reference.at("Previous")},{"Source",reference.at("Source")}}});for(const auto& node:parent->descriptor().json().at("Chain"))chain.push_back(node);Json payload={{"Schema",1},{"Kind","UDM immutable restart acceptance"},{"RootOrigin",origin},{"Job",decision.job()},{"Attempt",decision.attempt()},{"Source",decision.source()},{"Chain",std::move(chain)},{"Decision",decision.decision()}};const auto bytes=payload.dump();RestartAcceptanceDescriptor::parsePayload(bytes,checkpoint);auto prepared=RecoveryJournal::prepareNew(manager.root/L"acceptances"/wide(decision.attempt()+".json"),bytes,[&](const char* phase){if(checkpoint)checkpoint();if(observe)observe(phase);},RecoveryJournal::StagePurpose::AcceptanceCandidate);auto value=std::move(payload);value["Kind"]="UDM restart acceptance preparation";value["Acceptance"]=prepared->fingerprint().json();value["Stage"]=utf8(prepared->stagePath().filename().wstring());value["Final"]=utf8(prepared->finalPath().filename().wstring());auto descriptor=RestartAcceptanceDescriptor::parse(value.dump(),checkpoint);if(descriptor.matchDecisionSnapshot(decision)!=RestartAcceptanceDescriptor::DecisionMatch::RecordedSnapshot)throw std::runtime_error("The retired-parent preparation changed its observed decision.");RestartCatalogDisposition requirements(decision,descriptor.json());if(checkpoint)checkpoint();parent->validate(manager);parent->matchHead(*head,checkpoint);if(head->continuationDigest(parent->producer->snapshot(),checkpoint)!=str(decision.decision(),"GenerationSha256"))throw std::runtime_error("The original producer changed before handoff.");return std::unique_ptr<PreparedRestartAcceptance>(new PreparedRestartAcceptance(std::move(head),std::move(parent),std::move(prepared),std::move(descriptor),std::move(requirements)));
  }
  const RestartCatalogDisposition& catalogDisposition()const noexcept{return disposition;}
  const RestartAcceptanceDescriptor& descriptor()const noexcept{return description;}
@@ -92,6 +103,6 @@ public:
  PublicationPhase phase()const noexcept{return publicationPhase.load(std::memory_order_acquire);}
  bool isPrepared()const noexcept{return phase()==PublicationPhase::Prepared;}
  bool publicationPinned()const noexcept{return isPrepared()&&sourcesPinned();}
- size_t sourceCount()const noexcept{return creators.size()+(nextCreator?1:0)+(previousOwner?previousOwner->sourceCount():0);}
+ size_t sourceCount()const noexcept{return creators.size()+(nextCreator?1:0)+(previousOwner?previousOwner->sourceCount():0)+(retiredParent?retiredParent->sourceCount():0);}
 };
 }

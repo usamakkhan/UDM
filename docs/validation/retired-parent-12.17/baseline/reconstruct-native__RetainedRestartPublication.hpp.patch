@@ -1,0 +1,20 @@
+--- a/native/RetainedRestartPublication.hpp
++++ b/native/RetainedRestartPublication.hpp
+@@ -13,14 +13,14 @@
+  static std::unique_ptr<PublishedRestartAcceptance> publish(Manager& manager,const PublicationCatalogProof::Lease& proof,std::shared_ptr<const PreparedRestartAcceptance> owner,const std::function<void()>& checkpoint={},const std::function<void(const char*)>& observe={}){
+   if(!owner)throw std::runtime_error("Final publication requires its original prepared owner.");PreparedRestartAcceptance::PublicationGuard operation(*owner);Lock model(manager.mutex);if(manager.stopping)throw Cancelled();if(checkpoint)checkpoint();
+   auto canonical=std::static_pointer_cast<const PreparedRestartAcceptance>(PublicationCatalogProof::authorizeRestartPublication(manager,proof,owner,owner->catalogDisposition()));
+-  canonical->validateRetiredParent(manager);if(!canonical->sourcesPinned())throw std::runtime_error("The original restart sources are no longer pinned.");auto acceptanceDirectory=pinDirectory(manager.root/L"acceptances");auto restartDirectory=pinDirectory(manager.root/L"restarts");canonical->requireNamespace(manager.root,acceptanceDirectory.h);auto sourceNames=canonical->pinSourceNames();
++  if(!canonical->sourcesPinned())throw std::runtime_error("The original restart sources are no longer pinned.");auto acceptanceDirectory=pinDirectory(manager.root/L"acceptances");auto restartDirectory=pinDirectory(manager.root/L"restarts");canonical->requireNamespace(manager.root,acceptanceDirectory.h);auto sourceNames=canonical->pinSourceNames();
+   auto result=std::unique_ptr<PublishedRestartAcceptance>(new PublishedRestartAcceptance(canonical));
+-  if(canonical->phase()==PreparedRestartAcceptance::PublicationPhase::Prepared){if(observe)observe("restart-acceptance-before-publication");if(checkpoint)checkpoint();if(manager.stopping)throw Cancelled();(void)PublicationCatalogProof::authorizeRestartPublication(manager,proof,canonical,canonical->catalogDisposition());canonical->validateRetiredParent(manager);if(!canonical->sourcesPinned())throw std::runtime_error("The original creator cohort changed before publication.");canonical->requireNamespace(manager.root,acceptanceDirectory.h);}
++  if(canonical->phase()==PreparedRestartAcceptance::PublicationPhase::Prepared){if(observe)observe("restart-acceptance-before-publication");if(checkpoint)checkpoint();if(manager.stopping)throw Cancelled();(void)PublicationCatalogProof::authorizeRestartPublication(manager,proof,canonical,canonical->catalogDisposition());if(!canonical->sourcesPinned())throw std::runtime_error("The original creator cohort changed before publication.");canonical->requireNamespace(manager.root,acceptanceDirectory.h);}
+   canonical->finishPublication(observe);return result;
+  }
+  static PublicationCatalogProof::Lease prepare(Manager& manager,std::shared_ptr<const PreparedRestartAcceptance> owner){
+   if(!owner||!owner->publicationPinned())throw std::runtime_error("Restart persistence requires its live original stage and source pins.");
+-  Lock model(manager.mutex);owner->validateRetiredParent(manager);const auto& disposition=owner->catalogDisposition();
++  Lock model(manager.mutex);const auto& disposition=owner->catalogDisposition();
+   return PublicationCatalogProof::prepareRetainedRestart(manager,disposition,std::move(owner));
+  }
+ };

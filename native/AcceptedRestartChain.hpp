@@ -8,6 +8,7 @@ public:
  struct Ancestor {std::string attempt,descriptorSha256;RecoveryFingerprint acceptance;};
 private:
  friend class RestartInventoryResolution;
+ friend class RestartSourceRetirement;
  std::unique_ptr<ReopenedRestartAcceptance> head;
  std::vector<std::unique_ptr<RecoveryJournal>> finalPins;
  const std::vector<Ancestor> accepted;
@@ -19,8 +20,10 @@ private:
  }
 public:
  AcceptedRestartChain(const AcceptedRestartChain&)=delete;
- static std::unique_ptr<AcceptedRestartChain> open(Manager& manager,const std::string& attempt,const std::function<void()>& checkpoint={},const std::function<void(const char*)>& observe={}){
-  Lock model(manager.mutex);if(checkpoint)checkpoint();if(observe)observe("accepted-chain-before-head");auto original=ReopenedRestartAcceptance::open(manager,attempt,checkpoint);
+ static std::unique_ptr<AcceptedRestartChain> open(Manager& manager,const std::string& attempt,const std::function<void()>& checkpoint={},const std::function<void(const char*)>& observe={}){return openImpl(manager,attempt,checkpoint,observe,false);}
+private:
+ static std::unique_ptr<AcceptedRestartChain> openImpl(Manager& manager,const std::string& attempt,const std::function<void()>& checkpoint,const std::function<void(const char*)>& observe,bool retiring){
+  Lock model(manager.mutex);if(checkpoint)checkpoint();if(observe)observe("accepted-chain-before-head");auto original=ReopenedRestartAcceptance::openImpl(manager,attempt,checkpoint,{},retiring);
   if(original->placement()!=ReopenedRestartAcceptance::Placement::PublishedFinal)throw std::runtime_error("A complete accepted chain requires its original final head acceptance.");
   const auto& head=original->description.json();const auto& chain=head.at("Chain");const auto& ledger=original->rootPin->admittedRestarts()->preparations();const auto directory=original->artifactPath.parent_path();std::vector<std::unique_ptr<RecoveryJournal>> pins;std::vector<Ancestor> rows;pins.reserve(chain.size()-1);rows.reserve(chain.size());
   for(size_t i=0;i<chain.size();++i){
@@ -36,6 +39,7 @@ public:
   if(observe)observe("accepted-chain-before-validation");if(checkpoint)checkpoint();validateCurrent(manager,*original,rows);if(observe)observe("accepted-chain-validated");if(checkpoint)checkpoint();validateCurrent(manager,*original,rows);
   return std::unique_ptr<AcceptedRestartChain>(new AcceptedRestartChain(std::move(original),std::move(pins),std::move(rows)));
  }
+ public:
  bool isPinned()const noexcept{return head&&head->isPinned()&&head->placement()==ReopenedRestartAcceptance::Placement::PublishedFinal&&accepted.size()==head->sourceCount()&&finalPins.size()+1==accepted.size()&&std::all_of(finalPins.begin(),finalPins.end(),[](const auto& pin){return pin&&pin->isOpen()&&!pin->hasText();});}
  const RestartAcceptanceDescriptor& descriptor()const noexcept{return head->descriptor();}
  const std::vector<Ancestor>& ancestors()const noexcept{return accepted;}

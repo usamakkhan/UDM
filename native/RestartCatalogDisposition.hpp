@@ -13,7 +13,7 @@ class RestartCatalogDisposition {
   std::vector<const Json*> pending{&root};while(!pending.empty()){const auto& value=*pending.back();pending.pop_back();if(value.is_binary()||value.is_discarded()||(value.is_number_float()&&!std::isfinite(value.get<double>())))throw std::runtime_error("Unsupported restart disposition value.");if(value.is_structured())for(const auto& child:value)pending.push_back(&child);}
  }
  bool matchesEnvelope(const Json& state)const{
-  return state.is_object()&&RestartDecisionSnapshot::integer(state,"Schema",schema)&&RestartDecisionSnapshot::integer(state,"RootProtocol",1)&&(schema<5||RestartDecisionSnapshot::integer(state,"RestartProtocol",schema==6?2:1))&&str(state,"RootOrigin")==origin;
+  return state.is_object()&&RestartDecisionSnapshot::integer(state,"Schema",schema)&&RestartDecisionSnapshot::integer(state,"RootProtocol",1)&&(schema<5||RestartDecisionSnapshot::integer(state,"RestartProtocol",schema>=6?schema-4:1))&&str(state,"RootOrigin")==origin;
  }
 public:
  RestartCatalogDisposition(const RestartCatalogDisposition&)=default;

@@ -13,8 +13,10 @@ public:
  enum class StagePurpose {RestartDraft,AcceptanceCandidate};
  class Prepared;
  class PinnedPublication;
+ class PinnedRetirement;
 private:
  friend class RecoveredRestartPublication;
+ friend class RestartSourceRetirement;
  enum class StageEvent {Created,Flushed,Published,WriterClosed,Bound};
  static const char* stageEvent(StagePurpose purpose,StageEvent event){
   static constexpr const char* draft[]={"restart-draft-created","restart-draft-flushed","restart-draft-published","restart-draft-writer-closed","restart-draft-bound"};
@@ -24,6 +26,7 @@ private:
  enum class Access {Owned,Snapshot,Claim,ReadPin};
  Handle file;std::string contents;LONGLONG rawLength=0;FILE_ID_INFO identity{};size_t bound;bool retirementAllowed=false,claimAllowed=false,payloadAvailable=false,utf8Bom=false;std::optional<RecoveryFingerprint> capturedFingerprint;
  explicit RecoveryJournal(size_t limit):bound(limit){}
+ static std::unique_ptr<PinnedRetirement> preparePinnedRetirement(std::unique_ptr<RecoveryJournal>&,fs::path);
  static std::unique_ptr<PinnedPublication> preparePinnedPublication(std::unique_ptr<RecoveryJournal>&,Handle&&,fs::path,fs::path,bool);
  RecoveryJournal(const fs::path& path,size_t limit,Access access,const std::function<void(const char*)>& observation):file(CreateFileW(path.c_str(),GENERIC_READ|((access==Access::Snapshot||access==Access::ReadPin)?0:DELETE),FILE_SHARE_READ|(access==Access::Snapshot?FILE_SHARE_DELETE:0),nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr)),bound(limit),retirementAllowed(access==Access::Owned||access==Access::Claim),claimAllowed(access==Access::Snapshot){
   if(!file){const auto failure=GetLastError();if(access==Access::Snapshot)throw std::system_error(static_cast<int>(failure),std::system_category(),"Cannot read the recovery journal snapshot. Its files were preserved.");throw std::runtime_error("Cannot own the recovery journal. Close programs holding it and retry; its files were preserved.");}
@@ -99,11 +102,36 @@ public:
   if(observation)observation("recovery-journal-retired");
  }
 };
+// A private original-object bridge. It never reopens a creator from metadata.
+class RecoveryJournal::PinnedRetirement {
+ friend class RecoveryJournal;
+ friend class RestartSourceRetirement;
+ std::unique_ptr<RecoveryJournal> bridge,stable;
+ Handle claim;
+ const fs::path name;
+ std::string outcome;
+ static void release(Handle& value){Handle prior;std::swap(prior.h,value.h);}
+ bool disposed=false;
+ PinnedRetirement(std::unique_ptr<RecoveryJournal> source,fs::path path):bridge(std::move(source)),name(std::move(path)){}
+ void acquire(){
+  if(!outcome.empty()||disposed)return;stable.reset();
+  claim.h=ReOpenFile(bridge->file.h,GENERIC_READ|DELETE,FILE_SHARE_READ,0);if(!claim)throw std::runtime_error("Another source reader or writer prevents original retirement.");
+  Handle named(CreateFileW(name.c_str(),FILE_READ_ATTRIBUTES,7,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));if(!named){const auto error=GetLastError();if(error==ERROR_FILE_NOT_FOUND||error==ERROR_PATH_NOT_FOUND){outcome="Missing";release(claim);return;}throw std::system_error(static_cast<int>(error),std::system_category(),"Cannot inspect the claimed original source name.");}FILE_ID_INFO id{};FILE_ATTRIBUTE_TAG_INFO attributes{};LARGE_INTEGER bytes{};
+  if(!GetFileInformationByHandleEx(named.h,FileIdInfo,&id,sizeof(id))||!GetFileInformationByHandleEx(named.h,FileAttributeTagInfo,&attributes,sizeof(attributes))||!GetFileSizeEx(named.h,&bytes))throw std::runtime_error("Cannot inspect original source identity.");
+  if((attributes.FileAttributes&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT))||id.VolumeSerialNumber!=bridge->identity.VolumeSerialNumber||memcmp(id.FileId.Identifier,bridge->identity.FileId.Identifier,16)||bytes.QuadPart!=bridge->rawLength){outcome="Foreign";release(claim);}
+ }
+ void finish(){
+  if(!outcome.empty()){release(claim);bridge.reset();stable.reset();return;}if(!claim)throw std::logic_error("The original source was not claimed.");
+  if(!disposed){FILE_DISPOSITION_INFO disposition{TRUE};if(!SetFileInformationByHandle(claim.h,FileDispositionInfo,&disposition,sizeof(disposition)))throw std::runtime_error("Cannot retire the claimed original source.");disposed=true;}
+  if(!CloseHandle(claim.h))throw std::runtime_error("Cannot close the retiring original source claim.");claim.h=INVALID_HANDLE_VALUE;bridge.reset();outcome="Deleted";
+ }
+};
 // Private continuation of an independently qualified original read pin. This
 // never manufactures a CreatedRestartDraft or exposes a retirement capability.
 class RecoveryJournal::PinnedPublication {
  friend class RecoveryJournal;
  friend class RecoveredRestartPublication;
+ friend class RestartSourceRetirement;
  Handle parent,rename;
  std::unique_ptr<RecoveryJournal> bridge,stable;
  const fs::path stage,final;
@@ -136,6 +164,12 @@ inline std::unique_ptr<RecoveryJournal::PinnedPublication> RecoveryJournal::prep
  bridge->file.h=ReOpenFile(pin->file.h,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_DELETE,0);if(!bridge->file||!bridge->sameObject(*pin))throw std::runtime_error("Cannot retain the original acceptance bridge. Read ownership was preserved.");
  static_assert(std::is_nothrow_move_constructible_v<RecoveryFingerprint>&&std::is_nothrow_move_constructible_v<fs::path>,"Original pin transfer must not throw.");
  auto result=std::unique_ptr<PinnedPublication>(new PinnedPublication(std::move(parent),std::move(bridge),std::move(stage),std::move(final),std::move(fingerprint),published));result->stable=std::move(pin);return result;
+}
+inline std::unique_ptr<RecoveryJournal::PinnedRetirement> RecoveryJournal::preparePinnedRetirement(std::unique_ptr<RecoveryJournal>& pin,fs::path name){
+ if(!pin||!pin->file||pin->retirementAllowed||pin->claimAllowed||pin->payloadAvailable||!pin->capturedFingerprint)throw std::runtime_error("Source retirement requires its actual qualified original read pin.");
+ auto bridge=std::unique_ptr<RecoveryJournal>(new RecoveryJournal(pin->bound));bridge->identity=pin->identity;bridge->rawLength=pin->rawLength;bridge->capturedFingerprint=pin->capturedFingerprint;
+ bridge->file.h=ReOpenFile(pin->file.h,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_DELETE,0);if(!bridge->file||!bridge->sameObject(*pin))throw std::runtime_error("Cannot retain the actual original source before pin transfer.");
+ auto result=std::unique_ptr<PinnedRetirement>(new PinnedRetirement(std::move(bridge),std::move(name)));result->stable=std::move(pin);return result;
 }
 // A live original-writer capability. Its fingerprint is descriptive data;
 // neither preparation nor publication proves catalog/root acceptance.

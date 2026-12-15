@@ -1,5 +1,23 @@
 # Release history
 
+## 12.17 — published source retirement and retired-parent continuation
+
+Includes all 12.16–12.17 improvements since 12.15. Desktop 12.17 / browser 0.75.81; five programs; **1,910 focused checks**, 76 browser fixtures and 10 isolated installer lifecycle checks passed. Setup and browser ZIP are attached to the release with SHA-256 checksums. Normal activation, pruning and installed IDM parity remain open; earlier candidate notes below retain their historical scope. [Detailed cumulative changelog](docs/changelog-12.15-to-12.17.md) · [Release notes](docs/release-v12.17.md).
+
+## 12.17 / browser source 0.75.81 — new native generations after retired parents
+
+Capture a unique producer's actual saved BEFORE row and complete independently accepted retired ancestry. Bind a genuinely new native source to that exact capture, its predecessor and actual saved new generation; publish through the existing real containing/final path without recreating old creators. Preserve retired suffixes through later live continuations, reopen acknowledged successors with native old-final ownership and let the accepted child finish its own inventory/source retirement. Keep descriptor/storage layouts and default roots unchanged.
+
+Five programs build at 12.17.0.0; **1,910 focused checks** pass, including 44 new assertions and five actual process-loss cuts. All twenty-two prior arrays match; 467 pins, all objects/products, prior artifacts and 91 unchanged installed hashes are verified. Preserve the initial two-check reader-blocking failure and corrected fresh-root rerun. No installer, install, commit or release. [Full implementation and remaining pruning/caller gates](docs/retired-parent-12.17.md).
+
+
+## 12.16 / browser source 0.75.80 — durable original source retirement and fresh recovery
+
+Bind each original source to its independently accepted chain and durably resolved actual inventory; require matching original fingerprint, inventory digest and complete outcome count. Persist an immutable intent before transferring body-free native pins into original-object DELETE claims. Claim all originals first, retain pointer-aware current consumers and isolated discovery, preserve foreign successors and record actual native phases before fallible observations. Publish a separate immutable outcome; recover missing/foreign nodes after real process loss only through independently admitted intent. Keep the public reader original-only and retain every final acceptance.
+
+Introduce explicitly fresh format seven/restart protocol three and strict source ledgers with exact native publication, live rollback floors and startup retention. Existing roots remain unchanged; normal default stays four. Five programs build at 12.16.0.0; **1,862 focused checks** pass, including 150 new assertions, 26 new actual process exits, 22 actual current/prior host checks and five fresh-process assertions against the actual interrupted 128-generation root. All twenty-one prior native arrays match. Verify 466 pins, 24 recompiled C++/18 unchanged C Core objects, prior artifacts and 91 unchanged installed hashes. No installer, install, commit or release. [Implementation, full evidence and remaining activation/pruning gates](docs/source-retirement-12.16.md).
+
+
 Release **12.15 / browser 0.75.79** includes both development milestones below. See the [complete detailed changelog](docs/changelog-12.13-to-12.15.md) and [release notes](docs/release-v12.15.md). Candidate-time no-publication statements remain historical.
 
 ## 12.15 / browser source 0.75.79 — original inventory retirement and retained resolution

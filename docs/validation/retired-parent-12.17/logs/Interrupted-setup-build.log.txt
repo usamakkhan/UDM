@@ -1,0 +1,144 @@
+Inno Setup 6 Command-Line Compiler
+Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
+Portions Copyright (C) 2001-2004 Alex Yackimoff. All rights reserved.
+https://www.innosetup.com
+
+Compiler engine version: Inno Setup 6.7.3
+Non-commercial use only
+
+Preprocessing
+   Reading file: <user-home>\AppData\Local\Programs\Inno Setup 6\ISPPBuiltins.iss
+   Line 89: Including file: <repository>\installer\NativeMessaging.iss
+   Reading file: <repository>\installer\NativeMessaging.iss
+   Line 19 of NativeMessaging.iss: Including file: <repository>\installer\InstallerLock.iss
+   Reading file: <repository>\installer\InstallerLock.iss
+   Line 90: Including file: <repository>\installer\DataMigration.iss
+   Reading file: <repository>\installer\DataMigration.iss
+   Line 91: Including file: <repository>\installer\InstallerLifecycle.iss
+   Reading file: <repository>\installer\InstallerLifecycle.iss
+   Line 93: Including file: <repository>\installer\RequiredStep.iss
+   Reading file: <repository>\installer\RequiredStep.iss
+Parsing [Setup] section, line 17
+Parsing [Setup] section, line 18
+Parsing [Setup] section, line 19
+Parsing [Setup] section, line 20
+Parsing [Setup] section, line 21
+Parsing [Setup] section, line 22
+Parsing [Setup] section, line 23
+Parsing [Setup] section, line 24
+Parsing [Setup] section, line 25
+Parsing [Setup] section, line 26
+Parsing [Setup] section, line 27
+Parsing [Setup] section, line 28
+Parsing [Setup] section, line 29
+Parsing [Setup] section, line 30
+Parsing [Setup] section, line 31
+Parsing [Setup] section, line 32
+Parsing [Setup] section, line 33
+Reading file (WizardImageFile)
+Reading file (WizardSmallImageFile)
+Preparing Setup program executable
+   Verification successful
+   Updating icons (Setup.e32)
+   Updating version info (Setup.e32)
+Determining language code pages
+   Reading file: <user-home>\AppData\Local\Programs\Inno Setup 6\Default.isl
+   Messages in script file
+Reading default messages from Default.isl
+Parsing [LangOptions], [Messages], and [CustomMessages] sections
+   Reading file: <user-home>\AppData\Local\Programs\Inno Setup 6\Default.isl
+   Messages in script file
+Reading [Code] section
+Parsing [Icons] section, line 70
+Parsing [Icons] section, line 71
+Parsing [Registry] section, line 76
+Parsing [Registry] section, line 77
+Parsing [Registry] section, line 78
+Parsing [Run] section, line 82
+Parsing [Run] section, line 83
+Parsing [UninstallRun] section, line 86
+Parsing [Files] section, line 41
+Parsing [Files] section, line 42
+Parsing [Files] section, line 43
+   Reading version info: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\Udm.SetupHelper.exe
+Parsing [Files] section, line 44
+Parsing [Files] section, line 45
+Parsing [Files] section, line 46
+Parsing [Files] section, line 47
+Parsing [Files] section, line 48
+Parsing [Files] section, line 49
+Parsing [Files] section, line 50
+Parsing [Files] section, line 51
+Parsing [Files] section, line 52
+Parsing [Files] section, line 53
+Parsing [Files] section, line 54
+Parsing [Files] section, line 55
+Parsing [Files] section, line 56
+Parsing [Files] section, line 57
+Parsing [Files] section, line 58
+Parsing [Files] section, line 59
+Parsing [Files] section, line 60
+Parsing [Files] section, line 62
+Parsing [Files] section, line 63
+Parsing [Files] section, line 64
+Parsing [Files] section, line 65
+Parsing [Files] section, line 66
+Parsing [Files] section, line 67
+Compiling [Code] section
+Creating setup files
+   Verification successful
+   Updating icons (Setup.exe)
+   Compressing: <repository>\installer\..\LICENSE
+   Compressing: <repository>\installer\..\NOTICE
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\Udm.SetupHelper.exe   (12.17.0.0)
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\UDM.exe
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\Udm.NativeHost.exe
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\Udm.Monitor.exe
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\Udm.Automation.exe
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\Udm.Automation.tlb
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\nghttp2-LICENSE.txt
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\Brotli-LICENSE.txt
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\zlib-LICENSE.txt
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\curl-LICENSE.txt
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\mime-db-LICENSE.txt
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\add.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\all.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\app.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\archives.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\browser.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\complete.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\documents.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\export.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\failed.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\folder.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\grabber.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\icon-preview.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\images.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\import.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\info.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\link.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\music.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\other.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\pause.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\programs.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\Public-Suffix-LICENSE.txt
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\public_suffix_list.dat
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\queue.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\remove.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\resume.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\schedule.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\settings.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\startqueue.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\stop.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\stopall.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\stopqueue.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\udm.ico
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\assets\video.png
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\tools\ffmpeg.exe
+   Compressing: <repository>\.media-cache\metadata-retired-parent-12.17\package\release\tools\ffprobe.exe
+Exception: <repository>\installer\build-setup.ps1:68
+Line |
+  68 |  if ($LASTEXITCODE -ne 0) { throw 'Inno Setup compilation failed.' }
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Inno Setup compilation failed.

@@ -1,6 +1,7 @@
 #pragma once
 #include "RestartAcceptanceDescriptor.hpp"
 #include "RestartResolutionRecord.hpp"
+#include "RestartSourceRecord.hpp"
 namespace udm {
 class CatalogRootOrigin;
 // Constructed only after the sealed physical root and its pinned catalog agree.
@@ -10,7 +11,7 @@ class RestartAdmissionLedger {
  const std::string rootOrigin;
  const Json rootIdentity;
  const Json records;
- const Json resolved;
+ const Json resolved,retiring,retired;
  static std::string object(const Json& fp){return fp.at("Volume").dump()+":"+str(fp,"FileId");}
  static Json validate(const Json& catalog,const FILE_ID_INFO& current){
   auto ledger=catalog.find("RestartAcceptancePreparations");
@@ -32,14 +33,17 @@ class RestartAdmissionLedger {
   }
   return *ledger;
  }
- RestartAdmissionLedger(const Json& catalog,const FILE_ID_INFO& current,Json physicalRoot):rootOrigin(str(catalog,"RootOrigin")),rootIdentity(std::move(physicalRoot)),records(validate(catalog,current)),resolved(RestartResolutionRecord::ledger(catalog,records)){}
+ RestartAdmissionLedger(const Json& catalog,const FILE_ID_INFO& current,Json physicalRoot):rootOrigin(str(catalog,"RootOrigin")),rootIdentity(std::move(physicalRoot)),records(validate(catalog,current)),resolved(RestartResolutionRecord::ledger(catalog,records)),retiring(RestartSourceRecord::ledger(catalog,records,resolved,false)),retired(RestartSourceRecord::ledger(catalog,records,resolved,true)){}
 public:
  // Structural validation returns no admission or creator capability.
- static void validateRows(const Json& catalog){FILE_ID_INFO unknown{};auto records=validate(catalog,unknown);RestartResolutionRecord::ledger(catalog,records);}
+ static void validateRows(const Json& catalog){FILE_ID_INFO unknown{};auto records=validate(catalog,unknown);auto resolved=RestartResolutionRecord::ledger(catalog,records);RestartSourceRecord::ledger(catalog,records,resolved,false);RestartSourceRecord::ledger(catalog,records,resolved,true);}
  RestartAdmissionLedger(const RestartAdmissionLedger&)=delete;
  const std::string& origin()const noexcept{return rootOrigin;}
  const Json& physicalRoot()const noexcept{return rootIdentity;}
  const Json& preparations()const noexcept{return records;}
  const Json& resolutions()const noexcept{return resolved;}
+ const Json& sourceRetirements()const noexcept{return retiring;}
+ const Json& retiredSources()const noexcept{return retired;}
+ const Json& dispositions(const std::string& key)const{if(key==RestartResolutionRecord::key)return resolved;if(key==RestartSourceRecord::intentsKey)return retiring;if(key==RestartSourceRecord::outcomesKey)return retired;throw std::logic_error("Unknown native disposition ledger.");}
 };
 }

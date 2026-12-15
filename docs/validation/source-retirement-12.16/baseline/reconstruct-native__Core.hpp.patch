@@ -1,0 +1,10 @@
+--- a/native/Core.hpp
++++ b/native/Core.hpp
+@@ -218,7 +218,6 @@
+  friend class RetainedRestartPublication;
+  friend class ReopenedRestartAcceptance;
+  friend class RestartInventoryResolution;
+- friend class RestartSourceRetirement;
+  friend struct CatalogCheckpointTestAccess;
+  friend void saveRenderedGrabberState(Manager&,const Json&);
+  friend void saveCaptureStore(Manager&,const Json&);
