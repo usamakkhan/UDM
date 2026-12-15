@@ -1,4 +1,4 @@
-#include "EnclosingRestartCatalogObservation.hpp"
+#include "EnclosingRestartPublication.hpp"
 #include <optional>
 #include "PreparedTransferCommit.hpp"
 #include "ServerConnections.hpp"
@@ -442,12 +442,13 @@ void Manager::saveCatalog(bool changedOnly,const std::function<void(const char*)
  nativeUiTraceSaveRecord("save-serialized");
 #endif
  std::shared_ptr<const EnclosingRestartCatalogImage> enclosingImage;
- try{enclosingImage=EnclosingRestartCatalogImage::freeze(*this,current,serialized,sequence);}catch(const std::exception& e){Lock l(mutex);if(sequence==catalogSequence)storageError=e.what();throw;}
+ try{enclosingImage=EnclosingRestartCatalogImage::freeze(*this,current,serialized,sequence,checkpoint);}catch(const std::exception& e){Lock l(mutex);if(sequence==catalogSequence)storageError=e.what();throw;}
  const auto& output=enclosingImage?enclosingImage->bytes():serialized;
  // Publish the cached checkpoint only after its file replacement succeeds.
  // The manager lock is never taken while the write mutex is held: a worker that
  // saves under the manager lock may be waiting for this write to finish.
  try{
+ if(enclosingImage&&enclosingImage->isProposal()){if(checkpoint)checkpoint("restart-catalog-proposal-frozen");enclosingImage->validate(*this);return;}
  if(enclosingImage&&checkpoint)checkpoint("restart-catalog-image-frozen");
  if(enclosingImage){enclosingImage->validate(*this);enclosingImage->closeObservation();}
  if(checkpoint)checkpoint("snapshot-prepared");
@@ -474,11 +475,14 @@ void Manager::saveCatalog(bool changedOnly,const std::function<void(const char*)
  adoptStagedPostBodies(root,current);
  publication.published(sequence);
  duplicateChoice.published(sequence);
- if(publicationProof.controlsPublished(sequence)&&checkpoint)checkpoint("control-catalog-written");
- if(publicationProof.nonControl()&&checkpoint)checkpoint("publication-catalog-written");
+ const bool controlsPublished=publicationProof.controlsPublished(sequence),nonControl=publicationProof.nonControl();
  publicationProof.published(sequence);
- if(duplicateChoice&&checkpoint)checkpoint("duplicate-choice-catalog-written");
-Lock l(mutex);if(sequence==catalogSequence){checkpointState=std::move(current);if(enclosingImage)checkpointText=output;else checkpointText=std::move(serialized);checkpointSequence=sequence;PublicationCatalogProof::projectRetainedRestarts(*this,state);storageError.clear();}}
+ // Install the proven checkpoint before fallible reply/observer delivery. A
+ // lost reply must not make shutdown repeat the same durable catalog write.
+ {Lock l(mutex);if(sequence==catalogSequence){checkpointState=std::move(current);if(enclosingImage)checkpointText=output;else checkpointText=std::move(serialized);checkpointSequence=sequence;PublicationCatalogProof::projectRetainedRestarts(*this,state);storageError.clear();}}
+ if(controlsPublished&&checkpoint)checkpoint("control-catalog-written");
+ if(nonControl&&checkpoint)checkpoint("publication-catalog-written");
+ if(duplicateChoice&&checkpoint)checkpoint("duplicate-choice-catalog-written");}
  catch(const std::exception& e){Lock l(mutex);if(sequence==catalogSequence)storageError=e.what();throw;}
 }
 bool Manager::jobMatchesCheckpoint(const Job& job,const Json& saved){

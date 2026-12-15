@@ -1,5 +1,17 @@
 # Release history
 
+## 12.23 / browser source 0.75.87 - containing native group publication (development)
+
+Connect complete co-created restart cohorts to the actual containing writer. Separate native proposal and final serializer roles, prepare all original candidates, register one private native group for exact overlapping controls, enroll genuine projected routing, and acknowledge the complete descriptor group in one primary write. Preserve rollback before acknowledgement and accepted state after lost replies. Fix cached-checkpoint ordering so a lost reply does not cause a redundant shutdown write. Independently accepted live/retired ancestry remains an explicit experimental-root continuation gap; default format-four roots are unchanged.
+
+Final five-program build and qualification are in progress. Preserve the executed pre-fix shutdown counterexample (one admission write, two including Stop), initial expected-missing-binding/assertion corrections and local compiler memory failures. Add pinned, read-only Windows development CI to complete compilation without changing the installed app, main or releases. [Implementation, resource evidence and remaining gates](docs/enclosing-restart-publication-12.23.md).
+
+## 12.22 / browser source 0.75.86 - prepare from genuine enclosing observation
+
+Bridge the actual observed serializer to flushed native acceptance candidates while retaining the same original source objects in both the enclosing frame and prepared owners. Preserve complete co-created chains per selected head; reject prior-operation ancestry, intermediate-head impersonation, reentrant/duplicate/late/foreign capture and namespace substitution. Create/open and pin the ordinary acceptance directory relative to the admitted root; verify the writer's actual parent. Interrupted preparation preserves source ownership for retry. No automatic durable enrollment, containing acknowledgement, final publication or retirement is added.
+
+All five programs build at 12.22.0.0. **580 current focused checks pass**, including 78 new real-batch checks, with 470 production pins, 42 Core objects and 91 unchanged installed hashes. Preserve the missing-directory implementation failure and empty-map test correction; the separately failing durable-acceptance witness remains excluded. Document the pre-enrollment/final-serializer hash dependency and the exact next coordinator steps. [Implementation and evidence](docs/enclosing-restart-preparation-12.22.md). Local development build only; no installer, installation or publication.
+
 ## 12.21 / browser 0.75.85 - genuine native proposed-catalog observation
 
 Add exclusive exact-byte native file observations, real identity/readback, final-head decision binding and single-use pre-writer capture. Kernel cleanup covers four actual process exits; ordinary downloads remain unchanged. **477 current native/host checks pass**, with five matching programs and complete source pins. The broader durable-acceptance gate remains open. [Detailed cumulative changelog since 12.18](docs/changelog-12.18-to-12.21.md).

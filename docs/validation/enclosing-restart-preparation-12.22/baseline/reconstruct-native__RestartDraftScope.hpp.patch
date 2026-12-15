@@ -1,0 +1,24 @@
+--- a/native/RestartDraftScope.hpp
++++ b/native/RestartDraftScope.hpp
+@@ -56,7 +56,7 @@
+   if(before.source!=&source||!source.publicationPinned()||str(source.reference(),"Job")!=before.producer->id()||dataDigest(source.reference())!=before.sourceDigest)throw std::runtime_error("The native restart BEFORE belongs to a different original source.");
+  }
+  Manager& manager;RestartDraftScope* previous;inline static thread_local RestartDraftScope* current=nullptr;
+- std::vector<std::shared_ptr<const CreatedRestartDraft>> sources;std::set<std::string> removed;Json heads=Json::array();bool closed=false,prepared=false;
++ std::vector<std::unique_ptr<CreatedRestartDraft>> sources;std::set<std::string> removed;Json heads=Json::array();bool closed=false,prepared=false;
+ public:
+  explicit RestartDraftScope(Manager& owner):manager(owner),previous(current){current=this;}
+  RestartDraftScope(const RestartDraftScope&)=delete;RestartDraftScope& operator=(const RestartDraftScope&)=delete;
+@@ -87,11 +87,9 @@
+   for(const auto& original:scope->sources)if(str(original->reference(),"Attempt")==attempt)throw std::runtime_error("The enclosing restart repeats a source identity.");
+   if(!removedCandidate.empty()&&(!RecoveryFingerprint::hex(lower(removedCandidate),32)||removedCandidate==str(source->reference(),"Job")))throw std::runtime_error("Invalid removed restart candidate.");
+   const bool immutable=CatalogAdmissionRegistry::immutableRestartOf(owner);if(immutable){if(!before)throw std::runtime_error("An immutable enclosing restart requires its captured native BEFORE.");validateSource(owner,*before,*source);}else if(before)throw std::runtime_error("A legacy restart cannot enroll immutable BEFORE ownership.");
+-  // Allocate the shared native control block before transferring any capability.
+-  auto holder=std::make_shared<std::unique_ptr<CreatedRestartDraft>>();std::shared_ptr<const CreatedRestartDraft> retained(holder,source.get());
+   // Allocate before transferring the native owner. A failed enrollment leaves
+   // the caller able to roll back its own original record.
+-  if(scope->sources.size()==scope->sources.capacity())scope->sources.reserve(std::max<size_t>(4,scope->sources.size()*2));if(immutable&&scope->befores.size()==scope->befores.capacity())scope->befores.reserve(std::max<size_t>(4,scope->befores.size()*2));if(!removedCandidate.empty())scope->removed.insert(removedCandidate);*holder=std::move(source);scope->sources.push_back(std::move(retained));if(immutable)scope->befores.push_back(std::move(before));return true;
++  if(scope->sources.size()==scope->sources.capacity())scope->sources.reserve(std::max<size_t>(4,scope->sources.size()*2));if(immutable&&scope->befores.size()==scope->befores.capacity())scope->befores.reserve(std::max<size_t>(4,scope->befores.size()*2));if(!removedCandidate.empty())scope->removed.insert(removedCandidate);scope->sources.push_back(std::move(source));if(immutable)scope->befores.push_back(std::move(before));return true;
+  }
+  bool empty()const noexcept{return sources.empty();}
+  bool active()const noexcept{return !closed;}

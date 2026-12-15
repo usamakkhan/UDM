@@ -7,7 +7,7 @@ namespace udm {
 // Synchronous enclosing model owner only. No durable decision, detached work
 // lifetime or destructive recovery permission can be reconstructed from it.
 class RestartDraftScope {
- friend class EnclosingRestartCatalogObservation;
+ friend class EnclosingRestartCatalogObservation;friend class EnclosingRestartPublication;
 public:
  // In-process native producer observation only. This is not a saved BEFORE,
  // catalog acknowledgement, adoption capability or retirement permission.
@@ -56,7 +56,7 @@ private:
   if(before.source!=&source||!source.publicationPinned()||str(source.reference(),"Job")!=before.producer->id()||dataDigest(source.reference())!=before.sourceDigest)throw std::runtime_error("The native restart BEFORE belongs to a different original source.");
  }
  Manager& manager;RestartDraftScope* previous;inline static thread_local RestartDraftScope* current=nullptr;
- std::vector<std::unique_ptr<CreatedRestartDraft>> sources;std::set<std::string> removed;Json heads=Json::array();bool closed=false,prepared=false;
+ std::vector<std::shared_ptr<const CreatedRestartDraft>> sources;std::set<std::string> removed;Json heads=Json::array();bool closed=false,prepared=false;
 public:
  explicit RestartDraftScope(Manager& owner):manager(owner),previous(current){current=this;}
  RestartDraftScope(const RestartDraftScope&)=delete;RestartDraftScope& operator=(const RestartDraftScope&)=delete;
@@ -87,9 +87,11 @@ public:
   for(const auto& original:scope->sources)if(str(original->reference(),"Attempt")==attempt)throw std::runtime_error("The enclosing restart repeats a source identity.");
   if(!removedCandidate.empty()&&(!RecoveryFingerprint::hex(lower(removedCandidate),32)||removedCandidate==str(source->reference(),"Job")))throw std::runtime_error("Invalid removed restart candidate.");
   const bool immutable=CatalogAdmissionRegistry::immutableRestartOf(owner);if(immutable){if(!before)throw std::runtime_error("An immutable enclosing restart requires its captured native BEFORE.");validateSource(owner,*before,*source);}else if(before)throw std::runtime_error("A legacy restart cannot enroll immutable BEFORE ownership.");
+  // Allocate the shared native control block before transferring any capability.
+  auto holder=std::make_shared<std::unique_ptr<CreatedRestartDraft>>();std::shared_ptr<const CreatedRestartDraft> retained(holder,source.get());
   // Allocate before transferring the native owner. A failed enrollment leaves
   // the caller able to roll back its own original record.
-  if(scope->sources.size()==scope->sources.capacity())scope->sources.reserve(std::max<size_t>(4,scope->sources.size()*2));if(immutable&&scope->befores.size()==scope->befores.capacity())scope->befores.reserve(std::max<size_t>(4,scope->befores.size()*2));if(!removedCandidate.empty())scope->removed.insert(removedCandidate);scope->sources.push_back(std::move(source));if(immutable)scope->befores.push_back(std::move(before));return true;
+  if(scope->sources.size()==scope->sources.capacity())scope->sources.reserve(std::max<size_t>(4,scope->sources.size()*2));if(immutable&&scope->befores.size()==scope->befores.capacity())scope->befores.reserve(std::max<size_t>(4,scope->befores.size()*2));if(!removedCandidate.empty())scope->removed.insert(removedCandidate);*holder=std::move(source);scope->sources.push_back(std::move(retained));if(immutable)scope->befores.push_back(std::move(before));return true;
  }
  bool empty()const noexcept{return sources.empty();}
  bool active()const noexcept{return !closed;}
@@ -114,7 +116,7 @@ public:
  static std::shared_ptr<const EnclosingRestartCatalogImage> capturedFor(Manager& owner){auto* scope=enclosing(owner);return scope?scope->capturedImage():nullptr;}
 private:
  friend void saveEnclosingRestartCatalog(Manager&,RestartDraftScope&,const std::vector<PublicationCatalogProof::ControlRow>&,const std::string&,const std::vector<PublicationCatalogProof::ReceiptRow>&,const PublicationCatalogProof::SettingsRow*);
- std::unique_ptr<EnclosingRestartCatalogImage::Capture> guardCatalogImage(){
+ std::unique_ptr<EnclosingRestartCatalogImage::Capture> guardCatalogImage(bool proposal=false,std::shared_ptr<const EnclosingRestartCatalogImage>* retained=nullptr){
   if(!CatalogAdmissionRegistry::immutableRestartOf(manager)||sources.empty())return {};
   prepare();std::vector<std::vector<Before::Node>> graphs;
   for(const auto& head:heads){auto found=std::find_if(befores.begin(),befores.end(),[&](const auto& before){return before->producer->id()==str(head,"Job");});if(found==befores.end())throw std::runtime_error("The enclosing serializer lost its native head.");graphs.push_back(captureGraph((*found)->producer));}
@@ -126,7 +128,7 @@ private:
    for(const auto& head:heads){const Json* selected=nullptr;for(const auto& row:serialized->at("Downloads"))if(str(row,"Id")==str(head,"Job")){if(selected)throw std::runtime_error("The serialized restart root is ambiguous.");selected=&row;}if(!selected||dataDigest(*selected)!=str(head,"GenerationSha256"))throw std::runtime_error("The actual serializer changed an enclosing restart head.");}
    for(const auto& candidate:removed)for(const auto& row:serialized->at("Downloads"))if(str(row,"Id")==candidate)throw std::runtime_error("The actual serializer retained a removed restart candidate.");
   };
-  return std::make_unique<EnclosingRestartCatalogImage::Capture>(manager,frame,std::move(check),[this,frame](std::shared_ptr<const EnclosingRestartCatalogImage> value){if(frame.expired())throw std::runtime_error("The enclosing serializer frame expired before image handoff.");image=std::move(value);});
+  return std::make_unique<EnclosingRestartCatalogImage::Capture>(manager,frame,std::move(check),[this,frame,retained](std::shared_ptr<const EnclosingRestartCatalogImage> value){if(frame.expired())throw std::runtime_error("The enclosing serializer frame expired before image handoff.");image=value;if(retained)*retained=std::move(value);},proposal);
  }
 public:
  // Call after actual acceptance, or after restoring rejected model state.
@@ -134,12 +136,17 @@ public:
  // scoped record merely because a C++ owner is unwinding.
  void release()noexcept{closed=true;frameLifetime.reset();image.reset();befores.clear();sources.clear();}
 };
+class EnclosingRestartPublication {
+public:
+ static void save(Manager&,RestartDraftScope&,const std::vector<PublicationCatalogProof::ControlRow>&,const std::string&,const std::vector<PublicationCatalogProof::ReceiptRow>&,const PublicationCatalogProof::SettingsRow*,const std::vector<std::string>&);
+};
 inline void saveEnclosingRestartCatalog(Manager& manager,RestartDraftScope& scope,const std::vector<PublicationCatalogProof::ControlRow>& rows,const std::string& queue={},const std::vector<PublicationCatalogProof::ReceiptRow>& receipts={},const PublicationCatalogProof::SettingsRow* settings=nullptr){
  std::vector<std::string> roots;roots.reserve(rows.size());for(const auto& row:rows)if(row.inCatalog&&row.exact)roots.push_back(str(row.after,"Id"));
  if(!scope.ownedBy(manager)||!scope.active())throw std::runtime_error("The enclosing restart owner belongs to another or completed catalog operation.");if(scope.empty()){saveControlCatalog(manager,rows,queue,nullptr,receipts,settings,{},{},{},roots);scope.release();return;}scope.prepare();
  for(const auto& head:scope.preparedHeads()){const auto found=std::find_if(rows.begin(),rows.end(),[&](const auto& row){return row.inCatalog&&row.exact&&str(row.after,"Id")==str(head,"Job");});if(found==rows.end()||RecoveryFingerprint::digestBytes(found->after.dump())!=str(head,"GenerationSha256"))throw std::runtime_error("The enclosing publication omitted or changed a guarded restart generation.");}
  std::vector<Json> identities;identities.reserve(scope.removedCandidates().size());auto controls=rows;controls.reserve(controls.size()+scope.removedCandidates().size());
  for(const auto& id:scope.removedCandidates()){auto found=std::find_if(controls.begin(),controls.end(),[&](const auto& row){return str(row.after,"Id")==id;});if(found!=controls.end()){if(found->inCatalog)throw std::runtime_error("A removed restart candidate remains in the enclosing publication.");continue;}identities.push_back(Json{{"Id",id}});controls.push_back({identities.back(),identities.back(),false,true});}
+ if(CatalogAdmissionRegistry::immutableRestartOf(manager)){EnclosingRestartPublication::save(manager,scope,controls,queue,receipts,settings,roots);return;}
  auto imageGuard=scope.guardCatalogImage();saveControlCatalog(manager,controls,queue,nullptr,receipts,settings,{},{},{},roots);scope.release();
 }
 }

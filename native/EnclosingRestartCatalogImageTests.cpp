@@ -5,7 +5,7 @@
 using namespace udm;
 namespace udm {struct CatalogCheckpointTestAccess {static void observe(Manager& m,std::function<void(const char*)> f){m.catalogCheckpoint=std::move(f);}static unsigned long long sequence(Manager& m){return m.catalogSequence;}};}
 template<class T,class=void>struct PublicImageCapture:std::false_type{};
-template<class T>struct PublicImageCapture<T,std::void_t<decltype(std::declval<T&>().guardCatalogImage())>>:std::true_type{};
+template<class T>struct PublicImageCapture<T,std::void_t<decltype(std::declval<T&>().guardCatalogImage(false,nullptr))>>:std::true_type{};
 static_assert(!PublicImageCapture<RestartDraftScope>::value,"Only the native containing helper may enroll a mutable capture context.");
 static_assert(!std::is_default_constructible_v<EnclosingRestartCatalogImage>);
 static_assert(!std::is_copy_constructible_v<EnclosingRestartCatalogImage>);

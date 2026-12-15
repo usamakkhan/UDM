@@ -1,5 +1,9 @@
 # Native UDM architecture
 
+Current development: **UDM 12.23 / browser source 0.75.87**. Native containing-group integration and reply-loss checkpoint correction are undergoing final build/qualification. [Current work and remaining parent/adoption gates](enclosing-restart-publication-12.23.md). Main/release 12.21 and the installed app remain separate.
+
+Current local development: **UDM 12.22 / browser source 0.75.86**. Genuine enclosing observation now prepares flushed candidates retaining the original native source cohort; **580 focused checks** pass and all five programs build. [Implementation, measured costs and next containing-enrollment gate](enclosing-restart-preparation-12.22.md). Published 12.21 and the installed app remain separate.
+
 Current release work: **UDM 12.21 / browser 0.75.85**, genuine proposed-catalog native observation. [Implementation and remaining acceptance gates](enclosing-restart-observation-12.21.md). Ordinary default-root behavior remains unchanged; complete IDM parity is still open.
 
 Development **12.20 / browser source 0.75.84** owns the real enclosing serializer buffer and fences late producer/child, metadata/routing, membership and frame changes before publication. A genuine 12.19 failing witness now refuses safely. Five programs build; **510 final focused checks** pass with 469 production pins. Durable acceptance still fails its separate current witness; saved BEFORE/adoption/retirement, activation and installed IDM parity remain open. No installer/install/publication. [Implementation, evidence and next gates](enclosing-restart-image-12.20.md). Earlier milestone statuses below are historical.

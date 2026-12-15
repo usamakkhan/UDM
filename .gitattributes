@@ -45,3 +45,7 @@ native/RestartWriterLifetimeTests.cpp text eol=lf
 # Preserve qualified native observation snapshots and the initial failing header.
 docs/validation/enclosing-restart-observation-12.21/source/* -text
 docs/validation/enclosing-restart-observation-12.21/initial-failure/*.hpp -text
+
+# Preserve exact 12.22 native preparation source/failure evidence.
+docs/validation/enclosing-restart-preparation-12.22/source/* -text
+docs/validation/enclosing-restart-preparation-12.22/initial-failure/*.txt -text
