@@ -4,7 +4,8 @@ namespace udm {
 // Defined only in Core.cpp. Every caller keeps its original model lease through
 // proposal, native group enrollment and the one actual containing publication.
 void EnclosingRestartPublication::save(Manager& manager,RestartDraftScope& scope,const std::vector<PublicationCatalogProof::ControlRow>& rows,const std::string& queue,const std::vector<PublicationCatalogProof::ReceiptRow>& receipts,const PublicationCatalogProof::SettingsRow* settings,const std::vector<std::string>& roots){
- Lock model(manager.mutex);scope.prepare();
+ if(!scope.ownedBy(manager)||RestartDraftScope::enclosing(manager)!=&scope)throw std::runtime_error("The containing publication needs this thread's original enclosing scope.");
+ Lock model(manager.mutex);if(!scope.active()||scope.empty()||!CatalogAdmissionRegistry::immutableRestartOf(manager))throw std::runtime_error("The containing publication needs its active immutable source cohort.");scope.prepare();
  auto control=PublicationCatalogProof::prepareControl(manager,rows,queue,nullptr,receipts,settings,{},{},{},roots);
  PublicationCatalogProof::bindEnclosingGroup(manager,control,std::make_shared<const int>(0));
  const auto originalState=manager.state;const auto found=manager.state.find("RestartAcceptancePreparations");if(found==manager.state.end()||!found->is_object())throw std::runtime_error("The enclosing admitted root lost its preparation map.");Json originalMap=*found;
