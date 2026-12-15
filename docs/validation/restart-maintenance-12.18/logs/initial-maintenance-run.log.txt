@@ -1,0 +1,20 @@
+1 PASS Ordinary default roots launch no publication worker and perform no observer IO
+2 PASS The desktop maintenance task actually publishes an acknowledged original stage on a managed background thread
+3 PASS Final publication retains the original full file identity and raw-byte fingerprint
+4 PASS Publication does not adopt a generation, mutate its source or save a different catalog
+5 PASS User files and unknown partials remain unchanged and the managed participant is joined
+6 PASS An unchanged completed final is cached without another worker or filesystem observer
+7 PASS The desktop maintenance task actually publishes an acknowledged original stage on a managed background thread
+8 PASS Final publication retains the original full file identity and raw-byte fingerprint
+9 PASS Publication does not adopt a generation, mutate its source or save a different catalog
+10 PASS User files and unknown partials remain unchanged and the managed participant is joined
+11 PASS An unchanged completed final is cached without another worker or filesystem observer
+12 PASS The desktop maintenance task actually publishes an acknowledged original stage on a managed background thread
+13 PASS Final publication retains the original full file identity and raw-byte fingerprint
+14 PASS Publication does not adopt a generation, mutate its source or save a different catalog
+15 PASS User files and unknown partials remain unchanged and the managed participant is joined
+16 PASS An unchanged completed final is cached without another worker or filesystem observer
+17 PASS The actual managed task recovers a genuine successor through its completely retired parent evidence
+18 PASS Recovered successor publication preserves the durable parent retirement without retiring the new head
+fixture stop failed: A native prepared owner must enroll every new restart disposition. Original retained.
+18 checks; Cannot open file for verification.

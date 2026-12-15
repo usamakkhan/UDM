@@ -1,0 +1,44 @@
+from pathlib import Path
+import json,hashlib,subprocess,time,ctypes,datetime
+r=Path('D:/UDM');a=Path(__file__).parent.resolve();previous=r/'.media-cache/metadata-restart-maintenance-12.18';read=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
+def sha(p):
+ with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+k=ctypes.WinDLL('kernel32',use_last_error=True);k.CreateFileW.argtypes=[ctypes.c_wchar_p,ctypes.c_uint32,ctypes.c_uint32,ctypes.c_void_p,ctypes.c_uint32,ctypes.c_uint32,ctypes.c_void_p];k.CreateFileW.restype=ctypes.c_void_p;k.GetFileInformationByHandleEx.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_void_p,ctypes.c_uint32];k.CloseHandle.argtypes=[ctypes.c_void_p]
+def fp(path):
+ h=k.CreateFileW(str(path),0x80,7,None,3,0,None);assert h!=ctypes.c_void_p(-1).value
+ try:
+  data=ctypes.create_string_buffer(24);assert k.GetFileInformationByHandleEx(h,18,data,24);identity=data.raw
+ finally:k.CloseHandle(h)
+ return dict(Schema=1,Volume=int.from_bytes(identity[:8],'little'),FileId=identity[8:].hex(),Bytes=path.stat().st_size,Sha256=sha(path))
+b=read(previous/'build-result.json');exe=previous/'release-native/UDM.exe';assert sha(exe).lower()==next(e['sha256'].lower() for e in b['outputs'] if Path(e['path']).name=='UDM.exe');assert not (exe.parent/'Udm.Automation.tlb').exists(),'Do not register global COM for the isolated experiment'
+actor=read(previous/'actor.json');assert sha(Path(actor['path'])).lower()==actor['sha256'].lower();folder=a/'fixture-raw-hash';assert not folder.exists()
+seed=subprocess.run([actor['path'],'--cut',str(folder),'restart-maintenance-before-inspection'],timeout=30,capture_output=True);assert seed.returncode==197,seed.returncode
+state=folder/'state';row=read(folder/'descriptor.json');before=read(state/'state.json');beforeHash=sha(state/'state.json');assert all(e['Status']=='Paused' for e in before['Downloads']);assert not before['Settings']['ClipboardMonitor'] and not before['Settings']['DialEnabled']
+stage=state/'acceptances'/row['Stage'];final=state/'acceptances'/row['Final'];source=state/'restarts'/(row['Attempt']+'.json');assert fp(stage)==row['Acceptance'] and fp(source)==row['Source']
+for name,target in [('assets',r/'assets'),('tools',Path('C:/Program Files/UDM/tools'))]:
+ link=exe.parent/name
+ if link.exists():assert link.resolve()==target.resolve()
+ else:subprocess.run(['pwsh','-NoProfile','-Command',"New-Item -ItemType Junction -Path '"+str(link)+"' -Target '"+str(target)+"' | Out-Null"],check=True,capture_output=True)
+startup=subprocess.STARTUPINFO();startup.dwFlags|=subprocess.STARTF_USESHOWWINDOW;startup.wShowWindow=0
+started=time.perf_counter();process=subprocess.Popen([str(exe),'--data-dir',str(state),'--instance-tag','maint18_auto_probe_2','--background','--silent'],startupinfo=startup,creationflags=subprocess.CREATE_NO_WINDOW,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+record=dict(version='12.18',executable=dict(path=str(exe),sha256=sha(exe)),pid=process.pid,startedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),sourceBefore=row['Source'],acceptanceBefore=row['Acceptance'],seedExitCode=197,checks=[],scope='Exact uninstrumented production GUI executable, fresh isolated schema-seven data and instance tag, background/silent launch. Omit optional COM type library to avoid global automation hosting. No installed files, user catalog, downloads, browser or IDM state are changed. Owned process is terminated after bounded observation; normal UI Exit, screenshots, installed acceptance and paired IDM timing are not tested.')
+def check(good,name):record['checks'].append(dict(name=name,passed=bool(good)));assert good,name
+try:
+ deadline=started+30
+ while time.perf_counter()<deadline and process.poll() is None and not final.exists():time.sleep(.1)
+ record['observedAfterMs']=round((time.perf_counter()-started)*1000,2)
+ check(process.poll() is None,'The exact qualified production GUI remains alive during the isolated maintenance observation')
+ check(final.exists() and not stage.exists(),'The real MainWindow maintenance route automatically finishes an acknowledged stage without a direct task test call')
+ time.sleep(1)
+ check(fp(final)==row['Acceptance'],'Automatic GUI maintenance publishes the same original full file ID, length and byte digest')
+ check(fp(source)==row['Source'],'Automatic GUI maintenance preserves the actual new source object')
+ current=read(state/'state.json');check(current['RestartAcceptancePreparations']==before['RestartAcceptancePreparations'] and current['RestartSourceRetirements']==before['RestartSourceRetirements'] and current['RestartRetiredSources']==before['RestartRetiredSources'],'The production loop preserves containing descriptors and all source-retirement dispositions')
+ record['catalogSha256Before']=beforeHash;record['catalogSha256After']=sha(state/'state.json');record['catalogBytesChanged']=sha(state/'state.json')!=beforeHash
+ record['passed']=True
+except Exception as error:record['passed']=False;record['error']=str(error)
+finally:
+ if process.poll() is None:process.terminate()
+ process.wait(timeout=10);record['ownedProcessStopped']=True;record['normalExitTested']=False
+ (a/'results.json').write_bytes((json.dumps(record,indent=2)+'\n').encode())
+print(json.dumps({k:v for k,v in record.items() if k not in ['sourceBefore','acceptanceBefore']},indent=2))
+assert record['passed']

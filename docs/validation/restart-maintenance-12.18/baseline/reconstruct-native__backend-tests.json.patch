@@ -1,0 +1,11 @@
+--- a/native/backend-tests.json
++++ b/native/backend-tests.json
+@@ -1,8 +1,4 @@
+ [
+-  {
+-    "source": "PendingRestartPublicationTaskTests",
+-    "timeoutSeconds": 180
+-  },
+   {
+     "source": "RetiredRestartParentTests",
+     "timeoutSeconds": 1200

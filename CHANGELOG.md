@@ -1,5 +1,17 @@
 # Release history
 
+### 12.18 validation follow-up — production maintenance and enclosing-admission gate
+
+Verify the exact production GUI's automatic background maintenance in a fresh isolated root: five additional checks preserve the original final/source identities and actual catalog bytes, for 327 distinct passing checks including the original 322. Separately reproduce the missing ordinary immutable acceptance binding; retain its failing desired assertion and current source/actor rather than calling it implemented. Add the detailed atomic integration/qualification plan. Installed desktop remains 8.68; installed visual/browser/IDM timing is still open. Losslessly compress static build/SDK files with byte/identity/time checks and zero deletion. Application and extension source versions remain 12.18 / 0.75.82. [Evidence and next implementation gates](docs/enclosing-restart-integration-gate-12.18.md).
+
+Release **12.18 / browser 0.75.82** includes the maintenance implementation and subsequent production-route/gap audits. See the [detailed accumulated changelog](docs/changelog-12.17-to-12.18.md) and [release notes](docs/release-v12.18.md). Development-time publication statements below remain historical.
+
+## 12.18 — managed pending acceptance publication (local)
+
+Wire the actual MainWindow maintenance and teardown paths to a one-record managed publisher. Require current physical containing provenance and the original stage; recover genuine retired-parent successors, preserve conflicts and retry after bounded backoff. Cache exact completed-final observations, defer active/confirming consumers, and cancel/join on teardown or Manager stop. No producer adoption or source/inventory deletion. Desktop 12.18 / both browser manifests 0.75.82.
+
+All five programs build; **322 focused checks** pass, including 52 task assertions and four real process-loss cases. Verify 468 source pins, current/prior artifacts and 91 unchanged installed hashes. Retain the fixture-only failure and corrected rerun; no installer, installation, commit, push or release. [Detailed implementation and next steps](docs/restart-maintenance-12.18.md).
+
 ## 12.17 — published source retirement and retired-parent continuation
 
 Includes all 12.16–12.17 improvements since 12.15. Desktop 12.17 / browser 0.75.81; five programs; **1,910 focused checks**, 76 browser fixtures and 10 isolated installer lifecycle checks passed. Setup and browser ZIP are attached to the release with SHA-256 checksums. Normal activation, pruning and installed IDM parity remain open; earlier candidate notes below retain their historical scope. [Detailed cumulative changelog](docs/changelog-12.15-to-12.17.md) · [Release notes](docs/release-v12.17.md).

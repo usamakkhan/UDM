@@ -1,0 +1,133 @@
+{
+  "passed": true,
+  "additionalProductionChecks": 5,
+  "previousFocusedChecks": 322,
+  "combinedDistinctChecks": 327,
+  "currentObservation": {
+    "version": "12.18",
+    "executable": {
+      "path": "<repository>\\.media-cache\\metadata-restart-maintenance-12.18\\release-native\\UDM.exe",
+      "sha256": "7b9113b1638375ad3c34a16d6b68c32027d9173fe1ba104868c8cc793636be68"
+    },
+    "pid": 31224,
+    "startedAt": "2026-12-15T06:55:29.124221+00:00",
+    "sourceBefore": {
+      "Bytes": 789,
+      "FileId": "3a1a0c00000002000000000000000000",
+      "Schema": 1,
+      "Sha256": "70413e92d4b6485a493772a93225b2ea675d327ffd5dcfeb664f216900b0eb58",
+      "Volume": 17045255775912040060
+    },
+    "acceptanceBefore": {
+      "Bytes": 995,
+      "FileId": "371a0c00000003000000000000000000",
+      "Schema": 1,
+      "Sha256": "66cc5d24753aecd1dcb4438fda7fc78522b84289b9103b6e9971b751259bf8f1",
+      "Volume": 17045255775912040060
+    },
+    "seedExitCode": 197,
+    "checks": [
+      {
+        "name": "The exact qualified production GUI remains alive during the isolated maintenance observation",
+        "passed": true
+      },
+      {
+        "name": "The real MainWindow maintenance route automatically finishes an acknowledged stage without a direct task test call",
+        "passed": true
+      },
+      {
+        "name": "Automatic GUI maintenance publishes the same original full file ID, length and byte digest",
+        "passed": true
+      },
+      {
+        "name": "Automatic GUI maintenance preserves the actual new source object",
+        "passed": true
+      },
+      {
+        "name": "The production loop preserves containing descriptors and all source-retirement dispositions",
+        "passed": true
+      }
+    ],
+    "scope": "Exact uninstrumented production GUI executable, fresh isolated schema-seven data and instance tag, background/silent launch. Omit optional COM type library to avoid global automation hosting. No installed files, user catalog, downloads, browser or IDM state are changed. Owned process is terminated after bounded observation; normal UI Exit, screenshots, installed acceptance and paired IDM timing are not tested.",
+    "observedAfterMs": 651.54,
+    "catalogSha256Before": "38aec35f9cfd710d77d96ab5522f5693530e58d152c8a9f130ebb9ccfa69fb2e",
+    "catalogSha256After": "38aec35f9cfd710d77d96ab5522f5693530e58d152c8a9f130ebb9ccfa69fb2e",
+    "catalogBytesChanged": false,
+    "passed": true,
+    "ownedProcessStopped": true,
+    "normalExitTested": false
+  },
+  "firstObservationMetricCorrection": {
+    "initialObservation": {
+      "version": "12.18",
+      "executable": {
+        "path": "<repository>\\.media-cache\\metadata-restart-maintenance-12.18\\release-native\\UDM.exe",
+        "sha256": "7b9113b1638375ad3c34a16d6b68c32027d9173fe1ba104868c8cc793636be68"
+      },
+      "pid": 23972,
+      "startedAt": "2026-12-15T06:53:55.892889+00:00",
+      "sourceBefore": {
+        "Bytes": 771,
+        "FileId": "261a0c00000002000000000000000000",
+        "Schema": 1,
+        "Sha256": "f958297eef05966d8487befac6f1a715ada58ea53d06b6ce3238a125d193b59a",
+        "Volume": 17045255775912040060
+      },
+      "acceptanceBefore": {
+        "Bytes": 995,
+        "FileId": "231a0c00000003000000000000000000",
+        "Schema": 1,
+        "Sha256": "f5b6698782cee2a479be340d13960feeb30106b2fc691b97c81751ca39ff3fc9",
+        "Volume": 17045255775912040060
+      },
+      "seedExitCode": 197,
+      "checks": [
+        {
+          "name": "The exact qualified production GUI remains alive during the isolated maintenance observation",
+          "passed": true
+        },
+        {
+          "name": "The real MainWindow maintenance route automatically finishes an acknowledged stage without a direct task test call",
+          "passed": true
+        },
+        {
+          "name": "Automatic GUI maintenance publishes the same original full file ID, length and byte digest",
+          "passed": true
+        },
+        {
+          "name": "Automatic GUI maintenance preserves the actual new source object",
+          "passed": true
+        },
+        {
+          "name": "The production loop preserves containing descriptors and all source-retirement dispositions",
+          "passed": true
+        }
+      ],
+      "scope": "Exact uninstrumented production GUI executable, fresh isolated schema-seven data and instance tag, background/silent launch. Omit optional COM type library to avoid global automation hosting. No installed files, user catalog, downloads, browser or IDM state are changed. Owned process is terminated after bounded observation; normal UI Exit, screenshots, installed acceptance and paired IDM timing are not tested.",
+      "observedAfterMs": 979.43,
+      "catalogBytesChanged": true,
+      "passed": true,
+      "ownedProcessStopped": true,
+      "normalExitTested": false
+    },
+    "invalidFields": [
+      "catalogBytesChanged"
+    ],
+    "reason": "The first catalog comparison hashed JSON reserialization instead of the exact prelaunch bytes. Its five original-object/publication assertions remain valid. Preserve that observation and rerun a fresh fixture with an actual raw catalog hash."
+  },
+  "sourceSnapshot": {
+    "path": "docs/validation/main-window-maintenance-12.18/source-snapshot/production-check.py.txt",
+    "sha256": "78888fc1450e4d86f10c6670ca57536699eebb84573c8b01c9f19383ceb5d036"
+  },
+  "appSourceBindingsVerifiedBy": "docs/validation/restart-maintenance-12.18/results.json",
+  "desktopControl": {
+    "available": false,
+    "error": "failed to write kernel assets: The system cannot find the path specified. (os error 3)",
+    "bundledInitializationAttempts": 2,
+    "alternateInitializationAttempts": 1
+  },
+  "normalExitTested": false,
+  "installedAcceptance": false,
+  "visualAcceptance": false,
+  "pairedIdmTiming": false
+}

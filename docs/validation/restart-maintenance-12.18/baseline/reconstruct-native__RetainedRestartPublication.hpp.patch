@@ -1,0 +1,10 @@
+--- a/native/RetainedRestartPublication.hpp
++++ b/native/RetainedRestartPublication.hpp
+@@ -8,7 +8,6 @@
+ class RetainedRestartPublication {
+  static Handle pinDirectory(const fs::path& path){Handle directory(CreateFileW(path.c_str(),FILE_LIST_DIRECTORY|FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,nullptr));FILE_ATTRIBUTE_TAG_INFO attributes{};if(!directory||!GetFileInformationByHandleEx(directory.h,FileAttributeTagInfo,&attributes,sizeof(attributes))||!(attributes.FileAttributes&FILE_ATTRIBUTE_DIRECTORY)||(attributes.FileAttributes&FILE_ATTRIBUTE_REPARSE_POINT))throw std::runtime_error("Acceptance publication requires its ordinary pinned namespaces.");return directory;}
+ public:
+- class MaintenanceTask;
+  // Synchronous bounded IO under the model lock until caller/adoption fencing
+  // permits an off-lock coordinator. Never wait for an unresolved lease here.
+  static std::unique_ptr<PublishedRestartAcceptance> publish(Manager& manager,const PublicationCatalogProof::Lease& proof,std::shared_ptr<const PreparedRestartAcceptance> owner,const std::function<void()>& checkpoint={},const std::function<void(const char*)>& observe={}){
