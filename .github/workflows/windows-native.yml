@@ -2,7 +2,7 @@ name: Windows native development build
 on:
   push:
     branches: [usama/enclosing-acceptance-preparation]
-    paths: ['native/**', 'browser/**', 'assets/**', 'tools/ci-windows-native.ps1', '.github/workflows/windows-native.yml']
+    paths: ['native/**', 'browser/**', 'assets/**', 'drivers/**', '.gitattributes', 'LICENSE', 'NOTICE', 'tools/ci-windows-native.ps1', '.github/workflows/windows-native.yml']
   workflow_dispatch:
 permissions:
   contents: read

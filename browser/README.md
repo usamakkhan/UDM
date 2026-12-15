@@ -1,6 +1,6 @@
 # UDM browser integration
 
-Current development: **UDM 12.23 / browser source 0.75.87**. Native containing-group integration and reply-loss checkpoint correction are undergoing final build/qualification. [Current work and remaining parent/adoption gates](../docs/enclosing-restart-publication-12.23.md). Main/release 12.21 and the installed app remain separate.
+Current development: **UDM 12.23 / browser source 0.75.87**. Native containing-group integration, reply-loss checkpoint correction and Windows build provenance. [Qualification and remaining parent/adoption gates](../docs/enclosing-restart-publication-12.23.md). Main/release 12.21 and the installed app remain separate.
 
 Current local development: **UDM 12.22 / browser source 0.75.86**. Genuine enclosing observation now prepares flushed candidates retaining the original native source cohort; **580 focused checks** pass and all five programs build. [Implementation, measured costs and next containing-enrollment gate](../docs/enclosing-restart-preparation-12.22.md). Published 12.21 and the installed app remain separate.
 

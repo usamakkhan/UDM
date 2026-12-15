@@ -19,7 +19,9 @@ try {
  $udmCiSummary.compilerVersion=(Get-Item -LiteralPath $udmCiSummary.compiler).VersionInfo.FileVersion
  $udmCiSummary.windowsSdk=$env:WindowsSDKVersion
  $udmCiSummary.image=$env:ImageVersion
- $udmCiInputs=@(& git -C $udmCiRepo ls-files native browser assets tools/ci-windows-native.ps1 | Where-Object {$_ -match '\.(c|cpp|h|hpp|rc|ico|png|tlb|ps1)$' -or $_ -in @('browser/chromium/manifest.json','browser/firefox/manifest.json','native/backend-tests.json')} | ForEach-Object { @{path=$_;sha256=(Get-FileHash -LiteralPath (Join-Path $udmCiRepo $_) -Algorithm SHA256).Hash.ToLowerInvariant()} })
+ # Pin the complete tracked input roots, not an extension allowlist: IDL,
+ # manifests, linked libraries and driver protocol headers are build inputs too.
+ $udmCiInputs=@(& git -C $udmCiRepo ls-files native browser assets drivers tools/ci-windows-native.ps1 .github/workflows/windows-native.yml .gitattributes LICENSE NOTICE | ForEach-Object { @{path=$_;sha256=(Get-FileHash -LiteralPath (Join-Path $udmCiRepo $_) -Algorithm SHA256).Hash.ToLowerInvariant()} })
  Save-UdmCiJson 'sources.json' $udmCiInputs
  & (Join-Path $udmCiRepo 'native/build.ps1') -UseInstalledToolchain -ProductionOnly -OmitDebugSymbols -OutputRoot $udmCiBuild *> (Join-Path $udmCiEvidence 'production-build.log')
  if($LASTEXITCODE){throw 'The production build failed.'}
@@ -33,15 +35,25 @@ try {
  })
  $udmCiVersion=([regex]::Match((Get-Content -LiteralPath (Join-Path $udmCiRepo 'native/Version.hpp') -Raw),'UDM_VERSION_STRING\s+"([0-9.]+)"')).Groups[1].Value
  if(!$udmCiVersion -or @($udmCiSummary.programs | Where-Object version -ne $udmCiVersion).Count){throw 'Production version mismatch.'}
- $udmCiSuiteNames=@('EnclosingRestartPublicationTests','EnclosingRestartPreparationTests','EnclosingRestartCatalogObservationTests','RestartBeforeOwnershipTests','RestartScopeOwnershipTests','EnclosingRestartScopeTests','PreparedRestartAcceptanceTests','EnclosingRestartCatalogImageTests','CatalogCheckpointTests','CatalogCommitCoordinatorTests','StagedPostBodyRetentionTests')
+ $udmCiTypeLibrary=Join-Path $udmCiBuild 'release-native/Udm.Automation.tlb'
+ Copy-Item -LiteralPath $udmCiTypeLibrary -Destination $udmCiPrograms
+ $udmCiSummary.auxiliary=@(@{name='Udm.Automation.tlb';bytes=(Get-Item -LiteralPath $udmCiTypeLibrary).Length;sha256=(Get-FileHash -LiteralPath $udmCiTypeLibrary -Algorithm SHA256).Hash.ToLowerInvariant()})
+ foreach($udmCiInput in $udmCiInputs){if([IO.Path]::GetFileName($udmCiInput.path) -match '(?i)(license|copying|notice)'){$udmCiCredit=Join-Path $udmCiEvidence ('credits/'+$udmCiInput.path);New-Item -ItemType Directory -Force -Path (Split-Path $udmCiCredit -Parent) | Out-Null;Copy-Item -LiteralPath (Join-Path $udmCiRepo $udmCiInput.path) -Destination $udmCiCredit}}
+ $udmCiSuiteNames=@('EnclosingRestartPublicationTests','EnclosingRestartPreparationTests','EnclosingRestartCatalogObservationTests','RestartBeforeOwnershipTests','RestartScopeOwnershipTests','EnclosingRestartScopeTests','PreparedRestartAcceptanceTests','EnclosingRestartCatalogImageTests','CatalogCheckpointTests','CatalogCommitCoordinatorTests','StagedPostBodyRetentionTests','RestartFinalPublicationTests','RestartWriterLifetimeTests','RecoveredRestartPublicationTests','PendingRestartPublicationTaskTests')
  & (Join-Path $udmCiRepo 'native/build.ps1') -UseInstalledToolchain -BackendTestsOnly -OmitDebugSymbols -BackendTestNames $udmCiSuiteNames -OutputRoot $udmCiBuild *> (Join-Path $udmCiEvidence 'backend-build.log')
  if($LASTEXITCODE){throw 'The backend test build failed.'}
  $udmCiReports=@();$udmCiPassedChecks=0
+ $udmCiRegistry=Get-Content -LiteralPath (Join-Path $udmCiRepo 'native/backend-tests.json') -Raw | ConvertFrom-Json
  foreach($udmCiSuite in $udmCiSuiteNames){
   $udmCiRoot=Join-Path $env:RUNNER_TEMP ('udm-native-fixtures/'+$udmCiSuite)
   $udmCiLog=Join-Path $udmCiEvidence ($udmCiSuite+'.log')
-  & (Join-Path $udmCiBuild ('release-native/Udm.'+$udmCiSuite+'.exe')) $udmCiRoot *> $udmCiLog
-  $udmCiExit=$LASTEXITCODE
+  $udmCiRegistration=@($udmCiRegistry | Where-Object source -eq $udmCiSuite)
+  if($udmCiRegistration.Count -ne 1 -or $udmCiRegistration[0].timeoutSeconds -le 0){throw ('Missing bounded test registration: '+$udmCiSuite)}
+  $udmCiProcess=Start-Process -FilePath (Join-Path $udmCiBuild ('release-native/Udm.'+$udmCiSuite+'.exe')) -ArgumentList ('"'+$udmCiRoot+'"') -WindowStyle Hidden -PassThru -RedirectStandardOutput $udmCiLog -RedirectStandardError (Join-Path $udmCiEvidence ($udmCiSuite+'.stderr.log'))
+  try {
+   if(!$udmCiProcess.WaitForExit([int]$udmCiRegistration[0].timeoutSeconds*1000)){$udmCiProcess.Kill($true);$null=$udmCiProcess.WaitForExit(5000);throw ('Native suite exceeded its registered timeout: '+$udmCiSuite)}
+   $udmCiExit=$udmCiProcess.ExitCode
+  } finally {$udmCiProcess.Dispose()}
   $udmCiResultPath=Join-Path $udmCiRoot 'results.json'
   if(Test-Path -LiteralPath $udmCiResultPath){Copy-Item -LiteralPath $udmCiResultPath -Destination (Join-Path $udmCiEvidence ($udmCiSuite+'.json'))}
   if($udmCiExit){throw ('Native suite failed: '+$udmCiSuite)}
