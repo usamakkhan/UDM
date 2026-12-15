@@ -194,8 +194,14 @@ Publishing this milestone does not install UDM or reload browser extensions on t
 6. Resume full installed browser/UI/accessibility and paired IDM performance acceptance separately. Complete parity is not established by protocol qualification.
 
 
+
+## Exact checkout-byte audit
+
+A post-commit Windows checkout audit found 28 inherited inputs whose Git newline conversion did not reproduce their qualified build bytes: 23 LF-only files and five existing mixed-ending files. Add narrowly scoped checkout attributes: preserve LF for the former and exact raw bytes for the latter. Stage the existing qualified bytes for the five mixed-ending inputs; comparison ignoring line-ending whitespace finds no source logic change. No historical tag or executable is rewritten. The already built programs and package remain qualified because their actual compiler input files are unchanged. The final release commit is checked against all 458 production input hashes and exact raw reconstruction patches/source snapshots before push.
+
 ## Changed-file inventory
 
+- `.gitattributes`
 - `CHANGELOG.md`
 - `browser/README.md`
 - `browser/chromium/manifest.json`
@@ -243,7 +249,9 @@ Publishing this milestone does not install UDM or reload browser extensions on t
 - `docs/validation/restart-root-admission-12.9/results.json`
 - `docs/validation/restart-root-admission-12.9/source-snapshot/PriorRootReader.cpp.txt`
 - `docs/validation/restart-root-admission-12.9/source-snapshot/ProtocolProcessLoss.cpp.txt`
+- `drivers/signed-network/CaptureSession.hpp`
 - `native/Backup.hpp`
+- `native/BrowserCookies.hpp`
 - `native/CatalogAdmissionRegistry.hpp`
 - `native/CatalogCompatibility.hpp`
 - `native/CatalogFormat.hpp`
@@ -252,6 +260,9 @@ Publishing this milestone does not install UDM or reload browser extensions on t
 - `native/CreatedRestartDraft.hpp`
 - `native/Duplicates.cpp`
 - `native/FreshCatalogRoot.hpp`
+- `native/GlobalLimiter.hpp`
+- `native/GrabberBrowserSession.hpp`
+- `native/MonitorTests.hpp`
 - `native/PreparedRestartAcceptance.hpp`
 - `native/PublicationCatalogProof.hpp`
 - `native/PublishedRestartAcceptance.hpp`

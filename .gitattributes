@@ -7,3 +7,34 @@ NOTICE text eol=lf
 
 # Preserve exact reconstruction-patch bytes recorded in validation manifests.
 docs/validation/**/baseline/*.patch -text
+
+# Preserve the exact qualified 12.10 input bytes on Windows checkout.
+# Existing mixed-ending inputs are retained verbatim; no source logic changes.
+drivers/signed-network/CaptureSession.hpp -text
+native/AdaptiveResources.hpp text eol=lf
+native/Automation.hpp text eol=lf
+native/AutomationServer.hpp text eol=lf
+native/BrowserCookies.hpp -text
+native/BrowserIdentity.hpp text eol=lf
+native/CapturePresentation.hpp text eol=lf
+native/CaptureRules.hpp text eol=lf
+native/ClipboardPolicy.hpp text eol=lf
+native/DirectMediaRefresh.hpp text eol=lf
+native/GlobalLimiter.hpp -text
+native/GrabberBrowserSession.hpp -text
+native/GrabberLoginUi.hpp text eol=lf
+native/HostMain.cpp text eol=lf
+native/MonitorTests.hpp -text
+native/PublicSuffix.hpp text eol=lf
+native/Streaming.hpp text eol=lf
+native/third_party/json.hpp text eol=lf
+native/vendor/zlib/zconf.h text eol=lf
+native/vendor/zlib/zlib.h text eol=lf
+native/QueueWake.hpp text eol=lf
+native/GrabberScriptBudget.hpp text eol=lf
+native/GrabberLinks.hpp text eol=lf
+native/FtpProxyPolicy.hpp text eol=lf
+native/CaptureExclusions.cpp text eol=lf
+native/QuotaWarningText.hpp text eol=lf
+native/FileInfoSelectorMetadata.hpp text eol=lf
+native/FileInfoSelectorText.hpp text eol=lf

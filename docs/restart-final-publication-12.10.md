@@ -71,3 +71,7 @@ Publishing this milestone does not install UDM or reload browser extensions on t
 4. Integrate normal producers and all caller/adoption lifetimes. Keep default fresh-root format four and existing-root conversion disabled until the entire protocol is qualified.
 5. Move destructive IO off model locks only with original-owner/adoption fences and outside-lock cancellation/joins; reuse typed pinned observations to avoid duplicate startup parsing without weakening root verification.
 6. Resume full installed browser/UI/accessibility and paired IDM performance acceptance separately. Complete parity is not established by protocol qualification.
+
+## Exact checkout-byte audit
+
+A post-commit Windows checkout audit found 28 inherited inputs whose Git newline conversion did not reproduce their qualified build bytes: 23 LF-only files and five existing mixed-ending files. Add narrowly scoped checkout attributes: preserve LF for the former and exact raw bytes for the latter. Stage the existing qualified bytes for the five mixed-ending inputs; comparison ignoring line-ending whitespace finds no source logic change. No historical tag or executable is rewritten. The already built programs and package remain qualified because their actual compiler input files are unchanged. The final release commit is checked against all 458 production input hashes and exact raw reconstruction patches/source snapshots before push.
