@@ -1,5 +1,10 @@
 # Restart acceptance: catalog-bound publication plan — 11.70
 
+Release **UDM 12.10 / Chromium and Firefox 0.75.74** includes 12.9 physically admitted restart roots and 12.10 original-owner final acceptance publication. Five native programs build; 1,250 focused native/host/process checks and 76 separate browser fixtures pass. Default roots remain format four; qualified reopening, normal immutable producers and ancestor retirement remain gated. Installed browser/UI and IDM parity are unverified. Earlier candidate/release statements below preserve their historical scope. [Complete changelog](changelog-12.8-to-12.10.md) · [Current implementation and next gates](restart-final-publication-12.10.md).
+
+Local candidate **UDM 12.9 / browser source 0.75.73** adds opt-in fresh format-five admission and root-owned reopened descriptor retention. Five programs build; **1,103 focused checks** pass, including 80 admission checks, fifteen actual process exits and exact prior-Core refusal. Default root creation stays four; no existing-root conversion, normal immutable producers, final publication, retirement, installer, installation or publication. [Implementation and next gates](restart-root-admission-12.9.md). Published release remains 12.8.
+
+
 Published release **UDM 12.8 / browser 0.75.72** includes all 12.5–12.8 recovery safeguards. Five programs build; 712 focused native/host checks and 76 separate browser fixtures pass. Trusted startup import, normal final acceptance/retirement and IDM parity remain unfinished. Publishing does not install the app. Earlier candidate/release statements below are historical. [Complete changelog](changelog-12.4-to-12.8.md) · [Release and limits](release-v12.8.md).
 
 Implementation follow-up **12.7 / browser source 0.75.71**: [live accepted-preparation floor](restart-live-floor-12.7.md) keeps exact descriptor data through owner release, later writes and mutable rollback for this Manager lifetime. Real rejected/lost-reply and both writer-order cases, unchanged automatic checkpoints, the 128/129 bound and address reuse pass. This is not trusted startup import or a stage capability: the production coordinator still needs an owning writer/source handoff through all captured outcomes. Format-five/root admission, durable reopened acceptance, resolved ancestry and final publication/cleanup remain gates.
@@ -108,3 +113,10 @@ These are protocol requirements, not a claim that a generic append-only map alon
 ## 12.8 — owning captured restart publication
 
 UDM 12.8 / browser 0.75.72 retains the actual prepared stage and original creator cohort through every captured catalog writer, even after caller/lease abandonment. Data-only retained enrollment is private; accepted metadata outlives completed native handles. Ten native suites plus the isolated host pass 712 focused checks; separate release browser fixtures pass 76. This remains opt-in groundwork. Trusted startup import, fresh root/protocol admission, final publication, ancestry retirement and normal caller adoption remain gated. See [implementation](restart-writer-owner-12.8.md) and [release changelog](changelog-12.4-to-12.8.md).
+
+
+## 12.9 — admission/retention gate completed; final IO next
+
+The explicit fresh five route now seals origin/readiness protocol fields, announces both compatibility features and rejects cached/unbound promotion before changing the lifetime format. Actual current/prior readers, fifteen real process exits, readonly host boundaries and accepted reopen retention pass. Stored four fields remain untrusted; a typed admitted ledger retains proof data without reconstructing source creators. Full details and retained failures are in [the current implementation](restart-root-admission-12.9.md).
+
+Do not treat step 3 as default activation: the default producer stays four, conversion remains disabled and normal five restart cleanup defers. Next bind original final publication to the accepted native owner/root, then qualify anchored artifact reopening, every ancestor's acceptance and resolved/retired records. Only then migrate the sixteen normal callers and enable a new-root workflow. Startup observation reuse, registered process-loss coverage, installed UI/browser/media, physical DPI/accessibility and all-background-work IDM timing remain separate acceptance gates.

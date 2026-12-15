@@ -250,7 +250,7 @@ JobPtr Manager::restartDuplicate(JobPtr candidate,JobPtr existing){
  recoverRestarts();return existing;
 }
 void Manager::recoverRestarts(){try{
- Lock lock(mutex);if(catalogTransaction||stopping)return;
+ Lock lock(mutex);if(catalogTransaction||stopping||CatalogAdmissionRegistry::immutableRestartOf(*this))return;
  // A discovery lifetime invalidates detached negative proofs even if this
  // pass restores identical state or retires its last journal before returning.
  auto recoveryLifetime=PublicationOwnership::discovery(*this);

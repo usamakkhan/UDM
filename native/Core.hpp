@@ -215,6 +215,7 @@ class Manager {
  friend struct RenderedGrabberTestAccess;
  friend class HistoryRemovalPersistence;
  friend class PendingHistoryRemovalTask;
+ friend class RetainedRestartPublication;
  friend struct CatalogCheckpointTestAccess;
  friend void saveRenderedGrabberState(Manager&,const Json&);
  friend void saveCaptureStore(Manager&,const Json&);

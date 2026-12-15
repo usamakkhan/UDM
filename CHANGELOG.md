@@ -1,5 +1,17 @@
 # Release history
 
+## 12.10 / browser 0.75.74 — original-owner final acceptance publication
+
+Publish the exact original native stage only through its own acknowledged containing write and independently admitted format-five root. Pin original sources and namespaces; preserve exact object identity through nonreplacement rename, write-handle retirement, raw readback and final-name binding. Retain explicit Prepared/Published/Pinned phases, a readonly owning result and same-owner continuation after lost replies or allocation failure. Preserve the generic one-shot API and refuse foreign/equal-byte successors, borrowed owners, cancellation before commit and unacknowledged leases.
+
+All five programs build at 12.10.0.0. **1,250 focused native/host/process checks** pass, plus **76 separate browser fixtures**. The new publication suite passes 147; five actual publication-loss children and fifteen root-loss children run. All fifteen previous native assertion arrays match. Package and publish accumulated 12.9–12.10 work from v12.8. Default roots stay four; normal producers, qualified artifact reopening, ancestor retirement and full IDM parity remain open. [Implementation and evidence](docs/restart-final-publication-12.10.md) · [Complete release changelog](docs/changelog-12.8-to-12.10.md).
+
+## 12.9 / browser source 0.75.73 — admitted restart roots and reopened retention
+
+Add an explicitly opted-in fresh format-five producer/reader/compatibility contract. Seal its birth schema/protocol, reject mutable promotion before raising a lifetime floor, and retain strict qualified descriptor data with the physical root. Require original stage ownership for each new containing record; preserve rollback, rejection/lost-reply and historical metadata semantics. Default root creation remains four, existing-root conversion stays disabled, and five defers legacy restart marker rewriting/cleanup. Refuse unsupported physical-root recovery images before export/restore.
+
+All five programs build at 12.9.0.0. **1,103 focused checks pass**: 1,007 registered native, 39 process-loss and 57 actual-host assertions. Include 80 new admission checks, fifteen real process exits, exact prior-reader refusal and the frozen missing-refusal counterexample. Verify 457 pins, 42 objects, prior inputs/artifacts and 91 installed hashes. Preserve intermediate builds, the permission-fixture failure/correction and reserve stop. Compress 347 reviewed files losslessly without deletion or another media copy. No installer, installation, commit or publication. Normal immutable producers, final acceptance/source reopening, ancestry retirement and IDM parity remain open. [Implementation, evidence and next gates](docs/restart-root-admission-12.9.md).
+
 ## 12.8 / browser 0.75.72 — original owners through captured writes
 
 Add a typed owning persistence handoff for the prepared stage and original creator cohort. Make data-only retained enrollment private. Keep native handles alive through caller/lease abandonment and every captured writer; retire them after the last terminal outcome while retaining accepted metadata independently. Refuse null/released owners without inventing a later acknowledgement. No new worker, source copy, timer or final-publication authority.

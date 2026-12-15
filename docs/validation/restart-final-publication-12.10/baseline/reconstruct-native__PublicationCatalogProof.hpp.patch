@@ -1,0 +1,20 @@
+--- a/native/PublicationCatalogProof.hpp
++++ b/native/PublicationCatalogProof.hpp
+@@ -370,17 +370,6 @@
+  // Additional opt-in lifetime floor. No persisted-row import or IO authority.
+  // Caller holds Manager::mutex; only a native prepared owner mints this DTO.
+ private:
+- // Caller holds the model lock. Stored floor data alone cannot authorize IO.
+- static std::shared_ptr<const void> authorizeRestartPublication(const Manager& manager,const Lease& proof,const std::shared_ptr<const void>& original,const RestartCatalogDisposition& disposition){
+-  const auto admitted=CatalogAdmissionRegistry::admittedRestartsOf(manager);if(!admitted||disposition.schema!=5||admitted->origin()!=disposition.origin)throw std::runtime_error("Final restart publication requires its independently admitted protocol root.");
+-  const auto snapshot=manager.snapshot();if(!disposition.matchesEnvelope(snapshot))throw std::runtime_error("The publication root contract changed.");auto ledger=snapshot.find(restartPreparationKey);if(ledger==snapshot.end()||!ledger->is_object()||!ledger->contains(disposition.attempt))throw std::runtime_error("The accepted preparation is unavailable.");
+-  auto lifetime=CatalogAdmissionRegistry::lifetimeOf(manager).lock();auto& shared=state();std::lock_guard<std::mutex> lock(shared.mutex);
+-  if(!lifetime||proof.manager!=&manager||!proof.entry||!proof.entry->owner||!original||proof.entry->restartOwner.get()!=original.get()||proof.entry->restartOwner.owner_before(original)||original.owner_before(proof.entry->restartOwner))throw std::runtime_error("Final publication requires this original owner's live containing lease.");
+-  const auto& entry=proof.entry;const auto entries=shared.entries.find(&manager);const auto floors=shared.restartFloors.find(&manager);
+-  if(entries==shared.entries.end()||!entries->second.count(entry->id)||entries->second.at(entry->id)!=entry||floors==shared.restartFloors.end()||floors->second.lifetime.lock()!=lifetime||!entry->restartFloor||!entry->restartDisposition||entry->restartDisposition->preparation!=disposition.preparation||!entry->durable.load(std::memory_order_acquire)||!entry->restartFloor->accepted)throw std::runtime_error("This containing publication has not acknowledged the original stage.");
+-  const auto row=floors->second.rows.find(disposition.attempt);if(row==floors->second.rows.end()||row->second!=entry->restartFloor||!sameRootValue(ledger->at(disposition.attempt),row->second->descriptor))throw std::runtime_error("The retained original publication binding changed.");
+-  return entry->restartOwner;
+- }
+  static Lease prepareRetainedRestart(const Manager& manager,const RestartCatalogDisposition& disposition,std::shared_ptr<const void> originalOwner){
+   if(!originalOwner)throw std::runtime_error("Retained restart publication requires its original native owner.");
+   RestartEnrollment enrollment(manager,disposition);const auto snapshot=manager.snapshot();if(!disposition.matches(snapshot))throw std::runtime_error("The retained restart disposition changed before enrollment.");if(CatalogAdmissionRegistry::immutableRestartOf(manager))RestartAdmissionLedger::validateRows(snapshot);

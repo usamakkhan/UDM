@@ -1,5 +1,13 @@
 [
   {
+    "source": "RestartFinalPublicationTests",
+    "timeoutSeconds": 240
+  },
+  {
+    "source": "RestartRootAdmissionTests",
+    "timeoutSeconds": 240
+  },
+  {
     "source": "RestartWriterLifetimeTests",
     "timeoutSeconds": 240
   },

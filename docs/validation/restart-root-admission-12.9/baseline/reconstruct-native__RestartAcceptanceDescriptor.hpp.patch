@@ -1,0 +1,11 @@
+--- a/native/RestartAcceptanceDescriptor.hpp
++++ b/native/RestartAcceptanceDescriptor.hpp
+@@ -96,7 +96,7 @@
+    try{anchor=Json::parse(currentCatalog->text(),[&](int depth,Json::parse_event_t event,Json& field){if(checkpoint)checkpoint();if(depth>256)throw std::runtime_error("Restart anchor nesting exceeds its supported bound.");if(event==Json::parse_event_t::object_start)objects.emplace_back();else if(event==Json::parse_event_t::object_end)objects.pop_back();else if(event==Json::parse_event_t::key){if(objects.empty()||!objects.back().insert(field.get<std::string>()).second)throw std::runtime_error("Ambiguous restart anchor fields.");}return true;});}catch(const Cancelled&){throw;}catch(const std::exception&){return Match::InvalidAnchor;}
+    if(!anchor.is_object())return Match::InvalidAnchor;
+    const auto integer=[&](const char* key,i64 expected){const auto found=anchor.find(key);return found!=anchor.end()&&found->is_number_integer()&&num(anchor,key)==expected;};
+-   // Observational matching alone grants no admitted-root, retention or IO authority.
++   // This reader is a protocol prototype only; Manager still refuses schema 5.
+    if(!integer("Schema",5)||!integer("RootProtocol",1)||!integer("RestartProtocol",1))return Match::UnsupportedAnchor;
+    const auto origin=anchor.find("RootOrigin");if(origin==anchor.end()||!origin->is_string()||str(anchor,"RootOrigin")!=expectedOrigin)return Match::ForeignRoot;
+    const auto preparations=anchor.find("RestartAcceptancePreparations");if(preparations==anchor.end())return Match::MissingAnchor;if(!preparations->is_object())return Match::InvalidAnchor;

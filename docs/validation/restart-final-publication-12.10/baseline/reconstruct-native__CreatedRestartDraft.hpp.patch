@@ -1,0 +1,10 @@
+--- a/native/CreatedRestartDraft.hpp
++++ b/native/CreatedRestartDraft.hpp
+@@ -33,7 +33,6 @@
+  const Json& reference()const noexcept{return description;}
+  const fs::path& journalPath()const noexcept{return path;}
+  bool publicationPinned()const noexcept{return source&&source->isOpen()&&pin&&pin->isOpen();}
+- std::unique_ptr<RecoveryJournal> pinOriginalName()const{if(!publicationPinned())throw std::runtime_error("The original source creator is no longer pinned.");auto current=RecoveryJournal::pinRead(path,*source);if(!current->fingerprint().same(RecoveryFingerprint::parse(description.at("Source"))))throw std::runtime_error("The original source name changed before acceptance publication.");return current;}
+  // An enclosing owner may finish metadata/configuration after creation. It
+  // must retain the same actual source and parts generation, then prove the
+  // complete final row through its own exact containing catalog publication.

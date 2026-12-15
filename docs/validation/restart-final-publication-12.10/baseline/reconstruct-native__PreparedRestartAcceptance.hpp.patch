@@ -1,0 +1,56 @@
+--- a/native/PreparedRestartAcceptance.hpp
++++ b/native/PreparedRestartAcceptance.hpp
+@@ -5,40 +5,14 @@
+ namespace udm {
+ // An unpublished acceptance candidate owned together with its original native
+ // draft creators. This is not a retained catalog decision or a cleanup right.
+-// Only the typed containing-publication coordinator can publish this writer.
++// No public publish API exists until the containing durable proof is supplied.
+ class PreparedRestartAcceptance {
+- friend class RetainedRestartPublication;
+- friend class PublishedRestartAcceptance;
+-public:
+- enum class PublicationPhase {Prepared,Published,Pinned};
+-private:
+  static_assert(std::is_nothrow_move_constructible_v<RestartCatalogDisposition>,"Disposition transfer must preserve the caller-cohort strong guarantee.");
+  static_assert(std::is_nothrow_move_constructible_v<RestartAcceptanceDescriptor>,"Successful owner transfer must not throw after moving the caller cohort.");
+  std::vector<std::unique_ptr<CreatedRestartDraft>> creators;
+  std::unique_ptr<RecoveryJournal::Prepared> writer;
+  const RestartAcceptanceDescriptor description;
+  const RestartCatalogDisposition disposition;
+- mutable std::unique_ptr<RecoveryJournal> publishedReader,finalPin;
+- mutable std::atomic_bool publishing{false};
+- mutable std::atomic<PublicationPhase> publicationPhase{PublicationPhase::Prepared};
+- class PublicationGuard {
+-  const PreparedRestartAcceptance& owner;
+- public:
+-  explicit PublicationGuard(const PreparedRestartAcceptance& value):owner(value){if(owner.publishing.exchange(true,std::memory_order_acq_rel))throw std::runtime_error("Acceptance publication is already in progress.");}
+-  ~PublicationGuard(){owner.publishing.store(false,std::memory_order_release);}
+- };
+- bool sourcesPinned()const noexcept{return !creators.empty()&&std::all_of(creators.begin(),creators.end(),[](const auto& source){return source&&source->publicationPinned();});}
+- void requireNamespace(const fs::path& root,HANDLE acceptanceDirectory)const{
+-  if(!windowsPath::equal(windowsPath::key(finalPath().parent_path()),windowsPath::key(root/L"acceptances"))||!writer->sameParent(acceptanceDirectory))throw std::runtime_error("The prepared stage belongs to another acceptance namespace.");
+-  for(const auto& source:creators)if(!source||!windowsPath::equal(windowsPath::key(source->journalPath().parent_path()),windowsPath::key(root/L"restarts")))throw std::runtime_error("An original creator belongs to another restart namespace.");
+- }
+- std::vector<std::unique_ptr<RecoveryJournal>> pinSourceNames()const{if(!sourcesPinned())throw std::runtime_error("The original restart creator cohort lost its pins.");std::vector<std::unique_ptr<RecoveryJournal>> pins;pins.reserve(creators.size());for(const auto& source:creators)pins.push_back(source->pinOriginalName());return pins;}
+- void finishPublication(const std::function<void(const char*)>& observe)const{
+-  if(finalPin)return;
+-  if(!publishedReader)publishedReader=writer->finishOriginalPublication([&](const char* phase){if(writer->isPublished())publicationPhase.store(PublicationPhase::Published,std::memory_order_release);if(observe)observe(phase);});
+-  const auto expected=RecoveryFingerprint::parse(description.json().at("Acceptance"));if(!publishedReader->fingerprint().same(expected))throw std::runtime_error("The original acceptance reader changed its fingerprint.");
+-  auto pin=RecoveryJournal::pinRead(finalPath(),*publishedReader);if(!pin->fingerprint().same(expected))throw std::runtime_error("The final acceptance name does not bind the original writer.");finalPin=std::move(pin);publishedReader.reset();publicationPhase.store(PublicationPhase::Pinned,std::memory_order_release);if(observe)observe("restart-acceptance-pinned");
+- }
+  PreparedRestartAcceptance(std::vector<std::unique_ptr<CreatedRestartDraft>>&& originals,std::unique_ptr<RecoveryJournal::Prepared>&& prepared,RestartAcceptanceDescriptor&& descriptor,RestartCatalogDisposition&& requirements) noexcept
+   :creators(std::move(originals)),writer(std::move(prepared)),description(std::move(descriptor)),disposition(std::move(requirements)){}
+ public:
+@@ -70,9 +44,8 @@
+  const RestartAcceptanceDescriptor& descriptor()const noexcept{return description;}
+  const fs::path& stagePath()const noexcept{return writer->stagePath();}
+  const fs::path& finalPath()const noexcept{return writer->finalPath();}
+- PublicationPhase phase()const noexcept{return publicationPhase.load(std::memory_order_acquire);}
+- bool isPrepared()const noexcept{return phase()==PublicationPhase::Prepared;}
+- bool publicationPinned()const noexcept{return isPrepared()&&sourcesPinned();}
++ bool isPrepared()const noexcept{return writer&&writer->isPrepared();}
++ bool publicationPinned()const noexcept{return isPrepared()&&!creators.empty()&&std::all_of(creators.begin(),creators.end(),[](const auto& source){return source&&source->publicationPinned();});}
+  size_t sourceCount()const noexcept{return creators.size();}
+ };
+ }

@@ -1,0 +1,11 @@
+--- a/native/Duplicates.cpp
++++ b/native/Duplicates.cpp
+@@ -250,7 +250,7 @@
+  recoverRestarts();return existing;
+ }
+ void Manager::recoverRestarts(){try{
+- Lock lock(mutex);if(catalogTransaction||stopping||CatalogAdmissionRegistry::immutableRestartOf(*this))return;
++ Lock lock(mutex);if(catalogTransaction||stopping)return;
+  // A discovery lifetime invalidates detached negative proofs even if this
+  // pass restores identical state or retires its last journal before returning.
+  auto recoveryLifetime=PublicationOwnership::discovery(*this);

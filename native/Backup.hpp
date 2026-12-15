@@ -43,7 +43,7 @@ struct BackupInventory {
  }
 };
 inline BackupInventory backupInventory(Manager& manager){
- if(readCatalogFormat(manager.snapshot())==CatalogFormat::OriginBound)throw std::runtime_error("Origin-bound recovery images need their own restore contract. No image was created.");
+ if(readCatalogFormat(manager.snapshot())>=CatalogFormat::OriginBound)throw std::runtime_error("Origin-bound recovery images need their own restore contract. No image was created.");
  BackupInventory result;
  auto visit=[&](auto&& self,JobPtr job,bool retired=false)->void{
   if(manager.isActive(job)||job->liveCapture)throw std::runtime_error("Pause downloads and finish browser capture before backing up.");
@@ -85,7 +85,7 @@ inline Json verifyRecoveryImage(const fs::path& original,const Cancel& cancel=Ca
   if(yes(entry,"State")){
    if(stateFound)throw std::runtime_error("Duplicate recovery state.");
    stateFound=true;auto state=parseCatalogDocument(readText(path));
-   const auto required=validateCatalogFormat(state);if(required==CatalogFormat::OriginBound)throw std::runtime_error("Origin-bound recovery images cannot be restored by this image protocol. Original preserved.");
+   const auto required=validateCatalogFormat(state);if(required>=CatalogFormat::OriginBound)throw std::runtime_error("Origin-bound recovery images cannot be restored by this image protocol. Original preserved.");
    if(required!=readCatalogFormat(state))throw std::runtime_error("Recovery state requires catalog migration before restoration. Original image preserved.");
   }
  }

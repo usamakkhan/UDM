@@ -1,0 +1,5 @@
+#include UDM_RESTART_ROOT_BASELINE
+#include <iostream>
+using namespace udm;
+static Json files(const fs::path& root){Json value=Json::object();for(const auto& entry:fs::recursive_directory_iterator(root))if(entry.is_regular_file())value[utf8(entry.path().lexically_relative(root).wstring())]={{"bytes",entry.file_size()},{"hash",fileHash(entry.path())},{"stamp",entry.last_write_time().time_since_epoch().count()}};return value;}
+int wmain(int argc,wchar_t** argv){if(argc!=3)return 2;const auto root=fs::path(argv[1]),output=fs::path(argv[2]);const auto before=files(root);bool refused=false;std::string error;try{Manager manager(root);manager.stop();}catch(const std::exception& e){refused=true;error=e.what();}const bool unchanged=before==files(root);atomicText(output,Json{{"passed",refused&&unchanged},{"refused",refused},{"unchanged",unchanged},{"error",error},{"before",before}}.dump(2),false);return refused&&unchanged?0:1;}

@@ -1,0 +1,11 @@
+--- a/native/backend-tests.json
++++ b/native/backend-tests.json
+@@ -1,8 +1,4 @@
+ [
+-  {
+-    "source": "RestartRootAdmissionTests",
+-    "timeoutSeconds": 240
+-  },
+   {
+     "source": "RestartWriterLifetimeTests",
+     "timeoutSeconds": 240

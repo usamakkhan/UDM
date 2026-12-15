@@ -2,7 +2,9 @@
 #include "Core.hpp"
 #include "RecoveryFingerprint.hpp"
 #include <winternl.h>
+#include <type_traits>
 namespace udm {
+class PreparedRestartAcceptance;
 // A discovery snapshot denies byte writers but permits namespace replacement.
 // Retirement requires a same-object exclusive claim, never a pathname guess.
 class RecoveryJournal {
@@ -97,7 +99,8 @@ public:
 // neither preparation nor publication proves catalog/root acceptance.
 class RecoveryJournal::Prepared {
  friend class RecoveryJournal;
- Handle parent,writer;const fs::path destination,stage;std::string bytes;std::unique_ptr<RecoveryJournal> reader;const RecoveryFingerprint created;const StagePurpose purpose;bool published=false;
+ friend class PreparedRestartAcceptance;
+ Handle parent,writer,publicationBridge;const fs::path destination,stage;std::string bytes;std::unique_ptr<RecoveryJournal> reader;const RecoveryFingerprint created;const StagePurpose purpose;bool published=false,bound=false;
  Prepared(Handle&& directory,Handle&& source,fs::path finalPath,fs::path stagePath,std::string contents,std::unique_ptr<RecoveryJournal> result,RecoveryFingerprint fingerprint,StagePurpose kind)
   :parent(std::move(directory)),writer(std::move(source)),destination(std::move(finalPath)),stage(std::move(stagePath)),bytes(std::move(contents)),reader(std::move(result)),created(std::move(fingerprint)),purpose(kind){}
 public:
@@ -108,19 +111,33 @@ public:
  // Preserve abandoned/failed stages. No destructor or prefix cleanup grants
  // permission to remove an unpublished or catalog-bound object.
  std::unique_ptr<RecoveryJournal> publish(const std::function<void(const char*)>& observe={}){
-  if(!writer||published||!reader)throw std::runtime_error("The prepared recovery writer cannot publish again.");
-  const auto final=destination.filename().wstring();std::vector<BYTE> buffer(offsetof(FILE_RENAME_INFO,FileName)+final.size()*sizeof(wchar_t));auto* rename=reinterpret_cast<FILE_RENAME_INFO*>(buffer.data());rename->ReplaceIfExists=FALSE;rename->RootDirectory=parent.h;rename->FileNameLength=static_cast<DWORD>(final.size()*sizeof(wchar_t));memcpy(rename->FileName,final.data(),rename->FileNameLength);
-  using Set=NTSTATUS(NTAPI*)(HANDLE,PIO_STATUS_BLOCK,PVOID,ULONG,FILE_INFORMATION_CLASS);auto set=reinterpret_cast<Set>(GetProcAddress(GetModuleHandleW(L"ntdll.dll"),"NtSetInformationFile"));IO_STATUS_BLOCK io{};
-  if(!set||set(writer.h,&io,rename,static_cast<ULONG>(buffer.size()),static_cast<FILE_INFORMATION_CLASS>(10))<0)throw std::runtime_error("A competing recovery record prevented publication. Both records were preserved.");published=true;if(observe)observe(stageEvent(purpose,StageEvent::Published));
-  Handle bridge(ReOpenFile(writer.h,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,0));if(!bridge)throw std::runtime_error("Cannot retain the created recovery object.");if(!CloseHandle(writer.h))throw std::runtime_error("Cannot close the recovery writer.");writer.h=INVALID_HANDLE_VALUE;
-  if(observe)observe(stageEvent(purpose,StageEvent::WriterClosed));
-  Handle pin(ReOpenFile(bridge.h,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_DELETE,0));FILE_ID_INFO held{};if(!pin||!GetFileInformationByHandleEx(pin.h,FileIdInfo,&held,sizeof(held))||held.VolumeSerialNumber!=reader->identity.VolumeSerialNumber||memcmp(held.FileId.Identifier,reader->identity.FileId.Identifier,16))throw std::runtime_error("Cannot bind the new recovery reader to its writer.");
-  // Exclude byte writers before verifying the actual writer object. Retain
-  // the pre-publication digest only after exact original-byte readback.
-  LARGE_INTEGER length{};if(!GetFileSizeEx(pin.h,&length)||length.QuadPart!=static_cast<LONGLONG>(bytes.size()))throw std::runtime_error("The created recovery record changed during rebinding.");
-  std::vector<char> chunk(std::min<size_t>(bytes.size(),1048576));for(size_t offset=0;offset<bytes.size();){DWORD count=0;const auto amount=static_cast<DWORD>(std::min<size_t>(bytes.size()-offset,chunk.size()));if(!ReadFile(pin.h,chunk.data(),amount,&count,nullptr)||!count||count>amount||memcmp(chunk.data(),bytes.data()+offset,count))throw std::runtime_error("The created recovery bytes changed during rebinding. They were preserved.");offset+=count;}
-  std::swap(reader->file.h,pin.h);reader->rawLength=static_cast<i64>(bytes.size());reader->utf8Bom=bytes.rfind("\xEF\xBB\xBF",0)==0;if(reader->utf8Bom)bytes.erase(0,3);reader->contents=std::move(bytes);reader->payloadAvailable=true;reader->claimAllowed=true;reader->capturedFingerprint=created;if(observe)observe(stageEvent(purpose,StageEvent::Bound));return std::move(reader);
+  if(!writer||published||!reader)throw std::runtime_error("The prepared recovery writer cannot publish again.");return finishOriginalPublication(observe);
  }
+private:
+ bool sameParent(HANDLE directory)const{FILE_ID_INFO expected{},actual{};return parent&&directory&&GetFileInformationByHandleEx(parent.h,FileIdInfo,&expected,sizeof(expected))&&GetFileInformationByHandleEx(directory,FileIdInfo,&actual,sizeof(actual))&&expected.VolumeSerialNumber==actual.VolumeSerialNumber&&!memcmp(expected.FileId.Identifier,actual.FileId.Identifier,16);}
+ // A separate original-owner continuation. The public generic API deliberately
+ // remains one-shot. Never reopen an arbitrary path to reconstruct its writer.
+ std::unique_ptr<RecoveryJournal> finishOriginalPublication(const std::function<void(const char*)>& observe){
+  if(!reader)throw std::runtime_error("The original recovery reader has already transferred.");
+  if(!published){
+   if(!writer)throw std::runtime_error("The original recovery writer is unavailable.");const auto final=destination.filename().wstring();std::vector<BYTE> buffer(offsetof(FILE_RENAME_INFO,FileName)+final.size()*sizeof(wchar_t));auto* rename=reinterpret_cast<FILE_RENAME_INFO*>(buffer.data());rename->ReplaceIfExists=FALSE;rename->RootDirectory=parent.h;rename->FileNameLength=static_cast<DWORD>(final.size()*sizeof(wchar_t));memcpy(rename->FileName,final.data(),rename->FileNameLength);
+   using Set=NTSTATUS(NTAPI*)(HANDLE,PIO_STATUS_BLOCK,PVOID,ULONG,FILE_INFORMATION_CLASS);auto set=reinterpret_cast<Set>(GetProcAddress(GetModuleHandleW(L"ntdll.dll"),"NtSetInformationFile"));IO_STATUS_BLOCK io{};
+   if(!set||set(writer.h,&io,rename,static_cast<ULONG>(buffer.size()),static_cast<FILE_INFORMATION_CLASS>(10))<0)throw std::runtime_error("A competing recovery record prevented publication. Both records were preserved.");published=true;if(observe)observe(stageEvent(purpose,StageEvent::Published));
+  }
+  if(writer){
+   if(!publicationBridge){Handle createdBridge(ReOpenFile(writer.h,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,0));if(!createdBridge)throw std::runtime_error("Cannot retain the created recovery object.");std::swap(publicationBridge.h,createdBridge.h);}
+   if(!CloseHandle(writer.h))throw std::runtime_error("Cannot close the recovery writer.");writer.h=INVALID_HANDLE_VALUE;if(observe)observe(stageEvent(purpose,StageEvent::WriterClosed));
+  }
+  if(!bound){
+   if(!publicationBridge)throw std::runtime_error("The original publication bridge is unavailable.");Handle pin(ReOpenFile(publicationBridge.h,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_DELETE,0));FILE_ID_INFO held{};if(!pin||!GetFileInformationByHandleEx(pin.h,FileIdInfo,&held,sizeof(held))||held.VolumeSerialNumber!=reader->identity.VolumeSerialNumber||memcmp(held.FileId.Identifier,reader->identity.FileId.Identifier,16))throw std::runtime_error("Cannot bind the new recovery reader to its writer.");
+   LARGE_INTEGER length{};if(!GetFileSizeEx(pin.h,&length)||length.QuadPart!=static_cast<LONGLONG>(bytes.size()))throw std::runtime_error("The created recovery record changed during rebinding.");LARGE_INTEGER begin{};if(!SetFilePointerEx(pin.h,begin,nullptr,FILE_BEGIN))throw std::runtime_error("Cannot rewind the original publication reader.");std::vector<char> chunk(std::min<size_t>(bytes.size(),1048576));for(size_t offset=0;offset<bytes.size();){DWORD count=0;const auto amount=static_cast<DWORD>(std::min<size_t>(bytes.size()-offset,chunk.size()));if(!ReadFile(pin.h,chunk.data(),amount,&count,nullptr)||!count||count>amount||memcmp(chunk.data(),bytes.data()+offset,count))throw std::runtime_error("The created recovery bytes changed during rebinding. They were preserved.");offset+=count;}
+   static_assert(std::is_nothrow_move_constructible_v<RecoveryFingerprint>,"Verified fingerprint installation must not throw after transferring original bytes.");auto fingerprint=created;
+   std::swap(reader->file.h,pin.h);reader->rawLength=static_cast<i64>(bytes.size());reader->utf8Bom=bytes.rfind("\xEF\xBB\xBF",0)==0;if(reader->utf8Bom)bytes.erase(0,3);reader->contents=std::move(bytes);reader->payloadAvailable=true;reader->claimAllowed=true;reader->capturedFingerprint.emplace(std::move(fingerprint));bound=true;
+   {Handle retired;std::swap(publicationBridge.h,retired.h);}if(observe)observe(stageEvent(purpose,StageEvent::Bound));
+  }
+  return std::move(reader);
+ }
+
 };
 inline std::unique_ptr<RecoveryJournal::Prepared> RecoveryJournal::prepareNew(const fs::path& path,std::string bytes,const std::function<void(const char*)>& observe,StagePurpose purpose){
  if(!path.is_absolute()||path.filename().empty()||path.filename()==L"."||path.filename()==L".."||path.filename().wstring().find(L':')!=std::wstring::npos||bytes.size()>RecoveryFingerprint::maximumBytes||(purpose!=StagePurpose::RestartDraft&&purpose!=StagePurpose::AcceptanceCandidate))throw std::runtime_error("Unsupported new recovery record path or size.");

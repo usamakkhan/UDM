@@ -1,0 +1,33 @@
+--- a/native/CatalogAdmissionRegistry.hpp
++++ b/native/CatalogAdmissionRegistry.hpp
+@@ -11,8 +11,7 @@
+ // observation/lease methods never take Manager locks or perform filesystem IO.
+ class CatalogAdmissionRegistry {
+  struct Entry {std::string binding,selection;std::shared_ptr<const CatalogAdmissionReservation> prepared;std::atomic<unsigned long long> durable{0};size_t publications=0;bool owner=true,installed=false,resolving=false;Entry(std::string value,std::string identity):binding(std::move(value)),selection(std::move(identity)){};};
+- static std::atomic<size_t>& immutableRootCount(){static std::atomic<size_t> value{0};return value;}
+- struct State {std::shared_ptr<const RestartAdmissionLedger> restartLedger;~State(){if(restartLedger)immutableRootCount().fetch_sub(1,std::memory_order_release);}std::mutex mutex;std::condition_variable changed;std::map<std::string,std::shared_ptr<Entry>> entries;std::atomic<int> catalogFormatFloor{1};std::atomic_bool compatibilityBlocked{false};};
++ struct State {std::mutex mutex;std::condition_variable changed;std::map<std::string,std::shared_ptr<Entry>> entries;std::atomic<int> catalogFormatFloor{1};std::atomic_bool compatibilityBlocked{false};};
+  std::shared_ptr<State> state=std::make_shared<State>();
+  const Manager* attachedOwner=nullptr;std::unique_ptr<CatalogRootLease> rootOwner;std::unique_ptr<CatalogRootOrigin> rootOrigin;
+  struct Owners {std::mutex mutex;std::map<const Manager*,std::weak_ptr<State>> values;};
+@@ -34,17 +33,14 @@
+  // Type-erased weak ownership for native capabilities. The owner index, not a
+  // recycled Manager address, decides whether a capability still belongs here.
+  static std::weak_ptr<const void> lifetimeOf(const Manager& manager){auto& index=owners();std::lock_guard lock(index.mutex);auto found=index.values.find(&manager);return found==index.values.end()?std::weak_ptr<const void>{}:std::weak_ptr<const void>(found->second);}
+- static bool anyImmutableRestarts()noexcept{return immutableRootCount().load(std::memory_order_acquire)!=0;}
+- static std::shared_ptr<const RestartAdmissionLedger> admittedRestartsOf(const Manager& manager){if(!anyImmutableRestarts())return {};auto& index=owners();std::lock_guard lock(index.mutex);auto found=index.values.find(&manager);if(found==index.values.end())return {};auto current=found->second.lock();return current?current->restartLedger:nullptr;}
+- static bool immutableRestartOf(const Manager& manager){return static_cast<bool>(admittedRestartsOf(manager));}
+  // Manager-lifetime format floor is independent of mutable catalog rollback.
+  // The shared state also expires on constructor failure and address reuse.
+  CatalogFormat catalogFormat()const noexcept{return static_cast<CatalogFormat>(state->catalogFormatFloor.load(std::memory_order_acquire));}
+- void requireCatalogFormat(CatalogFormat format){if(format>=CatalogFormat::OriginBound&&(!rootOrigin||rootOrigin->catalogFormat()!=format))throw std::runtime_error("This Manager cannot promote its admitted physical-root protocol. Data preserved.");const auto required=static_cast<int>(format);auto current=state->catalogFormatFloor.load(std::memory_order_acquire);while(current<required&&!state->catalogFormatFloor.compare_exchange_weak(current,required,std::memory_order_acq_rel,std::memory_order_acquire)) {}}
++ void requireCatalogFormat(CatalogFormat format)noexcept{const auto required=static_cast<int>(format);auto current=state->catalogFormatFloor.load(std::memory_order_acquire);while(current<required&&!state->catalogFormatFloor.compare_exchange_weak(current,required,std::memory_order_acq_rel,std::memory_order_acquire)) {}}
+  void refuseCompatibility(){state->compatibilityBlocked.store(true,std::memory_order_release);throw CatalogCompatibility::Incompatible("The data folder's compatibility changed. Close UDM and reopen with a compatible version.");}
+  std::unique_ptr<CatalogCompatibility> checkCompatibility(const fs::path& path,int schema){if(state->compatibilityBlocked.load(std::memory_order_acquire))refuseCompatibility();try{return CatalogCompatibility::pin(path,schema);}catch(const CatalogCompatibility::Incompatible&){state->compatibilityBlocked.store(true,std::memory_order_release);throw;}}
+- void establishRootOrigin(const fs::path& path,const Json& catalog,HANDLE file=nullptr){if(!rootOwner)throw std::logic_error("Root initialization requires this Manager's ownership.");if(rootOrigin)throw std::logic_error("A Manager cannot replace its admitted physical-root contract.");auto admitted=CatalogRootOrigin::activate(path,catalog,file);auto ledger=admitted?admitted->admittedRestarts():nullptr;rootOrigin=std::move(admitted);if(ledger){state->restartLedger=std::move(ledger);immutableRootCount().fetch_add(1,std::memory_order_release);}}
+- void validateRootCatalog(const Json& catalog)const{if(rootOrigin)rootOrigin->validateCatalog(catalog);else if(readCatalogFormat(catalog)>=CatalogFormat::OriginBound)throw std::runtime_error("This Manager cannot promote an unbound root. Data preserved.");}
++ void establishRootOrigin(const fs::path& path,const Json& catalog,HANDLE file=nullptr){if(!rootOwner)throw std::logic_error("Root initialization requires this Manager's ownership.");rootOrigin=CatalogRootOrigin::activate(path,catalog,file);}
++ void validateRootCatalog(const Json& catalog)const{if(rootOrigin)rootOrigin->validateCatalog(catalog);else if(readCatalogFormat(catalog)==CatalogFormat::OriginBound)throw std::runtime_error("This Manager cannot promote an unbound root. Data preserved.");}
+  void claimRoot(const fs::path& path){if(rootOwner)throw std::logic_error("This manager already owns a catalog root.");rootOwner=std::make_unique<CatalogRootLease>(path);}
+  CatalogAdmissionRegistry()=default;CatalogAdmissionRegistry(const CatalogAdmissionRegistry&)=delete;CatalogAdmissionRegistry& operator=(const CatalogAdmissionRegistry&)=delete;
+  ~CatalogAdmissionRegistry(){if(!attachedOwner)return;auto& index=owners();std::lock_guard lock(index.mutex);auto i=index.values.find(attachedOwner);if(i!=index.values.end()&&i->second.lock()==state)index.values.erase(i);}
