@@ -1,0 +1,10 @@
+--- a/native/ReopenedRestartAcceptance.hpp
++++ b/native/ReopenedRestartAcceptance.hpp
+@@ -7,7 +7,6 @@
+ // current consumer adoption, final publication or inventory retirement.
+ class ReopenedRestartAcceptance {
+  friend class RecoveredRestartPublication;
+- friend class AcceptedRestartChain;
+ public:
+  enum class Placement {PreparedStage,PublishedFinal};
+ private:

@@ -1,0 +1,10 @@
+--- a/native/AcceptedRestartChain.hpp
++++ b/native/AcceptedRestartChain.hpp
+@@ -7,7 +7,6 @@
+ public:
+  struct Ancestor {std::string attempt,descriptorSha256;RecoveryFingerprint acceptance;};
+ private:
+- friend class RestartInventoryResolution;
+  std::unique_ptr<ReopenedRestartAcceptance> head;
+  std::vector<std::unique_ptr<RecoveryJournal>> finalPins;
+  const std::vector<Ancestor> accepted;

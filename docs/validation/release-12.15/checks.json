@@ -1,0 +1,89 @@
+{
+  "installerLifecycle": {
+    "passed": true,
+    "checks": [
+      {
+        "passed": true,
+        "name": "Competing installation is rejected before file copying"
+      },
+      {
+        "passed": true,
+        "name": "Blocked installation publishes no payload"
+      },
+      {
+        "passed": true,
+        "name": "Installation succeeds after competing transaction releases its lock"
+      },
+      {
+        "passed": true,
+        "name": "Actual fixture payload is installed"
+      },
+      {
+        "passed": true,
+        "name": "Actual uninstaller is created"
+      },
+      {
+        "passed": true,
+        "name": "Competing uninstall is rejected before payload removal"
+      },
+      {
+        "passed": true,
+        "name": "Blocked uninstall preserves installed payload"
+      },
+      {
+        "passed": true,
+        "name": "Uninstall succeeds after the competing lock is released"
+      },
+      {
+        "passed": true,
+        "name": "Successful uninstall removes its owned payload"
+      },
+      {
+        "passed": true,
+        "name": "Separate partial-download bytes survive the entire lifecycle"
+      }
+    ],
+    "scope": "Isolated owned installer fixture, no normal host installation."
+  },
+  "browser": {
+    "passed": true,
+    "checks": 76,
+    "command": "node --test tests/media-receipt-errors.test.cjs tests/post-auto-capture.test.cjs tests/post-context.test.cjs",
+    "exitCode": 0,
+    "scripts": [
+      {
+        "script": "tests/media-receipt-errors.test.cjs",
+        "sha256": "d2f0147777073e1e74e7a174ae16bad8a981686b5a33d1cc052c104d7358f2cb",
+        "checks": 8
+      },
+      {
+        "script": "tests/post-auto-capture.test.cjs",
+        "sha256": "48d256c3038b3e246f517851c8b334cfe287c65ce7518f400899a38ed32c2cc1",
+        "checks": 40
+      },
+      {
+        "script": "tests/post-context.test.cjs",
+        "sha256": "ba280362976e1275467ecc25a0b2e46487d02d404970bdcf07526cb70da81afe",
+        "checks": 28
+      }
+    ],
+    "scope": "Release preparation Node fixtures, not installed browser acceptance."
+  },
+  "installerSources": [
+    {
+      "path": "installer/test-lifecycle.ps1",
+      "sha256": "798115cd1cad822c4eb7f3faeab88ff63990b307b3cfa52038265c7e5d54809a"
+    },
+    {
+      "path": "installer/tests/LifecycleFixture.iss",
+      "sha256": "ab2370331febb7557ef48d217499603655233b14e64da0ff8f4e847d388f51cb"
+    },
+    {
+      "path": "installer/InstallerLifecycle.iss",
+      "sha256": "60ba9901a8692f9d66cbf051e8a7dba8282885539b8605b48b65afe243147731"
+    }
+  ],
+  "normalHostInstallation": false,
+  "liveBrowserAcceptance": false,
+  "pairedIdmTiming": false
+}

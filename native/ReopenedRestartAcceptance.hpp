@@ -7,6 +7,7 @@ namespace udm {
 // current consumer adoption, final publication or inventory retirement.
 class ReopenedRestartAcceptance {
  friend class RecoveredRestartPublication;
+ friend class AcceptedRestartChain;
 public:
  enum class Placement {PreparedStage,PublishedFinal};
 private:
@@ -44,7 +45,7 @@ public:
   const auto admitted=CatalogAdmissionRegistry::admittedRestartsOf(manager);if(!admitted||!RecoveryFingerprint::hex(attempt,32))throw std::runtime_error("No admitted physical protocol root authorizes this restart reopen.");
   const auto root=manager.root;if(!root.is_absolute())throw std::runtime_error("Restart reopening needs its admitted absolute root.");auto rootName=directory(root);auto parents=pinAncestry(root,rootName.h);
   auto catalog=RecoveryJournal::snapshot(root/L"state.json");const auto current=parseCatalogDocument(catalog->text());auto physical=CatalogRootOrigin::inspect(root,current);
-  if(!physical||physical->catalogFormat()!=CatalogFormat::ImmutableRestart||!physical->admittedRestarts()||physical->admittedRestarts()->physicalRoot().dump()!=admitted->physicalRoot().dump()||physical->admittedRestarts()->origin()!=admitted->origin()||!physical->admittedRestarts()->preparations().contains(attempt)||(admitted->preparations().contains(attempt)&&physical->admittedRestarts()->preparations().at(attempt).dump()!=admitted->preparations().at(attempt).dump()))throw std::runtime_error("The restart preparation no longer belongs to this admitted physical root.");
+  if(!physical||(physical->catalogFormat()!=CatalogFormat::ImmutableRestart&&physical->catalogFormat()!=CatalogFormat::ResolvedRestart)||!physical->admittedRestarts()||physical->admittedRestarts()->physicalRoot().dump()!=admitted->physicalRoot().dump()||physical->admittedRestarts()->origin()!=admitted->origin()||!physical->admittedRestarts()->preparations().contains(attempt)||(admitted->preparations().contains(attempt)&&physical->admittedRestarts()->preparations().at(attempt).dump()!=admitted->preparations().at(attempt).dump()))throw std::runtime_error("The restart preparation no longer belongs to this admitted physical root.");
   auto descriptor=RestartAcceptanceDescriptor::parse(physical->admittedRestarts()->preparations().at(attempt).dump(),checkpoint);const auto& data=descriptor.json();
   auto accepts=directory(root/L"acceptances"),restarts=directory(root/L"restarts");const auto stage=root/L"acceptances"/wide(str(data,"Stage")),final=root/L"acceptances"/wide(str(data,"Final"));
   const bool hasStage=exists(stage),hasFinal=exists(final);if(hasStage==hasFinal)throw std::runtime_error("Restart acceptance names are missing or ambiguous. Both are preserved.");const auto placement=hasFinal?Placement::PublishedFinal:Placement::PreparedStage;const auto path=hasFinal?final:stage,other=hasFinal?stage:final;

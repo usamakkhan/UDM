@@ -1,5 +1,13 @@
 [
   {
+    "source": "RestartInventoryResolutionTests",
+    "timeoutSeconds": 600
+  },
+  {
+    "source": "AcceptedRestartChainTests",
+    "timeoutSeconds": 240
+  },
+  {
     "source": "RecoveredRestartPublicationTests",
     "timeoutSeconds": 240
   },

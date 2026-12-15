@@ -1,0 +1,34 @@
+--- a/native/RestartAdmissionLedger.hpp
++++ b/native/RestartAdmissionLedger.hpp
+@@ -1,6 +1,5 @@
+ #pragma once
+ #include "RestartAcceptanceDescriptor.hpp"
+-#include "RestartResolutionRecord.hpp"
+ namespace udm {
+ class CatalogRootOrigin;
+ // Constructed only after the sealed physical root and its pinned catalog agree.
+@@ -10,7 +9,6 @@
+  const std::string rootOrigin;
+  const Json rootIdentity;
+  const Json records;
+- const Json resolved;
+  static std::string object(const Json& fp){return fp.at("Volume").dump()+":"+str(fp,"FileId");}
+  static Json validate(const Json& catalog,const FILE_ID_INFO& current){
+   auto ledger=catalog.find("RestartAcceptancePreparations");
+@@ -32,14 +30,13 @@
+   }
+   return *ledger;
+  }
+- RestartAdmissionLedger(const Json& catalog,const FILE_ID_INFO& current,Json physicalRoot):rootOrigin(str(catalog,"RootOrigin")),rootIdentity(std::move(physicalRoot)),records(validate(catalog,current)),resolved(RestartResolutionRecord::ledger(catalog,records)){}
++ RestartAdmissionLedger(const Json& catalog,const FILE_ID_INFO& current,Json physicalRoot):rootOrigin(str(catalog,"RootOrigin")),rootIdentity(std::move(physicalRoot)),records(validate(catalog,current)){}
+ public:
+  // Structural validation returns no admission or creator capability.
+- static void validateRows(const Json& catalog){FILE_ID_INFO unknown{};auto records=validate(catalog,unknown);RestartResolutionRecord::ledger(catalog,records);}
++ static void validateRows(const Json& catalog){FILE_ID_INFO unknown{};validate(catalog,unknown);}
+  RestartAdmissionLedger(const RestartAdmissionLedger&)=delete;
+  const std::string& origin()const noexcept{return rootOrigin;}
+  const Json& physicalRoot()const noexcept{return rootIdentity;}
+  const Json& preparations()const noexcept{return records;}
+- const Json& resolutions()const noexcept{return resolved;}
+ };
+ }
