@@ -1,0 +1,76 @@
+{
+  "allDesiredChecksPass": true,
+  "auditCompleted": true,
+  "cases": [
+    {
+      "acceptanceArtifacts": 0,
+      "containingWrites": 1,
+      "durablePreparation": false,
+      "liveEqualsSaved": true,
+      "oldPartialPresent": false,
+      "oldPartialUnchanged": false,
+      "phases": [
+        "deferred-save",
+        "restart-journal-written",
+        "deferred-save",
+        "snapshot-prepared",
+        "directories-ready",
+        "temporary-opened",
+        "bytes-written",
+        "temporary-flushed",
+        "control-catalog-written",
+        "restart-chain-marked",
+        "restart-cleanup-ready"
+      ],
+      "restarted": true,
+      "schema": 4,
+      "sourceReceipts": 0
+    },
+    {
+      "acceptanceArtifacts": 1,
+      "containingWrites": 1,
+      "durablePreparation": true,
+      "liveEqualsSaved": true,
+      "oldPartialPresent": true,
+      "oldPartialUnchanged": true,
+      "phases": [
+        "deferred-save",
+        "restart-before-captured",
+        "restart-journal-written",
+        "deferred-save",
+        "restart-catalog-proposal-frozen",
+        "restart-acceptance-stage-created",
+        "restart-acceptance-stage-flushed",
+        "restart-catalog-image-frozen",
+        "snapshot-prepared",
+        "directories-ready",
+        "temporary-opened",
+        "bytes-written",
+        "temporary-flushed",
+        "control-catalog-written"
+      ],
+      "restarted": true,
+      "schema": 7,
+      "sourceReceipts": 1
+    }
+  ],
+  "checks": [
+    {
+      "name": "The actual ordinary admission preserves one selected producer and acknowledges its new generation",
+      "passed": true,
+      "schema": 4
+    },
+    {
+      "name": "The actual ordinary admission preserves one selected producer and acknowledges its new generation",
+      "passed": true,
+      "schema": 7
+    },
+    {
+      "name": "The immutable enclosing admission durably binds an acceptance before releasing its source creator",
+      "passed": true,
+      "schema": 7
+    }
+  ],
+  "error": "",
+  "scope": "Actual current-Core offerDownload Replace under fresh format-four/seven roots, same native original and one paused producer. A failed immutable anchoring assertion is a recorded gap, not passing implementation evidence. No user data, network transfer, production mutation, installed acceptance or IDM timing."
+}

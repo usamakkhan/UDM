@@ -1,0 +1,137 @@
+{
+  "sourcePins": 1368,
+  "passed": true,
+  "version": "12.23",
+  "finishedUtc": "2026-12-16T15:25:54.8773714Z",
+  "commit": "425e12ee3604f05a11408fffc8202ccd9200ddd6",
+  "startedUtc": "2026-12-16T15:18:56.7547299Z",
+  "auxiliary": [
+    {
+      "sha256": "981a7ffa07781d68501d3273f754a1107363184b2164a94cdaac22571eb24ac5",
+      "bytes": 2408,
+      "name": "Udm.Automation.tlb"
+    }
+  ],
+  "image": "20261207.389.1",
+  "programs": [
+    {
+      "sha256": "76f12784fd7af9537ab193bd5ed43fb7912f7d959bd9c0c4cdf1583af6a406e2",
+      "version": "12.23",
+      "numericVersion": "12.23.0.0",
+      "bytes": 15079936,
+      "name": "UDM.exe"
+    },
+    {
+      "sha256": "e56a1a513b799602d345ecd8a10dc16ce5ce60e81d5aa554b0c47b97fb627745",
+      "version": "12.23",
+      "numericVersion": "12.23.0.0",
+      "bytes": 2120704,
+      "name": "Udm.NativeHost.exe"
+    },
+    {
+      "sha256": "b4d79397adfbeac012d2c8e8cabba6194d7fb810fb8b102d8f6ea4c8a72db036",
+      "version": "12.23",
+      "numericVersion": "12.23.0.0",
+      "bytes": 3087360,
+      "name": "Udm.Monitor.exe"
+    },
+    {
+      "sha256": "64debd02bdfd792acf75cb07885846c8cd49474c5d908d7d083f62ac671eca99",
+      "version": "12.23",
+      "numericVersion": "12.23.0.0",
+      "bytes": 1305088,
+      "name": "Udm.SetupHelper.exe"
+    },
+    {
+      "sha256": "d0b45b97e4ec73c4f1e0d7f78179e3b4096ccd2e74ac070c113770bad8fe822e",
+      "version": "12.23",
+      "numericVersion": "12.23.0.0",
+      "bytes": 2456576,
+      "name": "Udm.Automation.exe"
+    }
+  ],
+  "installed": false,
+  "compilerVersion": "19.44.35230.0",
+  "installerCreated": false,
+  "pairedIdmTiming": false,
+  "nativeChecks": 1098,
+  "windowsSdk": "10.0.26100.0\\",
+  "compiler": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe",
+  "suites": [
+    {
+      "suite": "EnclosingRestartPublicationTests",
+      "passed": true,
+      "checks": 82
+    },
+    {
+      "suite": "EnclosingRestartPreparationTests",
+      "passed": true,
+      "checks": 78
+    },
+    {
+      "suite": "EnclosingRestartCatalogObservationTests",
+      "passed": true,
+      "checks": 42
+    },
+    {
+      "suite": "RestartBeforeOwnershipTests",
+      "passed": true,
+      "checks": 52
+    },
+    {
+      "suite": "RestartScopeOwnershipTests",
+      "passed": true,
+      "checks": 31
+    },
+    {
+      "suite": "EnclosingRestartScopeTests",
+      "passed": true,
+      "checks": 50
+    },
+    {
+      "suite": "PreparedRestartAcceptanceTests",
+      "passed": true,
+      "checks": 99
+    },
+    {
+      "suite": "EnclosingRestartCatalogImageTests",
+      "passed": true,
+      "checks": 171
+    },
+    {
+      "suite": "CatalogCheckpointTests",
+      "passed": true,
+      "checks": 53
+    },
+    {
+      "suite": "CatalogCommitCoordinatorTests",
+      "passed": true,
+      "checks": 46
+    },
+    {
+      "suite": "StagedPostBodyRetentionTests",
+      "passed": true,
+      "checks": 47
+    },
+    {
+      "suite": "RestartFinalPublicationTests",
+      "passed": true,
+      "checks": 147
+    },
+    {
+      "suite": "RestartWriterLifetimeTests",
+      "passed": true,
+      "checks": 34
+    },
+    {
+      "suite": "RecoveredRestartPublicationTests",
+      "passed": true,
+      "checks": 114
+    },
+    {
+      "suite": "PendingRestartPublicationTaskTests",
+      "passed": true,
+      "checks": 52
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Next enclosing restart integration gate — current 12.18 evidence
 
+**12.23 follow-up:** the original ordinary closed-cohort admission counterexample now passes with a genuine preparation in the first containing write. Five programs build and 1,155 focused checks pass. Independently accepted parent bridging and consuming adoption/retirement remain open. [Implementation and evidence](enclosing-restart-publication-12.23.md).
+
 Follow-up **12.22 / 0.75.86** completes genuine observation-to-candidate preparation with shared original native source ownership, complete co-created chains, root-relative ordinary namespace pinning and 580 current focused checks. Automatic containing enrollment/acknowledgement remains open; the same ordinary-admission witness still fails separately. [Current implementation and next coordinator](enclosing-restart-preparation-12.22.md).
 
 Follow-up **12.20 / 0.75.84** adds actual serializer-buffer ownership, root/graph/frame pre-publication fences and a proven late-substitution fix over the 12.19 captured native BEFORE. **510 focused checks** pass; the same durable-acceptance assertion still fails separately. The memory image supplies no file fingerprint or acknowledgement: materialization/observation contract, atomic intermediate generations and native containing acceptance remain the next steps. [Current implementation, measured evidence and explicit remaining order](enclosing-restart-image-12.20.md). This original 12.18 witness/plan remains historical evidence.

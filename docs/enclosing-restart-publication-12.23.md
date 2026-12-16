@@ -1,6 +1,6 @@
 # Native enclosing publication and reply-loss checkpoint - 12.23
 
-Development **UDM 12.23 / Chromium and Firefox source 0.75.87**. Build and final qualification are in progress. Published main/release 12.21 and the installed application remain separate.
+Development **UDM 12.23 / Chromium and Firefox source 0.75.87**. **Qualification passed:** five programs at 12.23.0.0, 1,098 native assertions across 15 suites plus 57 actual native-host assertions on this PC (1,155 total), 1,368 verified committed build inputs and 91 unchanged installed hashes. [Results](validation/enclosing-restart-publication-12.23/results.json) | [Windows build, attempt 2](https://github.com/usamakkhan/UDM/actions/runs/49538419956). Published main/release 12.21 and the installed application remain separate.
 
 ## Actual containing writer
 
@@ -18,7 +18,7 @@ Closed co-created chains and multiple heads are supported by the new containing 
 
 ## Finishing work after reply loss
 
-An executed before witness counted one containing catalog write followed by a redundant second write during Manager::stop after an acknowledged lost reply. The saved catalog and live model already agreed, but the cached checkpoint had not been installed before the throwing reply observer. Install the proven checkpoint and publication evidence before delivering optional reply callbacks, preserving the existing infallible post-body adoption hook. The final witness and regression suites must prove one total catalog write including Stop, not just one network/admission write.
+An executed before witness counted one containing catalog write followed by a redundant second write during Manager::stop after an acknowledged lost reply. The saved catalog and live model already agreed, but the cached checkpoint had not been installed before the throwing reply observer. Install the proven checkpoint and publication evidence before delivering optional reply callbacks, preserving the existing infallible post-body adoption hook. The final witness proves one total catalog write including Stop, versus two in the executed before counterexample. The live model and actual saved bytes agree.
 
 ## Qualification and resource state
 
@@ -36,3 +36,15 @@ Automatic approval review rejected removal of the redundant, remotely verified 1
 2. Finish the native saved-BEFORE bridge for independently accepted live and retired parents; remove the explicit unsupported continuation barrier only after real recovery qualification.
 3. Complete consuming input adoption/retirement and all sixteen caller families, then provenance pruning and higher-format activation/conversion.
 4. Install a qualified build and compare real desktop/browser behavior and IDM timings including all final background work. The full inside/outside parity goal remains active.
+
+## Final qualification and remaining boundary
+
+The original unchanged ordinary-admission audit now passes its three desired assertions. Fresh format seven saves one native preparation in its first containing write, retains the original source receipt and preserves original partial bytes. Legacy format four retains its original behavior. These audit assertions and the separate before/after witnesses are not added again to the 1,155 focused-suite count.
+
+A direct coordinator counterexample originally rejected a foreign/empty scope after one physical catalog write. Validate the original thread-local scope and owning Manager before model locking, then require an active nonempty immutable cohort before enrollment. The corrected same witness refuses with zero writes. Four direct misuse cases also cover foreign, empty, expired and wrong-thread scopes; the thread case holds the model lock to detect a deadlock regression.
+
+The final Windows run includes retained writer lifetime, final publication, recovered publication and managed pending-publication tests. It pins complete tracked build roots, including IDL, app manifest, linked libraries, driver headers, attributes and build recipe. The initial successful 1,189-file inventory omitted some inputs and is intermediate evidence only. A clean build also exposed MIDL splitting the Visual Studio preprocessor path at spaces; temporarily prepend the selected compiler directory and invoke its basename, restoring PATH afterward. Preserve the generated automation type library and applicable notices with the five programs.
+
+Current binaries and type library are retained locally under the development folder's `enclosing-publication-12.23/ci-qualified/programs`; their hashes are tracked in the results. No installation or installer/release creation was performed. Main/release remains 12.21.
+
+For the next parent bridge, ReopenedRestartAcceptance supplies pinned original read-only artifacts from the actually saved admitted root; it cannot recreate old creator capabilities. RetiredRestartParent currently requires the producer to equal an exact saved BEFORE row. A new bridge must explicitly bind the actual native BEFORE graph, its saved catalog evidence and any unsaved-progress distinction, without adding a preliminary primary save or weakening either existing type. Preserve complete co-created ancestry and independent acknowledgements separately. Adoption, retirement, format activation and installed IDM parity remain incomplete.
