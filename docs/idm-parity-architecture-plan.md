@@ -1,5 +1,7 @@
 # UDM architecture and IDM parity execution plan
 
+Release **UDM 12.24 / browser 0.75.88** includes milestones 12.22–12.24. The fresh five-program build passes **1,105 focused native assertions across 16 suites**, with 1,370 source pins verified, a successful actual native-host version handshake and 91 unchanged installed hashes. [Cumulative changelog](changelog-12.21-to-12.24.md) | [Release qualification](validation/release-12.24/qualification.json). Complete co-created containing publication and the lost-reply checkpoint fix are implemented; accepted-parent capture is groundwork only. Independently accepted/retired parent continuation, consuming adoption/retirement, higher-format activation and installed IDM parity remain open. Entries below retain their historical milestone status.
+
 Current development: **UDM 12.23 / browser source 0.75.87**. Native containing-group integration and reply-loss checkpoint correction pass 1,155 focused checks; all five programs build, with 1,368 committed inputs verified. [Current work and remaining parent/adoption gates](enclosing-restart-publication-12.23.md). Main/release 12.21 and the installed app remain separate.
 
 Current local development: **UDM 12.22 / browser source 0.75.86**. Genuine enclosing observation now prepares flushed candidates retaining the original native source cohort; **580 focused checks** pass and all five programs build. [Implementation, measured costs and next containing-enrollment gate](enclosing-restart-preparation-12.22.md). Published 12.21 and the installed app remain separate.

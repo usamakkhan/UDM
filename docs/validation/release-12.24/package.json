@@ -1,0 +1,861 @@
+{
+  "version": "12.24",
+  "browserVersion": "0.75.88",
+  "setup": {
+    "name": "UDM-12.24-Browser-0.75.88-Setup-x64.exe",
+    "bytes": 61482656,
+    "sha256": "77d72bc4346d0e7ecada80866df1bc078b4ff5ef7409b94082a0ee40887d0154"
+  },
+  "browserArchive": {
+    "name": "UDM-Browser-0.75.88.zip",
+    "bytes": 439783,
+    "sha256": "81181a4126f24e18e6fa57a4a04845fb29004c670f9921536a906f7b819f98b3"
+  },
+  "versions": {
+    "SetupSignature": "NotSigned",
+    "CompilerSignature": "Valid",
+    "SetupVersion": "12.24"
+  },
+  "payload": [
+    {
+      "path": "release/assets/add.png",
+      "bytes": 580,
+      "sha256": "709051c82c86a72b67d55f704f0bcf91be6f4a613ddd843fd45440be2daa7ce9"
+    },
+    {
+      "path": "release/assets/all.png",
+      "bytes": 618,
+      "sha256": "48962bf37ca04840e08d96cf580e794dcf5be26bbe3cdca58d25d4b3a6ba3074"
+    },
+    {
+      "path": "release/assets/app.png",
+      "bytes": 1757,
+      "sha256": "f96864c558a6b9ec7220be56ee664cc3e78a0b32cd9920294e56a694ba98e2f7"
+    },
+    {
+      "path": "release/assets/archives.png",
+      "bytes": 794,
+      "sha256": "cfce40c41b53372c4eeb22200bf33dd34efdce13868ffef8f7679fd4c3558d80"
+    },
+    {
+      "path": "release/assets/browser.png",
+      "bytes": 2052,
+      "sha256": "c7502f85879cfcc48a99bad17b40e4c71124053c79697b1f0fa08d1eb1586f60"
+    },
+    {
+      "path": "release/assets/complete.png",
+      "bytes": 1731,
+      "sha256": "7e7c4a2211c5306ff8c6220763affa8b871832db981e61390c458596cd91d238"
+    },
+    {
+      "path": "release/assets/documents.png",
+      "bytes": 733,
+      "sha256": "0ba5b3522c8fab28e690e354e284fc51041b3f4c146fd5da1140fcdb71c850af"
+    },
+    {
+      "path": "release/assets/export.png",
+      "bytes": 837,
+      "sha256": "51c46b395826f0f10e23040a3af39f8fa16d76ce1c6e60c6ee3594718c69d97e"
+    },
+    {
+      "path": "release/assets/failed.png",
+      "bytes": 1636,
+      "sha256": "08e38e3c51d69aaa31a630d6a4096fc4e8390b1fded0db5391e453067726b9d7"
+    },
+    {
+      "path": "release/assets/folder.png",
+      "bytes": 545,
+      "sha256": "3da0a269e48ff61640764724aca8d71bfb7d64657e9a37d87ce55f18c0c28cef"
+    },
+    {
+      "path": "release/assets/grabber.png",
+      "bytes": 2052,
+      "sha256": "c7502f85879cfcc48a99bad17b40e4c71124053c79697b1f0fa08d1eb1586f60"
+    },
+    {
+      "path": "release/assets/icon-preview.png",
+      "bytes": 48182,
+      "sha256": "6462b328b28907b88d378067f6d178619d686964ccc7529ca8e18fbec4036a0d"
+    },
+    {
+      "path": "release/assets/images.png",
+      "bytes": 1017,
+      "sha256": "3637be93bd6478eced65f9b6a2f386b38bd86cae59fe2c7185ffcff48d93b8aa"
+    },
+    {
+      "path": "release/assets/import.png",
+      "bytes": 880,
+      "sha256": "2476aaadce3862e6fb084e0f34bf9024887a1be81102cd30d35665846158c505"
+    },
+    {
+      "path": "release/assets/info.png",
+      "bytes": 1226,
+      "sha256": "31a99b8360cbf3d053ab5d4a5c3956a1b98928543cd961e7e12262e8832c5bf3"
+    },
+    {
+      "path": "release/assets/link.png",
+      "bytes": 1013,
+      "sha256": "406e2370758ff2a807bdc76602abc17d089cb8c89840031f282647cf839782d1"
+    },
+    {
+      "path": "release/assets/music.png",
+      "bytes": 924,
+      "sha256": "83a1c3d87b628162bf2f7c6adf8da3fc369b07c355f5e68162aeb8f43df11820"
+    },
+    {
+      "path": "release/assets/other.png",
+      "bytes": 553,
+      "sha256": "58024963f569d1d45e6a68088cd3ebc841d2103244c179d67678ef4f020b995e"
+    },
+    {
+      "path": "release/assets/pause.png",
+      "bytes": 988,
+      "sha256": "bb9ae9004219ad074ac8bc4878396ae6609cb0828ff13bce238f4c8c4da441c6"
+    },
+    {
+      "path": "release/assets/programs.png",
+      "bytes": 648,
+      "sha256": "23c93d8630d892b8342bd4a79ddf1786e2ec1b45dc60340a12dbc5310be17835"
+    },
+    {
+      "path": "release/assets/Public-Suffix-LICENSE.txt",
+      "bytes": 16727,
+      "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172"
+    },
+    {
+      "path": "release/assets/public_suffix_list.dat",
+      "bytes": 334666,
+      "sha256": "007beec490d5d2a8ff05f527fc9545852858685f8a281b7998e09de418fe4d7e"
+    },
+    {
+      "path": "release/assets/queue.png",
+      "bytes": 603,
+      "sha256": "12f1b3abb7d6607dfae6798bb6be8311e9e2f855c2837efa24630bc67a9467a5"
+    },
+    {
+      "path": "release/assets/remove.png",
+      "bytes": 1020,
+      "sha256": "c626347e1386b0fe61bb6784aebb858456d8ecf7568c637de6cdabcea4e6fa3a"
+    },
+    {
+      "path": "release/assets/resume.png",
+      "bytes": 1562,
+      "sha256": "65b67a23d239b6d364e30af5d59a8cc5d2facfa4c57240722d8d3ca089a92720"
+    },
+    {
+      "path": "release/assets/schedule.png",
+      "bytes": 1651,
+      "sha256": "0a69677d4037cf04189ef7488590432bab71903bf7c54b1a93b9a464ec98277e"
+    },
+    {
+      "path": "release/assets/settings.png",
+      "bytes": 1659,
+      "sha256": "9241b6e4a421307735e89d0577ac8f92ecd0e33c38cce75f3d3ed9437f0eef41"
+    },
+    {
+      "path": "release/assets/startqueue.png",
+      "bytes": 800,
+      "sha256": "b3da19663f9303f8e3b65de8ed7f2a1ed17c16571a06fe20c0355cef461ad5f6"
+    },
+    {
+      "path": "release/assets/stop.png",
+      "bytes": 1362,
+      "sha256": "65e90e2341bc1606cf0237307874e62af2c58f7390c93d47b6443d08f60b58a7"
+    },
+    {
+      "path": "release/assets/stopall.png",
+      "bytes": 1222,
+      "sha256": "5e5ad6b754d999d32a524fffdb1622d309126a756ea64be86bbf3cef67cab69d"
+    },
+    {
+      "path": "release/assets/stopqueue.png",
+      "bytes": 746,
+      "sha256": "9f134f1197994b988ce9138df74f3101571a34754ae9271388ba5451f6a708cd"
+    },
+    {
+      "path": "release/assets/udm.ico",
+      "bytes": 16078,
+      "sha256": "85ec8c9827fef5b5da95ec2cb6219cb5598943d41f566035f632675294c1a761"
+    },
+    {
+      "path": "release/assets/video.png",
+      "bytes": 924,
+      "sha256": "936a190f6a66b28176f599900edff6d745b4b75d2b0e20f03df64683dc6566db"
+    },
+    {
+      "path": "release/Brotli-LICENSE.txt",
+      "bytes": 1084,
+      "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94"
+    },
+    {
+      "path": "release/curl-LICENSE.txt",
+      "bytes": 1088,
+      "sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681"
+    },
+    {
+      "path": "release/mime-db-LICENSE.txt",
+      "bytes": 1172,
+      "sha256": "cc1dfd4dafa27271e8212cd3b274eeb3f262e40a6fdab36ddc3f9696f706f58b"
+    },
+    {
+      "path": "release/network/README.md",
+      "bytes": 4310,
+      "sha256": "f8cc7841a33bb065cf2c4d20817e450e7b230df2fd5126188bb8580c92165b82"
+    },
+    {
+      "path": "release/network/runtime/WinDivert-LICENSE.txt",
+      "bytes": 61349,
+      "sha256": "14a0cb5214d536e4fdae6aa3f5696f981eeda106cd026e9794bba489ee79d628"
+    },
+    {
+      "path": "release/network/runtime/WinDivert.dll",
+      "bytes": 47616,
+      "sha256": "c1e060ee19444a259b2162f8af0f3fe8c4428a1c6f694dce20de194ac8d7d9a2"
+    },
+    {
+      "path": "release/network/runtime/WinDivert64.sys",
+      "bytes": 94144,
+      "sha256": "8da085332782708d8767bcace5327a6ec7283c17cfb85e40b03cd2323a90ddc2"
+    },
+    {
+      "path": "release/network/Udm.Network.exe",
+      "bytes": 1172480,
+      "sha256": "f5514fab1f8539c6d6153862336c56b17e2bfebde1ca79ffde25fcba7084f19d"
+    },
+    {
+      "path": "release/network/WinDivert-2.2.2-Source.zip",
+      "bytes": 201353,
+      "sha256": "8e904fbeef2a6180ffc533e9b636afd14282af7510e421a9cb381d978302acd9"
+    },
+    {
+      "path": "release/nghttp2-LICENSE.txt",
+      "bytes": 1156,
+      "sha256": "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a"
+    },
+    {
+      "path": "release/tools/FFmpeg-LICENSE.txt",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "release/tools/ffmpeg.exe",
+      "bytes": 102856192,
+      "sha256": "72a489eccd008c2ec2c0a5856c5c75bc3d8bbfa90166c4566865c246445e6aa3"
+    },
+    {
+      "path": "release/tools/ffprobe.exe",
+      "bytes": 102652416,
+      "sha256": "19202b23c0043f15ad1b7bce2344f406fd52bd6efd8f995ce02e7392a1cec52f"
+    },
+    {
+      "path": "release/Udm.Automation.exe",
+      "bytes": 2456576,
+      "sha256": "f95fab14106fd2a732b6badbc731a8ff2386f19d1a19cc851c6c39962277bfb1"
+    },
+    {
+      "path": "release/Udm.Automation.tlb",
+      "bytes": 2408,
+      "sha256": "981a7ffa07781d68501d3273f754a1107363184b2164a94cdaac22571eb24ac5"
+    },
+    {
+      "path": "release/UDM.exe",
+      "bytes": 15079936,
+      "sha256": "5adc68617a22a734290beba12c75e7494d6a186c7194815260d930bd65e2bda0"
+    },
+    {
+      "path": "release/Udm.Monitor.exe",
+      "bytes": 3087360,
+      "sha256": "416058bfc54b6b6b88c1d106304894fbaeecf6563a48713d9f9ee49d6a5bee1b"
+    },
+    {
+      "path": "release/Udm.NativeHost.exe",
+      "bytes": 2120704,
+      "sha256": "f114ae87793a4ba2f205bde5e780a36d754be0eb7ac5036064b88453a54fd527"
+    },
+    {
+      "path": "release/Udm.SetupHelper.exe",
+      "bytes": 1305088,
+      "sha256": "087f2583a83ad0584ea1ca01f838c8659c62660fb1c7cbd53fe4d0c8696b2503"
+    },
+    {
+      "path": "release/zlib-LICENSE.txt",
+      "bytes": 1002,
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+    },
+    {
+      "path": "browser/chromium/awesome-downloader-LICENSE.txt",
+      "bytes": 1109,
+      "sha256": "3a9b062310770fc5192ca2fd617f3ee46cfe288f5c60b6783e22517d5caecd27"
+    },
+    {
+      "path": "browser/chromium/background.js",
+      "bytes": 94148,
+      "sha256": "3c4a893e4fad24001688bc73d5e9bca32f66837f917e7bf2eb7502510e77ea3a"
+    },
+    {
+      "path": "browser/chromium/browser-controls.js",
+      "bytes": 17215,
+      "sha256": "c6947f547a9580de4a66344b451cac5c96a5231664a5c56a794cca65c44b66d1"
+    },
+    {
+      "path": "browser/chromium/capture-recovery.js",
+      "bytes": 21745,
+      "sha256": "b273563813d8732e46908abdd8126ab37c252b9c90a1972ff977b7549b5c0e5c"
+    },
+    {
+      "path": "browser/chromium/capture-rules.js",
+      "bytes": 6608,
+      "sha256": "b6b9560ca8c7943e01a99a4a23a227e6db87975c966a0f4fdc3801e1665005f7"
+    },
+    {
+      "path": "browser/chromium/capture.js",
+      "bytes": 28443,
+      "sha256": "05379ab05656ff6b1e7fd7d754281d17e1a929654dcaa7f4571abc2bdd48cd6e"
+    },
+    {
+      "path": "browser/chromium/chromium-proxy.js",
+      "bytes": 9242,
+      "sha256": "114efeb08ad70e1edba41cda4352ffc8518194798f4c8bbb35cab90e53d32a9e"
+    },
+    {
+      "path": "browser/chromium/content.js",
+      "bytes": 62249,
+      "sha256": "65c7e57ddaa3846c5ad66a8eb03435ab4d2cb48d688c3e4921683280b6e1ba13"
+    },
+    {
+      "path": "browser/chromium/diagnostics.html",
+      "bytes": 654,
+      "sha256": "f3815850570ffbc047661f07cd85835f455943371de613960c1e4924a92fc963"
+    },
+    {
+      "path": "browser/chromium/diagnostics.js",
+      "bytes": 4520,
+      "sha256": "af884a6e54f4a2c7f7c9e585e454d6ea6567ffc35ae738c4e81b25b69193b8be"
+    },
+    {
+      "path": "browser/chromium/download-session.js",
+      "bytes": 5481,
+      "sha256": "34f867d83ba38405fe79b5b0020bfab4af8874f2ba8f8ef84dd1c2221e0d2d7b"
+    },
+    {
+      "path": "browser/chromium/file-recognition.js",
+      "bytes": 45754,
+      "sha256": "c9f677375ae929386dea1a25b777c1d2a066cdef7f0bf09a6e85c318d27c2620"
+    },
+    {
+      "path": "browser/chromium/formats.js",
+      "bytes": 16552,
+      "sha256": "1f3764e7f9c01eb36c97b8db30e094e61e9216d0a13a3c2b35e0d10525923372"
+    },
+    {
+      "path": "browser/chromium/forms.js",
+      "bytes": 2587,
+      "sha256": "cbd99f38b20bc541e6113c23eece5dbf1c4abe3910aba0ee32c77126d12655c1"
+    },
+    {
+      "path": "browser/chromium/grabber-rendered.js",
+      "bytes": 13516,
+      "sha256": "19ea49de21ed5e1c73049a0d91c0b6ad6fadc43fd1bfd3ca557ffc620e18f162"
+    },
+    {
+      "path": "browser/chromium/grabber-session.js",
+      "bytes": 5326,
+      "sha256": "212d0749873536c14b8c99b3e860bdfda4c4044cc5c0985626dc00fb80032b8b"
+    },
+    {
+      "path": "browser/chromium/icon.png",
+      "bytes": 1757,
+      "sha256": "f96864c558a6b9ec7220be56ee664cc3e78a0b32cd9920294e56a694ba98e2f7"
+    },
+    {
+      "path": "browser/chromium/key-capture.js",
+      "bytes": 8898,
+      "sha256": "3982b843d5067facf1595035ddd76bc066bd16d7db1933afe07861afa1b8500f"
+    },
+    {
+      "path": "browser/chromium/links.css",
+      "bytes": 1790,
+      "sha256": "1036ed17888c990fd95c7c9f6362ec3c2b49407573988df9543e2a1d4f2293fe"
+    },
+    {
+      "path": "browser/chromium/links.html",
+      "bytes": 1622,
+      "sha256": "0de528211975c6b688c60c53b3c640a079d2f9563a9e35b2b600a2e499272823"
+    },
+    {
+      "path": "browser/chromium/links.js",
+      "bytes": 12958,
+      "sha256": "45938772de7dc3d666e8ee7fc4197427aa9ff8d1f362bc5e588c47b67c062bde"
+    },
+    {
+      "path": "browser/chromium/manifest.json",
+      "bytes": 2251,
+      "sha256": "f18131bae3f2941d49ac93142d9efe27dbece68bb83363fe550364cd02677b81"
+    },
+    {
+      "path": "browser/chromium/media-receipts.js",
+      "bytes": 11170,
+      "sha256": "982604de18bb9eecc037a5b960c7e9a9760561fb373352b3a6f5681b568c0932"
+    },
+    {
+      "path": "browser/chromium/media-recovery.html",
+      "bytes": 883,
+      "sha256": "77fcf16f3b63cdd119c2d76f6da7a4446c98531153fe47fa57d51f9c1a18cd64"
+    },
+    {
+      "path": "browser/chromium/media-recovery.js",
+      "bytes": 3118,
+      "sha256": "cb15b05e01ecbe2fe4ccfe1e4685d6d6bed7e1092ee3bd2b29d47e2662c7a645"
+    },
+    {
+      "path": "browser/chromium/media.js",
+      "bytes": 87813,
+      "sha256": "b8d4ed5d153b545fa3964525fcc4bb55b56a2b38831b2912ee37cff87a0d11aa"
+    },
+    {
+      "path": "browser/chromium/mime-db-LICENSE.txt",
+      "bytes": 1172,
+      "sha256": "cc1dfd4dafa27271e8212cd3b274eeb3f262e40a6fdab36ddc3f9696f706f58b"
+    },
+    {
+      "path": "browser/chromium/multipart.js",
+      "bytes": 7165,
+      "sha256": "fcb46e9833c1945eaa63422553a771dcfef96cfae076ea9c4e963a98fe98feb6"
+    },
+    {
+      "path": "browser/chromium/native-bridge.js",
+      "bytes": 7349,
+      "sha256": "3329f7d756652b533d4d05e95db83091cb133c21e7e56d83fdf389ddcc926d25"
+    },
+    {
+      "path": "browser/chromium/navigation.js",
+      "bytes": 6400,
+      "sha256": "f8905169b5db2b2f7bf26992701bc3afe717377284cd286016bc86f26bb44d17"
+    },
+    {
+      "path": "browser/chromium/page-observer.js",
+      "bytes": 4203,
+      "sha256": "e0b6e8d83a7b20b28ac9e4158172ac319cf6061805fdfc3d697454d8444231b9"
+    },
+    {
+      "path": "browser/chromium/panels-diagnostics.html",
+      "bytes": 340,
+      "sha256": "5dbb219f8f555081b64cc591ea22f495e9500da2032e7e49c7e58fe2027835d3"
+    },
+    {
+      "path": "browser/chromium/panels-diagnostics.js",
+      "bytes": 3004,
+      "sha256": "a7d668419814944c9b55ad839e04fe73ce75935381e3ed45f4ee4d7858f78c51"
+    },
+    {
+      "path": "browser/chromium/popup.css",
+      "bytes": 1167,
+      "sha256": "7ba7d45f38d4d4763bfa6f41e5b0bb989fbd526deb2b2f58ab5decbc12ffe991"
+    },
+    {
+      "path": "browser/chromium/popup.html",
+      "bytes": 3686,
+      "sha256": "3f28aa706c9f1fef31c9f43b3e275d17794b41c656be84fa803d3466a1138886"
+    },
+    {
+      "path": "browser/chromium/popup.js",
+      "bytes": 14587,
+      "sha256": "462008087d0cc4c116f7e55d0d1cd3a5d771da1d12e78bb5fe9bf1bb9204082f"
+    },
+    {
+      "path": "browser/chromium/recovery.css",
+      "bytes": 1909,
+      "sha256": "80e2697228fe1414f0ab7e62e319751486250b72ce1b82504f18c3718f037690"
+    },
+    {
+      "path": "browser/chromium/recovery.html",
+      "bytes": 1366,
+      "sha256": "872f32f45bd365f594adcf20d9f7948fdd8d00d6f491bdc2600951f58ee5f8ce"
+    },
+    {
+      "path": "browser/chromium/recovery.js",
+      "bytes": 8149,
+      "sha256": "8719f66d4abb9a3342d48a4cb10672d614056814c59484f0c61dc198321b47a8"
+    },
+    {
+      "path": "browser/chromium/request-context.js",
+      "bytes": 18633,
+      "sha256": "4d57a7d4963b3c4fedb88c9adb6ed8f7c8d917688e0d4118b73d36ed419d3d09"
+    },
+    {
+      "path": "browser/chromium/selection.js",
+      "bytes": 10414,
+      "sha256": "eed6e7a5cad13ad7ab044f52c04ad80f50665ba6e2118194295717fa9016f4b9"
+    },
+    {
+      "path": "browser/chromium/site-access.js",
+      "bytes": 593,
+      "sha256": "979301d97a87a72810dc80010339070c8e9f2861d2d62b54f61bbe95e075dc56"
+    },
+    {
+      "path": "browser/chromium/sites.js",
+      "bytes": 76477,
+      "sha256": "ced38a139ba383a15f8e7c7ae22514f3d51b4fe62ac2de065e121d2280a2f2fa"
+    },
+    {
+      "path": "browser/chromium/streaming-capture.js",
+      "bytes": 7993,
+      "sha256": "2ab027b7c09afad0e3b2c56b92cef5b9d0ea3e1e137c2756f50c900d3a3d0ef6"
+    },
+    {
+      "path": "browser/chromium/toolbar-disabled.png",
+      "bytes": 2693,
+      "sha256": "264879dc031662d62f9cfd4fca8008ed981c87da456289062ef5cd2fe13513cd"
+    },
+    {
+      "path": "browser/chromium/toolbar.png",
+      "bytes": 2671,
+      "sha256": "dfdeb28a9d64e273217cea98a17029abc2e778b608b8db747345862903e98fbf"
+    },
+    {
+      "path": "browser/chromium/ump.js",
+      "bytes": 2710,
+      "sha256": "3a37604193f1203864719170c4a3722368230a361242fc6c5d5de5ffc7807225"
+    },
+    {
+      "path": "browser/firefox/awesome-downloader-LICENSE.txt",
+      "bytes": 1109,
+      "sha256": "3a9b062310770fc5192ca2fd617f3ee46cfe288f5c60b6783e22517d5caecd27"
+    },
+    {
+      "path": "browser/firefox/background.js",
+      "bytes": 94148,
+      "sha256": "3c4a893e4fad24001688bc73d5e9bca32f66837f917e7bf2eb7502510e77ea3a"
+    },
+    {
+      "path": "browser/firefox/browser-controls.js",
+      "bytes": 17215,
+      "sha256": "c6947f547a9580de4a66344b451cac5c96a5231664a5c56a794cca65c44b66d1"
+    },
+    {
+      "path": "browser/firefox/capture-recovery.js",
+      "bytes": 21745,
+      "sha256": "b273563813d8732e46908abdd8126ab37c252b9c90a1972ff977b7549b5c0e5c"
+    },
+    {
+      "path": "browser/firefox/capture-rules.js",
+      "bytes": 6608,
+      "sha256": "b6b9560ca8c7943e01a99a4a23a227e6db87975c966a0f4fdc3801e1665005f7"
+    },
+    {
+      "path": "browser/firefox/capture.js",
+      "bytes": 28443,
+      "sha256": "05379ab05656ff6b1e7fd7d754281d17e1a929654dcaa7f4571abc2bdd48cd6e"
+    },
+    {
+      "path": "browser/firefox/chromium-proxy.js",
+      "bytes": 9242,
+      "sha256": "114efeb08ad70e1edba41cda4352ffc8518194798f4c8bbb35cab90e53d32a9e"
+    },
+    {
+      "path": "browser/firefox/content.js",
+      "bytes": 62249,
+      "sha256": "65c7e57ddaa3846c5ad66a8eb03435ab4d2cb48d688c3e4921683280b6e1ba13"
+    },
+    {
+      "path": "browser/firefox/diagnostics.html",
+      "bytes": 654,
+      "sha256": "f3815850570ffbc047661f07cd85835f455943371de613960c1e4924a92fc963"
+    },
+    {
+      "path": "browser/firefox/diagnostics.js",
+      "bytes": 4520,
+      "sha256": "af884a6e54f4a2c7f7c9e585e454d6ea6567ffc35ae738c4e81b25b69193b8be"
+    },
+    {
+      "path": "browser/firefox/download-session.js",
+      "bytes": 5481,
+      "sha256": "34f867d83ba38405fe79b5b0020bfab4af8874f2ba8f8ef84dd1c2221e0d2d7b"
+    },
+    {
+      "path": "browser/firefox/file-recognition.js",
+      "bytes": 45754,
+      "sha256": "c9f677375ae929386dea1a25b777c1d2a066cdef7f0bf09a6e85c318d27c2620"
+    },
+    {
+      "path": "browser/firefox/formats.js",
+      "bytes": 16552,
+      "sha256": "1f3764e7f9c01eb36c97b8db30e094e61e9216d0a13a3c2b35e0d10525923372"
+    },
+    {
+      "path": "browser/firefox/forms.js",
+      "bytes": 2587,
+      "sha256": "cbd99f38b20bc541e6113c23eece5dbf1c4abe3910aba0ee32c77126d12655c1"
+    },
+    {
+      "path": "browser/firefox/grabber-rendered.js",
+      "bytes": 13516,
+      "sha256": "19ea49de21ed5e1c73049a0d91c0b6ad6fadc43fd1bfd3ca557ffc620e18f162"
+    },
+    {
+      "path": "browser/firefox/grabber-session.js",
+      "bytes": 5326,
+      "sha256": "212d0749873536c14b8c99b3e860bdfda4c4044cc5c0985626dc00fb80032b8b"
+    },
+    {
+      "path": "browser/firefox/icon.png",
+      "bytes": 1757,
+      "sha256": "f96864c558a6b9ec7220be56ee664cc3e78a0b32cd9920294e56a694ba98e2f7"
+    },
+    {
+      "path": "browser/firefox/key-capture.js",
+      "bytes": 8898,
+      "sha256": "3982b843d5067facf1595035ddd76bc066bd16d7db1933afe07861afa1b8500f"
+    },
+    {
+      "path": "browser/firefox/links.css",
+      "bytes": 1790,
+      "sha256": "1036ed17888c990fd95c7c9f6362ec3c2b49407573988df9543e2a1d4f2293fe"
+    },
+    {
+      "path": "browser/firefox/links.html",
+      "bytes": 1622,
+      "sha256": "0de528211975c6b688c60c53b3c640a079d2f9563a9e35b2b600a2e499272823"
+    },
+    {
+      "path": "browser/firefox/links.js",
+      "bytes": 12958,
+      "sha256": "45938772de7dc3d666e8ee7fc4197427aa9ff8d1f362bc5e588c47b67c062bde"
+    },
+    {
+      "path": "browser/firefox/manifest.json",
+      "bytes": 2485,
+      "sha256": "3693c1c70f77404414ed0ea76772a4f9bd07b22c0c873eadf76bb819c901251a"
+    },
+    {
+      "path": "browser/firefox/media-receipts.js",
+      "bytes": 11170,
+      "sha256": "982604de18bb9eecc037a5b960c7e9a9760561fb373352b3a6f5681b568c0932"
+    },
+    {
+      "path": "browser/firefox/media-recovery.html",
+      "bytes": 883,
+      "sha256": "77fcf16f3b63cdd119c2d76f6da7a4446c98531153fe47fa57d51f9c1a18cd64"
+    },
+    {
+      "path": "browser/firefox/media-recovery.js",
+      "bytes": 3118,
+      "sha256": "cb15b05e01ecbe2fe4ccfe1e4685d6d6bed7e1092ee3bd2b29d47e2662c7a645"
+    },
+    {
+      "path": "browser/firefox/media.js",
+      "bytes": 87813,
+      "sha256": "b8d4ed5d153b545fa3964525fcc4bb55b56a2b38831b2912ee37cff87a0d11aa"
+    },
+    {
+      "path": "browser/firefox/mime-db-LICENSE.txt",
+      "bytes": 1172,
+      "sha256": "cc1dfd4dafa27271e8212cd3b274eeb3f262e40a6fdab36ddc3f9696f706f58b"
+    },
+    {
+      "path": "browser/firefox/multipart.js",
+      "bytes": 7165,
+      "sha256": "fcb46e9833c1945eaa63422553a771dcfef96cfae076ea9c4e963a98fe98feb6"
+    },
+    {
+      "path": "browser/firefox/native-bridge.js",
+      "bytes": 7349,
+      "sha256": "3329f7d756652b533d4d05e95db83091cb133c21e7e56d83fdf389ddcc926d25"
+    },
+    {
+      "path": "browser/firefox/navigation.js",
+      "bytes": 6400,
+      "sha256": "f8905169b5db2b2f7bf26992701bc3afe717377284cd286016bc86f26bb44d17"
+    },
+    {
+      "path": "browser/firefox/page-observer.js",
+      "bytes": 4203,
+      "sha256": "e0b6e8d83a7b20b28ac9e4158172ac319cf6061805fdfc3d697454d8444231b9"
+    },
+    {
+      "path": "browser/firefox/panels-diagnostics.html",
+      "bytes": 340,
+      "sha256": "5dbb219f8f555081b64cc591ea22f495e9500da2032e7e49c7e58fe2027835d3"
+    },
+    {
+      "path": "browser/firefox/panels-diagnostics.js",
+      "bytes": 3004,
+      "sha256": "a7d668419814944c9b55ad839e04fe73ce75935381e3ed45f4ee4d7858f78c51"
+    },
+    {
+      "path": "browser/firefox/popup.css",
+      "bytes": 1167,
+      "sha256": "7ba7d45f38d4d4763bfa6f41e5b0bb989fbd526deb2b2f58ab5decbc12ffe991"
+    },
+    {
+      "path": "browser/firefox/popup.html",
+      "bytes": 3686,
+      "sha256": "3f28aa706c9f1fef31c9f43b3e275d17794b41c656be84fa803d3466a1138886"
+    },
+    {
+      "path": "browser/firefox/popup.js",
+      "bytes": 14587,
+      "sha256": "462008087d0cc4c116f7e55d0d1cd3a5d771da1d12e78bb5fe9bf1bb9204082f"
+    },
+    {
+      "path": "browser/firefox/recovery.css",
+      "bytes": 1909,
+      "sha256": "80e2697228fe1414f0ab7e62e319751486250b72ce1b82504f18c3718f037690"
+    },
+    {
+      "path": "browser/firefox/recovery.html",
+      "bytes": 1366,
+      "sha256": "872f32f45bd365f594adcf20d9f7948fdd8d00d6f491bdc2600951f58ee5f8ce"
+    },
+    {
+      "path": "browser/firefox/recovery.js",
+      "bytes": 8149,
+      "sha256": "8719f66d4abb9a3342d48a4cb10672d614056814c59484f0c61dc198321b47a8"
+    },
+    {
+      "path": "browser/firefox/request-context.js",
+      "bytes": 18633,
+      "sha256": "4d57a7d4963b3c4fedb88c9adb6ed8f7c8d917688e0d4118b73d36ed419d3d09"
+    },
+    {
+      "path": "browser/firefox/selection.js",
+      "bytes": 10414,
+      "sha256": "eed6e7a5cad13ad7ab044f52c04ad80f50665ba6e2118194295717fa9016f4b9"
+    },
+    {
+      "path": "browser/firefox/site-access.js",
+      "bytes": 593,
+      "sha256": "979301d97a87a72810dc80010339070c8e9f2861d2d62b54f61bbe95e075dc56"
+    },
+    {
+      "path": "browser/firefox/sites.js",
+      "bytes": 76477,
+      "sha256": "ced38a139ba383a15f8e7c7ae22514f3d51b4fe62ac2de065e121d2280a2f2fa"
+    },
+    {
+      "path": "browser/firefox/streaming-capture.js",
+      "bytes": 7993,
+      "sha256": "2ab027b7c09afad0e3b2c56b92cef5b9d0ea3e1e137c2756f50c900d3a3d0ef6"
+    },
+    {
+      "path": "browser/firefox/toolbar-disabled.png",
+      "bytes": 2693,
+      "sha256": "264879dc031662d62f9cfd4fca8008ed981c87da456289062ef5cd2fe13513cd"
+    },
+    {
+      "path": "browser/firefox/toolbar.png",
+      "bytes": 2671,
+      "sha256": "dfdeb28a9d64e273217cea98a17029abc2e778b608b8db747345862903e98fbf"
+    },
+    {
+      "path": "browser/firefox/ump.js",
+      "bytes": 2710,
+      "sha256": "3a37604193f1203864719170c4a3722368230a361242fc6c5d5de5ffc7807225"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 1311,
+      "sha256": "07b3c1a9d5b2d10cf22b08afba1a97ced888fa9216a61297ec6452a597efdb34"
+    },
+    {
+      "path": "browser/extension-setup.html",
+      "bytes": 4389,
+      "sha256": "98411a65e7019c21cba4ba13d41b32a8e310240e52a213d9c89a9f46a8f61d41"
+    }
+  ],
+  "packagingInputs": [
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "07b3c1a9d5b2d10cf22b08afba1a97ced888fa9216a61297ec6452a597efdb34"
+    },
+    {
+      "path": "installer/DataMigration.iss",
+      "sha256": "d8baaa15e821f225425d1f66e74f0652ebc4d6d0253996bbf7bcdfd4c1b6bcea"
+    },
+    {
+      "path": "installer/InstallerLifecycle.iss",
+      "sha256": "60ba9901a8692f9d66cbf051e8a7dba8282885539b8605b48b65afe243147731"
+    },
+    {
+      "path": "installer/InstallerLock.iss",
+      "sha256": "d56b8a417657342ae76d03fbc4af18b8c7cd75807730e6a6fb763ca2a56de25f"
+    },
+    {
+      "path": "installer/NativeMessaging.iss",
+      "sha256": "82dbb701c09c85a8172623b37665e77764660bf9ce7e246b0fa93efbd7aab602"
+    },
+    {
+      "path": "installer/RequiredStep.iss",
+      "sha256": "aec73270ee89c1854ae4a945409d02c91a4661edfe3fdd3bb3defd369c2aceea"
+    },
+    {
+      "path": "installer/UDM-Setup.iss",
+      "sha256": "cb2b3ccdba4ee084d09403328b75dc7b345431f70ba5460f841634d0f3b9c9b9"
+    },
+    {
+      "path": "installer/build-historical-setups.ps1",
+      "sha256": "9d8d87522ffbcee84080168650473c1c1f118a26f7ed71ad764d325eda7c33de"
+    },
+    {
+      "path": "installer/build-setup.ps1",
+      "sha256": "17ab9d9571d56de699a376ae9c24caa36c2f32a2d05db85d2e5168b2edbdb8e4"
+    },
+    {
+      "path": "installer/sign.ps1",
+      "sha256": "d9fd16b97514973ca728119ca864706ea44c70035084ebaaa167e0345a03d995"
+    },
+    {
+      "path": "installer/test-data-helper.ps1",
+      "sha256": "40c060a99e0c286c2b691f7e8fa2ed259f014fe1d65d5cdeb7f152da5e85d943"
+    },
+    {
+      "path": "installer/test-lifecycle.ps1",
+      "sha256": "798115cd1cad822c4eb7f3faeab88ff63990b307b3cfa52038265c7e5d54809a"
+    },
+    {
+      "path": "installer/test-package-lifecycle.py",
+      "sha256": "5671fad44791694ae29e77996f6048b08cf1234efab09e2a648571fdaf6027fd"
+    },
+    {
+      "path": "installer/test-required-step.ps1",
+      "sha256": "47cf27ba24e68789b675cd2538c55528dc6b14bc56930ddcfc5928fe359150cc"
+    },
+    {
+      "path": "installer/test-signing.ps1",
+      "sha256": "a549ed8a573728fb8b788684517a0dad9fd3a7705ac57a1bb6e5f31a6060edf4"
+    },
+    {
+      "path": "installer/test-updater.ps1",
+      "sha256": "2200019e4c350bcbd8e2f7acf6c18b145c617592a0bc98da57edb5106acb6bea"
+    },
+    {
+      "path": "installer/tests/LifecycleFixture.iss",
+      "sha256": "ab2370331febb7557ef48d217499603655233b14e64da0ff8f4e847d388f51cb"
+    },
+    {
+      "path": "installer/tests/LifecycleFixture.txt",
+      "sha256": "6ddd02cdf27617da16fd77cd3f2a81b708bc878cbe3cf0524d9e887f4b637d2a"
+    },
+    {
+      "path": "installer/tests/RequiredStepFixture.iss",
+      "sha256": "49f7eb3e7ee93cac0ee40f951a4348f404d8979e9f191cbfb175a9b2843ea795"
+    },
+    {
+      "path": "package.ps1",
+      "sha256": "f3085083caf772512760eecb91852968870933bb2fcf3f0d8b73a7976257a1dc"
+    }
+  ],
+  "normalInstallation": false,
+  "liveBrowserAcceptance": false,
+  "pairedIdmTiming": false,
+  "scope": "Fresh CI-built five matching programs and generated type library. Unchanged runtime/media reused by verified links. No installation."
+}

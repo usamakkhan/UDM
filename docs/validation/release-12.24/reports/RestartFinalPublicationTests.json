@@ -1,0 +1,798 @@
+{
+  "cases": [
+    {
+      "chainLength": 1
+    },
+    {
+      "chainLength": 2
+    },
+    {
+      "chainLength": 8
+    },
+    {
+      "chainLength": 128
+    },
+    {
+      "refusedObserver": "release-proof"
+    },
+    {
+      "refusedObserver": "source-release"
+    },
+    {
+      "refusedObserver": "descriptor"
+    },
+    {
+      "refusedObserver": "contract"
+    },
+    {
+      "refusedObserver": "root-path"
+    },
+    {
+      "replyCut": "restart-acceptance-stage-published"
+    },
+    {
+      "replyCut": "restart-acceptance-stage-writer-closed"
+    },
+    {
+      "replyCut": "restart-acceptance-stage-bound"
+    },
+    {
+      "replyCut": "restart-acceptance-pinned"
+    },
+    {
+      "allocationBudget": 0,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 1,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 2,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 3,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 4,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 5,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 6,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 7,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 8,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 9,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 10,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 11,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 12,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 13,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 14,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 15,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 16,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 17,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 18,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 19,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 20,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 21,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 22,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 23,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 24,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 25,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 26,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 27,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 28,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 29,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 30,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 31,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 32,
+      "interrupted": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "restart-acceptance-before-publication",
+      "processLoss": true,
+      "published": false
+    },
+    {
+      "exitCode": 197,
+      "phase": "restart-acceptance-stage-published",
+      "processLoss": true,
+      "published": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "restart-acceptance-stage-writer-closed",
+      "processLoss": true,
+      "published": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "restart-acceptance-stage-bound",
+      "processLoss": true,
+      "published": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "restart-acceptance-pinned",
+      "processLoss": true,
+      "published": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "A pinned published acceptance cannot be constructed or copied from descriptive metadata",
+      "passed": true
+    },
+    {
+      "name": "The exact acknowledged original stage publishes and pins its original complete object for every supported cohort length",
+      "passed": true
+    },
+    {
+      "name": "Final publication preserves the immutable preparation descriptor and records its pinned terminal phase",
+      "passed": true
+    },
+    {
+      "name": "Publishing an acceptance rewrites no original draft, inventory or containing catalog",
+      "passed": true
+    },
+    {
+      "name": "Original publication observes the ordered rename, writer retirement, exact rebind and final-name pin",
+      "passed": true
+    },
+    {
+      "name": "Idempotent result retrieval retains the same readonly namespace pin without publishing or overwriting again",
+      "passed": true
+    },
+    {
+      "name": "Returned native record ownership outlives the caller and its released containing lease",
+      "passed": true
+    },
+    {
+      "name": "The exact acknowledged original stage publishes and pins its original complete object for every supported cohort length",
+      "passed": true
+    },
+    {
+      "name": "Final publication preserves the immutable preparation descriptor and records its pinned terminal phase",
+      "passed": true
+    },
+    {
+      "name": "Publishing an acceptance rewrites no original draft, inventory or containing catalog",
+      "passed": true
+    },
+    {
+      "name": "Original publication observes the ordered rename, writer retirement, exact rebind and final-name pin",
+      "passed": true
+    },
+    {
+      "name": "Idempotent result retrieval retains the same readonly namespace pin without publishing or overwriting again",
+      "passed": true
+    },
+    {
+      "name": "Returned native record ownership outlives the caller and its released containing lease",
+      "passed": true
+    },
+    {
+      "name": "The exact acknowledged original stage publishes and pins its original complete object for every supported cohort length",
+      "passed": true
+    },
+    {
+      "name": "Final publication preserves the immutable preparation descriptor and records its pinned terminal phase",
+      "passed": true
+    },
+    {
+      "name": "Publishing an acceptance rewrites no original draft, inventory or containing catalog",
+      "passed": true
+    },
+    {
+      "name": "Original publication observes the ordered rename, writer retirement, exact rebind and final-name pin",
+      "passed": true
+    },
+    {
+      "name": "Idempotent result retrieval retains the same readonly namespace pin without publishing or overwriting again",
+      "passed": true
+    },
+    {
+      "name": "Returned native record ownership outlives the caller and its released containing lease",
+      "passed": true
+    },
+    {
+      "name": "The exact acknowledged original stage publishes and pins its original complete object for every supported cohort length",
+      "passed": true
+    },
+    {
+      "name": "Final publication preserves the immutable preparation descriptor and records its pinned terminal phase",
+      "passed": true
+    },
+    {
+      "name": "Publishing an acceptance rewrites no original draft, inventory or containing catalog",
+      "passed": true
+    },
+    {
+      "name": "Original publication observes the ordered rename, writer retirement, exact rebind and final-name pin",
+      "passed": true
+    },
+    {
+      "name": "Idempotent result retrieval retains the same readonly namespace pin without publishing or overwriting again",
+      "passed": true
+    },
+    {
+      "name": "Returned native record ownership outlives the caller and its released containing lease",
+      "passed": true
+    },
+    {
+      "name": "An enrolled but unacknowledged operation cannot publish its stage",
+      "passed": true
+    },
+    {
+      "name": "Refusing premature publication keeps the original operation available for its actual write",
+      "passed": true
+    },
+    {
+      "name": "The same original stage converges after its actual containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "An existing accepted metadata floor cannot invent acknowledgement for a fresh containing lease",
+      "passed": true
+    },
+    {
+      "name": "A fresh lease succeeds only after its own exact write publishes",
+      "passed": true
+    },
+    {
+      "name": "Prototype format-four acknowledgement grants no final acceptance publication authority",
+      "passed": true
+    },
+    {
+      "name": "Another Manager, original owner or containing lease cannot substitute for this operation",
+      "passed": true
+    },
+    {
+      "name": "A borrowed pointer with a different ownership block cannot manufacture the native result's lifetime",
+      "passed": true
+    },
+    {
+      "name": "Foreign or borrowed refusal leaves both genuine original operations usable",
+      "passed": true
+    },
+    {
+      "name": "Observer changes to the lease, creator, descriptor or root are revalidated before any final rename",
+      "passed": true
+    },
+    {
+      "name": "Observer changes to the lease, creator, descriptor or root are revalidated before any final rename",
+      "passed": true
+    },
+    {
+      "name": "Observer changes to the lease, creator, descriptor or root are revalidated before any final rename",
+      "passed": true
+    },
+    {
+      "name": "Observer changes to the lease, creator, descriptor or root are revalidated before any final rename",
+      "passed": true
+    },
+    {
+      "name": "Observer changes to the lease, creator, descriptor or root are revalidated before any final rename",
+      "passed": true
+    },
+    {
+      "name": "Cancellation before the commit point preserves the original stage for same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "Clearing prepublication cancellation reuses the same original object",
+      "passed": true
+    },
+    {
+      "name": "Cancellation before the commit point preserves the original stage for same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "Clearing prepublication cancellation reuses the same original object",
+      "passed": true
+    },
+    {
+      "name": "Cancellation signaled after the rename completes reports the actual publication rather than inventing rollback",
+      "passed": true
+    },
+    {
+      "name": "A post-rename reply failure preserves the published original and its explicit phase",
+      "passed": true
+    },
+    {
+      "name": "The same actual owner resumes binding after a lost reply without renaming or replacing a second time",
+      "passed": true
+    },
+    {
+      "name": "A post-rename reply failure preserves the published original and its explicit phase",
+      "passed": true
+    },
+    {
+      "name": "The same actual owner resumes binding after a lost reply without renaming or replacing a second time",
+      "passed": true
+    },
+    {
+      "name": "A post-rename reply failure preserves the published original and its explicit phase",
+      "passed": true
+    },
+    {
+      "name": "The same actual owner resumes binding after a lost reply without renaming or replacing a second time",
+      "passed": true
+    },
+    {
+      "name": "A post-rename reply failure preserves the published original and its explicit phase",
+      "passed": true
+    },
+    {
+      "name": "The same actual owner resumes binding after a lost reply without renaming or replacing a second time",
+      "passed": true
+    },
+    {
+      "name": "A foreign final record, including equal bytes, is never replaced or adopted",
+      "passed": true
+    },
+    {
+      "name": "Moving aside the private competing record permits the exact original stage to publish without altering it",
+      "passed": true
+    },
+    {
+      "name": "A foreign final record, including equal bytes, is never replaced or adopted",
+      "passed": true
+    },
+    {
+      "name": "Moving aside the private competing record permits the exact original stage to publish without altering it",
+      "passed": true
+    },
+    {
+      "name": "A same-byte named successor cannot replace the actual original object during final-name binding",
+      "passed": true
+    },
+    {
+      "name": "Retry preserves a foreign named successor instead of adopting its equal bytes",
+      "passed": true
+    },
+    {
+      "name": "Restoring the same original object to its final name permits exact binding to converge",
+      "passed": true
+    },
+    {
+      "name": "A concurrent publication attempt refuses before waiting for the model lock; joins occur after the outer call releases it",
+      "passed": true
+    },
+    {
+      "name": "A stopped Manager cannot begin final acceptance IO even with an older accepted lease",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "An allocation failure after writer retirement preserves the actual original object and published phase",
+      "passed": true
+    },
+    {
+      "name": "Same-owner retry survives interrupted fingerprint, buffer or pin installation without losing the original bridge",
+      "passed": true
+    },
+    {
+      "name": "The owned child exits at its selected actual containing/final publication boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Process loss preserves the exact original stage or published final object in its actual namespace state",
+      "passed": true
+    },
+    {
+      "name": "Actual root reopen retains the accepted descriptor and original source without legacy rewriting or retirement",
+      "passed": true
+    },
+    {
+      "name": "Imported metadata alone cannot reconstruct the destroyed live original publisher",
+      "passed": true
+    },
+    {
+      "name": "The owned child exits at its selected actual containing/final publication boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Process loss preserves the exact original stage or published final object in its actual namespace state",
+      "passed": true
+    },
+    {
+      "name": "Actual root reopen retains the accepted descriptor and original source without legacy rewriting or retirement",
+      "passed": true
+    },
+    {
+      "name": "Imported metadata alone cannot reconstruct the destroyed live original publisher",
+      "passed": true
+    },
+    {
+      "name": "The owned child exits at its selected actual containing/final publication boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Process loss preserves the exact original stage or published final object in its actual namespace state",
+      "passed": true
+    },
+    {
+      "name": "Actual root reopen retains the accepted descriptor and original source without legacy rewriting or retirement",
+      "passed": true
+    },
+    {
+      "name": "Imported metadata alone cannot reconstruct the destroyed live original publisher",
+      "passed": true
+    },
+    {
+      "name": "The owned child exits at its selected actual containing/final publication boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Process loss preserves the exact original stage or published final object in its actual namespace state",
+      "passed": true
+    },
+    {
+      "name": "Actual root reopen retains the accepted descriptor and original source without legacy rewriting or retirement",
+      "passed": true
+    },
+    {
+      "name": "Imported metadata alone cannot reconstruct the destroyed live original publisher",
+      "passed": true
+    },
+    {
+      "name": "The owned child exits at its selected actual containing/final publication boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Process loss preserves the exact original stage or published final object in its actual namespace state",
+      "passed": true
+    },
+    {
+      "name": "Actual root reopen retains the accepted descriptor and original source without legacy rewriting or retirement",
+      "passed": true
+    },
+    {
+      "name": "Imported metadata alone cannot reconstruct the destroyed live original publisher",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "scope": "Actual original-owner final acceptance publication under a qualified root and exact containing acknowledgement. Read-only result; no inventory retirement, ancestor acceptance completion, detached source reconstruction, normal activation, installed UI/browser or IDM timing claim."
+}

@@ -1,5 +1,9 @@
 # Release history
 
+## 12.24 / browser 0.75.88 - accepted-parent native capture and cumulative release
+
+Add read-only capture of the actual admitted parent, saved primary fingerprint and native live BEFORE graph, including unsaved metadata, without an extra catalog save. Reject owner/thread/lifetime/catalog/data/object substitutions and bind a genuine next source to the captured BEFORE. The fresh release build passes 1,105 focused native assertions across 16 suites, verifies 1,370 source pins and all five matching programs, and passes the actual native-host version handshake; 91 installed hashes remain unchanged. Package hashes are recorded separately. The component is groundwork, not completion of independently accepted live/retired parent continuation, adoption or retirement. Include the complete 12.22–12.23 containing-publication and reply-loss fixes. [Detailed cumulative changelog since 12.21](docs/changelog-12.21-to-12.24.md) | [Release notes](docs/release-v12.24.md).
+
 ## 12.23 / browser source 0.75.87 - containing native group publication (development)
 
 Connect complete co-created restart cohorts to the actual containing writer. Separate native proposal and final serializer roles, prepare all original candidates, register one private native group for exact overlapping controls, enroll genuine projected routing, and acknowledge the complete descriptor group in one primary write. Preserve rollback before acknowledgement and accepted state after lost replies. Fix cached-checkpoint ordering so a lost reply does not cause a redundant shutdown write. Independently accepted live/retired ancestry remains an explicit experimental-root continuation gap; default format-four roots are unchanged.

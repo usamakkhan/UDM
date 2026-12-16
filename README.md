@@ -4,7 +4,7 @@ UDM is a free, open-source download manager for Windows. It is built as an indep
 
 The goal is straightforward: give Windows users a capable download manager without a trial period, activation screen, or subscription.
 
-The current release is UDM **12.8** with browser integration **0.75.72**. See the [release notes](docs/release-v12.8.md) and [complete changes since 12.4](docs/changelog-12.4-to-12.8.md). Recent work strengthens native restart-stage ownership, exact catalog binding and accepted-metadata retention. These protocol foundations are opt-in; trusted startup import and normal immutable acceptance/retirement remain unfinished. Full IDM parity remains unfinished.
+The current release is UDM **12.24** with browser integration **0.75.88**. See the [release notes](docs/release-v12.24.md) and [complete changes since 12.21](docs/changelog-12.21-to-12.24.md). Recent work publishes complete co-created restart cohorts in one containing catalog write, removes a redundant shutdown write after a lost reply, and adds native accepted-parent capture groundwork. Default roots remain format four; independently accepted-parent continuation, consuming adoption/retirement and full IDM parity remain unfinished.
 
 Every functional improvement gets a new application version under the [versioning policy](docs/versioning.md). Source versions, built candidates and published releases are tracked separately.
 
