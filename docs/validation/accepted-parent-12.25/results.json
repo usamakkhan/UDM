@@ -1,0 +1,158 @@
+{
+  "passed": true,
+  "version": "12.25",
+  "browserVersion": "0.75.89",
+  "sourceCommit": "003243167261e0c4aa36b410f9c87523c1fd9687",
+  "ciRun": "https://github.com/usamakkhan/UDM/actions/runs/49848854661",
+  "nativeChecks": 1467,
+  "newIndependentParentChecks": 318,
+  "suites": [
+    {
+      "suite": "EnclosingAcceptedParentTests",
+      "checks": 318,
+      "passed": true
+    },
+    {
+      "suite": "RetiredRestartParentTests",
+      "checks": 44,
+      "passed": true
+    },
+    {
+      "suite": "CapturedAcceptedRestartParentTests",
+      "checks": 7,
+      "passed": true
+    },
+    {
+      "suite": "EnclosingRestartPublicationTests",
+      "checks": 82,
+      "passed": true
+    },
+    {
+      "suite": "EnclosingRestartPreparationTests",
+      "checks": 78,
+      "passed": true
+    },
+    {
+      "suite": "EnclosingRestartCatalogObservationTests",
+      "checks": 42,
+      "passed": true
+    },
+    {
+      "suite": "RestartBeforeOwnershipTests",
+      "checks": 52,
+      "passed": true
+    },
+    {
+      "suite": "RestartScopeOwnershipTests",
+      "checks": 31,
+      "passed": true
+    },
+    {
+      "suite": "EnclosingRestartScopeTests",
+      "checks": 50,
+      "passed": true
+    },
+    {
+      "suite": "PreparedRestartAcceptanceTests",
+      "checks": 99,
+      "passed": true
+    },
+    {
+      "suite": "EnclosingRestartCatalogImageTests",
+      "checks": 171,
+      "passed": true
+    },
+    {
+      "suite": "CatalogCheckpointTests",
+      "checks": 53,
+      "passed": true
+    },
+    {
+      "suite": "CatalogCommitCoordinatorTests",
+      "checks": 46,
+      "passed": true
+    },
+    {
+      "suite": "StagedPostBodyRetentionTests",
+      "checks": 47,
+      "passed": true
+    },
+    {
+      "suite": "RestartFinalPublicationTests",
+      "checks": 147,
+      "passed": true
+    },
+    {
+      "suite": "RestartWriterLifetimeTests",
+      "checks": 34,
+      "passed": true
+    },
+    {
+      "suite": "RecoveredRestartPublicationTests",
+      "checks": 114,
+      "passed": true
+    },
+    {
+      "suite": "PendingRestartPublicationTaskTests",
+      "checks": 52,
+      "passed": true
+    }
+  ],
+  "productionPrograms": 5,
+  "programs": [
+    {
+      "numericVersion": "12.25.0.0",
+      "bytes": 15101952,
+      "name": "UDM.exe",
+      "version": "12.25",
+      "sha256": "1fcfe6c951593641b138b756550f908084d20703fad7d58bf189b7a33e1b1ed7"
+    },
+    {
+      "numericVersion": "12.25.0.0",
+      "bytes": 2120704,
+      "name": "Udm.NativeHost.exe",
+      "version": "12.25",
+      "sha256": "3eff925a16a31e4d1e6a54860f22680f4cc6829d184cdaf50934566f165b8b32"
+    },
+    {
+      "numericVersion": "12.25.0.0",
+      "bytes": 3087360,
+      "name": "Udm.Monitor.exe",
+      "version": "12.25",
+      "sha256": "5b8768cd5ccdc1c6531a0bc326ca4a2269bc9ff8c9d4c9125cc4c109545a72a7"
+    },
+    {
+      "numericVersion": "12.25.0.0",
+      "bytes": 1305088,
+      "name": "Udm.SetupHelper.exe",
+      "version": "12.25",
+      "sha256": "ec931a447a02d808deaaeee313bc922563e0bfc281b1236341db188425cffd84"
+    },
+    {
+      "numericVersion": "12.25.0.0",
+      "bytes": 2457088,
+      "name": "Udm.Automation.exe",
+      "version": "12.25",
+      "sha256": "611a065a1f04e7ba342978badf73c4df02bad098417e7744a80a8eac4572191c"
+    }
+  ],
+  "auxiliary": [
+    {
+      "bytes": 2408,
+      "name": "Udm.Automation.tlb",
+      "sha256": "981a7ffa07781d68501d3273f754a1107363184b2164a94cdaac22571eb24ac5"
+    }
+  ],
+  "sourcePins": 1371,
+  "allSourcePinsVerified": true,
+  "nativeHostHelloPassed": true,
+  "installedHashesUnchanged": 91,
+  "enclosingIndependentLiveParentBridge": true,
+  "allCallerFamiliesMigrated": false,
+  "retiredParentOrdinaryBridge": false,
+  "adoptionRetirementComplete": false,
+  "installed": false,
+  "installerCreated": false,
+  "pairedIdmTiming": false,
+  "fullIdmParity": false
+}

@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "sameOrdinaryFixturePrefix": true,
+  "before": {
+    "error": "The enclosing cohort cannot invent an independent or retired parent.",
+    "independentContinuationRefused": true,
+    "liveBeforePreserved": true,
+    "primaryWrites": 0,
+    "reproduced": true,
+    "savedDecisionPreserved": true,
+    "sourceCommit": "c729f5422c70c7c2464c5f34a5f9821a87a75a88",
+    "version": "12.24"
+  },
+  "after": {
+    "sourceCommit": "003243167261e0c4aa36b410f9c87523c1fd9687",
+    "suite": "EnclosingRestartPublicationTests",
+    "check": {
+      "name": "Ordinary independently accepted live-parent continuation retains its earlier acknowledgement and complete original chain",
+      "passed": true
+    }
+  },
+  "scope": "The isolated released-code witness and final publication suite use the same ordinary fixture setup. This compares functional refusal/acceptance; no timing claim."
+}

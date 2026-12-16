@@ -1,6 +1,6 @@
 # Independently accepted live-parent continuation — 12.25
 
-Development **UDM 12.25 / Chromium and Firefox 0.75.89**. This follows published [12.24](release-v12.24.md). The native bridge is implemented and its **318 new local assertions pass**, together with the 82 existing publication assertions. A complete clean five-program build and broader regression qualification remain separate gates. No installer, installation, release or IDM speed comparison is implied by these local checks.
+Development **UDM 12.25 / Chromium and Firefox 0.75.89**. This follows published [12.24](release-v12.24.md). The fresh clean build passes **1,467 native assertions across 18 suites**, including 318 new independent-parent checks, with five matching 12.25.0.0 programs, 1,371 verified build inputs, an actual native-host version handshake and 91 unchanged installed hashes. [Final qualification](validation/accepted-parent-12.25/results.json) | [Windows build](https://github.com/usamakkhan/UDM/actions/runs/49848854661). Published 12.24 and the installed app remain separate. No installer, installation, release or IDM speed comparison accompanies this development qualification.
 
 ## Measured old boundary
 
@@ -50,7 +50,11 @@ The first runtime comparison incorrectly expected a fresh Manager's in-memory sn
 
 ## Next gates toward IDM parity
 
-1. Finish the clean matching five-program build and regress the preparation, lifetime, recovery, publication and retired-parent paths. Retain source pins and per-suite reports separately from installed acceptance.
+The existing retired-parent coordinator rejects `catalogTransaction`, active publication/discovery ownership and pending decisions through `continuationIdle`. Ordinary enclosing batch admission legitimately holds those scopes. The next bridge therefore needs a separately qualified read-only retired suffix under the actual native BEFORE owner; temporarily clearing flags or weakening the existing consuming coordinator would erase a real ownership boundary. Missing source files or a retirement intent alone do not prove completed retirement: require the actual admitted root's complete original preparations, resolutions, intents and finished outcomes.
+
+`AcceptedRestartChain::openImpl` currently requires an independently saved final acceptance for every source. A co-created atomic prefix has one genuine head acknowledgement, not a separate acknowledgement for every intermediate. Complete atomic-cohort adoption/retirement must represent that real containing decision explicitly. It must not fill the gap with fabricated intermediate preparation records. This gate remains separate from the read-only live-parent continuation qualified here.
+
+1. Completed: the clean matching five-program build and all 18 selected native suites, including the existing retired-parent regression suite. Source pins and reports are retained separately from installed acceptance.
 2. Add a separately typed native BEFORE bridge for genuinely retired ancestry, including unsaved metadata, without weakening RetiredRestartParent or introducing a preliminary primary save.
 3. Complete input adoption/retirement and all remaining caller families, then provenance pruning and higher-format activation/conversion.
 4. Install a qualified build separately and compare actual desktop/browser behavior and complete IDM timings, including background work. Full inside/outside parity remains unproven and active.
