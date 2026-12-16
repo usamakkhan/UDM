@@ -1,5 +1,5 @@
 #pragma once
-#include "ReopenedRestartAcceptance.hpp"
+#include "ReopenedRestartAncestry.hpp"
 #include <thread>
 namespace udm {
 // A real admitted parent plus its native live BEFORE. No old creator,
@@ -42,7 +42,7 @@ public:
   const Json* row=nullptr;for(const auto& candidate:document.at("Downloads"))if(str(candidate,"Id")==producer->id()){if(row)throw std::runtime_error("Ambiguous saved parent producer.");row=&candidate;}
   const auto parts=row?fs::path(wide(str(*row,"PartsFolder"))):fs::path{};const auto liveParts=fs::path(wide(str(producer->data,"PartsFolder")));
   if(!row||str(*row,"RestartAttempt")!=attempt||!parts.is_absolute()||parts.filename()!=wide(attempt)||!liveParts.is_absolute()||!windowsPath::equal(windowsPath::key(liveParts),windowsPath::key(parts)))throw std::runtime_error("The saved and live producer do not name the same parent generation.");
-  auto reopened=ReopenedRestartAcceptance::open(manager,attempt);if(str(reopened->descriptor().json(),"Job")!=producer->id())throw std::runtime_error("The actual accepted parent belongs to another producer.");
+  auto reopened=ReopenedRestartAncestry::openCaptured(manager,attempt,*saved,document);if(str(reopened->descriptor().json(),"Job")!=producer->id())throw std::runtime_error("The actual accepted parent belongs to another producer.");
   std::vector<Node> nodes;std::vector<JobPtr> pending{producer};std::set<const Job*> seen;size_t bytes=0;
   while(!pending.empty()){auto job=pending.back();pending.pop_back();if(!job||!seen.insert(job.get()).second||nodes.size()>=256)throw std::runtime_error("Unsupported or cyclic native parent graph.");auto raw=job->data.dump();if(raw.size()>static_cast<size_t>(RecoveryFingerprint::maximumBytes)-bytes)throw std::runtime_error("The native parent graph exceeds its memory bound.");bytes+=raw.size();nodes.push_back({job,job->video,job->audio,RecoveryFingerprint::digestBytes(raw)});if(job->video)pending.push_back(job->video);if(job->audio)pending.push_back(job->audio);}
   const auto fingerprint=saved->fingerprint();saved->discardSnapshotText();

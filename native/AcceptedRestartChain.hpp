@@ -9,6 +9,7 @@ public:
 private:
  friend class RestartInventoryResolution;
  friend class RestartSourceRetirement;
+ friend class ReopenedRestartAncestry;
  std::unique_ptr<ReopenedRestartAcceptance> head;
  std::vector<std::unique_ptr<RecoveryJournal>> finalPins;
  const std::vector<Ancestor> accepted;

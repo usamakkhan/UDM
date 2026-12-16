@@ -10,6 +10,7 @@ class ReopenedRestartAcceptance {
  friend class AcceptedRestartChain;
  friend class RestartSourceRetirement;
  friend class CapturedAcceptedRestartParent;
+ friend class ReopenedRestartAncestry;
 public:
  enum class Placement {PreparedStage,PublishedFinal};
 private:
@@ -22,6 +23,7 @@ private:
  std::unique_ptr<RecoveryJournal> acceptance;
  std::vector<std::unique_ptr<RecoveryJournal>> sources;
  bool retiring=false;Json retirementIntents=Json::object();std::function<void(Manager&)> retiredValidation;
+ static void requireActiveReader(Manager& manager){if(manager.stopping)throw Cancelled();}
  ReopenedRestartAcceptance(std::unique_ptr<CatalogRootOrigin> root,std::vector<Handle> parents,Handle&& accepts,Handle&& restarts,RestartAcceptanceDescriptor descriptor,fs::path path,Placement placement,std::unique_ptr<RecoveryJournal> artifact,std::vector<std::unique_ptr<RecoveryJournal>> cohort)
   :rootPin(std::move(root)),ancestry(std::move(parents)),acceptanceDirectory(std::move(accepts)),restartDirectory(std::move(restarts)),description(std::move(descriptor)),artifactPath(std::move(path)),location(placement),acceptance(std::move(artifact)),sources(std::move(cohort)){}
  static Handle directory(const fs::path& path){Handle value(CreateFileW(path.c_str(),FILE_LIST_DIRECTORY|FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,nullptr));FILE_ATTRIBUTE_TAG_INFO attributes{};if(!value||!GetFileInformationByHandleEx(value.h,FileAttributeTagInfo,&attributes,sizeof(attributes))||!(attributes.FileAttributes&FILE_ATTRIBUTE_DIRECTORY)||(attributes.FileAttributes&FILE_ATTRIBUTE_REPARSE_POINT))throw std::runtime_error("Restart reopening needs its ordinary pinned namespaces. Files preserved.");return value;}

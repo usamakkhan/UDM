@@ -1,4 +1,10 @@
 # Release history
+## 12.26 / browser 0.75.90 - retired-parent and mixed-ancestry continuation
+
+Continue ordinary matching Replace batches after genuine completed source retirement. A read-only ancestry reader checks independently final historical artifacts and complete disposition rows, retains actual live-source pins, and supports repeated co-created prefixes without inventing intermediate acknowledgements. The managed publication worker finishes staged mixed heads. Live heads without relevant retirement keep their strict reader and catalog-read count.
+
+The new local suite passes 157 assertions, including progressed unsaved inputs, multiple heads, one containing write, rollback/retry, lost replies, foreign replacements, full managed background drain and five real process exits. A corrected 12.25 control reproduces the original refusal. Clean release qualification is pending. Consuming atomic-prefix adoption/retirement, caller migration, activation and installed IDM comparison remain unfinished. [Detailed milestone](docs/retired-parent-enclosing-12.26.md).
+
 
 ## 12.25 / browser source 0.75.89 - native independently accepted live-parent continuation (development)
 

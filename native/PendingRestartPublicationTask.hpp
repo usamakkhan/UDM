@@ -1,6 +1,7 @@
 #pragma once
 #include "RetainedRestartPublication.hpp"
 #include "RecoveredRestartPublication.hpp"
+#include "ReopenedRestartAncestry.hpp"
 #include "ManagedModelWork.hpp"
 #include <future>
 
@@ -67,7 +68,9 @@ class RetainedRestartPublication::MaintenanceTask {
    const auto& rows=physical->admittedRestarts()->preparations();
    if(!rows.contains(attempt)||RecoveryFingerprint::digestBytes(rows.at(attempt).dump())!=descriptor)
     throw std::runtime_error("The scheduled restart descriptor is not durably acknowledged.");
-   auto row=rows.at(attempt);catalog.reset();physical.reset();checkpoint();
+   auto row=rows.at(attempt);bool historical=false;
+   for(const auto& node:row.at("Chain")){const auto key=str(node,"Attempt");if(physical->admittedRestarts()->sourceRetirements().contains(key)||physical->admittedRestarts()->retiredSources().contains(key)){historical=true;break;}}
+   catalog.reset();physical.reset();checkpoint();
    const auto stage=root/L"acceptances"/wide(str(row,"Stage"));
    const auto final=root/L"acceptances"/wide(str(row,"Final"));
    const auto exists=[](const fs::path& path) {
@@ -86,9 +89,7 @@ class RetainedRestartPublication::MaintenanceTask {
     observe("restart-maintenance-final-observed");result.completed=true;return result;
    }
    std::unique_ptr<ReopenedRestartAcceptance> original;
-   try {original=ReopenedRestartAcceptance::open(manager,attempt,checkpoint,observe);}
-   catch(const Cancelled&) {throw;}
-   catch(const std::exception&) {checkpoint();original=RestartSourceRetirement::reopenAcceptedSuccessor(manager,attempt,checkpoint,observe);}
+   original=historical?ReopenedRestartAncestry::open(manager,attempt,checkpoint,observe):ReopenedRestartAcceptance::open(manager,attempt,checkpoint,observe);
    auto publication=RecoveredRestartPublication::prepare(manager,original,checkpoint);
    observe("restart-maintenance-before-publication");
    publication->publish(manager,checkpoint,observe);checkpoint();
