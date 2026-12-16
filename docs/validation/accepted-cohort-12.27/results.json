@@ -1,0 +1,168 @@
+{
+  "passed": true,
+  "version": "12.27",
+  "browserVersion": "0.75.91",
+  "sourceCommit": "754b1a66ce9bf395b58014b90e1a9fe0ae7dbdef",
+  "ciRun": "https://github.com/usamakkhan/UDM/actions/runs/49869335550",
+  "nativeChecks": 1754,
+  "newCoverageChecks": 124,
+  "mixedRetiredCoverageChecks": 163,
+  "suites": [
+    {
+      "passed": true,
+      "checks": 124,
+      "suite": "AcceptedRestartCohortTests"
+    },
+    {
+      "passed": true,
+      "checks": 163,
+      "suite": "RetiredEnclosingRestartTests"
+    },
+    {
+      "passed": true,
+      "checks": 318,
+      "suite": "EnclosingAcceptedParentTests"
+    },
+    {
+      "passed": true,
+      "checks": 44,
+      "suite": "RetiredRestartParentTests"
+    },
+    {
+      "passed": true,
+      "checks": 7,
+      "suite": "CapturedAcceptedRestartParentTests"
+    },
+    {
+      "passed": true,
+      "checks": 82,
+      "suite": "EnclosingRestartPublicationTests"
+    },
+    {
+      "passed": true,
+      "checks": 78,
+      "suite": "EnclosingRestartPreparationTests"
+    },
+    {
+      "passed": true,
+      "checks": 42,
+      "suite": "EnclosingRestartCatalogObservationTests"
+    },
+    {
+      "passed": true,
+      "checks": 52,
+      "suite": "RestartBeforeOwnershipTests"
+    },
+    {
+      "passed": true,
+      "checks": 31,
+      "suite": "RestartScopeOwnershipTests"
+    },
+    {
+      "passed": true,
+      "checks": 50,
+      "suite": "EnclosingRestartScopeTests"
+    },
+    {
+      "passed": true,
+      "checks": 99,
+      "suite": "PreparedRestartAcceptanceTests"
+    },
+    {
+      "passed": true,
+      "checks": 171,
+      "suite": "EnclosingRestartCatalogImageTests"
+    },
+    {
+      "passed": true,
+      "checks": 53,
+      "suite": "CatalogCheckpointTests"
+    },
+    {
+      "passed": true,
+      "checks": 46,
+      "suite": "CatalogCommitCoordinatorTests"
+    },
+    {
+      "passed": true,
+      "checks": 47,
+      "suite": "StagedPostBodyRetentionTests"
+    },
+    {
+      "passed": true,
+      "checks": 147,
+      "suite": "RestartFinalPublicationTests"
+    },
+    {
+      "passed": true,
+      "checks": 34,
+      "suite": "RestartWriterLifetimeTests"
+    },
+    {
+      "passed": true,
+      "checks": 114,
+      "suite": "RecoveredRestartPublicationTests"
+    },
+    {
+      "passed": true,
+      "checks": 52,
+      "suite": "PendingRestartPublicationTaskTests"
+    }
+  ],
+  "programs": [
+    {
+      "bytes": 15086080,
+      "name": "UDM.exe",
+      "version": "12.27",
+      "sha256": "f6b4ec91a8ad0cedc6aa92611d98d379e65c0e2d3fb273c9615128b8f561a3f3",
+      "numericVersion": "12.27.0.0"
+    },
+    {
+      "bytes": 2120704,
+      "name": "Udm.NativeHost.exe",
+      "version": "12.27",
+      "sha256": "95e167753ca72b340c60ec20bb0a259c6860e054f92d6e24a5e8238469a38ec1",
+      "numericVersion": "12.27.0.0"
+    },
+    {
+      "bytes": 3087360,
+      "name": "Udm.Monitor.exe",
+      "version": "12.27",
+      "sha256": "75a0428b63b881cff6eb1008c5eaa0ee5bd3e6bc1e2fd003eda55dd058189596",
+      "numericVersion": "12.27.0.0"
+    },
+    {
+      "bytes": 1305088,
+      "name": "Udm.SetupHelper.exe",
+      "version": "12.27",
+      "sha256": "77cdb2da853e33eeaee25c29247d1d9fd649d9788e47a688fe6cd52cd4d0841e",
+      "numericVersion": "12.27.0.0"
+    },
+    {
+      "bytes": 2457088,
+      "name": "Udm.Automation.exe",
+      "version": "12.27",
+      "sha256": "6b9288622e24cc50a6edc12422b3b8b23b509cfef3488af4c8e9e081ee28673e",
+      "numericVersion": "12.27.0.0"
+    }
+  ],
+  "auxiliary": [
+    {
+      "bytes": 2408,
+      "name": "Udm.Automation.tlb",
+      "sha256": "981a7ffa07781d68501d3273f754a1107363184b2164a94cdaac22571eb24ac5"
+    }
+  ],
+  "sourcePins": 1375,
+  "allSourcePinsVerified": true,
+  "nativeHostHelloPassed": true,
+  "installedHashesUnchanged": 91,
+  "actualFinalCoverageOwner": true,
+  "groupedConsumingInventory": false,
+  "groupedSourceRetirement": false,
+  "allCallerFamiliesMigrated": false,
+  "installed": false,
+  "installerCreated": false,
+  "pairedIdmTiming": false,
+  "fullIdmParity": false
+}

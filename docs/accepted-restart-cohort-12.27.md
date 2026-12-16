@@ -1,6 +1,6 @@
 # Actual final-acknowledgement coverage — UDM 12.27
 
-Development **UDM 12.27 / Chromium and Firefox 0.75.91**. This milestone represents genuine final acknowledgement coverage for atomic source prefixes. Local compilation and behavioral qualification are in progress. Published 12.26 and the installed application remain separate.
+Development **UDM 12.27 / Chromium and Firefox 0.75.91**. This milestone represents genuine final acknowledgement coverage for atomic source prefixes. The clean five-program Windows build passes **1,754 native assertions across 20 suites**, verifies 1,375 complete input pins and the actual native-host 12.27 handshake, and leaves 91 installed hashes unchanged. [Final qualification](validation/accepted-cohort-12.27/results.json) | [Clean Windows run](https://github.com/usamakkhan/UDM/actions/runs/49869335550). Published 12.26 and the installed application remain separate.
 
 ## Executed consuming boundary
 
@@ -32,7 +32,11 @@ The new suite uses actual ordinary Replace batches in fresh formats five/six/sev
 
 Negative cases cover missing, corrupt, equal-byte foreign and write-held objects; ambiguous names; cancellation; late removed groups, late duplicate stages and changed roots. Native pins must survive Manager destruction and release without deleting or rewriting files. Five real child processes exit without stack unwinding and fresh physical admission must reconstruct only actual final coverage.
 
-Qualification results, matching program versions and full build-input pins will be linked here when completed. There is no installer, installation, default-format activation or new IDM timing result in this milestone.
+The 124 new coverage assertions and 163 retired/mixed continuation assertions pass locally and in the clean run. Current-suite counts are added once; local duplicates are not counted again. Full original build pins and sanitized reports are tracked with the qualification record. There is no installer, installation, default-format activation or new IDM timing result in this milestone.
+
+## Resource and local fixture cleanup
+
+New objects, programs and fixtures are on C:, with no new media-helper copies or setup. After both local test processes exited and their passing reports were retained, an exact-root/no-link cleanup removed 907 ordinary fixture files (1,329,753 logical bytes). The initial recursive attempt stopped on a sealed root file; DACL-only retries were refused for missing SeSecurityPrivilege. 310 protected fixture seals remain. No elevated cleanup was requested, and source code/programs/reports were preserved. [Cleanup record](validation/accepted-cohort-12.27/fixture-cleanup.json).
 
 ## Next implementation: consuming grouped resolution and retirement
 
