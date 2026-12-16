@@ -1,0 +1,193 @@
+{
+  "checks": [
+    {
+      "name": "A genuine actual-file fingerprint binds the native final head without adding a containing write",
+      "passed": true
+    },
+    {
+      "name": "The proposed observation is exclusive, single-use and never implies primary acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Native readback fingerprint matches every exact proposed serializer byte",
+      "passed": true
+    },
+    {
+      "name": "An expired enclosing frame cannot bind another decision through retained observation bytes",
+      "passed": true
+    },
+    {
+      "name": "Closing the genuine observation removes only its own temporary object and preserves original partials",
+      "passed": true
+    },
+    {
+      "name": "A genuine actual-file fingerprint binds the native final head without adding a containing write",
+      "passed": true
+    },
+    {
+      "name": "The proposed observation is exclusive, single-use and never implies primary acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Native readback fingerprint matches every exact proposed serializer byte",
+      "passed": true
+    },
+    {
+      "name": "An expired enclosing frame cannot bind another decision through retained observation bytes",
+      "passed": true
+    },
+    {
+      "name": "Closing the genuine observation removes only its own temporary object and preserves original partials",
+      "passed": true
+    },
+    {
+      "name": "A genuine actual-file fingerprint binds the native final head without adding a containing write",
+      "passed": true
+    },
+    {
+      "name": "The proposed observation is exclusive, single-use and never implies primary acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Native readback fingerprint matches every exact proposed serializer byte",
+      "passed": true
+    },
+    {
+      "name": "An expired enclosing frame cannot bind another decision through retained observation bytes",
+      "passed": true
+    },
+    {
+      "name": "Closing the genuine observation removes only its own temporary object and preserves original partials",
+      "passed": true
+    },
+    {
+      "name": "Failed native observation leaves no private temporary object",
+      "passed": true
+    },
+    {
+      "name": "A failed observation releases its slot for a valid same-frame retry",
+      "passed": true
+    },
+    {
+      "name": "Failure cleanup never scans or deletes a similarly named foreign object",
+      "passed": true
+    },
+    {
+      "name": "Failed native observation leaves no private temporary object",
+      "passed": true
+    },
+    {
+      "name": "A failed observation releases its slot for a valid same-frame retry",
+      "passed": true
+    },
+    {
+      "name": "Failure cleanup never scans or deletes a similarly named foreign object",
+      "passed": true
+    },
+    {
+      "name": "Failed native observation leaves no private temporary object",
+      "passed": true
+    },
+    {
+      "name": "A failed observation releases its slot for a valid same-frame retry",
+      "passed": true
+    },
+    {
+      "name": "Failure cleanup never scans or deletes a similarly named foreign object",
+      "passed": true
+    },
+    {
+      "name": "Failed native observation leaves no private temporary object",
+      "passed": true
+    },
+    {
+      "name": "A failed observation releases its slot for a valid same-frame retry",
+      "passed": true
+    },
+    {
+      "name": "Failure cleanup never scans or deletes a similarly named foreign object",
+      "passed": true
+    },
+    {
+      "name": "An unused slot still closes before the writer gate, preventing late materialization IO",
+      "passed": true
+    },
+    {
+      "name": "Reentrant capture cannot create a second native file for one image",
+      "passed": true
+    },
+    {
+      "name": "Foreign Manager and thread refuse before consuming the valid observation slot",
+      "passed": true
+    },
+    {
+      "name": "Actual process loss cuts the live observation at its native phase",
+      "passed": true
+    },
+    {
+      "name": "Kernel delete-on-close removes the observation after process termination",
+      "passed": true
+    },
+    {
+      "name": "Process loss before containing publication preserves the original saved generation",
+      "passed": true
+    },
+    {
+      "name": "Actual process loss cuts the live observation at its native phase",
+      "passed": true
+    },
+    {
+      "name": "Kernel delete-on-close removes the observation after process termination",
+      "passed": true
+    },
+    {
+      "name": "Process loss before containing publication preserves the original saved generation",
+      "passed": true
+    },
+    {
+      "name": "Actual process loss cuts the live observation at its native phase",
+      "passed": true
+    },
+    {
+      "name": "Kernel delete-on-close removes the observation after process termination",
+      "passed": true
+    },
+    {
+      "name": "Process loss before containing publication preserves the original saved generation",
+      "passed": true
+    },
+    {
+      "name": "Actual process loss cuts the live observation at its native phase",
+      "passed": true
+    },
+    {
+      "name": "Kernel delete-on-close removes the observation after process termination",
+      "passed": true
+    },
+    {
+      "name": "Process loss before containing publication preserves the original saved generation",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "processLossCases": [
+    {
+      "exitCode": 197,
+      "phase": "catalog-observation-created"
+    },
+    {
+      "exitCode": 197,
+      "phase": "catalog-observation-written"
+    },
+    {
+      "exitCode": 197,
+      "phase": "catalog-observation-readback"
+    },
+    {
+      "exitCode": 197,
+      "phase": "catalog-observation-ready"
+    }
+  ],
+  "scope": "Genuine proposed-file observation, exclusive native identity/readback, prewrite slot/lifetime, actual decision binding and kernel cleanup. No durable containing acceptance, saved BEFORE, source adoption/deletion or installed IDM timing claim."
+}

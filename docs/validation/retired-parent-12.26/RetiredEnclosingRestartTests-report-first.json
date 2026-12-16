@@ -1,0 +1,667 @@
+{
+  "cases": [
+    {
+      "newCoCreatedPrefix": 1,
+      "repeatedBatches": 3,
+      "retiredSources": 1
+    },
+    {
+      "newCoCreatedPrefix": 3,
+      "repeatedBatches": 3,
+      "retiredSources": 1
+    },
+    {
+      "newCoCreatedPrefix": 1,
+      "repeatedBatches": 3,
+      "retiredSources": 2
+    },
+    {
+      "newCoCreatedPrefix": 3,
+      "repeatedBatches": 3,
+      "retiredSources": 2
+    },
+    {
+      "newCoCreatedPrefix": 1,
+      "repeatedBatches": 3,
+      "retiredSources": 8
+    },
+    {
+      "newCoCreatedPrefix": 3,
+      "repeatedBatches": 3,
+      "retiredSources": 8
+    }
+  ],
+  "checks": [
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "The actual first new source binds unsaved progressed BEFORE metadata after earlier source retirement",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "The genuine mixed acceptance finalizes without another catalog save or old-source reconstruction",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual managed maintenance drains all mixed staged heads and their final background work",
+      "passed": true
+    },
+    {
+      "name": "Managed mixed finalization and final Stop add no primary writes or old-final changes",
+      "passed": true
+    },
+    {
+      "name": "Fresh Manager admission reopens the complete mixed ancestry after all prior native owners are destroyed",
+      "passed": true
+    },
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "The actual first new source binds unsaved progressed BEFORE metadata after earlier source retirement",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "The genuine mixed acceptance finalizes without another catalog save or old-source reconstruction",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual managed maintenance drains all mixed staged heads and their final background work",
+      "passed": true
+    },
+    {
+      "name": "Managed mixed finalization and final Stop add no primary writes or old-final changes",
+      "passed": true
+    },
+    {
+      "name": "Fresh Manager admission reopens the complete mixed ancestry after all prior native owners are destroyed",
+      "passed": true
+    },
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "The actual first new source binds unsaved progressed BEFORE metadata after earlier source retirement",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "The genuine mixed acceptance finalizes without another catalog save or old-source reconstruction",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual managed maintenance drains all mixed staged heads and their final background work",
+      "passed": true
+    },
+    {
+      "name": "Managed mixed finalization and final Stop add no primary writes or old-final changes",
+      "passed": true
+    },
+    {
+      "name": "Fresh Manager admission reopens the complete mixed ancestry after all prior native owners are destroyed",
+      "passed": true
+    },
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "The actual first new source binds unsaved progressed BEFORE metadata after earlier source retirement",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "The genuine mixed acceptance finalizes without another catalog save or old-source reconstruction",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual managed maintenance drains all mixed staged heads and their final background work",
+      "passed": true
+    },
+    {
+      "name": "Managed mixed finalization and final Stop add no primary writes or old-final changes",
+      "passed": true
+    },
+    {
+      "name": "Fresh Manager admission reopens the complete mixed ancestry after all prior native owners are destroyed",
+      "passed": true
+    },
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "The actual first new source binds unsaved progressed BEFORE metadata after earlier source retirement",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "The genuine mixed acceptance finalizes without another catalog save or old-source reconstruction",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual managed maintenance drains all mixed staged heads and their final background work",
+      "passed": true
+    },
+    {
+      "name": "Managed mixed finalization and final Stop add no primary writes or old-final changes",
+      "passed": true
+    },
+    {
+      "name": "Fresh Manager admission reopens the complete mixed ancestry after all prior native owners are destroyed",
+      "passed": true
+    },
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "The actual first new source binds unsaved progressed BEFORE metadata after earlier source retirement",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "The genuine mixed acceptance finalizes without another catalog save or old-source reconstruction",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual retired-parent batch continuation publishes once without a preliminary save",
+      "passed": true
+    },
+    {
+      "name": "Repeated live/co-created prefixes retain the complete retired suffix without inventing intermediate acknowledgements",
+      "passed": true
+    },
+    {
+      "name": "New containing decisions preserve every completed retirement row and original final object",
+      "passed": true
+    },
+    {
+      "name": "A qualified read-only ancestry reopens mixed co-created live sources and independently retired originals",
+      "passed": true
+    },
+    {
+      "name": "Readonly historical ancestry grants no right to remove the current generation's original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual managed maintenance drains all mixed staged heads and their final background work",
+      "passed": true
+    },
+    {
+      "name": "Managed mixed finalization and final Stop add no primary writes or old-final changes",
+      "passed": true
+    },
+    {
+      "name": "Fresh Manager admission reopens the complete mixed ancestry after all prior native owners are destroyed",
+      "passed": true
+    },
+    {
+      "name": "Two independent retired parents join one actual containing batch write with complete separate source chains",
+      "passed": true
+    },
+    {
+      "name": "Multiple continued heads preserve both historical retirements and both current original partials",
+      "passed": true
+    },
+    {
+      "name": "Pre-acknowledgement retired continuation interruption preserves saved state and exact unsaved native inputs",
+      "passed": true
+    },
+    {
+      "name": "The same producer retries interrupted mixed preparation without resurrecting old creators",
+      "passed": true
+    },
+    {
+      "name": "Pre-acknowledgement retired continuation interruption preserves saved state and exact unsaved native inputs",
+      "passed": true
+    },
+    {
+      "name": "The same producer retries interrupted mixed preparation without resurrecting old creators",
+      "passed": true
+    },
+    {
+      "name": "Pre-acknowledgement retired continuation interruption preserves saved state and exact unsaved native inputs",
+      "passed": true
+    },
+    {
+      "name": "The same producer retries interrupted mixed preparation without resurrecting old creators",
+      "passed": true
+    },
+    {
+      "name": "Pre-acknowledgement retired continuation interruption preserves saved state and exact unsaved native inputs",
+      "passed": true
+    },
+    {
+      "name": "The same producer retries interrupted mixed preparation without resurrecting old creators",
+      "passed": true
+    },
+    {
+      "name": "Acknowledged retired continuation survives a lost reply and avoids redundant final Stop writes",
+      "passed": true
+    },
+    {
+      "name": "Pending, incomplete or unbound retirement data cannot manufacture qualified historical ancestry",
+      "passed": true
+    },
+    {
+      "name": "Restoring actual complete retirement evidence permits a new independent read qualification",
+      "passed": true
+    },
+    {
+      "name": "Pending, incomplete or unbound retirement data cannot manufacture qualified historical ancestry",
+      "passed": true
+    },
+    {
+      "name": "Restoring actual complete retirement evidence permits a new independent read qualification",
+      "passed": true
+    },
+    {
+      "name": "Pending, incomplete or unbound retirement data cannot manufacture qualified historical ancestry",
+      "passed": true
+    },
+    {
+      "name": "Restoring actual complete retirement evidence permits a new independent read qualification",
+      "passed": true
+    },
+    {
+      "name": "An equal-byte replacement cannot impersonate an independently final original retired ancestor",
+      "passed": true
+    },
+    {
+      "name": "Restoring the same original final object retries without overwriting the preserved competitor",
+      "passed": true
+    },
+    {
+      "name": "A foreign occupant of a durably retired source name remains untouched and grants no old creator capability",
+      "passed": true
+    },
+    {
+      "name": "An equal-byte primary replacement during qualification cannot inherit the original saved-object window",
+      "passed": true
+    },
+    {
+      "name": "A newly observed actual primary independently requalifies after the old observation is rejected",
+      "passed": true
+    },
+    {
+      "name": "A real child exits at retired capture, source, candidate, acknowledgement or final-publication boundaries without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh admission after process loss follows only the actual containing acknowledgement and complete retired suffix",
+      "passed": true
+    },
+    {
+      "name": "Ordinary mixed continuation resumes after process loss with current partial bytes preserved",
+      "passed": true
+    },
+    {
+      "name": "A real child exits at retired capture, source, candidate, acknowledgement or final-publication boundaries without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh admission after process loss follows only the actual containing acknowledgement and complete retired suffix",
+      "passed": true
+    },
+    {
+      "name": "Ordinary mixed continuation resumes after process loss with current partial bytes preserved",
+      "passed": true
+    },
+    {
+      "name": "A real child exits at retired capture, source, candidate, acknowledgement or final-publication boundaries without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh admission after process loss follows only the actual containing acknowledgement and complete retired suffix",
+      "passed": true
+    },
+    {
+      "name": "Ordinary mixed continuation resumes after process loss with current partial bytes preserved",
+      "passed": true
+    },
+    {
+      "name": "A real child exits at retired capture, source, candidate, acknowledgement or final-publication boundaries without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh admission after process loss follows only the actual containing acknowledgement and complete retired suffix",
+      "passed": true
+    },
+    {
+      "name": "Ordinary mixed continuation resumes after process loss with current partial bytes preserved",
+      "passed": true
+    },
+    {
+      "name": "A real child exits at retired capture, source, candidate, acknowledgement or final-publication boundaries without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh admission after process loss follows only the actual containing acknowledgement and complete retired suffix",
+      "passed": true
+    },
+    {
+      "name": "Ordinary mixed continuation resumes after process loss with current partial bytes preserved",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "scope": "Actual ordinary retired-parent batch capture, repeated mixed/co-created live prefixes, completed independently final retired suffixes, unsaved progressed inputs, multiple heads, managed finalization/background drain, interruption/retry, acknowledged reply loss and five real process exits. No source creator reconstruction, new adoption/retirement rights, atomic-prefix retirement, default activation, installation or IDM timing claim."
+}

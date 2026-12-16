@@ -1,6 +1,6 @@
 # Ordinary retired-parent and mixed-ancestry continuation — 12.26
 
-Development source **UDM 12.26 / Chromium and Firefox 0.75.90**. The new read-only ancestry route is connected to native enclosing batch capture and pending final publication. Compilation and behavioral qualification are in progress. Published 12.24, qualified development 12.25 and the installed app are separate states.
+Release **UDM 12.26 / Chromium and Firefox 0.75.90**. The new read-only ancestry route is connected to native enclosing batch capture and pending final publication. The clean Windows build passes **1,624 native assertions across 19 suites**, with five matching 12.26.0.0 programs, 1,373 verified build-input pins, an actual native-host 12.26 handshake and 91 unchanged installed hashes. [Release qualification](validation/release-12.26/qualification.json) | [Executed local controls and suite](validation/retired-parent-12.26/). Installation and actual IDM timing remain separate.
 
 ## Executed old refusal
 
@@ -36,11 +36,11 @@ The initial compiler failure was an attempted direct read of private Manager::st
 
 ## Resource state
 
-D: had approximately 28 MiB free. The twelve inspected static compiler libraries were already compressed. Their bytes and timestamps verified unchanged, and recorded allocated-byte savings were zero. No disk recovery is claimed. Native objects, programs and fixtures use the isolated C: development area; source and small tracked evidence remain in the repository. No media-helper copy or installer is created by this milestone.
+D: had approximately 28 MiB free. The twelve inspected static compiler libraries were already compressed. Their bytes and timestamps verified unchanged, and recorded allocated-byte savings were zero. No disk recovery is claimed. Native objects, programs and fixtures use the isolated C: development area; source and small tracked evidence remain in the repository. Development created no media-helper copy or installer. The separately authorized release packages the verified fresh programs and reuses unchanged runtime/media through verified links; package records are separate.
 
 ## Remaining work toward IDM parity
 
-1. Complete the clean five-program build, native regression suites, source-pin verification and actual native-host version check.
+1. Completed: clean five-program build, 19 native suites, complete source-pin verification and actual native-host version check.
 2. Complete consuming adoption/retirement for co-created atomic prefixes. The current consuming AcceptedRestartChain contract requires independent final acknowledgement for every node; do not manufacture intermediate acknowledgements to bypass it.
 3. Migrate the remaining caller families and qualify interruption, rollback, provenance pruning and higher-format activation/conversion.
 4. Install a qualified build separately and compare actual desktop/browser behavior, video completeness and IDM timings including all background work. This source milestone establishes none of those installed comparisons.
