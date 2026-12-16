@@ -5,6 +5,7 @@ namespace udm {
 class RestartSourceRetirement:public std::enable_shared_from_this<RestartSourceRetirement> {
  friend class RetiredRestartParent;
 public:
+ class Grouped;
  enum class Phase {Prepared,IntentAccepted,SourcesHandled,Durable};
 private:
  std::unique_ptr<AcceptedRestartChain> cohort;

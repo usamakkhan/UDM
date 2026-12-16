@@ -17,7 +17,7 @@ class RestartResolutionDisposition {
  }
  RestartResolutionDisposition(const Json& catalog,std::string selected,Json resolutions,Json preparationDigests,std::string key=RestartResolutionRecord::key):origin(str(catalog,"RootOrigin")),job(std::move(selected)),ledgerKey(std::move(key)),schema(static_cast<int>(num(catalog,"Schema"))),inputs(inputDigests(catalog)),records(std::move(resolutions)),preparations(std::move(preparationDigests)){}
  bool matches(const Json& catalog)const{try{
-  if(num(catalog,"Schema")!=schema||((ledgerKey=="RestartGroupedInventoryResolutions")?schema!=8:(schema!=6&&schema!=7))||num(catalog,"RootProtocol")!=1||num(catalog,"RestartProtocol")!=schema-4||str(catalog,"RootOrigin")!=origin||inputDigests(catalog)!=inputs)return false;
+  if(num(catalog,"Schema")!=schema||((ledgerKey=="RestartGroupedInventoryResolutions")?(schema!=8&&schema!=9):((ledgerKey=="RestartGroupedSourceRetirements"||ledgerKey=="RestartGroupedRetiredSources")?schema!=9:(schema!=6&&schema!=7)))||num(catalog,"RootProtocol")!=1||num(catalog,"RestartProtocol")!=schema-4||str(catalog,"RootOrigin")!=origin||inputDigests(catalog)!=inputs)return false;
   auto actual=catalog.find(ledgerKey),prepared=catalog.find("RestartAcceptancePreparations");if(actual==catalog.end()||!actual->is_object()||prepared==catalog.end()||!prepared->is_object())return false;
   for(auto row=records.begin();row!=records.end();++row)if(!actual->contains(row.key())||actual->at(row.key()).dump()!=row->dump())return false;
   for(auto row=preparations.begin();row!=preparations.end();++row)if(!prepared->contains(row.key())||RecoveryFingerprint::digestBytes(prepared->at(row.key()).dump())!=row->get<std::string>())return false;

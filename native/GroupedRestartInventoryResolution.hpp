@@ -15,7 +15,7 @@ class RestartInventoryResolution::Grouped {
   auto pending=manager.jobs;std::set<const Job*> seen;
   while(!pending.empty()){auto job=pending.back();pending.pop_back();if(!job)throw std::runtime_error("Unknown grouped inventory consumer.");if(!seen.insert(job.get()).second)continue;if(manager.isActive(job))throw std::runtime_error("An active consumer protects grouped inventory.");auto flag=job->data.find("ConfirmationPending");if(flag!=job->data.end()&&(!flag->is_boolean()||flag->get<bool>()))throw std::runtime_error("A confirmation protects grouped inventory.");if(job->video)pending.push_back(job->video);if(job->audio)pending.push_back(job->audio);}
  }
- static std::unique_ptr<CatalogRootOrigin> actual(Manager& manager){auto saved=RecoveryJournal::snapshot(manager.root/L"state.json");auto physical=CatalogRootOrigin::inspect(manager.root,parseCatalogDocument(saved->text()));if(!physical||physical->catalogFormat()!=CatalogFormat::GroupedRestart||!physical->admittedRestarts())throw std::runtime_error("Grouped inventory requires its independently admitted fresh format-eight root.");return physical;}
+ static std::unique_ptr<CatalogRootOrigin> actual(Manager& manager){auto saved=RecoveryJournal::snapshot(manager.root/L"state.json");auto physical=CatalogRootOrigin::inspect(manager.root,parseCatalogDocument(saved->text()));if(!physical||(physical->catalogFormat()!=CatalogFormat::GroupedRestart&&physical->catalogFormat()!=CatalogFormat::GroupedSourceRetirement)||!physical->admittedRestarts())throw std::runtime_error("Grouped inventory requires its independently admitted fresh format-eight root.");return physical;}
  static void eligible(Manager& manager,const AcceptedRestartCohort& owner,bool ownSave=false){idle(manager,ownSave);if(!owner.isPinned())throw std::runtime_error("Grouped inventory lost its real final coverage owner.");owner.validate(manager);}
  class ClaimCatalog {
   std::unique_ptr<RecoveryJournal> saved;
@@ -23,7 +23,7 @@ class RestartInventoryResolution::Grouped {
  public:
   ClaimCatalog(Manager& manager,const AcceptedRestartCohort& owner,RecoveryJournal& before){
    if(!before.snapshotStillNamed(manager.root/L"state.json"))throw std::runtime_error("The actual grouped inventory decision changed before its claim window.");
-   compatibility=CatalogCompatibility::pin(manager.root,8);saved=RecoveryJournal::pinRead(manager.root/L"state.json",before);owner.validate(manager);
+   compatibility=CatalogCompatibility::pin(manager.root,static_cast<int>(readCatalogFormat(manager.snapshot())));saved=RecoveryJournal::pinRead(manager.root/L"state.json",before);owner.validate(manager);
   }
   void validate()const{if(!saved||!saved->isOpen()||saved->hasText()||!compatibility)throw std::runtime_error("The original grouped inventory claim window lost its pins.");}
  };
@@ -32,9 +32,9 @@ public:
  static std::shared_ptr<const Grouped> prepare(Manager& manager,std::shared_ptr<const AcceptedRestartCohort> original,const std::function<void()>& checkpoint={},const std::function<void(const char*)>& observe={}){
   Lock model(manager.mutex);if(!original)throw std::runtime_error("Grouped inventory needs its genuine final coverage owner.");const auto folder=manager.root;if(checkpoint)checkpoint();if(manager.root!=folder)throw std::runtime_error("The grouped input root changed before capture.");eligible(manager,*original);
   auto saved=RecoveryJournal::snapshot(manager.root/L"state.json");auto physical=CatalogRootOrigin::inspect(manager.root,parseCatalogDocument(saved->text()));
-  if(!physical||physical->catalogFormat()!=CatalogFormat::GroupedRestart||!physical->admittedRestarts())throw std::runtime_error("Grouped inventory requires its independently admitted fresh format-eight root.");
+  if(!physical||(physical->catalogFormat()!=CatalogFormat::GroupedRestart&&physical->catalogFormat()!=CatalogFormat::GroupedSourceRetirement)||!physical->admittedRestarts())throw std::runtime_error("Grouped inventory requires its independently admitted fresh format-eight root.");
   saved->fingerprint(checkpoint);saved->discardSnapshotText();if(manager.root!=folder)throw std::runtime_error("The grouped input root changed during capture.");if(!PublicationOwnership::idle(manager))throw std::runtime_error("Other publication work owns grouped inventory inputs.");auto discovery=PublicationOwnership::discovery(manager);
-  const auto initial=manager.snapshot();if(readCatalogFormat(initial)!=CatalogFormat::GroupedRestart)throw std::runtime_error("A cached older root cannot adopt grouped inventory.");
+  const auto initial=manager.snapshot();if(readCatalogFormat(initial)!=physical->catalogFormat())throw std::runtime_error("A cached older root cannot adopt grouped inventory.");
   const auto scope=RestartResolutionDisposition::inputDigests(initial);const auto inputHash=RecoveryFingerprint::digestBytes(scope.dump());const auto live=RestartLiveProtection::capture(folder,manager.jobs);if(!live.valid())throw std::runtime_error("Uninspectable grouped input graph.");
   const auto resolved=physical->admittedRestarts()->groupedResolutions();
   for(const auto& source:original->sources())if(physical->admittedRestarts()->resolutions().contains(source.attempt))throw std::runtime_error("An independent disposition already owns this grouped source.");

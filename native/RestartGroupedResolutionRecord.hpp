@@ -30,7 +30,7 @@ public:
  }
  static Json ledger(const Json& catalog,const Json& preparations,const Json& independent){
   const auto found=catalog.find(key);
-  if(num(catalog,"Schema")!=8){if(found!=catalog.end())throw std::runtime_error("Grouped inventory requires its separately sealed format-eight contract.");return Json::object();}
+  if(num(catalog,"Schema")!=8&&num(catalog,"Schema")!=9){if(found!=catalog.end())throw std::runtime_error("Grouped inventory requires its separately sealed format-eight contract.");return Json::object();}
   if(found==catalog.end()||!found->is_object()||found->size()>128)throw std::runtime_error("Missing or oversized grouped inventory ledger.");
   size_t bytes=0;std::set<std::string> sources;
   for(auto row=found->begin();row!=found->end();++row){

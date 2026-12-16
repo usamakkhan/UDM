@@ -23,6 +23,7 @@ class ReopenedRestartAncestry {
  static std::unique_ptr<ReopenedRestartAcceptance> openCaptured(Manager& manager,const std::string& attempt,RecoveryJournal& saved,const Json& current,const std::function<void()>& checkpoint={},const std::function<void(const char*)>& observe={}){
   Lock model(manager.mutex);ReopenedRestartAcceptance::requireActiveReader(manager);if(checkpoint)checkpoint();const auto root=manager.root;
   const auto empty=[&](const char* key){const auto found=current.find(key);return found==current.end()||(found->is_object()&&found->empty());};
+  if(!empty(RestartGroupedSourceRecord::intentsKey)||!empty(RestartGroupedSourceRecord::outcomesKey)){if(!saved.snapshotStillNamed(root/L"state.json"))throw std::runtime_error("The actual grouped ancestry changed before qualification.");auto original=ReopenedRestartAcceptance::openImpl(manager,attempt,checkpoint,observe,false,ReopenedRestartAcceptance::GroupedMode::Completed);ReopenedRestartAcceptance::validatePublication(manager,*original);return original;}
   if(empty(RestartSourceRecord::intentsKey)&&empty(RestartSourceRecord::outcomesKey))return ReopenedRestartAcceptance::open(manager,attempt,checkpoint,observe);
   if(!saved.snapshotStillNamed(root/L"state.json"))throw std::runtime_error("The actual saved ancestry changed before qualification.");
   auto physical=CatalogRootOrigin::inspect(root,current);const auto admitted=CatalogAdmissionRegistry::admittedRestartsOf(manager);

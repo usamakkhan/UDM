@@ -3,6 +3,7 @@
 #include "RestartResolutionRecord.hpp"
 #include "RestartSourceRecord.hpp"
 #include "RestartGroupedResolutionRecord.hpp"
+#include "RestartGroupedSourceRecord.hpp"
 namespace udm {
 class CatalogRootOrigin;
 // Constructed only after the sealed physical root and its pinned catalog agree.
@@ -12,7 +13,7 @@ class RestartAdmissionLedger {
  const std::string rootOrigin;
  const Json rootIdentity;
  const Json records;
- const Json resolved,retiring,retired,grouped;
+ const Json resolved,retiring,retired,grouped,groupRetiring,groupRetired;
  static std::string object(const Json& fp){return fp.at("Volume").dump()+":"+str(fp,"FileId");}
  static Json validate(const Json& catalog,const FILE_ID_INFO& current){
   auto ledger=catalog.find("RestartAcceptancePreparations");
@@ -34,18 +35,20 @@ class RestartAdmissionLedger {
   }
   return *ledger;
  }
- RestartAdmissionLedger(const Json& catalog,const FILE_ID_INFO& current,Json physicalRoot):rootOrigin(str(catalog,"RootOrigin")),rootIdentity(std::move(physicalRoot)),records(validate(catalog,current)),resolved(RestartResolutionRecord::ledger(catalog,records)),retiring(RestartSourceRecord::ledger(catalog,records,resolved,false)),retired(RestartSourceRecord::ledger(catalog,records,resolved,true)),grouped(RestartGroupedResolutionRecord::ledger(catalog,records,resolved)){}
+ RestartAdmissionLedger(const Json& catalog,const FILE_ID_INFO& current,Json physicalRoot):rootOrigin(str(catalog,"RootOrigin")),rootIdentity(std::move(physicalRoot)),records(validate(catalog,current)),resolved(RestartResolutionRecord::ledger(catalog,records)),retiring(RestartSourceRecord::ledger(catalog,records,resolved,false)),retired(RestartSourceRecord::ledger(catalog,records,resolved,true)),grouped(RestartGroupedResolutionRecord::ledger(catalog,records,resolved)),groupRetiring(RestartGroupedSourceRecord::ledger(catalog,records,grouped,false)),groupRetired(RestartGroupedSourceRecord::ledger(catalog,records,grouped,true)){}
 public:
  // Structural validation returns no admission or creator capability.
- static void validateRows(const Json& catalog){FILE_ID_INFO unknown{};auto records=validate(catalog,unknown);auto resolved=RestartResolutionRecord::ledger(catalog,records);RestartSourceRecord::ledger(catalog,records,resolved,false);RestartSourceRecord::ledger(catalog,records,resolved,true);RestartGroupedResolutionRecord::ledger(catalog,records,resolved);}
+ static void validateRows(const Json& catalog){FILE_ID_INFO unknown{};auto records=validate(catalog,unknown);auto resolved=RestartResolutionRecord::ledger(catalog,records);RestartSourceRecord::ledger(catalog,records,resolved,false);RestartSourceRecord::ledger(catalog,records,resolved,true);auto grouped=RestartGroupedResolutionRecord::ledger(catalog,records,resolved);RestartGroupedSourceRecord::ledger(catalog,records,grouped,false);RestartGroupedSourceRecord::ledger(catalog,records,grouped,true);}
  RestartAdmissionLedger(const RestartAdmissionLedger&)=delete;
  const std::string& origin()const noexcept{return rootOrigin;}
  const Json& physicalRoot()const noexcept{return rootIdentity;}
  const Json& preparations()const noexcept{return records;}
  const Json& resolutions()const noexcept{return resolved;}
  const Json& groupedResolutions()const noexcept{return grouped;}
+ const Json& groupedSourceRetirements()const noexcept{return groupRetiring;}
+ const Json& groupedRetiredSources()const noexcept{return groupRetired;}
  const Json& sourceRetirements()const noexcept{return retiring;}
  const Json& retiredSources()const noexcept{return retired;}
- const Json& dispositions(const std::string& key)const{if(key==RestartResolutionRecord::key)return resolved;if(key==RestartGroupedResolutionRecord::key)return grouped;if(key==RestartSourceRecord::intentsKey)return retiring;if(key==RestartSourceRecord::outcomesKey)return retired;throw std::logic_error("Unknown native disposition ledger.");}
+ const Json& dispositions(const std::string& key)const{if(key==RestartResolutionRecord::key)return resolved;if(key==RestartGroupedResolutionRecord::key)return grouped;if(key==RestartGroupedSourceRecord::intentsKey)return groupRetiring;if(key==RestartGroupedSourceRecord::outcomesKey)return groupRetired;if(key==RestartSourceRecord::intentsKey)return retiring;if(key==RestartSourceRecord::outcomesKey)return retired;throw std::logic_error("Unknown native disposition ledger.");}
 };
 }

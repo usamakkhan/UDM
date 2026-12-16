@@ -1,5 +1,11 @@
 # Release history
 
+## 12.30 / browser source 0.75.94 - paired grouped journal retirement and recovery (development)
+
+Add an explicit fresh format-nine / RestartProtocol-five contract for original source-journal retirement across genuine grouped final acknowledgements. Save one typed intent, claim all original sources before deleting the first, preserve moved/foreign names and current provenance, then acknowledge complete per-source outcomes under their actual covering heads. A private typed native reader pins original covering finals, resumes pending intents only for the exact normalized consumer scope, and reopens completed retired suffixes without fabricating independent per-source acknowledgements. Ordinary repeated batches and managed finalization use that completed ancestry route.
+
+Existing roots are not promoted and default creation remains format four. The actual 12.29 grouped-inventory control refuses source retirement with its three original journals and catalog intact. Current qualification is pending. [Details](docs/grouped-source-retirement-12.30.md). No installer, installation or IDM timing claim.
+
 ## 12.29 / browser source 0.75.93 - cleanup acknowledgement reply recovery (development)
 
 Clear the save error only after the exact typed independent inventory or source intent/outcome disposition is proven durably acknowledged. A lost reply no longer leaves a false storage error or forces a redundant final Stop write. Rejected writes keep their error and require a real retry. No root-format, retirement-authority, source/final-identity or browser-capture behavior changes.

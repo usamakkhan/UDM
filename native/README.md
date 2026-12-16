@@ -1,6 +1,6 @@
 # Building the native desktop
 
-Development **UDM 12.29 / browser source 0.75.93** corrects acknowledged cleanup saves that previously left false storage errors and caused redundant final shutdown writes. Rejected saves retain their error and require real retry. [Implementation and qualification](../docs/cleanup-reply-recovery-12.29.md). Grouped source retirement and full IDM parity remain open; browser scripts and permissions are unchanged.
+Development **UDM 12.30 / browser source 0.75.94** pairs actual grouped source-journal retirement with pending/completed recovery readers on explicitly fresh format-nine roots. Genuine covering finals and current bytes remain pinned; every source is claimed before deletion and actual intent/outcome receive separate containing acknowledgements. [Implementation and qualification](../docs/grouped-source-retirement-12.30.md). Default roots stay format four; remaining caller migrations, activation and installed IDM parity remain open. Browser scripts and permissions are unchanged.
 
 Current development: **UDM 12.23 / browser source 0.75.87**. Native containing-group integration, reply-loss checkpoint correction and Windows build provenance. [Qualification and remaining parent/adoption gates](../docs/enclosing-restart-publication-12.23.md). Main/release 12.21 and the installed app remain separate.
 

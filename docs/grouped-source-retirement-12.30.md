@@ -1,0 +1,33 @@
+# Grouped journal retirement and recovery — UDM 12.30
+
+Development **UDM 12.30 / browser source 0.75.94**. Implementation and syntax checks are complete; behavioral and five-program qualification are pending. Published 12.28 and the installed app are separate.
+
+## Executed old boundary
+
+The actual old 12.29 native control creates an ordinary three-source atomic batch, publishes its one genuine final acknowledgement and durably resolves its grouped inventory. The old source-retirement API refuses with `Source retirement requires independently admitted fresh format seven.` All original journals, finals and primary bytes remain unchanged. It is an executed local functional witness, not another clean five-program build.
+
+## Explicit durable protocol
+
+Fresh format nine / RestartProtocol five adds `RestartGroupedSourceRetirements` and `RestartGroupedRetiredSources`, mandatory even when empty, and announces `restart-grouped-source-retirement-v1` in the sealed compatibility record. Origin/readiness retain their existing physical identity, owner and initial catalog binding. Default fresh roots remain format four. Older roots cannot acquire the maps or deletion permission through mutable fields or cached Managers. Formats seven/eight retain their old layouts.
+
+Each intent belongs to a real covering head, its exact preparation, genuine final fingerprint and actual durable grouped inventory closure. Its ordered source inventory facts exactly match that closure. Each outcome belongs to that exact intent and records Deleted, Missing or Foreign for every covered source. Intermediate journals receive no invented preparation, acceptance or independent v1 intent. Closed field sets, integer schema, source order, complete coverage, immutable rows, per-row and ledger bounds are required. Nine rejects manufactured independent source-retirement rows.
+
+## Writer and reader shipped together
+
+The separately typed `RestartSourceRetirement::Grouped` requires the actual admitted root and genuine `AcceptedRestartCohort`. It captures an idle native consumer graph and normalized input digests (only absent/false confirmation is equivalent). It verifies every original journal body against its saved fingerprint and closed inventory before creating an intent. It enrolls and acknowledges that intent through the native containing publisher; generic JSON does not grant IO rights.
+
+After acknowledgement it acquires the actual private grouped source-slot authority from the containing root, releases obsolete readonly source pins and bridges the genuine original objects. Every source claim precedes the first deletion. A read-only containing/catalog compatibility window excludes byte/name writers while current/saved provenance and native scope remain valid. Only the exact claimed original handles can be deleted. Missing or foreign names and moved originals are preserved.
+
+The outcome is separately acknowledged. Retained phases never regress and completed outcomes are exposed only after durability. Rejected writes require actual retry. Acknowledged lost replies do not leave false storage errors or redundant final shutdown writes. Completed rows never rearm deletion of later occupants.
+
+`ReopenedRestartAcceptance` has a separate private typed grouped disposition. Actual physical admission and genuine final objects create it; readonly JSON coverage cannot. Pending reopening requires the exact durable consumer input scope. Readonly ancestry accepts only completed rows and a complete retired suffix. The reader independently pins and checks each real covering final, its payload and suffix before authorizing absent source slots. It does not call the cohort opener recursively, avoiding the head/ancestry validation cycle.
+
+`ReopenedRestartAncestry`, native parent capture and managed staged finalization use the completed route. A new ordinary batch can retain an old grouped retired suffix, publish a real new head, resolve only its new inventory, and retire its new source prefix while preserving old outcomes and finals. The strict original-only public reader still refuses missing sources.
+
+## Qualification scope
+
+The new behavioral suite covers actual atomic groups of 1/3/8/128 journals, repeated and multiple covering heads, managed finalization and background drain, all-claims-before-deletion, cancellation, rejected containing writes and acknowledged lost replies, consumer changes and confirmation normalization, moved/foreign successor names, immutable floor restoration, closed metadata, old-root refusal and thirteen real process exits without stack unwinding. Old-format and previous native suites remain in the clean run. Results and current totals will be recorded after execution; local/old/current counts will not be summed together.
+
+## Remaining work toward IDM parity
+
+Finish any failures discovered by current qualification. Then migrate the remaining consuming caller families and close activation/conversion and provenance-pruning gates before making higher formats default. Install a separately qualified build and compare actual desktop, browser, complete media and IDM timings including final background work. No full inside/outside parity claim is established by this protocol milestone.

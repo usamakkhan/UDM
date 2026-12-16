@@ -1,0 +1,179 @@
+{
+  "sha256": "2D466E93A4143238136FA1E8851E64728896B901BE2029181190FD3E8EA5EE6E",
+  "sourceSha256": "F67887DD1212B052944F014A1565B12411499ACAF86403C8CCFDA52D6832CADE",
+  "version": "12.29",
+  "sourceCommit": "70c49b9ac934fa63d098a2938a83a3f37d2f51c0",
+  "coreObjects": [
+    {
+      "name": "Core.obj",
+      "sha256": "E9F477614BA3F4A0690214736B59A9178DA0A2EB70AAB234F6D7A9ADD5EB1EB8"
+    },
+    {
+      "name": "PacProxy.obj",
+      "sha256": "E3ABB9632853FE93F28316622981FED280F13F4AC751D1877BE101B1F69728DD"
+    },
+    {
+      "name": "Queue.obj",
+      "sha256": "51B0EB3314A7A66C66A2E0F3836BF4CAB1402B7D7003DEBAE53597D46C9CB945"
+    },
+    {
+      "name": "FileWorkflows.obj",
+      "sha256": "1EC7B7B4696B09FB64E8B8B72712B3EE9375DBE2DAEB9C40782C7C31800AE3C6"
+    },
+    {
+      "name": "Duplicates.obj",
+      "sha256": "267961F6682EE0728895D7842F1A88523EF88F935DCEE2019D3E9CF871CBAFC1"
+    },
+    {
+      "name": "Transfer.obj",
+      "sha256": "44C61287B0E049C264893BD98031EB7F3C6D7DA1B7F2D58F69DB19C5040764FF"
+    },
+    {
+      "name": "Grabber.obj",
+      "sha256": "0E49173675743F0EC354F6507244AEB1A158580A8B881D30F15F38839DE1CE82"
+    },
+    {
+      "name": "GrabberLinks.obj",
+      "sha256": "B773864575CF1B4786B32A2E66BE9C8C27DE8B864624AEE3E5D7735D300682CB"
+    },
+    {
+      "name": "Streaming.obj",
+      "sha256": "1E75A86C8E9AC52E12B76655AEFD522ECB9BA9139E6832B21DBCE428D7F8E3B5"
+    },
+    {
+      "name": "Adaptive.obj",
+      "sha256": "2CA812D3505E40AB307FC1C1073F12DA54D1221807181E9270F905E58C9C47C8"
+    },
+    {
+      "name": "DashManifest.obj",
+      "sha256": "730FDF8A72FE4B173FBB03A3C71B9BD11EB9CB254E9FB533D387129B1CC013BE"
+    },
+    {
+      "name": "YouTubePlayer.obj",
+      "sha256": "ACC74E048670B5B1A4351CF31D239BB41EC18A3590B15EC2E477ECC72DE2DD14"
+    },
+    {
+      "name": "Bridge.obj",
+      "sha256": "097ECA0571185032C7071FE8C725CBFE938920865763CA23AAA4A5C2CA81F19C"
+    },
+    {
+      "name": "Network.obj",
+      "sha256": "57CB4D8409EA19FCB19D0943CBF2D6E102A8F554CF4FB1D8963A75D29CC27662"
+    },
+    {
+      "name": "SocksProxy.obj",
+      "sha256": "1640D38ABC709975FF41E17262DDC70CEAC87ADCA33056722C482421D34D0F55"
+    },
+    {
+      "name": "OfflineSite.obj",
+      "sha256": "4D3EE504597FB19B9D79DE6AD378170AE1B710299F1F4412547890C85BBD7B69"
+    },
+    {
+      "name": "DialUp.obj",
+      "sha256": "B3B85B3C50176FBF275FFD071A93CF9AEC4F6DB9C2E8D6BFCBA1AA35F6144A4B"
+    },
+    {
+      "name": "Ftp.obj",
+      "sha256": "94C7C752A72A36913AEEEF0FCB83A2803CE6D96B9638E8C19B5D7E66AE72B8F0"
+    },
+    {
+      "name": "DownloadPreview.obj",
+      "sha256": "4E63C66838B263A528855FCAE268D7F0B619D814CC6D41C96FE7C53E5E0703D6"
+    },
+    {
+      "name": "ZipPreview.obj",
+      "sha256": "6FDA62A1986C791AF56AD9B340E89CD7BA9A92973A639288B680133A28772B28"
+    },
+    {
+      "name": "QueueWake.obj",
+      "sha256": "9FB64C6310B30C4B7283BF4B3418C1537E09FE803273BD9BFC090012B556BBFE"
+    },
+    {
+      "name": "Scanner.obj",
+      "sha256": "EA8517AD2E6A23FC25099A26508C62DEC19AC49B615982D0A9037053F418C4E5"
+    },
+    {
+      "name": "CaptureExclusions.obj",
+      "sha256": "FC490D8312103BB71EBC8B331DC8021284625BC83FAE68B1A846C9EA4CC6AE14"
+    },
+    {
+      "name": "CaptureAdmission.obj",
+      "sha256": "7A24DF6C2DEF4BAEE69E9254F26B7F1EABAB643A079FC3D54102996FD18BED34"
+    },
+    {
+      "name": "zlib-adler32.obj",
+      "sha256": "17B7E7B913ACA511E0637448A7D56FEB245D6F6D0BD02ABB20813EA4B2EC2D6B"
+    },
+    {
+      "name": "zlib-crc32.obj",
+      "sha256": "AC772BE753BC6F23CF96F0DA9C045C0601C22005BC3127848ACAF1FA68DD3C62"
+    },
+    {
+      "name": "zlib-inffast.obj",
+      "sha256": "0355709EA9C16AD2BF47DB30863AC1E177D7E9EC485339864924F2F7A6A36F80"
+    },
+    {
+      "name": "zlib-inflate.obj",
+      "sha256": "8AD6FAD9206EFEBCE545B05AB24463E7C40D3B9E07BD2A227A90C109DD5917BF"
+    },
+    {
+      "name": "zlib-inftrees.obj",
+      "sha256": "CB93D6FB5E92BAA5BB720769DEA6246830B8E36CA80562D94A558C465DC6D48A"
+    },
+    {
+      "name": "zlib-zutil.obj",
+      "sha256": "99C2B23E05AADB1F24BF4AC4F73B62662B273C8288FA19D5C9F3B9C47AD86E19"
+    },
+    {
+      "name": "brotli-common-constants.obj",
+      "sha256": "E5B2AAA1695404B8D7B155A3A6EAE3D92A6785FE550B84B976A5ADF0BFF59BFA"
+    },
+    {
+      "name": "brotli-common-context.obj",
+      "sha256": "8085BA17A8315E6813DD02C14A9E7DC8E8751B885019373828FD71FC78142E48"
+    },
+    {
+      "name": "brotli-common-dictionary.obj",
+      "sha256": "67270FC0A77D5C83EC40E09E4CB8F3D21BF2EA726B8896B2E43252618D8B478C"
+    },
+    {
+      "name": "brotli-common-platform.obj",
+      "sha256": "6CFACC0454598DFFAF7FBB120791691FF9D757B90BDB90628B68DC09EC8F654D"
+    },
+    {
+      "name": "brotli-common-shared_dictionary.obj",
+      "sha256": "9B4F3AE88C5883ACFF5C89C11EC2AF188C3C9C96D6353A5D1F5A34DF60821D9C"
+    },
+    {
+      "name": "brotli-common-transform.obj",
+      "sha256": "0FE45848374884347685FFE0BB8941D91165F3EBD48D6C30307DD335888CE987"
+    },
+    {
+      "name": "brotli-dec-bit_reader.obj",
+      "sha256": "C8E5ADB3884084548E89A183622D4886FF02F5D1AD8C2E751E1C31530968FCE0"
+    },
+    {
+      "name": "brotli-dec-decode.obj",
+      "sha256": "9A3B52F11037CF91ECB1C217526E6951F3EF2334AD8300B24B7B9D389812EE95"
+    },
+    {
+      "name": "brotli-dec-huffman.obj",
+      "sha256": "5FD34018FD75F9FE3FC1371ED14DF9326F829DEE2EF33BD7F1D5138EA26F853E"
+    },
+    {
+      "name": "brotli-dec-prefix.obj",
+      "sha256": "CC2C2FB138DDDAF7F95E580F494DFA2F5F03983388C8A3BA6EB449CB9F331546"
+    },
+    {
+      "name": "brotli-dec-state.obj",
+      "sha256": "3EB13E3B0C5BA4098DF7D59106FDEE4DEAC36CC05AC3180683AA8A0BB8EB86E1"
+    },
+    {
+      "name": "brotli-dec-static_init.obj",
+      "sha256": "2D2B05B2A3F234C83385358FE1D13106D6B6106754654FFAA1227D5DA74E6188"
+    }
+  ],
+  "scope": "Executed old-code functional boundary, not a clean five-program build. Every reused Core object and its production input manifest verified before execution.",
+  "fixtureSource": "native/GroupedRestartInventoryResolutionTests.cpp",
+  "fixtureSourceCommit": "70c49b9ac934fa63d098a2938a83a3f37d2f51c0"
+}

@@ -5,6 +5,7 @@ namespace udm {
 // intermediate preparations are covered by their real containing head, never
 // synthesized as independently accepted generations. This owns read facts only.
 class AcceptedRestartCohort {
+ friend class RestartSourceRetirement;
 public:
  struct Group {
   std::string attempt,descriptorSha256;
@@ -40,11 +41,13 @@ private:
  }
 public:
  AcceptedRestartCohort(const AcceptedRestartCohort&)=delete;
- static std::unique_ptr<AcceptedRestartCohort> open(Manager& manager,const std::string& attempt,const std::function<void()>& checkpoint={},const std::function<void(const char*)>& observe={}){
+ static std::unique_ptr<AcceptedRestartCohort> open(Manager& manager,const std::string& attempt,const std::function<void()>& checkpoint={},const std::function<void(const char*)>& observe={}){return openImpl(manager,attempt,checkpoint,observe,false);}
+private:
+ static std::unique_ptr<AcceptedRestartCohort> openImpl(Manager& manager,const std::string& attempt,const std::function<void()>& checkpoint,const std::function<void(const char*)>& observe,bool pending){
   Lock model(manager.mutex);const auto root=manager.root;
   const auto check=[&]{if(checkpoint)checkpoint();ReopenedRestartAcceptance::requireActiveReader(manager);if(manager.root!=root)throw std::runtime_error("The accepted cohort's Manager root changed.");};
   const auto event=[&](const char* phase){check();if(observe)observe(phase);check();};
-  event("accepted-cohort-before-head");auto original=ReopenedRestartAncestry::open(manager,attempt,check);
+  event("accepted-cohort-before-head");auto original=pending?ReopenedRestartAcceptance::openImpl(manager,attempt,check,{},false,ReopenedRestartAcceptance::GroupedMode::Pending):ReopenedRestartAncestry::open(manager,attempt,check);
   if(original->placement()!=ReopenedRestartAcceptance::Placement::PublishedFinal)throw std::runtime_error("An accepted source cohort requires its original final head.");
   const auto& description=original->descriptor().json();const auto& chain=description.at("Chain");const auto& ledger=original->rootPin->admittedRestarts()->preparations();
   const auto admitted=CatalogAdmissionRegistry::admittedRestartsOf(manager);
@@ -78,6 +81,7 @@ public:
   auto result=std::unique_ptr<AcceptedRestartCohort>(new AcceptedRestartCohort(std::move(original),std::move(pins),std::move(groups),std::move(sources)));
   event("accepted-cohort-before-validation");result->validateCurrent(manager);event("accepted-cohort-validated");result->validateCurrent(manager);return result;
  }
+public:
  void validate(Manager& manager)const{Lock model(manager.mutex);validateCurrent(manager);}
  bool isPinned()const noexcept{return head&&head->isPinned()&&head->placement()==ReopenedRestartAcceptance::Placement::PublishedFinal&&!acknowledged.empty()&&originals.size()==head->sourceCount()&&finalPins.size()+1==acknowledged.size()&&std::all_of(finalPins.begin(),finalPins.end(),[](const auto& pin){return pin&&pin->isOpen()&&!pin->hasText();});}
  const RestartAcceptanceDescriptor& descriptor()const noexcept{return head->descriptor();}
