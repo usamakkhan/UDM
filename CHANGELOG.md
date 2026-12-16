@@ -1,4 +1,10 @@
 # Release history
+## 12.27 / browser source 0.75.91 - actual final-acknowledgement coverage (development)
+
+Represent a genuine final head covering several original sources without synthesizing an independent preparation or acceptance for each intermediate. The new noncopyable native coverage owner retains exact original final/source pins, contiguous source-to-head mappings, observed preparation boundaries and physical-root identity. Revalidate actual acknowledgements, absence of intermediate rows, competing stage names and shutdown/root changes after the last callback.
+
+The new local suite passes 124 assertions using actual ordinary batches in formats five/six/seven, 1/2/8/128 sources, mixed/independent/staged ancestors, exact object substitutions, cancellation, late ledger/name/root changes, lifetime release and five real process exits. The old independently accepted-chain and consuming cleanup APIs remain strict. A 12.26 inventory-control refusal identifies the next consuming gate. Clean five-program qualification is pending. [Implementation, evidence and concrete next steps](docs/accepted-restart-cohort-12.27.md). No installer, installation or IDM speed claim.
+
 ## 12.26 / browser 0.75.90 - retired-parent and mixed-ancestry continuation
 
 Continue ordinary matching Replace batches after genuine completed source retirement. A read-only ancestry reader checks independently final historical artifacts and complete disposition rows, retains actual live-source pins, and supports repeated co-created prefixes without inventing intermediate acknowledgements. The managed publication worker finishes staged mixed heads. Live heads without relevant retirement keep their strict reader and catalog-read count.

@@ -1,0 +1,8 @@
+{
+  "sha256": "bd81ba0f51906cfc6fbf1cb0654eb5b7d0fe4da72ee454c5af7bbe9f2cbe9d66",
+  "bom": false,
+  "utf8": "#include \"RestartCatalogTestFixture.hpp\"\n#include \"RestartInventoryResolution.hpp\"\n#include \"RetainedRestartPublication.hpp\"\nint wmain(int argc,wchar_t** argv){if(argc!=2)return 2;auto root=fs::absolute(argv[1]);if(fs::exists(root))return 3;fs::create_directories(root);Fixture f(root/L\"fixture\",CatalogFormat::ResolvedRestart,3);auto proof=RetainedRestartPublication::prepare(f.manager,f.prepared);f.manager.save();if(!proof.resolve())return 4;auto final=RetainedRestartPublication::publish(f.manager,proof,f.prepared);const auto before=readText(f.manager.root/L\"state.json\");size_t sources=0;for(const auto& p:fs::directory_iterator(f.manager.root/L\"restarts\"))if(p.is_regular_file())++sources;std::string error;try{auto owner=RestartInventoryResolution::prepareAccepted(f.manager,f.attempt);}catch(const std::exception& e){error=e.what();}const bool good=!error.empty()&&sources==3&&readText(f.manager.root/L\"state.json\")==before;atomicText(root/L\"results.json\",Json{{\"passed\",good},{\"version\",\"12.26\"},{\"sources\",sources},{\"independentAcknowledgements\",1},{\"inventoryRefusal\",error},{\"catalogUnchanged\",readText(f.manager.root/L\"state.json\")==before},{\"checks\",Json::array({Json{{\"name\",\"A genuine final three-source atomic head cannot enter the per-source consuming inventory API\"},{\"passed\",good}}})}}.dump(2),false);return good?0:1;}\r\n",
+  "baselineCommit": "2d860e96be8cf72bd3615fffd0809bba586fa88f",
+  "cleanProductionBuild": false,
+  "scope": "Executed local control; original 12.26 consuming refusal remains. Not a clean production qualification."
+}

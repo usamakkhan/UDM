@@ -8,6 +8,7 @@ namespace udm {
 class ReopenedRestartAcceptance {
  friend class RecoveredRestartPublication;
  friend class AcceptedRestartChain;
+ friend class AcceptedRestartCohort;
  friend class RestartSourceRetirement;
  friend class CapturedAcceptedRestartParent;
  friend class ReopenedRestartAncestry;
