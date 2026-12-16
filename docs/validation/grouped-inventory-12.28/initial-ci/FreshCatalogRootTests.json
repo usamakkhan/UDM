@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "name": "Actual producer publishes a complete empty format-four catalog with pending initialization",
+      "passed": true
+    },
+    {
+      "name": "Publication includes origin and compatibility, never premature readiness",
+      "passed": true
+    },
+    {
+      "name": "Read-only inspection preserves a pending producer root and requires desktop initialization",
+      "passed": true
+    },
+    {
+      "name": "Actual Manager initializes the producer's exact physical root",
+      "passed": true
+    },
+    {
+      "name": "Produced root survives actual save, shutdown and reopen",
+      "passed": true
+    },
+    {
+      "name": "Repeating creation refuses the occupied root without adopting or changing it",
+      "passed": true
+    },
+    {
+      "name": "No-replacement publication preserves preexisting and late competing destinations",
+      "passed": true
+    },
+    {
+      "name": "No-replacement publication preserves preexisting and late competing destinations",
+      "passed": true
+    },
+    {
+      "name": "No-replacement publication preserves preexisting and late competing destinations",
+      "passed": true
+    }
+  ],
+  "error": "file_size: The system cannot find the file specified.: \"<runner-temp>\\udm-native-fixtures\\FreshCatalogRootTests\\extra\\fresh-stage-created\\.udm-new-root-ffa56ef629c34efc85d1c7ba19ebaf5f.stage\\foreign.bin\"",
+  "passed": false,
+  "processLossCases": [],
+  "scope": "Actual new-folder producer, Manager initialization, ordinary interference and process-loss cuts; existing-root migration disabled."
+}

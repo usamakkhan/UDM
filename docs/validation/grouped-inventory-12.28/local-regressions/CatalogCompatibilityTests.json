@@ -1,0 +1,320 @@
+{
+  "cases": [
+    {
+      "mode": "future",
+      "primaryAndBackupPreserved": true,
+      "publicationRefused": true
+    },
+    {
+      "mode": "malformed",
+      "primaryAndBackupPreserved": true,
+      "publicationRefused": true
+    },
+    {
+      "mode": "features",
+      "primaryAndBackupPreserved": true,
+      "publicationRefused": true
+    },
+    {
+      "mode": "lower-snapshot",
+      "primaryAndBackupPreserved": true,
+      "publicationRefused": true
+    },
+    {
+      "mode": "queued-future",
+      "primaryAndBackupPreserved": true,
+      "publicationRefused": true
+    },
+    {
+      "mode": "compatible",
+      "primaryAndBackupPreserved": false,
+      "publicationRefused": false
+    },
+    {
+      "mode": "absent",
+      "primaryAndBackupPreserved": false,
+      "publicationRefused": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "An incompatible or newly announced requirement refuses real publication while compatible/absent records allow it",
+      "passed": true
+    },
+    {
+      "name": "Refused publication preserves primary and backup bytes without acknowledging the cached change",
+      "passed": true
+    },
+    {
+      "name": "The reader never rewrites or removes the compatibility record",
+      "passed": true
+    },
+    {
+      "name": "Observed incompatibility is sticky for the live writer even if its record disappears",
+      "passed": true
+    },
+    {
+      "name": "Destructor cleanup cannot overwrite a refused catalog publication",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager can reopen the preserved compatible catalog after fixture repair",
+      "passed": true
+    },
+    {
+      "name": "An incompatible or newly announced requirement refuses real publication while compatible/absent records allow it",
+      "passed": true
+    },
+    {
+      "name": "Refused publication preserves primary and backup bytes without acknowledging the cached change",
+      "passed": true
+    },
+    {
+      "name": "The reader never rewrites or removes the compatibility record",
+      "passed": true
+    },
+    {
+      "name": "Observed incompatibility is sticky for the live writer even if its record disappears",
+      "passed": true
+    },
+    {
+      "name": "Destructor cleanup cannot overwrite a refused catalog publication",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager can reopen the preserved compatible catalog after fixture repair",
+      "passed": true
+    },
+    {
+      "name": "An incompatible or newly announced requirement refuses real publication while compatible/absent records allow it",
+      "passed": true
+    },
+    {
+      "name": "Refused publication preserves primary and backup bytes without acknowledging the cached change",
+      "passed": true
+    },
+    {
+      "name": "The reader never rewrites or removes the compatibility record",
+      "passed": true
+    },
+    {
+      "name": "Observed incompatibility is sticky for the live writer even if its record disappears",
+      "passed": true
+    },
+    {
+      "name": "Destructor cleanup cannot overwrite a refused catalog publication",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager can reopen the preserved compatible catalog after fixture repair",
+      "passed": true
+    },
+    {
+      "name": "An incompatible or newly announced requirement refuses real publication while compatible/absent records allow it",
+      "passed": true
+    },
+    {
+      "name": "Refused publication preserves primary and backup bytes without acknowledging the cached change",
+      "passed": true
+    },
+    {
+      "name": "The reader never rewrites or removes the compatibility record",
+      "passed": true
+    },
+    {
+      "name": "Observed incompatibility is sticky for the live writer even if its record disappears",
+      "passed": true
+    },
+    {
+      "name": "Destructor cleanup cannot overwrite a refused catalog publication",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager can reopen the preserved compatible catalog after fixture repair",
+      "passed": true
+    },
+    {
+      "name": "An incompatible or newly announced requirement refuses real publication while compatible/absent records allow it",
+      "passed": true
+    },
+    {
+      "name": "Refused publication preserves primary and backup bytes without acknowledging the cached change",
+      "passed": true
+    },
+    {
+      "name": "The reader never rewrites or removes the compatibility record",
+      "passed": true
+    },
+    {
+      "name": "Observed incompatibility is sticky for the live writer even if its record disappears",
+      "passed": true
+    },
+    {
+      "name": "Destructor cleanup cannot overwrite a refused catalog publication",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager can reopen the preserved compatible catalog after fixture repair",
+      "passed": true
+    },
+    {
+      "name": "An incompatible or newly announced requirement refuses real publication while compatible/absent records allow it",
+      "passed": true
+    },
+    {
+      "name": "Refused publication preserves primary and backup bytes without acknowledging the cached change",
+      "passed": true
+    },
+    {
+      "name": "The reader never rewrites or removes the compatibility record",
+      "passed": true
+    },
+    {
+      "name": "Compatible publications keep exact live and durable catalog state",
+      "passed": true
+    },
+    {
+      "name": "Destructor cleanup cannot overwrite a refused catalog publication",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager can reopen the preserved compatible catalog after fixture repair",
+      "passed": true
+    },
+    {
+      "name": "An incompatible or newly announced requirement refuses real publication while compatible/absent records allow it",
+      "passed": true
+    },
+    {
+      "name": "Refused publication preserves primary and backup bytes without acknowledging the cached change",
+      "passed": true
+    },
+    {
+      "name": "The reader never rewrites or removes the compatibility record",
+      "passed": true
+    },
+    {
+      "name": "Compatible publications keep exact live and durable catalog state",
+      "passed": true
+    },
+    {
+      "name": "Destructor cleanup cannot overwrite a refused catalog publication",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager can reopen the preserved compatible catalog after fixture repair",
+      "passed": true
+    },
+    {
+      "name": "Incompatible, unknown and oversized records are refused before catalog adoption",
+      "passed": true
+    },
+    {
+      "name": "Refused construction preserves primary, compatibility bytes and forensic-backup disposition",
+      "passed": true
+    },
+    {
+      "name": "Incompatible, unknown and oversized records are refused before catalog adoption",
+      "passed": true
+    },
+    {
+      "name": "Refused construction preserves primary, compatibility bytes and forensic-backup disposition",
+      "passed": true
+    },
+    {
+      "name": "Incompatible, unknown and oversized records are refused before catalog adoption",
+      "passed": true
+    },
+    {
+      "name": "Refused construction preserves primary, compatibility bytes and forensic-backup disposition",
+      "passed": true
+    },
+    {
+      "name": "Incompatible, unknown and oversized records are refused before catalog adoption",
+      "passed": true
+    },
+    {
+      "name": "Refused construction preserves primary, compatibility bytes and forensic-backup disposition",
+      "passed": true
+    },
+    {
+      "name": "Incompatible, unknown and oversized records are refused before catalog adoption",
+      "passed": true
+    },
+    {
+      "name": "Refused construction preserves primary, compatibility bytes and forensic-backup disposition",
+      "passed": true
+    },
+    {
+      "name": "Incompatible, unknown and oversized records are refused before catalog adoption",
+      "passed": true
+    },
+    {
+      "name": "Refused construction preserves primary, compatibility bytes and forensic-backup disposition",
+      "passed": true
+    },
+    {
+      "name": "Incompatible, unknown and oversized records are refused before catalog adoption",
+      "passed": true
+    },
+    {
+      "name": "Refused construction preserves primary, compatibility bytes and forensic-backup disposition",
+      "passed": true
+    },
+    {
+      "name": "A publication pins compatible metadata against writes/rename, while a temporary read conflict refuses the save",
+      "passed": true
+    },
+    {
+      "name": "Metadata read conflicts preserve primary bytes and pinned compatible writes publish exactly",
+      "passed": true
+    },
+    {
+      "name": "All metadata pins release and transient IO failure permits a compatible retry without sticky poisoning",
+      "passed": true
+    },
+    {
+      "name": "A publication pins compatible metadata against writes/rename, while a temporary read conflict refuses the save",
+      "passed": true
+    },
+    {
+      "name": "Metadata read conflicts preserve primary bytes and pinned compatible writes publish exactly",
+      "passed": true
+    },
+    {
+      "name": "All metadata pins release and transient IO failure permits a compatible retry without sticky poisoning",
+      "passed": true
+    },
+    {
+      "name": "A compatible higher schema is adopted with its announced minimum",
+      "passed": true
+    },
+    {
+      "name": "Mutable rollback cannot lower the supported announced format floor",
+      "passed": true
+    },
+    {
+      "name": "Final shutdown retains the supported announced catalog schema",
+      "passed": true
+    },
+    {
+      "name": "BOM and exact 4096-byte metadata boundaries remain compatible",
+      "passed": true
+    },
+    {
+      "name": "Compatible metadata boundary reads never rewrite their source bytes",
+      "passed": true
+    },
+    {
+      "name": "BOM and exact 4096-byte metadata boundaries remain compatible",
+      "passed": true
+    },
+    {
+      "name": "Compatible metadata boundary reads never rewrite their source bytes",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "scope": "Real write-time and startup compatibility checks; queued publication, primary/backup preservation, sticky refusal and corrected reopen; isolated tiny catalogs, no actual migration"
+}

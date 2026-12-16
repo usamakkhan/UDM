@@ -50,6 +50,20 @@ The new suite uses real ordinary batches, 1/3/8/128 original sources, staged/fin
 
 The clean matching production build, extended old-format/compatibility/origin/fresh-root/independent-resolution regressions, actual old-reader refusal, source pins and native-host handshake will be recorded after execution. Local build outputs use C:, and no installer or installation is created by this milestone. There is no new installed IDM speed or browser/UI comparison claim.
 
+## Preserved first clean-run failure
+
+The first actual 12.28 clean run built all five matching programs and passed the new consuming, old independent-resolution, catalog-format and compatibility suites, then failed in the older fresh-root interference fixture. Its atomic extra-child injection did not complete, and the test caught the injection failure together with producer refusal; a subsequent read of absent foreign.bin hid the original cause. The same original fixture passed 52 checks locally. The preserved report proves a fixture failure, not the original reason for that injection failure.
+
+Use a direct CREATE_NEW/write/flush for the test's extra child, assert successful injection separately, retain the producer's exception reason, and keep all existing no-publication/foreign-byte preservation assertions. The corrected local suite passes 56 checks, including four additional actual-injection assertions. Production root policy and refusal semantics are unchanged. The initial failed run is not counted as successful qualification. [Initial failure and original local report](validation/grouped-inventory-12.28/initial-ci/).
+
+## Required reader/writer pairing for the next source-retirement step
+
+`ReopenedRestartAcceptance::sourcePinsValid` currently permits absent slots only through its genuine independent per-source retirement facts. A grouped retirement must not populate that map with manufactured schema-one intents merely to make null slots pass. Add a separate private typed grouped disposition/claim owner bound to the actual acknowledged intent and real covering heads.
+
+The pending writer must acquire all original journal claims before deleting one, survive partial source deletion and preserve foreign occupants. Reopen of a pending intent requires the exact durable input scope (including the established absent/false confirmation normalization); read-only continuation after completed retirement requires every actual outcome, not intent alone.
+
+`ReopenedRestartAncestry` currently selects the strict live route when the independent maps are empty. A new grouped retirement reader must recognize its own completed ledger explicitly. `AcceptedRestartCohort::open` currently opens ancestry before collecting final coverage, so avoid a validation cycle where grouped source authority calls back into that same head's publication validator. Qualify final covering-object facts separately from source-slot disposition, retain original finals through both pending/completed phases, and validate real containing rows without reconstructing creators. Finish that reader with the writer in the same supported protocol; do not ship a writer that makes its own retired ancestry unreadable.
+
 ## Next work toward full IDM parity
 
 1. Finish durable grouped source-retirement intent and outcome, bound to actual grouped inventory closure and original source claims. Retain complete final acknowledgement coverage after those journals disappear.

@@ -1,0 +1,58 @@
+{
+  "commit": "73909ca930724a728d5ef194305e34b744331d7c",
+  "installerCreated": false,
+  "windowsSdk": "10.0.26100.0\\",
+  "installed": false,
+  "finishedUtc": "2026-12-16T19:23:53.3679694Z",
+  "startedUtc": "2026-12-16T19:07:42.9528503Z",
+  "compiler": "<visual-studio>\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe",
+  "image": "20261207.389.1",
+  "passed": false,
+  "auxiliary": [
+    {
+      "bytes": 2408,
+      "name": "Udm.Automation.tlb",
+      "sha256": "981a7ffa07781d68501d3273f754a1107363184b2164a94cdaac22571eb24ac5"
+    }
+  ],
+  "pairedIdmTiming": false,
+  "programs": [
+    {
+      "numericVersion": "12.28.0.0",
+      "bytes": 15096320,
+      "name": "UDM.exe",
+      "version": "12.28",
+      "sha256": "9474c70a7cbf63af55b4425144a36fcfb431fc699d52225899d49cc95ac8aeef"
+    },
+    {
+      "numericVersion": "12.28.0.0",
+      "bytes": 2130944,
+      "name": "Udm.NativeHost.exe",
+      "version": "12.28",
+      "sha256": "cb250076ee76dbfc7831cfab2ef66646264b92424b66d86b9aa36e8f55986fec"
+    },
+    {
+      "numericVersion": "12.28.0.0",
+      "bytes": 3098112,
+      "name": "Udm.Monitor.exe",
+      "version": "12.28",
+      "sha256": "0f20f404aff3d3e19b6140d9c3a9ad656ba16da45d5221c69d314e91cc36456a"
+    },
+    {
+      "numericVersion": "12.28.0.0",
+      "bytes": 1305088,
+      "name": "Udm.SetupHelper.exe",
+      "version": "12.28",
+      "sha256": "8866e36b807c0de1c30b00a24b593b8266238dcda8b7aadcb303ba232584ed61"
+    },
+    {
+      "numericVersion": "12.28.0.0",
+      "bytes": 2467328,
+      "name": "Udm.Automation.exe",
+      "version": "12.28",
+      "sha256": "1604ea90b6118ac3e6c596ca936078f49f1911fd266e4c07ba0a433c062ad0bb"
+    }
+  ],
+  "compilerVersion": "19.44.35230.0",
+  "error": "Native suite failed: FreshCatalogRootTests"
+}
