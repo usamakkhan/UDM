@@ -26,7 +26,7 @@ void EnclosingRestartPublication::save(Manager& manager,RestartDraftScope& scope
   if(!accepted){if(failure)std::rethrow_exception(failure);throw std::runtime_error("The complete enclosing group was not acknowledged.");}
   // No fallible final IO after acknowledgement. The existing managed publisher
   // can finish each genuine original stage from its saved native descriptor.
-  if(failure)manager.storageError.clear();scope.release();return;
+  for(const auto& owner:owners)owner->releasePendingParentCatalog();if(failure)manager.storageError.clear();scope.release();return;
  }catch(...){if(!accepted&&changed)manager.state.at("RestartAcceptancePreparations").swap(originalMap);throw;}
 }
 }

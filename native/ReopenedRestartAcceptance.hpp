@@ -9,6 +9,7 @@ class ReopenedRestartAcceptance {
  friend class RecoveredRestartPublication;
  friend class AcceptedRestartChain;
  friend class RestartSourceRetirement;
+ friend class CapturedAcceptedRestartParent;
 public:
  enum class Placement {PreparedStage,PublishedFinal};
 private:

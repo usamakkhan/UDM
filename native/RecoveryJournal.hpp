@@ -60,6 +60,13 @@ public:
 
  explicit RecoveryJournal(const fs::path& path,size_t limit=32*1024*1024,const std::function<void(const char*)>& observation={}):RecoveryJournal(path,limit,Access::Owned,observation){}
  static std::unique_ptr<RecoveryJournal> snapshot(const fs::path& path,size_t limit=32*1024*1024,const std::function<void(const char*)>& observation={}){return std::unique_ptr<RecoveryJournal>(new RecoveryJournal(path,limit,Access::Snapshot,observation));}
+ // The held snapshot already excludes byte writers. Inspect the current name
+ // without reading/hashing its body again; the short read pin is released
+ // before a containing writer may replace the primary catalog.
+ bool snapshotStillNamed(const fs::path& path)const{
+  if(!claimAllowed||retirementAllowed||!file)throw std::logic_error("Named snapshot validation requires the actual unconsumed snapshot.");
+  RecoveryJournal named(path,bound,Access::ReadPin,{});return sameObject(named);
+ }
  // Deny namespace/byte writers without requesting DELETE. Ordinary readers
  // may coexist. This grants no retirement right and consumes no original body.
  static std::unique_ptr<RecoveryJournal> pinRead(const fs::path& path,RecoveryJournal& snapshot,const std::function<void(const char*)>& observation={}){

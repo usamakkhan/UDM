@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "version": "12.25",
+  "browserVersion": "0.75.89",
+  "passingAssertions": 485,
+  "suites": [
+    {
+      "suite": "EnclosingAcceptedParentTests",
+      "checks": 318,
+      "actorSha256": "A22B9561D9B204991C0D15836C35DB474FB38E32476233D7068A50C94C207379",
+      "scope": "Intermediate local build; final clean CI qualification is separate."
+    },
+    {
+      "suite": "EnclosingRestartPublicationTests",
+      "checks": 82,
+      "actorSha256": "C79D99452C9982E279C489DA1CA96915783E615800465AB2F5905C8531F47F5D",
+      "scope": "Intermediate local build; final clean CI qualification is separate."
+    },
+    {
+      "suite": "EnclosingRestartPreparationTests",
+      "checks": 78,
+      "actorSha256": "8BC5D18570550E502DC18CE60A20E6AF9203EC9081F505791EAA1B20177EAD2E",
+      "scope": "Intermediate local build; final clean CI qualification is separate."
+    },
+    {
+      "suite": "CapturedAcceptedRestartParentTests",
+      "checks": 7,
+      "actorSha256": "982C8B2A0FF6F58BE6FC62418E4882419BA6F0995BE33B8D9A9A2F61E0176153",
+      "scope": "Intermediate local build; final clean CI qualification is separate."
+    }
+  ],
+  "completeProductionBuild": false,
+  "source": "Intermediate local Core/object build. Source labels and suite registry may subsequently change before clean qualification.",
+  "installed": false,
+  "installerCreated": false,
+  "pairedIdmTiming": false,
+  "fullIdmParity": false
+}

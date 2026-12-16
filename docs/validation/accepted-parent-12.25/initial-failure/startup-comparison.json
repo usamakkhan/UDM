@@ -1,0 +1,44 @@
+{
+  "cases": [],
+  "checks": [
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager independently admits and reopens every continued head after the original owners are destroyed",
+      "passed": false
+    }
+  ],
+  "error": "A fresh Manager independently admits and reopens every continued head after the original owners are destroyed",
+  "passed": false,
+  "scope": "Actual ordinary independent live-parent continuation in formats five/six/seven, staged/final parents, complete co-created prefixes, custom temporary paths, unsaved BEFORE, one containing write, rollback/retry, acknowledged reply loss, fresh Manager recovery and real process exits. No retired-source continuation, input adoption/retirement, activation, installation or IDM timing claim."
+}

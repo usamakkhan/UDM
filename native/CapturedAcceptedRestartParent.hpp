@@ -5,7 +5,9 @@ namespace udm {
 // A real admitted parent plus its native live BEFORE. No old creator,
 // containing acknowledgement, adoption or retirement permission is synthesized.
 class CapturedAcceptedRestartParent {
+ friend class RestartDraftScope;friend class PreparedRestartAcceptance;
  std::shared_ptr<const ReopenedRestartAcceptance> parent;
+ mutable std::unique_ptr<RecoveryJournal> catalogPin;
  const Manager* owner;const JobPtr producer;const fs::path root;
  const std::thread::id thread;
  const std::weak_ptr<const void> lifetime;
@@ -13,11 +15,23 @@ class CapturedAcceptedRestartParent {
  const std::string beforeDigest;
  struct Node {JobPtr job,video,audio;std::string digest;};
  const std::vector<Node> graph;
- CapturedAcceptedRestartParent(Manager& manager,JobPtr job,std::shared_ptr<const ReopenedRestartAcceptance> facts,RecoveryFingerprint catalog,std::string before,std::vector<Node> nodes)
-  :parent(std::move(facts)),owner(&manager),producer(std::move(job)),root(manager.root),thread(std::this_thread::get_id()),lifetime(CatalogAdmissionRegistry::lifetimeOf(manager)),saved(std::move(catalog)),beforeDigest(std::move(before)),graph(std::move(nodes)){}
+ CapturedAcceptedRestartParent(Manager& manager,JobPtr job,std::shared_ptr<const ReopenedRestartAcceptance> facts,std::unique_ptr<RecoveryJournal> catalog,RecoveryFingerprint fingerprint,std::string before,std::vector<Node> nodes)
+  :parent(std::move(facts)),catalogPin(std::move(catalog)),owner(&manager),producer(std::move(job)),root(manager.root),thread(std::this_thread::get_id()),lifetime(CatalogAdmissionRegistry::lifetimeOf(manager)),saved(std::move(fingerprint)),beforeDigest(std::move(before)),graph(std::move(nodes)){}
  void context(Manager& manager)const{
   auto held=lifetime.lock();if(!held||owner!=&manager||thread!=std::this_thread::get_id()||CatalogAdmissionRegistry::lifetimeOf(manager).lock()!=held||manager.root!=root||!parent->isPinned()||std::count(manager.jobs.begin(),manager.jobs.end(),producer)!=1)throw std::runtime_error("The accepted parent lost its original native producer context.");
-  auto actual=RecoveryJournal::snapshot(root/L"state.json");if(!actual->fingerprint().same(saved))throw std::runtime_error("The saved parent catalog changed during capture.");
+  for(const auto& job:manager.jobs)if(!job||(job!=producer&&job->id()==producer->id()))throw std::runtime_error("The native parent producer identity became ambiguous.");
+  if(!catalogPin||!catalogPin->isOpen()||catalogPin->hasText()||!catalogPin->fingerprint().same(saved)||!catalogPin->snapshotStillNamed(root/L"state.json"))throw std::runtime_error("The saved parent catalog changed during capture.");
+ }
+ void validatePending(Manager& manager)const{if(owner!=&manager||thread!=std::this_thread::get_id())throw std::runtime_error("The parent continuation needs its original owner thread.");context(manager);}
+ void validateRetained(Manager& manager)const{
+  auto held=lifetime.lock();if(!held||owner!=&manager||manager.root!=root||CatalogAdmissionRegistry::lifetimeOf(manager).lock()!=held||!isPinned())throw std::runtime_error("The retained accepted parent lost its owning native root.");
+  ReopenedRestartAcceptance::validatePublication(manager,*parent);
+ }
+ void requireNamespace(const fs::path& folder,HANDLE directory)const{if(folder!=root||!isPinned()||!ReopenedRestartAcceptance::sameDirectory(directory,parent->acceptanceDirectory.h))throw std::runtime_error("The captured accepted parent belongs to another acceptance namespace.");}
+ void releaseBeforeCatalog()const noexcept{catalogPin.reset();}
+ void matchBoundOperation(Manager& manager,const CreatedRestartDraft& head,const Json& original)const{
+  validatePending(manager);const auto& reference=head.reference();
+  if(!head.publicationPinned()||str(reference,"Job")!=producer->id()||str(reference,"Previous")!=str(parent->descriptor().json(),"Attempt")||head.journalPath().parent_path()!=root/L"restarts"||!original.contains("Before")||RecoveryFingerprint::digestBytes(original.at("Before").dump())!=beforeDigest)throw std::runtime_error("The original source does not bind this captured accepted parent BEFORE.");
  }
 public:
  CapturedAcceptedRestartParent(const CapturedAcceptedRestartParent&)=delete;
@@ -26,12 +40,13 @@ public:
   const auto attempt=str(producer->data,"RestartAttempt");if(!RecoveryFingerprint::hex(attempt,32))throw std::runtime_error("The native producer has no accepted parent identity.");
   auto saved=RecoveryJournal::snapshot(manager.root/L"state.json");const auto document=parseCatalogDocument(saved->text());
   const Json* row=nullptr;for(const auto& candidate:document.at("Downloads"))if(str(candidate,"Id")==producer->id()){if(row)throw std::runtime_error("Ambiguous saved parent producer.");row=&candidate;}
-  const auto parts=manager.root/L"parts"/wide(attempt);const auto sameParts=[&](const Json& value){return windowsPath::equal(windowsPath::key(fs::path(wide(str(value,"PartsFolder")))),windowsPath::key(parts));};
-  if(!row||str(*row,"RestartAttempt")!=attempt||!sameParts(*row)||!sameParts(producer->data))throw std::runtime_error("The saved and live producer do not name the same parent generation.");
+  const auto parts=row?fs::path(wide(str(*row,"PartsFolder"))):fs::path{};const auto liveParts=fs::path(wide(str(producer->data,"PartsFolder")));
+  if(!row||str(*row,"RestartAttempt")!=attempt||!parts.is_absolute()||parts.filename()!=wide(attempt)||!liveParts.is_absolute()||!windowsPath::equal(windowsPath::key(liveParts),windowsPath::key(parts)))throw std::runtime_error("The saved and live producer do not name the same parent generation.");
   auto reopened=ReopenedRestartAcceptance::open(manager,attempt);if(str(reopened->descriptor().json(),"Job")!=producer->id())throw std::runtime_error("The actual accepted parent belongs to another producer.");
-  std::vector<Node> nodes;std::vector<JobPtr> pending{producer};std::set<const Job*> seen;
-  while(!pending.empty()){auto job=pending.back();pending.pop_back();if(!job||!seen.insert(job.get()).second||nodes.size()>=4096)throw std::runtime_error("Unsupported or cyclic native parent graph.");nodes.push_back({job,job->video,job->audio,RecoveryFingerprint::digestBytes(job->data.dump())});if(job->video)pending.push_back(job->video);if(job->audio)pending.push_back(job->audio);}
-  auto result=std::shared_ptr<const CapturedAcceptedRestartParent>(new CapturedAcceptedRestartParent(manager,producer,std::move(reopened),saved->fingerprint(),RecoveryFingerprint::digestBytes(producer->data.dump()),std::move(nodes)));
+  std::vector<Node> nodes;std::vector<JobPtr> pending{producer};std::set<const Job*> seen;size_t bytes=0;
+  while(!pending.empty()){auto job=pending.back();pending.pop_back();if(!job||!seen.insert(job.get()).second||nodes.size()>=256)throw std::runtime_error("Unsupported or cyclic native parent graph.");auto raw=job->data.dump();if(raw.size()>static_cast<size_t>(RecoveryFingerprint::maximumBytes)-bytes)throw std::runtime_error("The native parent graph exceeds its memory bound.");bytes+=raw.size();nodes.push_back({job,job->video,job->audio,RecoveryFingerprint::digestBytes(raw)});if(job->video)pending.push_back(job->video);if(job->audio)pending.push_back(job->audio);}
+  const auto fingerprint=saved->fingerprint();saved->discardSnapshotText();
+  auto result=std::shared_ptr<const CapturedAcceptedRestartParent>(new CapturedAcceptedRestartParent(manager,producer,std::move(reopened),std::move(saved),fingerprint,RecoveryFingerprint::digestBytes(producer->data.dump()),std::move(nodes)));
   result->validateBefore(manager);if(observe)observe("accepted-parent-before-capture");result->validateBefore(manager);return result;
  }
  void validateBefore(Manager& manager)const{
@@ -47,5 +62,6 @@ public:
  }
  const RestartAcceptanceDescriptor& descriptor()const noexcept{return parent->descriptor();}
  size_t sourceCount()const noexcept{return parent->sourceCount();}
+ bool isPinned()const noexcept{return parent&&parent->isPinned()&&!lifetime.expired();}
 };
 }

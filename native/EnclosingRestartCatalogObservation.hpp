@@ -54,10 +54,12 @@ public:
   auto& owner=scope(manager,*image);const auto decision=decisionFor(manager,attempt);
   if(!image->observationOpen||!preparations.insert(attempt).second)throw std::runtime_error("This enclosing head already prepared or passed its pre-writer window.");
   try{
-   std::vector<std::shared_ptr<const CreatedRestartDraft>> originals;std::set<std::string> seen;auto next=attempt;
-   for(;;){if(!seen.insert(next).second||originals.size()>=RestartAcceptanceDescriptor::maximumChain)throw std::runtime_error("Unsupported enclosing native ancestry.");const auto found=std::find_if(owner.sources.begin(),owner.sources.end(),[&](const auto& source){return str(source->reference(),"Attempt")==next;});if(found==owner.sources.end())throw std::runtime_error("The enclosing cohort cannot invent an independent or retired parent.");originals.push_back(*found);next=str((*found)->reference(),"Previous");if(next.empty())break;}
+   std::vector<std::shared_ptr<const CreatedRestartDraft>> originals;std::shared_ptr<const CapturedAcceptedRestartParent> parent;std::set<std::string> seen;auto next=attempt;
+   for(;;){if(!seen.insert(next).second||originals.size()>=RestartAcceptanceDescriptor::maximumChain)throw std::runtime_error("Unsupported enclosing native ancestry.");const auto found=std::find_if(owner.sources.begin(),owner.sources.end(),[&](const auto& source){return str(source->reference(),"Attempt")==next;});if(found==owner.sources.end()){
+    if(originals.empty())throw std::runtime_error("The enclosing native head is unavailable.");const auto before=std::find_if(owner.befores.begin(),owner.befores.end(),[&](const auto& value){return value->source==originals.back().get();});if(before==owner.befores.end()||!(*before)->acceptedParent||str((*before)->acceptedParent->descriptor().json(),"Attempt")!=next)throw std::runtime_error("The enclosing cohort cannot invent an independent or retired parent.");parent=(*before)->acceptedParent;break;
+   }originals.push_back(*found);next=str((*found)->reference(),"Previous");if(next.empty())break;}
    const auto checkpoint=[&]{scope(manager,*image);if(!image->observationOpen)throw std::runtime_error("The enclosing preparation passed its pre-writer window.");};
-   checkpoint();auto acceptance=acceptanceDirectory();checkpoint();auto result=PreparedRestartAcceptance::prepareObserved(manager.root/L"acceptances",decision,std::move(originals),observe,checkpoint);checkpoint();result->requireNamespace(manager.root,acceptance.h);checkpoint();return result;
+   checkpoint();auto acceptance=acceptanceDirectory();checkpoint();auto result=PreparedRestartAcceptance::prepareObserved(manager,manager.root/L"acceptances",decision,std::move(originals),observe,checkpoint,std::move(parent));checkpoint();result->requireNamespace(manager.root,acceptance.h);checkpoint();return result;
   }catch(...){preparations.erase(attempt);throw;}
  }
  const RecoveryFingerprint& fingerprint()const{return observed->fingerprint();}

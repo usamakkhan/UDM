@@ -1,0 +1,18 @@
+#include "FreshCatalogRoot.hpp"
+#include "EnclosingRestartCatalogObservation.hpp"
+#include <iostream>
+using namespace udm;
+namespace udm {struct CatalogCheckpointTestAccess {static void observe(Manager& m,std::function<void(const char*)> f){m.catalogCheckpoint=std::move(f);}};}
+template<class F>static bool refuses(F&& f){try{f();}catch(const std::exception&){return true;}return false;}
+static bool writable(const fs::path& path){Handle file(CreateFileW(path.c_str(),GENERIC_WRITE,7,nullptr,OPEN_EXISTING,0,nullptr));return bool(file);}
+struct Fixture {
+ fs::path root;Manager m;std::vector<JobPtr> jobs;std::vector<fs::path> partials;std::vector<std::string> hashes;
+ static fs::path initialize(const fs::path& folder){fs::create_directories(folder);FreshCatalogRoot::create(folder/L"state",{},CatalogFormat::RetiredRestart);return folder/L"state";}
+ Fixture(const fs::path& folder,size_t count=1):root(folder/L"state"),m(initialize(folder)){
+  auto settings=m.state["Settings"];settings["DownloadFolder"]=utf8((folder/L"files").wstring());settings["CategoryFolders"]=false;settings["PrefetchFileInfo"]=false;settings["DuplicatePolicy"]="Replace";m.setSettings(settings);
+  for(size_t i=0;i<count;++i){const auto filename="source-"+std::to_string(i)+".bin";auto job=m.add("https://example.invalid/"+filename,"",filename,"Main queue",true);const auto part=root/L"parts"/wide(job->id())/L"0000.part";atomicText(part,"preserved original partial "+std::to_string(i),false);job->data["PartsFolder"]=utf8(part.parent_path().wstring());job->data["Received"]=fs::file_size(part);jobs.push_back(job);partials.push_back(part);hashes.push_back(fileHash(part));}m.save();
+ }
+ ~Fixture(){CatalogCheckpointTestAccess::observe(m,{});m.stop();}
+ void batch(size_t length){std::vector<BatchDownloadEntry> entries;for(size_t i=0;i<jobs.size();++i)for(size_t j=0;j<length;++j)entries.push_back({"https://example.invalid/source-"+std::to_string(i)+".bin","","source-"+std::to_string(i)+".bin","",{}});m.offerDownloadBatch(entries,"Main queue",true,"Other",nullptr);}
+};
+int wmain(int argc,wchar_t** argv){if(argc!=2)return 2;auto root=fs::absolute(argv[1]);if(fs::exists(root))return 3;fs::create_directories(root);Fixture f(root/L"fixture");f.batch(1);auto before=readText(f.root/L"state.json");auto live=f.m.snapshot();std::string error;size_t writes=0;CatalogCheckpointTestAccess::observe(f.m,[&](const char* phase){if(std::string_view(phase)=="bytes-written")++writes;});try{f.batch(1);}catch(const std::exception& e){error=e.what();}CatalogCheckpointTestAccess::observe(f.m,{});bool reproduced=!error.empty()&&writes==0&&readText(f.root/L"state.json")==before&&f.m.snapshot()==live;atomicText(root/L"results.json",Json{{"version","12.24"},{"sourceCommit","c729f5422c70c7c2464c5f34a5f9821a87a75a88"},{"reproduced",reproduced},{"independentContinuationRefused",!error.empty()},{"primaryWrites",writes},{"savedDecisionPreserved",readText(f.root/L"state.json")==before},{"liveBeforePreserved",f.m.snapshot()==live},{"error",error}}.dump(2),false);std::cout<<(reproduced?"original independent-parent refusal reproduced":"witness failed")<<std::endl;return reproduced?0:1;}

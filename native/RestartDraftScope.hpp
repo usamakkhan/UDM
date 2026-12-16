@@ -3,6 +3,7 @@
 #include "ControlCatalogSave.hpp"
 #include <thread>
 #include "EnclosingRestartCatalogImage.hpp"
+#include "CapturedAcceptedRestartParent.hpp"
 namespace udm {
 // Synchronous enclosing model owner only. No durable decision, detached work
 // lifetime or destructive recovery permission can be reconstructed from it.
@@ -13,10 +14,12 @@ public:
  // catalog acknowledgement, adoption capability or retirement permission.
  class Before {
   friend class RestartDraftScope;
+  friend class EnclosingRestartCatalogObservation;
   struct Node {JobPtr job,video,audio;std::string digest;};
   RestartDraftScope* frame;Manager* owner;fs::path root;std::thread::id thread;
   std::weak_ptr<const void> frameLifetime,managerLifetime;JobPtr producer;
   std::vector<Node> graph;std::string dataDigest,sourceDigest;const CreatedRestartDraft* source=nullptr;
+  std::shared_ptr<const CapturedAcceptedRestartParent> acceptedParent;
   Before(RestartDraftScope& scope,JobPtr job):frame(&scope),owner(&scope.manager),root(scope.manager.root),thread(std::this_thread::get_id()),frameLifetime(scope.frameLifetime),managerLifetime(CatalogAdmissionRegistry::lifetimeOf(scope.manager)),producer(std::move(job)){}
  public:
   Before(const Before&)=delete;Before& operator=(const Before&)=delete;
@@ -50,10 +53,12 @@ private:
  static void validateBefore(Manager& owner,const Before& before){
   validateProducer(owner,before);
   for(const auto& node:before.graph)if(node.job->video!=node.video||node.job->audio!=node.audio||dataDigest(node.job->data)!=node.digest)throw std::runtime_error("The native restart BEFORE changed before source binding.");
+  if(before.acceptedParent)before.acceptedParent->validatePending(owner);
  }
  static void validateSource(Manager& owner,const Before& before,const CreatedRestartDraft& source){
   validateProducer(owner,before);
   if(before.source!=&source||!source.publicationPinned()||str(source.reference(),"Job")!=before.producer->id()||dataDigest(source.reference())!=before.sourceDigest)throw std::runtime_error("The native restart BEFORE belongs to a different original source.");
+  if(before.acceptedParent)before.acceptedParent->validatePending(owner);
  }
  Manager& manager;RestartDraftScope* previous;inline static thread_local RestartDraftScope* current=nullptr;
  std::vector<std::shared_ptr<const CreatedRestartDraft>> sources;std::set<std::string> removed;Json heads=Json::array();bool closed=false,prepared=false;
@@ -68,6 +73,7 @@ public:
   if(!scope->frameLifetime)scope->frameLifetime=std::make_shared<int>(0);
   auto result=std::unique_ptr<Before>(new Before(*scope,producer));
   result->graph=captureGraph(producer);result->dataDigest=result->graph.front().digest;
+  const auto parent=str(producer->data,"RestartAttempt");if(!parent.empty()&&std::none_of(scope->sources.begin(),scope->sources.end(),[&](const auto& source){return str(source->reference(),"Attempt")==parent;}))result->acceptedParent=CapturedAcceptedRestartParent::capture(owner,producer,observer);
   validateBefore(owner,*result);if(observer)observer("restart-before-captured");validateBefore(owner,*result);return result;
  }
  static void bindBefore(Manager& owner,Before& before,const CreatedRestartDraft& source,const Json& operation){
@@ -77,6 +83,7 @@ public:
   if(!windowsPath::equal(windowsPath::key(source.journalPath()),windowsPath::key(owner.root/L"restarts"/(wide(attempt)+L".json"))))throw std::runtime_error("The native restart BEFORE source belongs to another root.");
   const auto raw=operation.dump();const auto fingerprint=RecoveryFingerprint::parse(source.reference().at("Source"));
   if(num(fingerprint.json(),"Bytes")!=static_cast<i64>(raw.size())||str(fingerprint.json(),"Sha256")!=RecoveryFingerprint::digestBytes(raw))throw std::runtime_error("The supplied restart body is not the original source bytes.");
+  if(before.acceptedParent)before.acceptedParent->matchBoundOperation(owner,source,operation);
   auto digest=dataDigest(source.reference());if(before.source&&(before.source!=&source||before.sourceDigest!=digest))throw std::runtime_error("The native restart BEFORE was already bound to another creator.");
   before.sourceDigest=std::move(digest);before.source=&source;
  }

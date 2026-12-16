@@ -1,5 +1,7 @@
 # Building the native desktop
 
+Development **UDM 12.25 / browser source 0.75.89** connects genuine captured accepted-parent ancestry to ordinary enclosing continuation, retaining independent acknowledgements and one containing write. Native read-only source ownership remains separate from adoption/retirement. [Implementation and current qualification](../docs/accepted-parent-enclosing-12.25.md). Default format four, retired-parent continuation and installed IDM parity remain separate gates. Browser scripts and permissions are unchanged by this native milestone.
+
 Current development: **UDM 12.23 / browser source 0.75.87**. Native containing-group integration, reply-loss checkpoint correction and Windows build provenance. [Qualification and remaining parent/adoption gates](../docs/enclosing-restart-publication-12.23.md). Main/release 12.21 and the installed app remain separate.
 
 Current local development: **UDM 12.22 / browser source 0.75.86**. Genuine enclosing observation now prepares flushed candidates retaining the original native source cohort; **580 focused checks** pass and all five programs build. [Implementation, measured costs and next containing-enrollment gate](../docs/enclosing-restart-preparation-12.22.md). Published 12.21 and the installed app remain separate.
