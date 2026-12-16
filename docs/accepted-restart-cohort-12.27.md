@@ -1,5 +1,7 @@
 # Actual final-acknowledgement coverage — UDM 12.27
 
+Included in release **12.28 / browser 0.75.92**. The original development validation and no-installer statuses below describe that milestone; the later authorized release packages are recorded in the [release notes](release-v12.28.md).
+
 Development **UDM 12.27 / Chromium and Firefox 0.75.91**. This milestone represents genuine final acknowledgement coverage for atomic source prefixes. The clean five-program Windows build passes **1,754 native assertions across 20 suites**, verifies 1,375 complete input pins and the actual native-host 12.27 handshake, and leaves 91 installed hashes unchanged. [Final qualification](validation/accepted-cohort-12.27/results.json) | [Clean Windows run](https://github.com/usamakkhan/UDM/actions/runs/49869335550). Published 12.26 and the installed application remain separate.
 
 ## Executed consuming boundary

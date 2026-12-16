@@ -1,0 +1,249 @@
+Inno Setup 6 Command-Line Compiler
+Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
+Portions Copyright (C) 2001-2004 Alex Yackimoff. All rights reserved.
+https://www.innosetup.com
+
+Compiler engine version: Inno Setup 6.7.3
+Non-commercial use only
+
+Preprocessing
+   Reading file: [user-profile]\AppData\Local\Programs\Inno Setup 6\ISPPBuiltins.iss
+   Line 89: Including file: [repository]\installer\NativeMessaging.iss
+   Reading file: [repository]\installer\NativeMessaging.iss
+   Line 19 of NativeMessaging.iss: Including file: [repository]\installer\InstallerLock.iss
+   Reading file: [repository]\installer\InstallerLock.iss
+   Line 90: Including file: [repository]\installer\DataMigration.iss
+   Reading file: [repository]\installer\DataMigration.iss
+   Line 91: Including file: [repository]\installer\InstallerLifecycle.iss
+   Reading file: [repository]\installer\InstallerLifecycle.iss
+   Line 93: Including file: [repository]\installer\RequiredStep.iss
+   Reading file: [repository]\installer\RequiredStep.iss
+Parsing [Setup] section, line 17
+Parsing [Setup] section, line 18
+Parsing [Setup] section, line 19
+Parsing [Setup] section, line 20
+Parsing [Setup] section, line 21
+Parsing [Setup] section, line 22
+Parsing [Setup] section, line 23
+Parsing [Setup] section, line 24
+Parsing [Setup] section, line 25
+Parsing [Setup] section, line 26
+Parsing [Setup] section, line 27
+Parsing [Setup] section, line 28
+Parsing [Setup] section, line 29
+Parsing [Setup] section, line 30
+Parsing [Setup] section, line 31
+Parsing [Setup] section, line 32
+Parsing [Setup] section, line 33
+Reading file (WizardImageFile)
+Reading file (WizardSmallImageFile)
+Preparing Setup program executable
+   Verification successful
+   Updating icons (Setup.e32)
+   Updating version info (Setup.e32)
+Determining language code pages
+   Reading file: [user-profile]\AppData\Local\Programs\Inno Setup 6\Default.isl
+   Messages in script file
+Reading default messages from Default.isl
+Parsing [LangOptions], [Messages], and [CustomMessages] sections
+   Reading file: [user-profile]\AppData\Local\Programs\Inno Setup 6\Default.isl
+   Messages in script file
+Reading [Code] section
+Parsing [Icons] section, line 70
+Parsing [Icons] section, line 71
+Parsing [Registry] section, line 76
+Parsing [Registry] section, line 77
+Parsing [Registry] section, line 78
+Parsing [Run] section, line 82
+Parsing [Run] section, line 83
+Parsing [UninstallRun] section, line 86
+Parsing [Files] section, line 41
+Parsing [Files] section, line 42
+Parsing [Files] section, line 43
+   Reading version info: [release-staging]\package\release\Udm.SetupHelper.exe
+Parsing [Files] section, line 44
+Parsing [Files] section, line 45
+Parsing [Files] section, line 46
+Parsing [Files] section, line 47
+Parsing [Files] section, line 48
+Parsing [Files] section, line 49
+Parsing [Files] section, line 50
+Parsing [Files] section, line 51
+Parsing [Files] section, line 52
+Parsing [Files] section, line 53
+Parsing [Files] section, line 54
+Parsing [Files] section, line 55
+Parsing [Files] section, line 56
+Parsing [Files] section, line 57
+Parsing [Files] section, line 58
+Parsing [Files] section, line 59
+Parsing [Files] section, line 60
+Parsing [Files] section, line 62
+Parsing [Files] section, line 63
+Parsing [Files] section, line 64
+Parsing [Files] section, line 65
+Parsing [Files] section, line 66
+Parsing [Files] section, line 67
+Compiling [Code] section
+Creating setup files
+   Verification successful
+   Updating icons (Setup.exe)
+   Compressing: [repository]\installer\..\LICENSE
+   Compressing: [repository]\installer\..\NOTICE
+   Compressing: [release-staging]\package\release\Udm.SetupHelper.exe   (12.28.0.0)
+   Compressing: [release-staging]\package\release\UDM.exe
+   Compressing: [release-staging]\package\release\Udm.NativeHost.exe
+   Compressing: [release-staging]\package\release\Udm.Monitor.exe
+   Compressing: [release-staging]\package\release\Udm.Automation.exe
+   Compressing: [release-staging]\package\release\Udm.Automation.tlb
+   Compressing: [release-staging]\package\release\nghttp2-LICENSE.txt
+   Compressing: [release-staging]\package\release\Brotli-LICENSE.txt
+   Compressing: [release-staging]\package\release\zlib-LICENSE.txt
+   Compressing: [release-staging]\package\release\curl-LICENSE.txt
+   Compressing: [release-staging]\package\release\mime-db-LICENSE.txt
+   Compressing: [release-staging]\package\release\assets\add.png
+   Compressing: [release-staging]\package\release\assets\all.png
+   Compressing: [release-staging]\package\release\assets\app.png
+   Compressing: [release-staging]\package\release\assets\archives.png
+   Compressing: [release-staging]\package\release\assets\browser.png
+   Compressing: [release-staging]\package\release\assets\complete.png
+   Compressing: [release-staging]\package\release\assets\documents.png
+   Compressing: [release-staging]\package\release\assets\export.png
+   Compressing: [release-staging]\package\release\assets\failed.png
+   Compressing: [release-staging]\package\release\assets\folder.png
+   Compressing: [release-staging]\package\release\assets\grabber.png
+   Compressing: [release-staging]\package\release\assets\icon-preview.png
+   Compressing: [release-staging]\package\release\assets\images.png
+   Compressing: [release-staging]\package\release\assets\import.png
+   Compressing: [release-staging]\package\release\assets\info.png
+   Compressing: [release-staging]\package\release\assets\link.png
+   Compressing: [release-staging]\package\release\assets\music.png
+   Compressing: [release-staging]\package\release\assets\other.png
+   Compressing: [release-staging]\package\release\assets\pause.png
+   Compressing: [release-staging]\package\release\assets\programs.png
+   Compressing: [release-staging]\package\release\assets\Public-Suffix-LICENSE.txt
+   Compressing: [release-staging]\package\release\assets\public_suffix_list.dat
+   Compressing: [release-staging]\package\release\assets\queue.png
+   Compressing: [release-staging]\package\release\assets\remove.png
+   Compressing: [release-staging]\package\release\assets\resume.png
+   Compressing: [release-staging]\package\release\assets\schedule.png
+   Compressing: [release-staging]\package\release\assets\settings.png
+   Compressing: [release-staging]\package\release\assets\startqueue.png
+   Compressing: [release-staging]\package\release\assets\stop.png
+   Compressing: [release-staging]\package\release\assets\stopall.png
+   Compressing: [release-staging]\package\release\assets\stopqueue.png
+   Compressing: [release-staging]\package\release\assets\udm.ico
+   Compressing: [release-staging]\package\release\assets\video.png
+   Compressing: [release-staging]\package\release\tools\ffmpeg.exe
+   Compressing: [release-staging]\package\release\tools\ffprobe.exe
+   Compressing: [release-staging]\package\release\tools\FFmpeg-LICENSE.txt
+   Compressing: [repository]\browser\chromium\awesome-downloader-LICENSE.txt
+   Compressing: [repository]\browser\chromium\background.js
+   Compressing: [repository]\browser\chromium\browser-controls.js
+   Compressing: [repository]\browser\chromium\capture-recovery.js
+   Compressing: [repository]\browser\chromium\capture-rules.js
+   Compressing: [repository]\browser\chromium\capture.js
+   Compressing: [repository]\browser\chromium\chromium-proxy.js
+   Compressing: [repository]\browser\chromium\content.js
+   Compressing: [repository]\browser\chromium\diagnostics.html
+   Compressing: [repository]\browser\chromium\diagnostics.js
+   Compressing: [repository]\browser\chromium\download-session.js
+   Compressing: [repository]\browser\chromium\file-recognition.js
+   Compressing: [repository]\browser\chromium\formats.js
+   Compressing: [repository]\browser\chromium\forms.js
+   Compressing: [repository]\browser\chromium\grabber-rendered.js
+   Compressing: [repository]\browser\chromium\grabber-session.js
+   Compressing: [repository]\browser\chromium\icon.png
+   Compressing: [repository]\browser\chromium\key-capture.js
+   Compressing: [repository]\browser\chromium\links.css
+   Compressing: [repository]\browser\chromium\links.html
+   Compressing: [repository]\browser\chromium\links.js
+   Compressing: [repository]\browser\chromium\manifest.json
+   Compressing: [repository]\browser\chromium\media-receipts.js
+   Compressing: [repository]\browser\chromium\media-recovery.html
+   Compressing: [repository]\browser\chromium\media-recovery.js
+   Compressing: [repository]\browser\chromium\media.js
+   Compressing: [repository]\browser\chromium\mime-db-LICENSE.txt
+   Compressing: [repository]\browser\chromium\multipart.js
+   Compressing: [repository]\browser\chromium\native-bridge.js
+   Compressing: [repository]\browser\chromium\navigation.js
+   Compressing: [repository]\browser\chromium\page-observer.js
+   Compressing: [repository]\browser\chromium\panels-diagnostics.html
+   Compressing: [repository]\browser\chromium\panels-diagnostics.js
+   Compressing: [repository]\browser\chromium\popup.css
+   Compressing: [repository]\browser\chromium\popup.html
+   Compressing: [repository]\browser\chromium\popup.js
+   Compressing: [repository]\browser\chromium\recovery.css
+   Compressing: [repository]\browser\chromium\recovery.html
+   Compressing: [repository]\browser\chromium\recovery.js
+   Compressing: [repository]\browser\chromium\request-context.js
+   Compressing: [repository]\browser\chromium\selection.js
+   Compressing: [repository]\browser\chromium\site-access.js
+   Compressing: [repository]\browser\chromium\sites.js
+   Compressing: [repository]\browser\chromium\streaming-capture.js
+   Compressing: [repository]\browser\chromium\toolbar-disabled.png
+   Compressing: [repository]\browser\chromium\toolbar.png
+   Compressing: [repository]\browser\chromium\ump.js
+   Compressing: [repository]\browser\firefox\awesome-downloader-LICENSE.txt
+   Compressing: [repository]\browser\firefox\background.js
+   Compressing: [repository]\browser\firefox\browser-controls.js
+   Compressing: [repository]\browser\firefox\capture-recovery.js
+   Compressing: [repository]\browser\firefox\capture-rules.js
+   Compressing: [repository]\browser\firefox\capture.js
+   Compressing: [repository]\browser\firefox\chromium-proxy.js
+   Compressing: [repository]\browser\firefox\content.js
+   Compressing: [repository]\browser\firefox\diagnostics.html
+   Compressing: [repository]\browser\firefox\diagnostics.js
+   Compressing: [repository]\browser\firefox\download-session.js
+   Compressing: [repository]\browser\firefox\file-recognition.js
+   Compressing: [repository]\browser\firefox\formats.js
+   Compressing: [repository]\browser\firefox\forms.js
+   Compressing: [repository]\browser\firefox\grabber-rendered.js
+   Compressing: [repository]\browser\firefox\grabber-session.js
+   Compressing: [repository]\browser\firefox\icon.png
+   Compressing: [repository]\browser\firefox\key-capture.js
+   Compressing: [repository]\browser\firefox\links.css
+   Compressing: [repository]\browser\firefox\links.html
+   Compressing: [repository]\browser\firefox\links.js
+   Compressing: [repository]\browser\firefox\manifest.json
+   Compressing: [repository]\browser\firefox\media-receipts.js
+   Compressing: [repository]\browser\firefox\media-recovery.html
+   Compressing: [repository]\browser\firefox\media-recovery.js
+   Compressing: [repository]\browser\firefox\media.js
+   Compressing: [repository]\browser\firefox\mime-db-LICENSE.txt
+   Compressing: [repository]\browser\firefox\multipart.js
+   Compressing: [repository]\browser\firefox\native-bridge.js
+   Compressing: [repository]\browser\firefox\navigation.js
+   Compressing: [repository]\browser\firefox\page-observer.js
+   Compressing: [repository]\browser\firefox\panels-diagnostics.html
+   Compressing: [repository]\browser\firefox\panels-diagnostics.js
+   Compressing: [repository]\browser\firefox\popup.css
+   Compressing: [repository]\browser\firefox\popup.html
+   Compressing: [repository]\browser\firefox\popup.js
+   Compressing: [repository]\browser\firefox\recovery.css
+   Compressing: [repository]\browser\firefox\recovery.html
+   Compressing: [repository]\browser\firefox\recovery.js
+   Compressing: [repository]\browser\firefox\request-context.js
+   Compressing: [repository]\browser\firefox\selection.js
+   Compressing: [repository]\browser\firefox\site-access.js
+   Compressing: [repository]\browser\firefox\sites.js
+   Compressing: [repository]\browser\firefox\streaming-capture.js
+   Compressing: [repository]\browser\firefox\toolbar-disabled.png
+   Compressing: [repository]\browser\firefox\toolbar.png
+   Compressing: [repository]\browser\firefox\ump.js
+   Compressing: [repository]\browser\extension-setup.html
+   Compressing: [release-staging]\package\release\network\Udm.Network.exe
+   Compressing: [release-staging]\package\release\network\runtime\WinDivert.dll
+   Compressing: [release-staging]\package\release\network\runtime\WinDivert64.sys
+   Compressing: [release-staging]\package\release\network\runtime\WinDivert-LICENSE.txt
+   Compressing: [release-staging]\package\release\network\WinDivert-2.2.2-Source.zip
+   Compressing: [release-staging]\package\release\network\README.md
+   Compressing Setup program executable
+   Updating version info (Setup.exe)
+   Updating manifest (Setup.exe)
+
+
+Successful compile (149.875 sec). Resulting Setup program filename is:
+[release-staging]\assets\UDM-12.28-Browser-0.75.92-Setup-x64.exe
+[release-staging]\assets\UDM-12.28-Browser-0.75.92-Setup-x64.exe

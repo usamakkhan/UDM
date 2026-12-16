@@ -1,6 +1,8 @@
 # Grouped original inventory consumption — UDM 12.28
 
-Development **UDM 12.28 / Chromium and Firefox 0.75.92**. Compilation and behavioral qualification are in progress. This milestone adds actual native inventory claims/deletion and one durable grouped outcome; grouped source retirement and complete IDM parity remain open. Published 12.26 and the installed app are separate states.
+Included in release **12.28 / browser 0.75.92**. The original development validation and no-installer statuses below describe that milestone; the later authorized release packages are recorded in the [release notes](release-v12.28.md).
+
+Development **UDM 12.28 / Chromium and Firefox 0.75.92**. The clean five-program Windows build passes **2,237 native assertions across 26 suites**, verifies 1,378 complete source pins and the actual native-host 12.28 handshake, and leaves 91 installed hashes unchanged. [Final qualification](validation/grouped-inventory-12.28/results.json) | [Windows run](https://github.com/usamakkhan/UDM/actions/runs/49885552261). This milestone adds actual native inventory claims/deletion and one durable grouped outcome; grouped source retirement and complete IDM parity remain open. Published 12.26 and the installed app are separate states.
 
 ## Why the old consuming contract cannot be reused
 
@@ -12,7 +14,7 @@ The 12.27 coverage owner retains real final heads and their exact original sourc
 
 Only explicit fresh `CatalogFormat::GroupedRestart` creation announces format eight / RestartProtocol four. The sealed origin and compatibility requirements include `restart-grouped-inventory-resolution-v1`, and the initial catalog contains an empty grouped resolution map. Default creation remains format four. Existing/cached roots cannot be promoted by changing mutable JSON.
 
-Older four/five/six/seven contracts keep their original feature lists and row layouts. The prior application must refuse the new protocol before writing. A bounded 12.27 reader executable was compiled before editing the format/compatibility readers; only those two small original headers were preserved, without copying a complete source or media-tool tree. The actual old reader will be exercised against a fresh eight root separately from current qualification.
+Older four/five/six/seven contracts keep their original feature lists and row layouts. The prior application must refuse the new protocol before writing. A bounded 12.27 reader executable was compiled before editing the format/compatibility readers; only those two small original headers were preserved, without copying a complete source or media-tool tree. The actual old reader refused both the format and compatibility requirements of a real fresh eight root while preserving its primary. The actual clean 12.27 NativeHost also refuses before loopback manifest IO, while clean 12.28 reads the same sealed root and reaches the static-MPD control without altering its primary, backup or seals. This is a readonly client/root boundary check, not video download/completeness or playback acceptance. [Actual host boundary](validation/grouped-inventory-12.28/host-format-eight.json).
 
 The independent-source consuming API now explicitly rejects eight before original inventory IO; its eventual durable record cannot be enrolled under the new grouped contract. Source retirement remains governed by its existing format-seven coordinator; no grouped source-retirement permission is added here.
 
@@ -48,7 +50,17 @@ After process loss before acknowledgement, genuine original source records remai
 
 The new suite uses real ordinary batches, 1/3/8/128 original sources, staged/final heads, repeated groups, multiple jobs and actual inventory bytes. It exercises foreign/missing/moved originals, busy late claims, live provenance, linked namespaces, aliasing, cancellation, changed inputs, equal-byte primary replacement, flush/lost-reply boundaries, immutable floors, malformed schemas, cached-old refusal and seven real child-process exits without stack unwinding.
 
-The clean matching production build, extended old-format/compatibility/origin/fresh-root/independent-resolution regressions, actual old-reader refusal, source pins and native-host handshake will be recorded after execution. Local build outputs use C:, and no installer or installation is created by this milestone. There is no new installed IDM speed or browser/UI comparison claim.
+The 84 new consuming assertions pass locally and in the clean run. Four local old-contract regressions also pass (compatibility 69, fresh root 56, origin 99 and independent inventory 123); the clean run rebuilds those plus catalog-format and the previous 20 suites. Current-suite counts are added once; duplicated local assertions and old-reader/native-host controls are recorded separately. Original build pins, matching program hashes and sanitized per-suite results accompany qualification. The initial old-reader harness compared uppercase/lowercase hex without normalization; that bookkeeping assertion was corrected before the actual reader executed. Its accidentally dispatched old-commit run was cancelled and is not counted as current qualification. Local build outputs use C:, and no installer or installation is created by this milestone. There is no new installed IDM speed or browser/UI comparison claim.
+
+## Supplemental record and native-host controls
+
+Five detached-data assertions independently verify that a valid independent disposition cannot overlap an actual grouped closure, format eight cannot omit its ledger, matching oversized counts cannot bypass the file bound, floating counts cannot replace integers, and actual catalog bytes remain unchanged. These checks use the unchanged production admission/record headers and are separate from the clean CI assertion total. [Results](validation/grouped-inventory-12.28/structural-boundaries.json).
+
+An early native-host probe uses the five production programs successfully compiled by the initial clean run, explicitly labeled as not full-suite qualification. NativeHost 12.27 refuses the same actual eight root before any manifest request; 12.28 reads it and makes one request to the local static-MPD control, then returns the expected non-live result. Primary, backup and seals stay byte-identical. The final clean host is checked again separately. This does not prove video download, playback or installed browser behavior. [Early runtime record](validation/grouped-inventory-12.28/host-format-eight-initial.json).
+
+## Resource and cleanup record
+
+C: fell to approximately 250 MiB free during validation. A reviewed exact-file cleanup removed 39 unused `.obj` files from four named older development caches, excluding all 42 current Core objects. Current link objects/resource and 18 retained program/type-library files verified by hash before and after; source, program, installer and media files were preserved. Deleted logical size was 614,886,193 bytes; measured free-space gain was 87,859,200 bytes because these objects were compressed. Historical scratch-object reuse may need a rebuild. No system/pagefile settings were changed. [Verification](validation/grouped-inventory-12.28/old-c-object-cleanup.json).
 
 ## Preserved first clean-run failure
 
@@ -70,3 +82,5 @@ The pending writer must acquire all original journal claims before deleting one,
 2. Extend mixed ancestry reopening for completed grouped retirement; missing sources or intent-only metadata must remain refusals.
 3. Migrate remaining consuming caller families and qualify cancellation, rollback, provenance pruning and higher-format activation/conversion.
 4. Install a qualified build separately and compare real desktop/browser behavior and complete IDM timings, including all final background work. Full inside/outside parity remains active and unproven.
+
+Completed fixture cleanup removed 1,293 ordinary files (4,013,554 logical bytes; 5,681,152 measured bytes freed). It preserved 704 protected files and all source/program/report files. This is not full-folder deletion. [Cleanup record](validation/grouped-inventory-12.28/fixture-cleanup.json).
