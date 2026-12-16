@@ -62,7 +62,9 @@ public:
   RestartResolutionDisposition disposition(manager.snapshot(),str(owner->cohort->descriptor().json(),"Job"),owner->records,owner->preparationDigests);manager.state[RestartResolutionRecord::key]=std::move(next);PublicationCatalogProof::Lease proof;
   try{proof=PublicationCatalogProof::prepareRetainedResolution(manager,disposition,owner);}catch(...){if(had)manager.state[RestartResolutionRecord::key]=std::move(previous);else manager.state.erase(RestartResolutionRecord::key);throw;}
   std::exception_ptr failure;try{if(observe)observe("restart-resolution-before-save");if(checkpoint)checkpoint();eligibleForSave(manager,*owner);manager.save();}catch(...){failure=std::current_exception();}const bool accepted=proof.resolve();proof.release();
-  if(!accepted){if(had)manager.state[RestartResolutionRecord::key]=std::move(previous);else manager.state.erase(RestartResolutionRecord::key);if(failure)std::rethrow_exception(failure);throw std::runtime_error("Original inventory resolution was not durably acknowledged.");}if(observe)observe("restart-resolution-acknowledged");return true;
+  if(!accepted){if(had)manager.state[RestartResolutionRecord::key]=std::move(previous);else manager.state.erase(RestartResolutionRecord::key);if(failure)std::rethrow_exception(failure);throw std::runtime_error("Original inventory resolution was not durably acknowledged.");}
+  // The typed proof, not reply delivery, decides whether this save succeeded.
+  if(failure)manager.storageError.clear();if(observe)observe("restart-resolution-acknowledged");return true;
  }
 private:
  static void eligibleForSave(Manager& manager,const RestartInventoryResolution& owner){if(manager.stopping||manager.catalogTransaction||manager.fileInfoDecisionPending||!PublicationOwnership::idle(manager)||manager.root!=owner.root||!owner.cohort->isPinned()||RestartResolutionDisposition::inputDigests(manager.snapshot())!=owner.inputDigests)throw std::runtime_error("Resolution publication lost its native input scope.");AcceptedRestartChain::validateCurrent(manager,*owner.cohort->head,owner.cohort->accepted);}

@@ -1,4 +1,10 @@
 # Release history
+
+## 12.29 / browser source 0.75.93 - cleanup acknowledgement reply recovery (development)
+
+Clear the save error only after the exact typed independent inventory or source intent/outcome disposition is proven durably acknowledged. A lost reply no longer leaves a false storage error or forces a redundant final Stop write. Rejected writes keep their error and require a real retry. No root-format, retirement-authority, source/final-identity or browser-capture behavior changes.
+
+The old cleanup code fails five assertions in a 34-check actual publication/retry/shutdown control. Updated qualification is pending. [Details and remaining work](docs/cleanup-reply-recovery-12.29.md). Published 12.28, installation and IDM timing remain separate; no installer is created.
 ## 12.28 / browser 0.75.92 - actual grouped inventory consumption
 
 Add explicit fresh format eight / RestartProtocol four with a separately announced, closed grouped inventory ledger. The native consuming coordinator binds each actual final covering head to its original source range; it claims the complete inventory before the first deletion, protects current/history inputs and the original saved catalog object, preserves foreign/missing originals and records the actual closure through one typed containing write. Completed rows cannot rearm deletion and remain retained across live rollback and startup. The old independent consuming API refuses eight before inventory IO.

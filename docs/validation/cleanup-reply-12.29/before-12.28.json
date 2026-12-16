@@ -1,0 +1,143 @@
+{
+  "checks": [
+    {
+      "name": "Inventory commit follows actual durable acknowledgement rather than successful reply delivery",
+      "passed": true
+    },
+    {
+      "name": "Inventory clears only an acknowledged reply error and retains an actual rejected-write error",
+      "passed": true
+    },
+    {
+      "name": "Inventory result is in actual containing bytes only after publication",
+      "passed": true
+    },
+    {
+      "name": "Inventory retry plus final Stop performs no redundant write after acknowledgement and one real write after rejection",
+      "passed": true
+    },
+    {
+      "name": "Completed inventory retry and shutdown leave exact acknowledged primary bytes unchanged",
+      "passed": true
+    },
+    {
+      "name": "Inventory commit follows actual durable acknowledgement rather than successful reply delivery",
+      "passed": true
+    },
+    {
+      "name": "Inventory clears only an acknowledged reply error and retains an actual rejected-write error",
+      "passed": false
+    },
+    {
+      "name": "Inventory result is in actual containing bytes only after publication",
+      "passed": true
+    },
+    {
+      "name": "Inventory retry plus final Stop performs no redundant write after acknowledgement and one real write after rejection",
+      "passed": false
+    },
+    {
+      "name": "Completed inventory retry and shutdown leave exact acknowledged primary bytes unchanged",
+      "passed": true
+    },
+    {
+      "name": "Source intent and outcome cuts follow their actual containing acknowledgement boundaries",
+      "passed": true
+    },
+    {
+      "name": "Acknowledged source intent or outcome is clean immediately; rejected saves remain errors",
+      "passed": true
+    },
+    {
+      "name": "Paused intent leaves the actual source intact; outcome handling follows actual source deletion",
+      "passed": true
+    },
+    {
+      "name": "Only genuinely acknowledged source intent and outcome enter the durable ledgers",
+      "passed": true
+    },
+    {
+      "name": "Source retry publishes only missing dispositions; completed retries and all final Stop work add no writes",
+      "passed": true
+    },
+    {
+      "name": "Source completion preserves original final acceptance and exact durable primary through shutdown",
+      "passed": true
+    },
+    {
+      "name": "Source intent and outcome cuts follow their actual containing acknowledgement boundaries",
+      "passed": true
+    },
+    {
+      "name": "Acknowledged source intent or outcome is clean immediately; rejected saves remain errors",
+      "passed": false
+    },
+    {
+      "name": "Paused intent leaves the actual source intact; outcome handling follows actual source deletion",
+      "passed": true
+    },
+    {
+      "name": "Only genuinely acknowledged source intent and outcome enter the durable ledgers",
+      "passed": true
+    },
+    {
+      "name": "Source retry publishes only missing dispositions; completed retries and all final Stop work add no writes",
+      "passed": true
+    },
+    {
+      "name": "Source completion preserves original final acceptance and exact durable primary through shutdown",
+      "passed": true
+    },
+    {
+      "name": "Source intent and outcome cuts follow their actual containing acknowledgement boundaries",
+      "passed": true
+    },
+    {
+      "name": "Acknowledged source intent or outcome is clean immediately; rejected saves remain errors",
+      "passed": true
+    },
+    {
+      "name": "Paused intent leaves the actual source intact; outcome handling follows actual source deletion",
+      "passed": true
+    },
+    {
+      "name": "Only genuinely acknowledged source intent and outcome enter the durable ledgers",
+      "passed": true
+    },
+    {
+      "name": "Source retry publishes only missing dispositions; completed retries and all final Stop work add no writes",
+      "passed": true
+    },
+    {
+      "name": "Source completion preserves original final acceptance and exact durable primary through shutdown",
+      "passed": true
+    },
+    {
+      "name": "Source intent and outcome cuts follow their actual containing acknowledgement boundaries",
+      "passed": true
+    },
+    {
+      "name": "Acknowledged source intent or outcome is clean immediately; rejected saves remain errors",
+      "passed": false
+    },
+    {
+      "name": "Paused intent leaves the actual source intact; outcome handling follows actual source deletion",
+      "passed": true
+    },
+    {
+      "name": "Only genuinely acknowledged source intent and outcome enter the durable ledgers",
+      "passed": true
+    },
+    {
+      "name": "Source retry publishes only missing dispositions; completed retries and all final Stop work add no writes",
+      "passed": false
+    },
+    {
+      "name": "Source completion preserves original final acceptance and exact durable primary through shutdown",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": false,
+  "scope": "Actual independent inventory, source intent and source outcome acknowledgement versus rejected-write controls, immediate diagnostic state, exact retry/write counts and complete final Stop work. Original final acceptance and physical primary preserved. No grouped source retirement, installation or IDM timing claim."
+}
