@@ -1,4 +1,10 @@
 # Release history
+## 12.28 / browser source 0.75.92 - actual grouped inventory consumption (development)
+
+Add explicit fresh format eight / RestartProtocol four with a separately announced, closed grouped inventory ledger. The native consuming coordinator binds each actual final covering head to its original source range; it claims the complete inventory before the first deletion, protects current/history inputs and the original saved catalog object, preserves foreign/missing originals and records the actual closure through one typed containing write. Completed rows cannot rearm deletion and remain retained across live rollback and startup. The old independent consuming API refuses eight before inventory IO.
+
+All 84 new local assertions pass, including actual ordinary batches with 1/3/8/128 sources, repeated/multiple heads, namespace/object conflicts, cancellation, equal-byte primary replacement, acknowledgement reply loss, immutable floors, cached older roots and seven real process exits. The original 12.27 format and compatibility readers both refuse a real fresh eight root without writing. Clean five-program qualification and extended compatibility/old-format regressions are pending. [Implementation and remaining gates](docs/grouped-inventory-resolution-12.28.md). Grouped source retirement, consuming caller migration, activation and installed IDM parity remain unfinished. No installer or installation.
+
 ## 12.27 / browser source 0.75.91 - actual final-acknowledgement coverage (development)
 
 Represent a genuine final head covering several original sources without synthesizing an independent preparation or acceptance for each intermediate. The new noncopyable native coverage owner retains exact original final/source pins, contiguous source-to-head mappings, observed preparation boundaries and physical-root identity. Revalidate actual acknowledgements, absence of intermediate rows, competing stage names and shutdown/root changes after the last callback.

@@ -14,7 +14,7 @@ class ReopenedRestartAncestry {
   if(!facts.accepted||!facts.accepted->isPinned())throw std::runtime_error("The original final retired suffix lost its pins.");
   AcceptedRestartChain::validateCurrent(manager,*facts.accepted->head,facts.accepted->accepted);
   auto current=RecoveryJournal::snapshot(manager.root/L"state.json");auto physical=CatalogRootOrigin::inspect(manager.root,parseCatalogDocument(current->text()));
-  if(!physical||physical->catalogFormat()!=CatalogFormat::RetiredRestart||!physical->admittedRestarts())throw std::runtime_error("Completed retired ancestry needs its actual admitted format-seven root.");
+  if(!physical||physical->catalogFormat()<CatalogFormat::RetiredRestart||!physical->admittedRestarts())throw std::runtime_error("Completed retired ancestry needs its actual admitted format-seven root.");
   const auto& admitted=*physical->admittedRestarts();
   for(auto row=facts.intents.begin();row!=facts.intents.end();++row)if(!admitted.sourceRetirements().contains(row.key())||admitted.sourceRetirements().at(row.key()).dump()!=row->dump()||!admitted.retiredSources().contains(row.key())||admitted.retiredSources().at(row.key()).dump()!=facts.outcomes.at(row.key()).dump())throw std::runtime_error("The completed historical source disposition changed.");
  }
@@ -30,7 +30,7 @@ class ReopenedRestartAncestry {
   const auto description=RestartAcceptanceDescriptor::parse(physical->admittedRestarts()->preparations().at(attempt).dump(),checkpoint);const auto& chain=description.json().at("Chain");const auto& intents=physical->admittedRestarts()->sourceRetirements();const auto& outcomes=physical->admittedRestarts()->retiredSources();size_t suffix=chain.size();
   for(size_t i=0;i<chain.size();++i){const auto key=str(chain.at(i),"Attempt");if(intents.contains(key)&&!outcomes.contains(key))throw std::runtime_error("Finish pending source retirement before replacing this generation.");if(outcomes.contains(key)){if(suffix==chain.size())suffix=i;}else if(suffix!=chain.size())throw std::runtime_error("An incomplete retired suffix cannot become historical ancestry.");}
   if(suffix==chain.size())return ReopenedRestartAcceptance::open(manager,attempt,checkpoint,observe);
-  if(physical->catalogFormat()!=CatalogFormat::RetiredRestart)throw std::runtime_error("Retired ancestry requires its completed format-seven dispositions.");
+  if(physical->catalogFormat()<CatalogFormat::RetiredRestart)throw std::runtime_error("Retired ancestry requires its completed format-seven dispositions.");
   const auto check=[&]{if(checkpoint)checkpoint();ReopenedRestartAcceptance::requireActiveReader(manager);if(manager.root!=root||!saved.snapshotStillNamed(root/L"state.json"))throw std::runtime_error("The actual saved ancestry changed during qualification.");};
   const auto event=[&](const char* phase){check();if(observe)observe(phase);check();};
   check();auto retired=AcceptedRestartChain::openImpl(manager,str(chain.at(suffix),"Attempt"),check,event,true);

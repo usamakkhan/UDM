@@ -97,7 +97,7 @@ public:
    if(!anchor.is_object())return Match::InvalidAnchor;
    const auto integer=[&](const char* key,i64 expected){const auto found=anchor.find(key);return found!=anchor.end()&&found->is_number_integer()&&num(anchor,key)==expected;};
    // Observational matching alone grants no admitted-root, retention or IO authority.
-   if((!integer("Schema",5)&&!integer("Schema",6)&&!integer("Schema",7))||!integer("RootProtocol",1)||!integer("RestartProtocol",integer("Schema",7)?3:integer("Schema",6)?2:1))return Match::UnsupportedAnchor;
+   if((!integer("Schema",5)&&!integer("Schema",6)&&!integer("Schema",7)&&!integer("Schema",8))||!integer("RootProtocol",1)||!integer("RestartProtocol",integer("Schema",8)?4:integer("Schema",7)?3:integer("Schema",6)?2:1))return Match::UnsupportedAnchor;
    const auto origin=anchor.find("RootOrigin");if(origin==anchor.end()||!origin->is_string()||str(anchor,"RootOrigin")!=expectedOrigin)return Match::ForeignRoot;
    const auto preparations=anchor.find("RestartAcceptancePreparations");if(preparations==anchor.end())return Match::MissingAnchor;if(!preparations->is_object())return Match::InvalidAnchor;
    const auto retained=preparations->find(str(value,"Attempt"));if(retained==preparations->end())return Match::MissingAnchor;

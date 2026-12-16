@@ -1,6 +1,6 @@
 # UDM browser integration
 
-Development **UDM 12.27 / browser source 0.75.91** represents genuine final-acknowledgement coverage for atomic source prefixes and independently acknowledged suffixes without inventing intermediate preparations. The separate native read owner grants no inventory deletion, adoption or source-retirement authority. [Implementation and qualification](../docs/accepted-restart-cohort-12.27.md). Grouped consuming records, caller migration, activation and installed IDM parity remain open. Browser scripts and permissions are unchanged.
+Development **UDM 12.28 / browser source 0.75.92** adds actual grouped inventory consumption and durable closure under a separately sealed opt-in format-eight root. It retains real covering heads instead of inventing per-source acknowledgements, claims all original inventory before deleting, fences the saved primary object and current consumers, and publishes one typed outcome. [Implementation and qualification](../docs/grouped-inventory-resolution-12.28.md). Grouped source retirement, remaining callers, default activation and installed IDM parity remain open; browser scripts/permissions are unchanged.
 
 Current development: **UDM 12.23 / browser source 0.75.87**. Native containing-group integration, reply-loss checkpoint correction and Windows build provenance. [Qualification and remaining parent/adoption gates](../docs/enclosing-restart-publication-12.23.md). Main/release 12.21 and the installed app remain separate.
 
