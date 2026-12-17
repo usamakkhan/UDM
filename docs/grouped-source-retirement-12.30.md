@@ -1,6 +1,6 @@
 # Grouped journal retirement and recovery — UDM 12.30
 
-Development **UDM 12.30 / browser source 0.75.94**. Implementation and syntax checks are complete; behavioral and five-program qualification are pending. Published 12.28 and the installed app are separate.
+Development **UDM 12.30 / browser source 0.75.94**. The clean Windows build passed **2,551 assertions across 29 suites**, including 130 grouped retirement checks. All five program hashes and 1,382 input hashes were verified. All 91 installed files checked were unchanged. Published 12.28 and the installed app are separate.
 
 ## Executed old boundary
 
@@ -26,16 +26,20 @@ The outcome is separately acknowledged. Retained phases never regress and comple
 
 ## Qualification scope
 
-The new behavioral suite covers actual atomic groups of 1/3/8/128 journals, repeated and multiple covering heads, managed finalization and background drain, all-claims-before-deletion, cancellation, rejected containing writes and acknowledged lost replies, consumer changes and confirmation normalization, moved/foreign successor names, immutable floor restoration, closed metadata, old-root refusal and thirteen real process exits without stack unwinding. Old-format and previous native suites remain in the clean run. Results and current totals will be recorded after execution; local/old/current counts will not be summed together.
+The new behavioral suite covers actual atomic groups of 1/3/8/128 journals, repeated and multiple covering heads, managed finalization and background drain, all-claims-before-deletion, cancellation, rejected containing writes and acknowledged lost replies, consumer changes and confirmation normalization, moved/foreign successor names, immutable floor restoration, closed metadata, old-root refusal and thirteen real process exits without stack unwinding. Old-format and previous native suites remain in the clean run. The clean total counts each assertion once. Local reruns and the 12.29 control are excluded.
+
+[Clean Windows run](https://github.com/usamakkhan/UDM/actions/runs/50171643903) for `30faf595bb4ac98ad7a95d0774d57e0b193bcd93` | [Suite counts and binary hashes](validation/grouped-source-12.30/results.json) | [Individual reports](validation/grouped-source-12.30/reports/) | [Input verification](validation/grouped-source-12.30/checkout-verification.json)
+
+The clean 12.30 native host returned its version in a framed handshake. Against the same sealed format-nine catalog after retirement, the 12.29 host rejected the catalog before sending any HTTP requests. The 12.30 host reached the loopback manifest. Both left the catalog, backup and seals unchanged. This [compatibility check](validation/grouped-source-12.30/host-format-nine.json) uses a static manifest to exercise admission only.
 
 ## Remaining work toward IDM parity
 
-Finish any failures discovered by current qualification. Then migrate the remaining consuming caller families and close activation/conversion and provenance-pruning gates before making higher formats default. Install a separately qualified build and compare actual desktop, browser, complete media and IDM timings including final background work. No full inside/outside parity claim is established by this protocol milestone.
+Migrate the remaining consuming caller families and close activation/conversion and provenance-pruning gates before making higher formats default. Install a separately qualified build and compare actual desktop, browser, complete media and IDM timings including final background work. No full inside/outside parity claim is established by this protocol milestone.
 
 ## Initial qualification correction
 
 The first clean run failed in the new suite; its one-day artifact expired before continuation. A current local reproduction passed 30 checks and then failed a repeated-generation fixture expectation. That assertion incorrectly expected the old current partial to survive after a new batch made it obsolete inventory. The corrected fixture creates a new current partial, requires the obsolete file to be removed, and verifies the new bytes plus historical outcomes and final objects. No production behavior changed for this correction. Initial local failure is preserved separately.
 
-The corrected local run passed 70 assertions before the fixture artifact enumerator attempted a missing restarts directory on a format-four refusal control. The helper now treats absent namespaces as empty when collecting preservation evidence. Production code remains unchanged. That second fixture report is preserved; final qualification remains pending.
+The corrected local run passed 70 assertions before the fixture artifact enumerator attempted a missing restarts directory on a format-four refusal control. The helper now treats absent namespaces as empty when collecting preservation evidence. Production code remains unchanged. That second fixture report is preserved.
 
-The corrected suite passes all **130 local assertions**, including thirteen actual process exits and fresh admission recovery. This is local behavioral validation; the five-program clean rerun remains pending. Both corrections changed fixture expectations only; no native product behavior changed.
+The corrected suite passes all **130 local assertions**, including thirteen actual process exits and fresh admission recovery. The clean run independently passed the same 130 checks. Both corrections changed fixture expectations only; no native product behavior changed.

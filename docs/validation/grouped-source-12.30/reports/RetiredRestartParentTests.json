@@ -1,0 +1,219 @@
+{
+  "cases": [
+    {
+      "parentLength": 1
+    },
+    {
+      "parentLength": 8
+    },
+    {
+      "parentLength": 127
+    },
+    {
+      "exitCode": 197,
+      "phase": "restart-acceptance-stage-created",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "restart-acceptance-stage-flushed",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "control-catalog-written",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "restart-acceptance-stage-published",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "restart-acceptance-pinned",
+      "processLoss": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "A retired-parent capture cannot be reconstructed from a JSON descriptor or copied handles",
+      "passed": true
+    },
+    {
+      "name": "A genuine native capture accepts progressed saved parent metadata with all original source nodes durably retired",
+      "passed": true
+    },
+    {
+      "name": "A new original creator is independently containing-acknowledged and final-published through its complete retired suffix",
+      "passed": true
+    },
+    {
+      "name": "New publication preserves every older final acceptance and creates no replacement source creator",
+      "passed": true
+    },
+    {
+      "name": "The new accepted head resolves its actual inventory while recognizing previously retired source nodes",
+      "passed": true
+    },
+    {
+      "name": "The actual accepted child can itself finish inventory and source retirement without recreating any old source",
+      "passed": true
+    },
+    {
+      "name": "A genuine native capture accepts progressed saved parent metadata with all original source nodes durably retired",
+      "passed": true
+    },
+    {
+      "name": "A new original creator is independently containing-acknowledged and final-published through its complete retired suffix",
+      "passed": true
+    },
+    {
+      "name": "New publication preserves every older final acceptance and creates no replacement source creator",
+      "passed": true
+    },
+    {
+      "name": "The new accepted head resolves its actual inventory while recognizing previously retired source nodes",
+      "passed": true
+    },
+    {
+      "name": "The actual accepted child can itself finish inventory and source retirement without recreating any old source",
+      "passed": true
+    },
+    {
+      "name": "A genuine native capture accepts progressed saved parent metadata with all original source nodes durably retired",
+      "passed": true
+    },
+    {
+      "name": "A new original creator is independently containing-acknowledged and final-published through its complete retired suffix",
+      "passed": true
+    },
+    {
+      "name": "New publication preserves every older final acceptance and creates no replacement source creator",
+      "passed": true
+    },
+    {
+      "name": "The new accepted head resolves its actual inventory while recognizing previously retired source nodes",
+      "passed": true
+    },
+    {
+      "name": "The actual accepted child can itself finish inventory and source retirement without recreating any old source",
+      "passed": true
+    },
+    {
+      "name": "Fresh actual native admission captures a retired parent and publishes a real next creator after all old creator objects are gone",
+      "passed": true
+    },
+    {
+      "name": "Unsaved current BEFORE metadata cannot mint a native saved-generation capture",
+      "passed": true
+    },
+    {
+      "name": "Saving the exact changed BEFORE row permits a fresh native capture",
+      "passed": true
+    },
+    {
+      "name": "An accepted but unresolved or unretired parent cannot be mistaken for a completed retired source cohort",
+      "passed": true
+    },
+    {
+      "name": "A new creator with a fabricated BEFORE or different predecessor refuses before staging and preserves its original source",
+      "passed": true
+    },
+    {
+      "name": "A new creator with a fabricated BEFORE or different predecessor refuses before staging and preserves its original source",
+      "passed": true
+    },
+    {
+      "name": "Equal JSON in a replacement producer object cannot inherit the captured native producer identity",
+      "passed": true
+    },
+    {
+      "name": "Restoring the actual original producer permits safe same-input continuation",
+      "passed": true
+    },
+    {
+      "name": "Cancellation during parent capture preserves retired evidence and produces no acceptance stage",
+      "passed": true
+    },
+    {
+      "name": "Preparation cancellation retains the original new creator and retired evidence while preserving any already created stage",
+      "passed": true
+    },
+    {
+      "name": "Preparation cancellation retains the original new creator and retired evidence while preserving any already created stage",
+      "passed": true
+    },
+    {
+      "name": "Actual final-publication cancellation preserves the new original and retired parent ownership",
+      "passed": true
+    },
+    {
+      "name": "Same native owner safely completes final publication after a real callback cancellation",
+      "passed": true
+    },
+    {
+      "name": "Actual final-publication cancellation preserves the new original and retired parent ownership",
+      "passed": true
+    },
+    {
+      "name": "Same native owner safely completes final publication after a real callback cancellation",
+      "passed": true
+    },
+    {
+      "name": "Actual final-publication cancellation preserves the new original and retired parent ownership",
+      "passed": true
+    },
+    {
+      "name": "Same native owner safely completes final publication after a real callback cancellation",
+      "passed": true
+    },
+    {
+      "name": "The existing live-parent continuation preserves its retired suffix through another real containing and final publication",
+      "passed": true
+    },
+    {
+      "name": "The native child really exits at a retired-parent preparation, containing publication or final publication boundary",
+      "passed": true
+    },
+    {
+      "name": "An unacknowledged process loss preserves its abandoned stage without fabricating acceptance",
+      "passed": true
+    },
+    {
+      "name": "The native child really exits at a retired-parent preparation, containing publication or final publication boundary",
+      "passed": true
+    },
+    {
+      "name": "An unacknowledged process loss preserves its abandoned stage without fabricating acceptance",
+      "passed": true
+    },
+    {
+      "name": "The native child really exits at a retired-parent preparation, containing publication or final publication boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh native recovery publishes or recognizes the original acknowledged successor while retaining its complete retired suffix",
+      "passed": true
+    },
+    {
+      "name": "The native child really exits at a retired-parent preparation, containing publication or final publication boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh native recovery publishes or recognizes the original acknowledged successor while retaining its complete retired suffix",
+      "passed": true
+    },
+    {
+      "name": "The native child really exits at a retired-parent preparation, containing publication or final publication boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh native recovery publishes or recognizes the original acknowledged successor while retaining its complete retired suffix",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "scope": "Native saved BEFORE capture, genuine new creator, complete retired parent evidence, exact containing acknowledgement/final publication and subsequent inventory/source retirement. No recreated old creators, normal workflow activation, pruning, installed UI/browser or IDM timing claim."
+}

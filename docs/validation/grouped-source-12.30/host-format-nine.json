@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "fullCiPassed": true,
+  "buildCommit": "30faf595bb4ac98ad7a95d0774d57e0b193bcd93",
+  "checks": [
+    {
+      "client": "previous",
+      "version": "12.29",
+      "manifestRequests": 0,
+      "reply": {
+        "error": "This UDM catalog requires a different application version. Original preserved.",
+        "ok": false
+      },
+      "catalogBackupAndSealsUnchanged": true
+    },
+    {
+      "client": "current",
+      "version": "12.30",
+      "manifestRequests": 1,
+      "reply": {
+        "error": "The DASH presentation is no longer live; refresh its formats.",
+        "ok": false
+      },
+      "catalogBackupAndSealsUnchanged": true
+    }
+  ],
+  "scope": "Actual clean 12.29 NativeHost refuses format nine before loopback IO; actual clean 12.30 reads the new sealed root with completed grouped source retirement and reaches a static MPD control. No desktop startup, installation, real video download or DASH playback/completeness claim."
+}
