@@ -31,3 +31,11 @@ The new behavioral suite covers actual atomic groups of 1/3/8/128 journals, repe
 ## Remaining work toward IDM parity
 
 Finish any failures discovered by current qualification. Then migrate the remaining consuming caller families and close activation/conversion and provenance-pruning gates before making higher formats default. Install a separately qualified build and compare actual desktop, browser, complete media and IDM timings including final background work. No full inside/outside parity claim is established by this protocol milestone.
+
+## Initial qualification correction
+
+The first clean run failed in the new suite; its one-day artifact expired before continuation. A current local reproduction passed 30 checks and then failed a repeated-generation fixture expectation. That assertion incorrectly expected the old current partial to survive after a new batch made it obsolete inventory. The corrected fixture creates a new current partial, requires the obsolete file to be removed, and verifies the new bytes plus historical outcomes and final objects. No production behavior changed for this correction. Initial local failure is preserved separately.
+
+The corrected local run passed 70 assertions before the fixture artifact enumerator attempted a missing restarts directory on a format-four refusal control. The helper now treats absent namespaces as empty when collecting preservation evidence. Production code remains unchanged. That second fixture report is preserved; final qualification remains pending.
+
+The corrected suite passes all **130 local assertions**, including thirteen actual process exits and fresh admission recovery. This is local behavioral validation; the five-program clean rerun remains pending. Both corrections changed fixture expectations only; no native product behavior changed.
