@@ -13,9 +13,10 @@ int WINAPI wWinMain(HINSTANCE,HINSTANCE,PWSTR,int){
  HRESULT initialized=CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED);if(FAILED(initialized))return 1;int result=0;UINT_PTR timer=0;bool processReference=false;std::unique_ptr<AutomationHost> host;
  try{
   int argc=0;auto argv=CommandLineToArgvW(GetCommandLineW(),&argc);if(!argv)throw std::runtime_error("Cannot read automation arguments.");std::unique_ptr<wchar_t*,decltype(&LocalFree)> args(argv,LocalFree);bool add=false,remove=false,machine=false;std::wstring extra;fs::path dataDirectory;
-  if(argc>=2&&std::wstring_view(argv[1])==L"--create-origin-root"){
-   if(argc!=3)throw std::invalid_argument("Use --create-origin-root followed by one new absolute local folder.");
-   auto receipt=FreshCatalogRoot::create(fs::path(argv[2]));{Manager manager{fs::path(argv[2])};manager.save();manager.stop();}receipt["initialized"]=true;std::cout<<receipt.dump()<<std::endl;CoUninitialize();return 0;
+  const bool recoveryRoot=argc>=2&&std::wstring_view(argv[1])==L"--create-recovery-root";
+  if(recoveryRoot||(argc>=2&&std::wstring_view(argv[1])==L"--create-origin-root")){
+   if(argc!=3)throw std::invalid_argument("Use --create-origin-root or --create-recovery-root followed by one new absolute local folder.");
+   auto receipt=FreshCatalogRoot::create(fs::path(argv[2]),{},recoveryRoot?CatalogFormat::GroupedSourceRetirement:CatalogFormat::OriginBound);{Manager manager{fs::path(argv[2])};manager.save();manager.stop();}receipt["initialized"]=true;std::cout<<receipt.dump()<<std::endl;CoUninitialize();return 0;
   }
   for(int i=1;i<argc;++i){std::wstring arg=argv[i];if(arg==L"--register")add=true;else if(arg==L"--unregister")remove=true;else if(arg==L"--machine")machine=true;else if(arg==L"-Embedding"||arg==L"/Embedding"){}else if(arg==L"--instance-tag"||arg==L"--data-dir"){
    if(++i>=argc)throw std::invalid_argument("Missing automation context value.");std::wstring value=argv[i];if(arg==L"--instance-tag"){if(value.empty()||value.size()>32||value.find_first_not_of(L"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-")!=std::wstring::npos)throw std::invalid_argument("Invalid automation instance tag.");SetEnvironmentVariableW(L"UDM_INSTANCE_TAG",value.c_str());}else{dataDirectory=fs::path(value);if(!dataDirectory.is_absolute())throw std::invalid_argument("Use an absolute automation data directory.");}

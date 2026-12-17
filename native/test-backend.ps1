@@ -3,6 +3,8 @@ param(
  [string]$ToolchainRoot,
  [switch]$UseInstalledToolchain,
  [switch]$FocusedOnly,
+ [ValidateRange(1,32)][int]$ShardCount=1,
+ [ValidateRange(0,31)][int]$ShardIndex=0,
  [string[]]$Case=@()
 )
 $ErrorActionPreference='Stop'
@@ -14,6 +16,11 @@ if($Case.Count){
  if(!$FocusedOnly){throw 'Use -Case with -FocusedOnly for a targeted run.'}
  foreach($name in $Case){if(!@($cases|Where-Object{(($_.name,$_.source)|Where-Object{$_}|Select-Object -First 1) -eq $name}).Count){throw "Unknown backend case: $name"}}
  $cases=@($cases|Where-Object{ $name=if($_.name){$_.name}else{$_.source};$name -in $Case })
+}
+if($ShardIndex -ge $ShardCount -or $ShardCount -gt $cases.Count){throw 'Invalid backend shard.'}
+if($ShardCount -gt 1){
+ $cases=@(for($i=$ShardIndex;$i -lt $cases.Count;$i+=$ShardCount){$cases[$i]})
+ if($ShardIndex -ne 0){$FocusedOnly=$true}
 }
 $runRoot=Join-Path $OutputRoot ('backend-results\'+[guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $runRoot | Out-Null
@@ -62,7 +69,7 @@ try {
  if(!$FocusedOnly){
   & (Join-Path $PSScriptRoot 'build.ps1') @buildArguments -TestsOnly *> (Join-Path $runRoot 'native-build.log')
  }
- & (Join-Path $PSScriptRoot 'build.ps1') @buildArguments -BackendTestsOnly -BackendTestNames @($cases.source|Sort-Object -Unique) *> (Join-Path $runRoot 'backend-build.log')
+ & (Join-Path $PSScriptRoot 'build.ps1') @buildArguments -BackendTestsOnly -OmitDebugSymbols -BackendTestNames @($cases.source|Sort-Object -Unique) *> (Join-Path $runRoot 'backend-build.log')
  $bin=Join-Path $OutputRoot 'release-native'
  if(!$FocusedOnly -or @($cases|Where-Object {$_.requiresMediaHelpers}).Count){
   $tools=Join-Path $bin 'tools';New-Item -ItemType Directory -Force -Path $tools|Out-Null

@@ -3,6 +3,8 @@
 #include "RecoveredRestartPublication.hpp"
 #include "ReopenedRestartAncestry.hpp"
 #include "ManagedModelWork.hpp"
+#include "GroupedRestartInventoryResolution.hpp"
+#include "GroupedRestartSourceRetirement.hpp"
 #include <future>
 
 namespace udm {
@@ -70,6 +72,8 @@ class RetainedRestartPublication::MaintenanceTask {
     throw std::runtime_error("The scheduled restart descriptor is not durably acknowledged.");
    auto row=rows.at(attempt);bool historical=false;
    for(const auto& node:row.at("Chain")){const auto key=str(node,"Attempt");if(physical->admittedRestarts()->sourceRetirements().contains(key)||physical->admittedRestarts()->retiredSources().contains(key)||physical->admittedRestarts()->groupedSourceRetirements().contains(key)||physical->admittedRestarts()->groupedRetiredSources().contains(key)){historical=true;break;}}
+   const bool grouped=physical->catalogFormat()==CatalogFormat::GroupedSourceRetirement;
+   const bool resolved=physical->admittedRestarts()->groupedResolutions().contains(attempt);
    catalog.reset();physical.reset();checkpoint();
    const auto stage=root/L"acceptances"/wide(str(row,"Stage"));
    const auto final=root/L"acceptances"/wide(str(row,"Final"));
@@ -86,14 +90,33 @@ class RetainedRestartPublication::MaintenanceTask {
     auto finalPin=RecoveryJournal::snapshot(final,RestartAcceptanceDescriptor::maximumBytes);
     if(!finalPin->fingerprint(checkpoint).same(RecoveryFingerprint::parse(row.at("Acceptance"))))
      throw std::runtime_error("A different object occupies the final acceptance name.");
-    observe("restart-maintenance-final-observed");result.completed=true;return result;
+    observe("restart-maintenance-final-observed");
+   }else{
+    std::unique_ptr<ReopenedRestartAcceptance> original;
+    original=historical?ReopenedRestartAncestry::open(manager,attempt,checkpoint,observe):ReopenedRestartAcceptance::open(manager,attempt,checkpoint,observe);
+    auto publication=RecoveredRestartPublication::prepare(manager,original,checkpoint);
+    observe("restart-maintenance-before-publication");
+    publication->publish(manager,checkpoint,observe);checkpoint();
+    result.published=publication->isPinned();
+    if(!result.published)return result;
    }
-   std::unique_ptr<ReopenedRestartAcceptance> original;
-   original=historical?ReopenedRestartAncestry::open(manager,attempt,checkpoint,observe):ReopenedRestartAcceptance::open(manager,attempt,checkpoint,observe);
-   auto publication=RecoveredRestartPublication::prepare(manager,original,checkpoint);
-   observe("restart-maintenance-before-publication");
-   publication->publish(manager,checkpoint,observe);checkpoint();
-   result.completed=publication->isPinned();result.published=result.completed;
+   // Release the publication reader before claiming any source. Only the
+   // consuming owners can prove coverage and authorize individual deletions.
+   if(grouped){
+    checkpoint();
+    // Discovery and containing saves temporarily own the model. Their own
+    // scope checks replace idle() while that ownership is active.
+    const auto cancel=[&]{if(work->isCancelled()||manager.stopping)throw Cancelled();};
+    if(!resolved){
+     auto inventory=GroupedRestartInventoryResolution::prepareAccepted(manager,attempt,cancel,observer);
+     GroupedRestartInventoryResolution::commit(manager,inventory,cancel,observer);
+    }
+    checkpoint();
+    auto retirement=GroupedRestartSourceRetirement::prepare(manager,attempt,cancel,observer);
+    retirement->retire(manager,cancel,observer);
+    if(retirement->phase()!=RestartSourceRetirement::Phase::Durable)return result;
+   }
+   result.completed=true;
   }catch(const std::exception& error) {result.error=std::string_view(error.what()).substr(0,4096);}
    catch(...) {result.error="Pending restart publication could not finish.";}
   return result;
