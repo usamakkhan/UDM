@@ -58,13 +58,21 @@ const body=Uint8Array.from([...field(5,[1,2,3]),...field(19,[8,1])]);
   console.log('PASS the observer clones a Request before fetch consumes its body');
   now+=100;
   responsePromise=Promise.resolve(verifiedResponse());
+  const prior=context.__udmCaptureV1.diagnostics();
   const oversized=new Uint8Array(131073);
   oversized.set(body);
   assert.equal(context.fetch(new Request(endpoint+'&rn=5',{method:'POST',body:oversized})),responsePromise);
   assert.deepEqual(new Uint8Array(await consumedRequest),oversized);
   await new Promise(r=>setTimeout(r,50));
   assert.equal(context.__udmCaptureV1.session(id).url,endpoint+'&rn=4');
-  assert.match(context.__udmCaptureV1.diagnostics().error,/No bounded streaming request body/);
+  // Oversized bodies retire the task before response parsing. Verify actual
+  // disposal and preserved identity instead of a response-parser diagnostic.
+  const after=context.__udmCaptureV1.diagnostics();
+  assert.equal(after.verified,prior.verified);
+  assert.equal(after.requestReads,0);
+  assert.equal(after.sabrReads,0);
+  assert.equal(after.streamTasks,0);
+  assert.equal(after.streamTaskBytes,0);
   console.log('PASS the observer rejects oversized Request bodies without truncating playback');
   context.location.href='https://www.youtube.com/watch?v='+ad;assert.equal(context.__udmCaptureV1.session(id),null);console.log('PASS navigation invalidates access to the old streaming session');
   console.log('ALL 10 UMP CAPTURE CHECKS PASSED');

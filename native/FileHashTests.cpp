@@ -8,7 +8,7 @@ int wmain(int argc,wchar_t** argv){
  Json checks=Json::array();std::string error;
  auto check=[&](bool passed,const char* name){checks.push_back({{"name",name},{"passed",passed}});if(!passed)throw std::runtime_error(name);};
  try{
-  auto path=root/L"saved.part";writeBytes(path,Bytes(3*65536+7,'x'));
+  auto path=root/L"saved.part";writeBytes(path,Bytes(3*1024*1024+7,'x'));
   auto expected=fileHash(path);int blocks=0;
   check(fileHash(path,[&]{++blocks;})==expected&&blocks>=4,"Checkpointed SHA-256 preserves the file digest");
   blocks=0;bool cancelled=false;

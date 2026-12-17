@@ -18,20 +18,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Prepare media tools where needed
+      - name: Provision media tools for every partition
         shell: pwsh
         run: |
-          $cases = Get-Content native/backend-tests.json -Raw | ConvertFrom-Json
-          $selected = for ($i=${{ matrix.shard }}; $i -lt $cases.Count; $i+=8) { $cases[$i] }
-          if (${{ matrix.shard }} -eq 0 -or $selected.requiresMediaHelpers -contains $true) {
-            choco install ffmpeg -y --no-progress
-            if ($LASTEXITCODE) { throw 'FFmpeg install failed' }
-            $bin = (Get-ChildItem "$env:ChocolateyInstall/lib/ffmpeg" -Recurse -Filter ffmpeg.exe | Select-Object -First 1).Directory
-            New-Item release/tools -Force -ItemType Directory | Out-Null
-            foreach ($file in 'ffmpeg.exe','ffprobe.exe') { Copy-Item (Join-Path $bin.FullName $file) release/tools }
-            $license = Get-ChildItem $bin.Parent.FullName -Filter 'LICENSE*' -File | Select-Object -First 1
-            Copy-Item $license.FullName release/tools/FFmpeg-LICENSE.txt
-          }
+          choco install ffmpeg -y --no-progress
+          if ($LASTEXITCODE) { throw 'FFmpeg install failed' }
+          $bin = (Get-ChildItem "$env:ChocolateyInstall/lib/ffmpeg" -Recurse -Filter ffmpeg.exe | Select-Object -First 1).Directory
+          New-Item release/tools -Force -ItemType Directory | Out-Null
+          foreach ($file in 'ffmpeg.exe','ffprobe.exe') { Copy-Item (Join-Path $bin.FullName $file) release/tools }
+          $license = Get-ChildItem $bin.Parent.FullName -Filter 'LICENSE*' -File | Select-Object -First 1
+          Copy-Item $license.FullName release/tools/FFmpeg-LICENSE.txt
       - name: Execute registry partition
         shell: pwsh
         run: |
@@ -42,6 +38,11 @@ jobs:
           $udmCiEnvironment=& $env:ComSpec /d /s /c ('"'+$udmCiDeveloper+'" -arch=x64 -host_arch=x64 >nul && set')
           if($LASTEXITCODE){throw 'Could not initialize the Visual Studio x64 environment.'}
           foreach($udmCiLine in $udmCiEnvironment){if($udmCiLine -match '^([^=]+)=(.*)$'){[Environment]::SetEnvironmentVariable($Matches[1],$Matches[2],'Process')}}
+          $cases = Get-Content native/backend-tests.json -Raw | ConvertFrom-Json
+          $selected = for ($i=${{ matrix.shard }}; $i -lt $cases.Count; $i+=8) { $cases[$i] }
+          if ('AutomationTests' -in $selected.source) {
+            ./native/build.ps1 -ProductionOnly -OmitDebugSymbols -UseInstalledToolchain -OutputRoot "$env:RUNNER_TEMP/backend"
+          }
           ./native/test-backend.ps1 -UseInstalledToolchain -OutputRoot "$env:RUNNER_TEMP/backend" -ShardCount 8 -ShardIndex ${{ matrix.shard }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()

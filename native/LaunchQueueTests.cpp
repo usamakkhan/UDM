@@ -16,7 +16,7 @@ int wmain(int argc,wchar_t** argv){
   check(quit.quitAfterDownload&&quit.silent,"Quit-after-download switch is accepted with a download");
   check(!quit.request().contains("quitAfterDownload"),"First-instance quit intent is never forwarded to a running app");
   check(parseLaunch({L"--quit-after-download"}).address.empty(),"Quit option without a download does not create a request");
-  Manager manager(root/L"data");manager.state["Settings"]["CategoryFolders"]=false;
+  {Manager manager(root/L"data");manager.state["Settings"]["CategoryFolders"]=false;
   auto job=manager.receive(first.request());
   check(str(job->data,"Status")=="Paused"&&str(job->data,"Queue")=="Main queue"&&yes(job->data,"QueueMember"),"Queue-only request creates a paused Main queue member");
   check(str(job->data,"Folder")==first.folder&&str(job->data,"FileName")=="chosen.bin","Queue-only request preserves destination and filename");
@@ -24,7 +24,8 @@ int wmain(int argc,wchar_t** argv){
   check(!manager.isActive(job)&&str(job->data,"Status")=="Paused"&&!fs::exists(job->target()),"Scheduler ticks do not start queue-only download");
   manager.state["Settings"]["DuplicatePolicy"]="Existing";
   auto before=job->data;check(manager.receive(first.request())==job&&job->data==before,"Repeated queue-only request honors reuse policy and preserves existing record");
-  manager.save();Manager restored(root/L"data");
+  manager.save();}
+  Manager restored(root/L"data");
   check(restored.jobs.size()==1&&str(restored.jobs[0]->data,"Status")=="Paused"&&yes(restored.jobs[0]->data,"QueueMember"),"Queue-only membership persists across restart");
   check(!parseLaunch({L"/d",L"https://example.test/normal"}).paused,"Ordinary CLI download retains confirmation behavior");
   check(str(parseLaunch({L"/s"}).request(),"action")=="cli-start-queue","Scheduler switch produces a queue-start request without a URL");
@@ -76,7 +77,9 @@ int wmain(int argc,wchar_t** argv){
   check(takeCliHangup(hmanager)==hj&&!takeCliHangup(hmanager),"Successful scanned download delivers exactly one hang-up action");
   armCliHangup(hmanager,hj);check(hmanager.cliHangups.empty(),"Previously complete record does not arm a new hang-up");
   hj->data["Status"]="Paused";armCliHangup(hmanager,hj);hmanager.save();
-  {Manager reopened(root/L"hangup-data");check(reopened.cliHangups.empty(),"CLI hang-up intent is not restored from a saved catalog");}
+  fs::create_directories(root/L"hangup-snapshot");
+  fs::copy_file(hmanager.root/L"state.json",root/L"hangup-snapshot"/L"state.json");
+  {Manager reopened(root/L"hangup-snapshot");check(reopened.cliHangups.empty(),"CLI hang-up intent is not restored from a saved catalog");}
   hmanager.jobs.clear();check(!takeCliHangup(hmanager)&&hmanager.cliHangups.empty(),"Removing a download cancels its pending hang-up");
   auto ordinary=hmanager.receive({{"action","add"},{"url","https://example.test/browser.bin"},{"hangup",true}});
   check(hmanager.cliHangups.empty(),"Ordinary browser add cannot schedule CLI hang-up");

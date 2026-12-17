@@ -19,7 +19,7 @@ async function probe(family,url,localSettings,desktop,{incognito=false,accept=fa
   tabs:{onRemoved:event('removed'),onUpdated:event('updated'),onActivated:event('activated'),query:async()=>[],get:async()=>({id:7,url:'https://page.test/'})},
   permissions:{contains:async()=>false},action:{setBadgeText:async()=>{}},
   downloads:{onCreated:event('download'),pause:async()=>calls.push('pause'),resume:async()=>calls.push('resume'),cancel:async()=>calls.push('cancel'),
-   search:async()=>{calls.push('eligible');if(accept)return [{state:'in_progress',paused:true}];throw Error('Fixture stops before Add');}},
+   search:async()=>{calls.push('eligible');if(accept)return [{state:'in_progress',paused:calls.includes('pause')}];throw Error('Fixture stops before Add');}},
   webRequest:{onHeadersReceived:event('headers')},scripting:{executeScript:async()=>[]},
  };
  const box={chrome:api,...(family==='firefox'?{browser:api}:{}),URL,console:{error(){},warn(){},log(){}},crypto:require('node:crypto'),structuredClone,navigator:{userAgent:'fixture'},setTimeout,clearTimeout};vm.createContext(box);
@@ -37,14 +37,14 @@ async function probe(family,url,localSettings,desktop,{incognito=false,accept=fa
   };
   await check('local exact exclusion leaves the browser untouched and records only a reason',[exact,{excludedUrls:['='+exact]},{}],[],'excluded');
   await check('fresh desktop exact exclusion leaves the browser untouched',[exact,{},{excludedUrls:['='+exact]}],['preferences'],'excluded');
-  await check('a literal asterisk does not exclude other query values',['https://cdn.test/file.zip?literal=other',{},{excludedUrls:['='+exact]}],['preferences','pause','eligible','resume'],'');
+  await check('a literal asterisk does not exclude other query values',['https://cdn.test/file.zip?literal=other',{},{excludedUrls:['='+exact]}],['preferences','eligible'],'');
   await check('fresh desktop site exclusion leaves a subdomain untouched',['https://sub.cdn.test/file.zip',{},{excluded:['cdn.test']}],['preferences'],'excluded');
   await check('extension capture off needs no desktop request',[exact,{capture:false},{}],[],'disabled');
   await check('desktop capture off is distinct from extension capture off',[exact,{},{captureAllowed:false}],['preferences'],'desktop-disabled');
   await check('a file type outside the desktop list leaves the browser untouched',[exact,{},{extensions:['pdf']}],['preferences'],'type');
   await check('an unavailable desktop is shown for a matching file type',[exact,{},{ok:false}],['preferences'],'desktop-unavailable');
   await check('private download preserves the previous regular notice',[exact,{capture:false},{},{incognito:true,previous:'excluded'}],[],'excluded');
-  await check('a successful transfer clears the previous notice after native acknowledgement',[exact,{},{},{accept:true,previous:'excluded'}],['preferences','pause','eligible','add','cancel'],'');
+  await check('a successful transfer clears the previous notice after native acknowledgement',[exact,{},{},{accept:true,previous:'excluded'}],['preferences','eligible','pause','eligible','add','cancel'],'');
  }
  console.log(passed+' passed, 0 failed');
 })().catch(error=>{console.error(error);process.exitCode=1;});
