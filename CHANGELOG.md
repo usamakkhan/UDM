@@ -1,5 +1,9 @@
 # Release history
 
+## 12.31 / browser 0.75.95 - managed restart recovery (development)
+
+Development **UDM 12.31 / browser 0.75.95** connects desktop maintenance to grouped inventory cleanup and interrupted journal retirement. Production creation of fresh format-nine catalogs is opt-in. The clean build passed 2,565 focused assertions and 88 JavaScript tests passed. The full backend run passed 280 of 315 cases. Default activation remains open. [Evidence and open failures](docs/managed-recovery-12.31.md).
+
 ## 12.30 / browser source 0.75.94 - paired grouped journal retirement and recovery (development)
 
 Add an explicit fresh format-nine / RestartProtocol-five contract for original source-journal retirement across genuine grouped final acknowledgements. Save one typed intent, claim all original sources before deleting the first, preserve moved/foreign names and current provenance, then acknowledge complete per-source outcomes under their actual covering heads. A private typed native reader pins original covering finals, resumes pending intents only for the exact normalized consumer scope, and reopens completed retired suffixes without fabricating independent per-source acknowledgements. Ordinary repeated batches and managed finalization use that completed ancestry route.
