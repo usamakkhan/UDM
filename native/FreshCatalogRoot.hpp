@@ -38,7 +38,7 @@ class FreshCatalogRoot {
  }
  static Child child(HANDLE directory,const std::wstring& leaf,const std::string& bytes,const std::string& owner){
   Child result;result.name=leaf;result.bytes=bytes;auto file=Origin::nativeOpen(directory,leaf,GENERIC_READ|GENERIC_WRITE|WRITE_DAC,false,2);std::swap(result.file.h,file.h);result.id=id(result.file.h);DWORD count=0;
-  if(bytes.size()>1024*1024||!WriteFile(result.file.h,bytes.data(),static_cast<DWORD>(bytes.size()),&count,nullptr)||count!=bytes.size()||!FlushFileBuffers(result.file.h))throw std::runtime_error("Fresh root bytes did not flush. Private stage preserved.");Origin::setAcl(result.file.h,Origin::filePolicy(owner));return result;
+  if(bytes.size()>(leaf==L"state.json"?32u:1u)*1024*1024||!WriteFile(result.file.h,bytes.data(),static_cast<DWORD>(bytes.size()),&count,nullptr)||count!=bytes.size()||!FlushFileBuffers(result.file.h))throw std::runtime_error("Fresh root bytes did not flush. Private stage preserved.");Origin::setAcl(result.file.h,Origin::filePolicy(owner));return result;
  }
  static void exactChildren(HANDLE directory,const std::vector<Child>& children){
   std::map<std::wstring,FILE_ID_128> found;std::vector<BYTE> buffer(65536);bool first=true;
@@ -101,15 +101,82 @@ public:
  // Returns a fully published, pending-initialization root. Manager performs the
  // existing origin-bound initialization. A retry never adopts an existing root.
  static Json create(const fs::path& input,const std::function<void(const char*,const fs::path&)>& observe={},CatalogFormat format=CatalogFormat::OriginBound){
+  return publishCatalog(input,observe,format,nullptr);
+ }
+ // Explicit copy only. Pin the source under the same physical writer guard used
+ // by Manager, without starting recovery, normalizing rows or saving the source.
+ static Json migrateClassic(const fs::path& source,const fs::path& destination){
+  const auto from=targetPath(source),to=targetPath(destination);
+  if(from.parent_path()!=to.parent_path()||from==to)
+   throw std::runtime_error("Choose a new sibling folder for the recovery profile.");
+  Parent parent(from.parent_path());
+  if(GetFileAttributesW(to.c_str())!=INVALID_FILE_ATTRIBUTES||GetLastError()!=ERROR_FILE_NOT_FOUND)
+   throw std::runtime_error("Choose an unused destination for the migrated profile.");
+  CatalogRootLease exclusion(from);
+  Handle directory(CreateFileW(from.c_str(),FILE_LIST_DIRECTORY|FILE_READ_ATTRIBUTES|READ_CONTROL,
+   FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,nullptr));
+  if(!directory||str(Origin::physicalIdentity(directory.h),"OwnerSid")!=Origin::currentOwner())
+   throw std::runtime_error("Open the original profile under its owning Windows account.");
+  Handle lease;
+  for(const auto& entry:fs::directory_iterator(from)){
+   const auto name=entry.path().filename();
+   const auto attributes=GetFileAttributesW(entry.path().c_str());
+   if(attributes&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT))
+    throw std::runtime_error("This profile has additional storage or links. Keep the original profile.");
+   if(name==L".udm-data-owner.lock"){
+    lease.h=CreateFileW(entry.path().c_str(),GENERIC_READ,0,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr);
+    if(!lease)throw std::runtime_error("Close UDM and Recovery Center before migration.");
+   }else if(name!=L"state.json"&&name!=L"state.json.bak"&&name!=L"state.before-native.json")
+    throw std::runtime_error("Additional profile files require separate recovery before migration.");
+  }
+  Handle input(CreateFileW((from/L"state.json").c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,
+                           OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));
+  if(!input)throw std::runtime_error("Cannot pin the original catalog.");
+  auto state=parseCatalogDocument(readPinnedCatalogText(input.h,32*1024*1024));
+  if(validateCatalogFormat(state)!=CatalogFormat::Classic||readCatalogFormat(state)!=CatalogFormat::Classic)
+   throw std::runtime_error("This operation requires a classic catalog.");
+  Origin::inspect(from,state);
+  for(auto it=state.begin();it!=state.end();++it)
+   if(it.key().rfind("Root",0)==0||it.key().rfind("Restart",0)==0||
+      ((it.key()=="HistoryRemovals"||it.key()=="DuplicateDecisions")&&!it.value().empty()))
+    throw std::runtime_error("The source has recovery records. Keep the original profile.");
+  const std::regex validId("[0-9a-f]{32}");
+  std::set<std::string> ids;
+  for(const auto& row:state.at("Downloads")){
+   const auto id=str(row,"Id"),status=str(row,"Status");
+   if(!row.is_object()||str(row,"FileName").empty()||safeName(str(row,"FileName"))!=str(row,"FileName")||
+      !fs::path(wide(str(row,"Folder"))).is_absolute()||!std::regex_match(id,validId)||!ids.insert(id).second||
+      (status!="Complete"&&status!="Paused")||(status=="Paused"&&num(row,"Received")!=0)||
+      !str(row,"RestartAttempt").empty()||!str(row,"PartsFolder").empty()||!str(row,"MediaFolder").empty()||
+      !str(row,"ProtectedRequest").empty()||!str(row,"ReplacementOf").empty()||!str(row,"DuplicateOf").empty()||
+      (row.contains("Video")&&!row.at("Video").is_null())||(row.contains("Audio")&&!row.at("Audio").is_null()))
+    throw std::runtime_error("Only complete downloads and paused ordinary downloads without retained parts can be migrated.");
+  }
+  if(state.contains("Projects")&&!state.at("Projects").is_array())
+   throw std::runtime_error("The project list is not valid.");
+  for(const auto& queue:state.at("Queues"))if(!queue.is_object()||str(queue,"Name").empty()||yes(queue,"Running"))
+   throw std::runtime_error("Stop all queues before migrating the profile.");
+  auto result=publishCatalog(to,{},CatalogFormat::GroupedSourceRetirement,&state);
+  result["downloads"]=ids.size();
+  return result;
+ }
+private:
+ static Json publishCatalog(const fs::path& input,const std::function<void(const char*,const fs::path&)>& observe,
+                            CatalogFormat format,const Json* classic){
   if(format!=CatalogFormat::OriginBound&&format!=CatalogFormat::ImmutableRestart&&format!=CatalogFormat::ResolvedRestart&&format!=CatalogFormat::RetiredRestart&&format!=CatalogFormat::GroupedRestart&&format!=CatalogFormat::GroupedSourceRetirement)throw std::runtime_error("Fresh root creation requires an explicitly supported physical-root protocol.");
   const auto target=targetPath(input);Parent parent(target.parent_path());const auto owner=Origin::currentOwner();const auto stage=parent.path/(L".udm-new-root-"+wide(guid())+L".stage");auto directory=createDirectory(parent.handle(),stage.filename().wstring(),owner);const auto identity=Origin::physicalIdentity(directory.h);if(str(identity,"OwnerSid")!=owner)throw std::runtime_error("The created stage has a different owner. Stage preserved.");
   auto notify=[&](const char* phase,const fs::path& location){if(observe)observe(phase,location);};notify("fresh-stage-created",stage);
   const auto nonce=guid();auto settings=defaultSettings();settings["IdmCategoryDefaults"]=true;settings["Parallel"]=4;
   Json state={{"Schema",static_cast<int>(format)},{"RootProtocol",1},{"RootOrigin",nonce},{"Settings",settings},{"Downloads",Json::array()},{"Queues",Json::array({defaultQueue()})},{"Projects",Json::array()},{"QuotaStart",date()},{"QuotaBytes",0}};
+  if(classic){
+   state=*classic;state["Schema"]=static_cast<int>(format);state["RootProtocol"]=1;state["RootOrigin"]=nonce;
+  }
   if(format>=CatalogFormat::ImmutableRestart){state["RestartProtocol"]=format>=CatalogFormat::ResolvedRestart?static_cast<int>(format)-4:1;state["RestartAcceptancePreparations"]=Json::object();}if(format>=CatalogFormat::ResolvedRestart)state["RestartInventoryResolutions"]=Json::object();if(format>=CatalogFormat::RetiredRestart){state["RestartSourceRetirements"]=Json::object();state["RestartRetiredSources"]=Json::object();}
   if(format>=CatalogFormat::GroupedRestart)state["RestartGroupedInventoryResolutions"]=Json::object();if(format==CatalogFormat::GroupedSourceRetirement){state["RestartGroupedSourceRetirements"]=Json::object();state["RestartGroupedRetiredSources"]=Json::object();}
-  std::vector<Child> children;children.push_back(child(directory.h,L"state.json",state.dump(),owner));notify("fresh-catalog-flushed",stage);
-  Json origin=identity;origin["Schema"]=1;origin["Kind"]="UDM origin-bound root";origin["Nonce"]=nonce;origin["SecurityPolicy"]=1;origin["InitialCatalogSha256"]=fileHash(children.front().file.h);
+  const auto serialized=state.dump();
+  if(serialized.size()>32*1024*1024)throw std::runtime_error("The new profile exceeds the supported catalog size.");
+  std::vector<Child> children;children.push_back(child(directory.h,L"state.json",serialized,owner));notify("fresh-catalog-flushed",stage);
+  Json origin=identity;origin["Schema"]=1;origin["Kind"]=classic?"UDM classic migration":"UDM origin-bound root";origin["Nonce"]=nonce;origin["SecurityPolicy"]=1;origin["InitialCatalogSha256"]=fileHash(children.front().file.h);
   if(format>=CatalogFormat::ImmutableRestart){origin["CatalogSchema"]=static_cast<int>(format);origin["RestartProtocol"]=format>=CatalogFormat::ResolvedRestart?static_cast<int>(format)-4:1;}
   children.push_back(child(directory.h,L".udm-root-origin.json",origin.dump(),owner));notify("fresh-origin-flushed",stage);
   Json features=Json::array({"origin-bound-root-v1"});if(format>=CatalogFormat::ImmutableRestart)features.push_back("immutable-restart-acceptance-v1");if(format>=CatalogFormat::ResolvedRestart)features.push_back("restart-inventory-resolution-v1");if(format>=CatalogFormat::RetiredRestart)features.push_back("restart-source-retirement-v1");if(format>=CatalogFormat::GroupedRestart)features.push_back("restart-grouped-inventory-resolution-v1");if(format==CatalogFormat::GroupedSourceRetirement)features.push_back("restart-grouped-source-retirement-v1");children.push_back(child(directory.h,L".udm-catalog-compatibility.json",Json{{"Schema",1},{"MinimumCatalogSchema",static_cast<int>(format)},{"RequiredFeatures",features}}.dump(),owner));notify("fresh-compatibility-flushed",stage);
@@ -118,7 +185,7 @@ public:
   publish(directory.h,parent.handle(),target.filename().wstring(),target,[&]{notify("fresh-root-publication-busy",stage);exactChildren(directory.h,children);if(Origin::physicalIdentity(directory.h)!=identity||!Origin::aclMatches(directory.h,Origin::securityPolicy(owner,false)))throw std::runtime_error("The original sealed root changed while publication was busy. Stage preserved.");});notify("fresh-root-published",target);
   // Original directory handle still excludes namespace retirement. Reopen each
   // child via that capability, then validate both object identity and raw bytes.
-  std::vector<Handle> pins;for(const auto& c:children){auto pin=Origin::nativeOpen(directory.h,c.name,GENERIC_READ,false,1);if(!Origin::same(id(pin.h),c.id)||readPinnedCatalogText(pin.h,1024*1024)!=c.bytes)throw std::runtime_error("Published root contents changed. Root preserved for inspection.");pins.push_back(std::move(pin));}
+  std::vector<Handle> pins;for(const auto& c:children){auto pin=Origin::nativeOpen(directory.h,c.name,GENERIC_READ,false,1);if(!Origin::same(id(pin.h),c.id)||readPinnedCatalogText(pin.h,c.bytes.size())!=c.bytes)throw std::runtime_error("Published root contents changed. Root preserved for inspection.");pins.push_back(std::move(pin));}
   if(Origin::physicalIdentity(directory.h)!=identity)throw std::runtime_error("Published physical root identity changed.");notify("fresh-root-verified",target);
   return {{"path",utf8(target.wstring())},{"RootOrigin",nonce},{"DirectoryId",str(identity,"DirectoryId")},{"published",true},{"initialized",false}};
  }

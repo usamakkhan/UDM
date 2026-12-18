@@ -35,6 +35,55 @@ int wmain(int argc,wchar_t**argv){
    const auto original=inventory(origin);
    check(!FreshCatalogRoot::prepareDesktop(origin)&&inventory(origin)==original,"Explicit format four remains unchanged");
   }
+  {
+   const auto source=root/L"classic-profile",dest=root/L"migrated",file=root/L"saved"/L"complete.bin";
+   auto refuses=[&](const fs::path& target){
+    try{FreshCatalogRoot::migrateClassic(source,target);}catch(const std::exception&){return true;}return false;
+   };
+   {Manager live(source);live.state["Settings"]["CategoryFolders"]=false;
+    live.state["Settings"]["Retries"]=7;
+    auto first=live.add("https://example.invalid/one",utf8(file.parent_path().wstring()),"complete.bin","Main queue",true);
+    fs::create_directories(file.parent_path());writeBytes(file,Bytes{'o','k'});
+    first->data["Status"]="Complete";first->data["Size"]=2;first->data["Received"]=2;
+    first->data["Sha256"]=fileHash(file);
+    auto second=live.add("https://example.invalid/two",utf8(file.parent_path().wstring()),"paused.bin","Main queue",true);
+    second->data["Status"]="Paused";live.save();
+    check(refuses(dest)&&!fs::exists(dest),"Migration refuses an active source writer");}
+   {CatalogDirectoryLease recovery(source);check(refuses(dest)&&!fs::exists(dest),"Migration refuses a live recovery session");}
+   const auto original=inventory(source);auto state=parseCatalogDocument(readText(source/L"state.json"));
+   check(refuses(source/L"child")&&!fs::exists(source/L"child"),"Migration cannot create a nested profile");
+   fs::create_directory(source/L"parts");
+   check(refuses(dest)&&!fs::exists(dest),"Unaccounted parts prevent profile publication");
+   fs::remove(source/L"parts");
+   const auto invalid=root/L"invalid-profile";fs::create_directory(invalid);
+   for(const auto& issue:{"partial","duplicate","active","receipt"}){
+    auto bad=state;auto& paused=bad["Downloads"][1];
+    if(std::string(issue)=="partial")paused["Received"]=1;
+    if(std::string(issue)=="duplicate")paused["Id"]=bad["Downloads"][0]["Id"];
+    if(std::string(issue)=="active")paused["Status"]="Downloading";
+    if(std::string(issue)=="receipt")bad["RestartRetiredSources"]=Json::object();
+    atomicText(invalid/L"state.json",bad.dump(),false);
+    bool rejected=false;try{FreshCatalogRoot::migrateClassic(invalid,dest);}catch(...){rejected=true;}
+    check(rejected&&!fs::exists(dest),"Migration rejects partial, ambiguous, active and recovery-bearing input before publication");
+   }
+   auto large=state;large["Settings"]["FixturePadding"]=std::string(1100000,'x');
+   atomicText(invalid/L"state.json",large.dump(),false);
+   auto largeDest=root/L"large-migration";
+   FreshCatalogRoot::migrateClassic(invalid,largeDest);FreshCatalogRoot::initializeDesktop(largeDest);
+   check(parseCatalogDocument(readText(largeDest/L"state.json")).at("Settings")==large.at("Settings"),"A migrated catalog over one MiB retains its exact settings");
+   const auto result=FreshCatalogRoot::migrateClassic(source,dest);
+   check(num(result,"downloads")==2&&inventory(source)==original,"Migration publishes both jobs without changing the source");
+   auto migrated=parseCatalogDocument(readText(dest/L"state.json"));
+   check(num(migrated,"Schema")==9&&num(migrated,"RestartProtocol")==5&&
+         migrated.at("Downloads")==state.at("Downloads")&&migrated.at("Queues")==state.at("Queues")&&
+         migrated.at("Settings")==state.at("Settings"),"New origin retains the complete history, queues and settings");
+   FreshCatalogRoot::initializeDesktop(dest);
+   {Manager desktop(dest,Manager::StartupRecovery::Desktop);
+    check(desktop.jobs.size()==2&&desktop.jobs.front()->target()==file&&readText(file)=="ok"&&
+          str(desktop.jobs.back()->data,"Status")=="Paused","Migrated desktop retains file links and paused status");}
+   const auto saved=inventory(dest);
+   check(refuses(dest)&&inventory(dest)==saved&&inventory(source)==original,"Repeat migration cannot overwrite either catalog");
+  }
   {const auto parent=root/L"success";fs::create_directory(parent);const auto target=parent/L"state";auto receipt=FreshCatalogRoot::create(target);auto state=parseCatalogDocument(readText(target/L"state.json"));check(yes(receipt,"published")&&!yes(receipt,"initialized")&&num(state,"Schema")==4&&state["Downloads"].empty(),"Actual producer publishes a complete empty format-four catalog with pending initialization");check(fs::exists(target/L".udm-root-origin.json")&&fs::exists(target/L".udm-catalog-compatibility.json")&&!fs::exists(target/L".udm-root-ready.json"),"Publication includes origin and compatibility, never premature readiness");auto before=inventory(target);bool refused=false;try{auto pin=CatalogRootOrigin::inspect(target,state);}catch(...){refused=true;}check(refused&&inventory(target)==before,"Read-only inspection preserves a pending producer root and requires desktop initialization");{Manager m(target);check(num(m.snapshot(),"Schema")==4&&str(m.snapshot(),"RootOrigin")==str(receipt,"RootOrigin"),"Actual Manager initializes the producer's exact physical root");m.save();m.stop();}{Manager m(target);check(num(m.snapshot(),"Schema")==4&&m.jobs.empty(),"Produced root survives actual save, shutdown and reopen");m.stop();}before=inventory(target);refused=false;try{FreshCatalogRoot::create(target);}catch(...){refused=true;}check(refused&&inventory(target)==before,"Repeating creation refuses the occupied root without adopting or changing it");}
   for(const std::string mode:{"file","directory","late-directory"}){const auto parent=root/wide(mode);fs::create_directory(parent);auto target=parent/L"state";if(mode=="file")atomicText(target,"foreign file",false);if(mode=="directory"){fs::create_directory(target);atomicText(target/L"foreign.bin","foreign directory",false);}Json before;bool injected=false,refused=false;try{FreshCatalogRoot::create(target,[&](const char* phase,const fs::path&){if(std::string_view(phase)=="fresh-writers-retired"){if(mode=="late-directory"){fs::create_directory(target);atomicText(target/L"foreign.bin","late foreign directory",false);}before=mode=="file"?Json(readText(target)):inventory(target);injected=true;}});}catch(...){refused=true;}check(injected&&refused&&(mode=="file"?Json(readText(target)):inventory(target))==before,"No-replacement publication preserves preexisting and late competing destinations");}
   for(const std::string phase:{"fresh-stage-created","fresh-catalog-flushed","fresh-origin-flushed","fresh-compatibility-flushed"}){const auto parent=root/L"extra"/wide(phase);fs::create_directories(parent);auto target=parent/L"state";fs::path stage;bool refused=false,injected=false;std::string reason;try{FreshCatalogRoot::create(target,[&](const char* current,const fs::path& location){if(phase==current){stage=location;const std::string body="preserve extra child";Handle child(CreateFileW((location/L"foreign.bin").c_str(),GENERIC_WRITE,FILE_SHARE_READ,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr));if(!child)throw std::runtime_error("Cannot create interference fixture child (Windows error "+std::to_string(GetLastError())+").");DWORD written=0;if(!WriteFile(child.h,body.data(),static_cast<DWORD>(body.size()),&written,nullptr)||written!=body.size()||!FlushFileBuffers(child.h))throw std::runtime_error("Cannot flush interference fixture child (Windows error "+std::to_string(GetLastError())+").");injected=true;}});}catch(const std::exception& e){refused=true;reason=e.what();}extraChildren.push_back({{"phase",phase},{"injected",injected},{"producerRefused",refused},{"reason",reason}});check(injected,"The interference fixture creates and flushes an actual extra child before resuming the producer");check(refused&&!stage.empty()&&!fs::exists(target)&&readText(stage/L"foreign.bin")=="preserve extra child","Extra children before sealing refuse publication and remain preserved in the private stage");}

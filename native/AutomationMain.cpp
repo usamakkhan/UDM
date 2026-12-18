@@ -13,6 +13,12 @@ int WINAPI wWinMain(HINSTANCE,HINSTANCE,PWSTR,int){
  HRESULT initialized=CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED);if(FAILED(initialized))return 1;int result=0;UINT_PTR timer=0;bool processReference=false;std::unique_ptr<AutomationHost> host;
  try{
   int argc=0;auto argv=CommandLineToArgvW(GetCommandLineW(),&argc);if(!argv)throw std::runtime_error("Cannot read automation arguments.");std::unique_ptr<wchar_t*,decltype(&LocalFree)> args(argv,LocalFree);bool add=false,remove=false,machine=false;std::wstring extra;fs::path dataDirectory;
+  if(argc>=2&&std::wstring_view(argv[1])==L"--migrate-recovery-root"){
+   if(argc!=4)throw std::invalid_argument("Specify the closed classic profile and a new sibling folder.");
+   auto receipt=FreshCatalogRoot::migrateClassic(argv[2],argv[3]);
+   FreshCatalogRoot::initializeDesktop(argv[3]);
+   receipt["initialized"]=true;std::cout<<receipt.dump()<<std::endl;CoUninitialize();return 0;
+  }
   const bool recoveryRoot=argc>=2&&std::wstring_view(argv[1])==L"--create-recovery-root";
   if(recoveryRoot||(argc>=2&&std::wstring_view(argv[1])==L"--create-origin-root")){
    if(argc!=3)throw std::invalid_argument("Use --create-origin-root or --create-recovery-root followed by one new absolute local folder.");
