@@ -1,6 +1,6 @@
 # UDM architecture and IDM parity execution plan
 
-Development **UDM 12.38 / browser 0.76.2** supports [explicit migration of eligible classic profiles](managed-recovery-12.38.md). The original remains intact. [Same-profile backup](managed-recovery-12.37.md) and [fresh desktop activation](managed-recovery-12.36.md) remain available. Migration with partial storage and interactive profile switching are still open.
+Development **UDM 12.39 / browser 0.76.3** adds [one-session migration in Recovery Center](managed-recovery-12.39.md). Eligible classic profiles can be copied into a new recovery-enabled folder. [Same-profile backup](managed-recovery-12.37.md) and [fresh desktop activation](managed-recovery-12.36.md) remain available. Partial storage migration and permanent profile switching remain open.
 
 Development **UDM 12.30 / browser source 0.75.94** adds grouped journal retirement and recovery on explicitly created format-nine roots. Default creation stays at format four. The clean Windows build passed **2,551 assertions across 29 suites**, including 130 grouped retirement checks. All five program hashes and 1,382 input hashes were verified. All 91 installed files checked were unchanged. [Qualification and remaining work](grouped-source-retirement-12.30.md). Caller migration, default activation and installed IDM comparisons remain open. Earlier entries are historical.
 

@@ -1,0 +1,233 @@
+{
+  "checks": [
+    {
+      "name": "Ordinary default roots launch no publication worker and perform no observer IO",
+      "passed": true
+    },
+    {
+      "name": "The desktop maintenance task actually publishes an acknowledged original stage on a managed background thread",
+      "passed": true
+    },
+    {
+      "name": "Final publication retains the original full file identity and raw-byte fingerprint",
+      "passed": true
+    },
+    {
+      "name": "Publication does not adopt a generation, mutate its source or save a different catalog",
+      "passed": true
+    },
+    {
+      "name": "User files and unknown partials remain unchanged and the managed participant is joined",
+      "passed": true
+    },
+    {
+      "name": "An unchanged completed final is cached without another worker or filesystem observer",
+      "passed": true
+    },
+    {
+      "name": "The desktop maintenance task actually publishes an acknowledged original stage on a managed background thread",
+      "passed": true
+    },
+    {
+      "name": "Final publication retains the original full file identity and raw-byte fingerprint",
+      "passed": true
+    },
+    {
+      "name": "Publication does not adopt a generation, mutate its source or save a different catalog",
+      "passed": true
+    },
+    {
+      "name": "User files and unknown partials remain unchanged and the managed participant is joined",
+      "passed": true
+    },
+    {
+      "name": "An unchanged completed final is cached without another worker or filesystem observer",
+      "passed": true
+    },
+    {
+      "name": "The desktop maintenance task actually publishes an acknowledged original stage on a managed background thread",
+      "passed": true
+    },
+    {
+      "name": "Final publication retains the original full file identity and raw-byte fingerprint",
+      "passed": true
+    },
+    {
+      "name": "Publication does not adopt a generation, mutate its source or save a different catalog",
+      "passed": true
+    },
+    {
+      "name": "User files and unknown partials remain unchanged and the managed participant is joined",
+      "passed": true
+    },
+    {
+      "name": "An unchanged completed final is cached without another worker or filesystem observer",
+      "passed": true
+    },
+    {
+      "name": "The actual managed task recovers a genuine successor through its completely retired parent evidence",
+      "passed": true
+    },
+    {
+      "name": "Recovered successor publication preserves the durable parent retirement without retiring the new head",
+      "passed": true
+    },
+    {
+      "name": "A mutable live hint without actual containing acknowledgement cannot publish a private stage",
+      "passed": true
+    },
+    {
+      "name": "Foreign, ambiguous or busy acceptance objects are preserved instead of guessed or replaced",
+      "passed": true
+    },
+    {
+      "name": "A refused record uses bounded backoff rather than a tight retry loop",
+      "passed": true
+    },
+    {
+      "name": "Repairing only the owned fixture conflict permits exact-original publication on a later pass",
+      "passed": true
+    },
+    {
+      "name": "Foreign, ambiguous or busy acceptance objects are preserved instead of guessed or replaced",
+      "passed": true
+    },
+    {
+      "name": "A refused record uses bounded backoff rather than a tight retry loop",
+      "passed": true
+    },
+    {
+      "name": "Repairing only the owned fixture conflict permits exact-original publication on a later pass",
+      "passed": true
+    },
+    {
+      "name": "Foreign, ambiguous or busy acceptance objects are preserved instead of guessed or replaced",
+      "passed": true
+    },
+    {
+      "name": "A refused record uses bounded backoff rather than a tight retry loop",
+      "passed": true
+    },
+    {
+      "name": "Repairing only the owned fixture conflict permits exact-original publication on a later pass",
+      "passed": true
+    },
+    {
+      "name": "A pending File Info confirmation defers maintenance before launching a participant",
+      "passed": true
+    },
+    {
+      "name": "Unknown confirmation representations remain protected",
+      "passed": true
+    },
+    {
+      "name": "An active nested media consumer also defers publication",
+      "passed": true
+    },
+    {
+      "name": "A fresh idle input scope can retry without changing the accepted descriptor",
+      "passed": true
+    },
+    {
+      "name": "An already published exact final is observed without another rename or a recreated source capability",
+      "passed": true
+    },
+    {
+      "name": "Task teardown waits for the actual managed worker instead of detaching it",
+      "passed": true
+    },
+    {
+      "name": "Cancellation before final publication leaves the original stage and joins the participant",
+      "passed": true
+    },
+    {
+      "name": "A fresh pass can recover the preserved original after cancellation",
+      "passed": true
+    },
+    {
+      "name": "A lost reply after the real rename preserves the published original for later observation",
+      "passed": true
+    },
+    {
+      "name": "A later managed pass recognizes the exact published original without renaming again",
+      "passed": true
+    },
+    {
+      "name": "Manager stop cancels the actual participant while its worker still owns the model lease",
+      "passed": true
+    },
+    {
+      "name": "Manager stop joins outside the model lock and preserves an unpublished original stage",
+      "passed": true
+    },
+    {
+      "name": "The maintenance child really exits at an inspection, preparation or final-publication boundary",
+      "passed": true
+    },
+    {
+      "name": "Fresh managed startup converges on the actual original final after process loss",
+      "passed": true
+    },
+    {
+      "name": "Process-loss recovery never promotes final publication into source-retirement rights",
+      "passed": true
+    },
+    {
+      "name": "The maintenance child really exits at an inspection, preparation or final-publication boundary",
+      "passed": true
+    },
+    {
+      "name": "Fresh managed startup converges on the actual original final after process loss",
+      "passed": true
+    },
+    {
+      "name": "Process-loss recovery never promotes final publication into source-retirement rights",
+      "passed": true
+    },
+    {
+      "name": "The maintenance child really exits at an inspection, preparation or final-publication boundary",
+      "passed": true
+    },
+    {
+      "name": "Fresh managed startup converges on the actual original final after process loss",
+      "passed": true
+    },
+    {
+      "name": "Process-loss recovery never promotes final publication into source-retirement rights",
+      "passed": true
+    },
+    {
+      "name": "The maintenance child really exits at an inspection, preparation or final-publication boundary",
+      "passed": true
+    },
+    {
+      "name": "Fresh managed startup converges on the actual original final after process loss",
+      "passed": true
+    },
+    {
+      "name": "Process-loss recovery never promotes final publication into source-retirement rights",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "processLossCases": [
+    {
+      "exitCode": 197,
+      "phase": "restart-maintenance-before-inspection"
+    },
+    {
+      "exitCode": 197,
+      "phase": "restart-maintenance-before-publication"
+    },
+    {
+      "exitCode": 197,
+      "phase": "recovered-acceptance-published"
+    },
+    {
+      "exitCode": 197,
+      "phase": "recovered-acceptance-pinned"
+    }
+  ],
+  "scope": "Actual managed publication through fresh formats five/six/seven, current containing provenance, retired-parent successor, conflict/backoff, confirmation/consumer fences, cancellation/join and real process loss. No source/inventory deletion, producer adoption, default-root activation, installed UI/browser or IDM timing claim."
+}

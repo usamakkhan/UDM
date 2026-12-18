@@ -1,0 +1,873 @@
+{
+  "cases": [
+    {
+      "mode": "producer",
+      "phase": "restart-catalog-image-frozen",
+      "writes": 0
+    },
+    {
+      "mode": "child",
+      "phase": "restart-catalog-image-frozen",
+      "writes": 0
+    },
+    {
+      "mode": "metadata",
+      "phase": "restart-catalog-image-frozen",
+      "writes": 0
+    },
+    {
+      "mode": "root",
+      "phase": "restart-catalog-image-frozen",
+      "writes": 0
+    },
+    {
+      "mode": "cycle",
+      "phase": "restart-catalog-image-frozen",
+      "writes": 0
+    },
+    {
+      "mode": "routing",
+      "phase": "restart-catalog-image-frozen",
+      "writes": 0
+    },
+    {
+      "mode": "producer",
+      "phase": "snapshot-prepared",
+      "writes": 0
+    },
+    {
+      "mode": "child",
+      "phase": "snapshot-prepared",
+      "writes": 0
+    },
+    {
+      "mode": "metadata",
+      "phase": "snapshot-prepared",
+      "writes": 0
+    },
+    {
+      "mode": "root",
+      "phase": "snapshot-prepared",
+      "writes": 0
+    },
+    {
+      "mode": "cycle",
+      "phase": "snapshot-prepared",
+      "writes": 0
+    },
+    {
+      "mode": "routing",
+      "phase": "snapshot-prepared",
+      "writes": 0
+    },
+    {
+      "mode": "producer",
+      "phase": "directories-ready",
+      "writes": 0
+    },
+    {
+      "mode": "child",
+      "phase": "directories-ready",
+      "writes": 0
+    },
+    {
+      "mode": "metadata",
+      "phase": "directories-ready",
+      "writes": 0
+    },
+    {
+      "mode": "root",
+      "phase": "directories-ready",
+      "writes": 0
+    },
+    {
+      "mode": "cycle",
+      "phase": "directories-ready",
+      "writes": 0
+    },
+    {
+      "mode": "routing",
+      "phase": "directories-ready",
+      "writes": 0
+    },
+    {
+      "mode": "producer",
+      "phase": "temporary-opened",
+      "writes": 0
+    },
+    {
+      "mode": "child",
+      "phase": "temporary-opened",
+      "writes": 0
+    },
+    {
+      "mode": "metadata",
+      "phase": "temporary-opened",
+      "writes": 0
+    },
+    {
+      "mode": "root",
+      "phase": "temporary-opened",
+      "writes": 0
+    },
+    {
+      "mode": "cycle",
+      "phase": "temporary-opened",
+      "writes": 0
+    },
+    {
+      "mode": "routing",
+      "phase": "temporary-opened",
+      "writes": 0
+    },
+    {
+      "mode": "producer",
+      "phase": "bytes-written",
+      "writes": 0
+    },
+    {
+      "mode": "child",
+      "phase": "bytes-written",
+      "writes": 0
+    },
+    {
+      "mode": "metadata",
+      "phase": "bytes-written",
+      "writes": 0
+    },
+    {
+      "mode": "root",
+      "phase": "bytes-written",
+      "writes": 0
+    },
+    {
+      "mode": "cycle",
+      "phase": "bytes-written",
+      "writes": 0
+    },
+    {
+      "mode": "routing",
+      "phase": "bytes-written",
+      "writes": 0
+    },
+    {
+      "mode": "producer",
+      "phase": "temporary-flushed",
+      "writes": 0
+    },
+    {
+      "mode": "child",
+      "phase": "temporary-flushed",
+      "writes": 0
+    },
+    {
+      "mode": "metadata",
+      "phase": "temporary-flushed",
+      "writes": 0
+    },
+    {
+      "mode": "root",
+      "phase": "temporary-flushed",
+      "writes": 0
+    },
+    {
+      "mode": "cycle",
+      "phase": "temporary-flushed",
+      "writes": 0
+    },
+    {
+      "mode": "routing",
+      "phase": "temporary-flushed",
+      "writes": 0
+    }
+  ],
+  "checks": [
+    {
+      "name": "The real enclosing writer freezes and publishes the exact same native serializer buffer once",
+      "passed": true
+    },
+    {
+      "name": "The image includes the actual final job tree, routing and complete catalog overlays",
+      "passed": true
+    },
+    {
+      "name": "A completed enclosing frame cannot reuse its immutable image as live input authority",
+      "passed": true
+    },
+    {
+      "name": "Image ownership grants no partial-file retirement permission",
+      "passed": true
+    },
+    {
+      "name": "An ordinary immutable-root save outside its enclosing owner creates no image capture",
+      "passed": true
+    },
+    {
+      "name": "The real enclosing writer freezes and publishes the exact same native serializer buffer once",
+      "passed": true
+    },
+    {
+      "name": "The image includes the actual final job tree, routing and complete catalog overlays",
+      "passed": true
+    },
+    {
+      "name": "A completed enclosing frame cannot reuse its immutable image as live input authority",
+      "passed": true
+    },
+    {
+      "name": "Image ownership grants no partial-file retirement permission",
+      "passed": true
+    },
+    {
+      "name": "An ordinary immutable-root save outside its enclosing owner creates no image capture",
+      "passed": true
+    },
+    {
+      "name": "The real enclosing writer freezes and publishes the exact same native serializer buffer once",
+      "passed": true
+    },
+    {
+      "name": "The image includes the actual final job tree, routing and complete catalog overlays",
+      "passed": true
+    },
+    {
+      "name": "A completed enclosing frame cannot reuse its immutable image as live input authority",
+      "passed": true
+    },
+    {
+      "name": "Image ownership grants no partial-file retirement permission",
+      "passed": true
+    },
+    {
+      "name": "An ordinary immutable-root save outside its enclosing owner creates no image capture",
+      "passed": true
+    },
+    {
+      "name": "Default format-four performs its original enclosing write without an image, graph capture or new callback",
+      "passed": true
+    },
+    {
+      "name": "Default legacy canonical retirement retains its established accepted outcome",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "A job-only rollback preserves an unowned routing change for its own later checkpoint",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "A job-only rollback preserves an unowned routing change for its own later checkpoint",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "A job-only rollback preserves an unowned routing change for its own later checkpoint",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "A job-only rollback preserves an unowned routing change for its own later checkpoint",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "A job-only rollback preserves an unowned routing change for its own later checkpoint",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "Changed native inputs at every pre-publication callback refuse before any containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Rejected actual admission restores the original producer, nested identity, job metadata and saved catalog",
+      "passed": true
+    },
+    {
+      "name": "Refused image publication preserves every original partial byte",
+      "passed": true
+    },
+    {
+      "name": "A refused frame's retained image remains an observation without reusable native authorization",
+      "passed": true
+    },
+    {
+      "name": "A job-only rollback preserves an unowned routing change for its own later checkpoint",
+      "passed": true
+    },
+    {
+      "name": "A reentrant writer refuses before allocating another catalog sequence",
+      "passed": true
+    },
+    {
+      "name": "Reentrant refusal keeps one complete accepted enclosing publication",
+      "passed": true
+    },
+    {
+      "name": "Image ownership remains bound to the actual Manager, thread and live frame while another root saves normally",
+      "passed": true
+    },
+    {
+      "name": "Acknowledged reply loss preserves the accepted AFTER state rather than restoring BEFORE",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "scope": "Exact native in-memory serializer image and final graph/frame publication fences. Not a file fingerprint, saved BEFORE, durable restart acceptance, adoption, source deletion or installed IDM timing."
+}

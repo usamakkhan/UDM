@@ -1,5 +1,11 @@
 # Release history
 
+## 12.39 / browser 0.76.3 (development)
+
+- Use [Migrate profile in Recovery Center](docs/managed-recovery-12.39.md) to copy an eligible classic catalog beside the original and optionally open the copy for one session.
+- Keep the original profile locked during the copy. Reject pending restores and occupied destinations. Verify the new profile identity and readiness before offering to open it.
+- Advance Chromium and Firefox manifest versions together. Browser behavior is unchanged.
+
 ## 12.38 / browser 0.76.2 (development)
 
 - Move an eligible classic download history to a new recovery-enabled sibling profile with an explicit automation command. The original catalog stays intact. Downloaded files stay in their existing locations.
