@@ -1,5 +1,12 @@
 # Release history
 
+## 12.37 / browser 0.76.1 (development)
+
+- Recovery Center can now back up and restore a profile bound to its original Windows account and physical directory. The new image format excludes live identity, lease and pending-restore files.
+- Restore checks the destination before writing. It refuses an active writer, a different profile at the same path, changed recovery records and classic images targeting a sealed profile.
+- Both browser manifests advance together. Browser functionality and permissions are unchanged.
+- [Restore scope and validation](docs/managed-recovery-12.37.md).
+
 ## 12.36 / browser 0.76.0 (development)
 
 - Enable grouped restart recovery when the desktop creates a new profile on fixed NTFS storage. Verify the sealed profile before taking the ordinary directory lease.

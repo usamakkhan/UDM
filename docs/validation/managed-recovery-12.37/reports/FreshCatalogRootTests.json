@@ -1,0 +1,323 @@
+{
+  "checks": [
+    {
+      "name": "Desktop publishes a new nested profile",
+      "passed": true
+    },
+    {
+      "name": "Retry leaves the pending published profile intact",
+      "passed": true
+    },
+    {
+      "name": "Desktop admits grouped recovery before the first download",
+      "passed": true
+    },
+    {
+      "name": "Reopening a ready profile never republishes it",
+      "passed": true
+    },
+    {
+      "name": "Desktop reopens the initialized recovery profile",
+      "passed": true
+    },
+    {
+      "name": "An existing empty directory is not adopted",
+      "passed": true
+    },
+    {
+      "name": "Classic profile bytes and timestamps remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "Explicit format four remains unchanged",
+      "passed": true
+    },
+    {
+      "name": "Actual producer publishes a complete empty format-four catalog with pending initialization",
+      "passed": true
+    },
+    {
+      "name": "Publication includes origin and compatibility, never premature readiness",
+      "passed": true
+    },
+    {
+      "name": "Read-only inspection preserves a pending producer root and requires desktop initialization",
+      "passed": true
+    },
+    {
+      "name": "Actual Manager initializes the producer's exact physical root",
+      "passed": true
+    },
+    {
+      "name": "Produced root survives actual save, shutdown and reopen",
+      "passed": true
+    },
+    {
+      "name": "Repeating creation refuses the occupied root without adopting or changing it",
+      "passed": true
+    },
+    {
+      "name": "No-replacement publication preserves preexisting and late competing destinations",
+      "passed": true
+    },
+    {
+      "name": "No-replacement publication preserves preexisting and late competing destinations",
+      "passed": true
+    },
+    {
+      "name": "No-replacement publication preserves preexisting and late competing destinations",
+      "passed": true
+    },
+    {
+      "name": "The interference fixture creates and flushes an actual extra child before resuming the producer",
+      "passed": true
+    },
+    {
+      "name": "Extra children before sealing refuse publication and remain preserved in the private stage",
+      "passed": true
+    },
+    {
+      "name": "The interference fixture creates and flushes an actual extra child before resuming the producer",
+      "passed": true
+    },
+    {
+      "name": "Extra children before sealing refuse publication and remain preserved in the private stage",
+      "passed": true
+    },
+    {
+      "name": "The interference fixture creates and flushes an actual extra child before resuming the producer",
+      "passed": true
+    },
+    {
+      "name": "Extra children before sealing refuse publication and remain preserved in the private stage",
+      "passed": true
+    },
+    {
+      "name": "The interference fixture creates and flushes an actual extra child before resuming the producer",
+      "passed": true
+    },
+    {
+      "name": "Extra children before sealing refuse publication and remain preserved in the private stage",
+      "passed": true
+    },
+    {
+      "name": "Sealed writer-close interval excludes ordinary byte edits and child namespace mutation",
+      "passed": true
+    },
+    {
+      "name": "Pinned parent ancestry excludes ordinary rename substitution during creation",
+      "passed": true
+    },
+    {
+      "name": "A callback failure after publication preserves the complete pending root",
+      "passed": true
+    },
+    {
+      "name": "Actual Manager recovers a fully published root after a lost creation reply",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous/device destination names refuse before any stage creation",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous/device destination names refuse before any stage creation",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous/device destination names refuse before any stage creation",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous/device destination names refuse before any stage creation",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous/device destination names refuse before any stage creation",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous/device destination names refuse before any stage creation",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous/device destination names refuse before any stage creation",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous/device destination names refuse before any stage creation",
+      "passed": true
+    },
+    {
+      "name": "Creation never manufactures missing parent folders",
+      "passed": true
+    },
+    {
+      "name": "Producer process actually exits at the requested creation boundary",
+      "passed": true
+    },
+    {
+      "name": "Before publication the destination is absent; after publication its complete catalog is present",
+      "passed": true
+    },
+    {
+      "name": "Unpublished private stages remain preserved after process loss",
+      "passed": true
+    },
+    {
+      "name": "Producer process actually exits at the requested creation boundary",
+      "passed": true
+    },
+    {
+      "name": "Before publication the destination is absent; after publication its complete catalog is present",
+      "passed": true
+    },
+    {
+      "name": "Unpublished private stages remain preserved after process loss",
+      "passed": true
+    },
+    {
+      "name": "Producer process actually exits at the requested creation boundary",
+      "passed": true
+    },
+    {
+      "name": "Before publication the destination is absent; after publication its complete catalog is present",
+      "passed": true
+    },
+    {
+      "name": "Unpublished private stages remain preserved after process loss",
+      "passed": true
+    },
+    {
+      "name": "Producer process actually exits at the requested creation boundary",
+      "passed": true
+    },
+    {
+      "name": "Before publication the destination is absent; after publication its complete catalog is present",
+      "passed": true
+    },
+    {
+      "name": "Unpublished private stages remain preserved after process loss",
+      "passed": true
+    },
+    {
+      "name": "Producer process actually exits at the requested creation boundary",
+      "passed": true
+    },
+    {
+      "name": "Before publication the destination is absent; after publication its complete catalog is present",
+      "passed": true
+    },
+    {
+      "name": "Unpublished private stages remain preserved after process loss",
+      "passed": true
+    },
+    {
+      "name": "Producer process actually exits at the requested creation boundary",
+      "passed": true
+    },
+    {
+      "name": "Before publication the destination is absent; after publication its complete catalog is present",
+      "passed": true
+    },
+    {
+      "name": "Unpublished private stages remain preserved after process loss",
+      "passed": true
+    },
+    {
+      "name": "Producer process actually exits at the requested creation boundary",
+      "passed": true
+    },
+    {
+      "name": "Before publication the destination is absent; after publication its complete catalog is present",
+      "passed": true
+    },
+    {
+      "name": "Actual Manager initializes an interrupted published producer root",
+      "passed": true
+    },
+    {
+      "name": "Crash completion never rewrites the minted origin identity",
+      "passed": true
+    },
+    {
+      "name": "Producer process actually exits at the requested creation boundary",
+      "passed": true
+    },
+    {
+      "name": "Before publication the destination is absent; after publication its complete catalog is present",
+      "passed": true
+    },
+    {
+      "name": "Actual Manager initializes an interrupted published producer root",
+      "passed": true
+    },
+    {
+      "name": "Crash completion never rewrites the minted origin identity",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "extraChildCases": [
+    {
+      "injected": true,
+      "phase": "fresh-stage-created",
+      "producerRefused": true,
+      "reason": "Unexpected root contents. Private stage preserved."
+    },
+    {
+      "injected": true,
+      "phase": "fresh-catalog-flushed",
+      "producerRefused": true,
+      "reason": "Unexpected root contents. Private stage preserved."
+    },
+    {
+      "injected": true,
+      "phase": "fresh-origin-flushed",
+      "producerRefused": true,
+      "reason": "Unexpected root contents. Private stage preserved."
+    },
+    {
+      "injected": true,
+      "phase": "fresh-compatibility-flushed",
+      "producerRefused": true,
+      "reason": "Unexpected root contents. Private stage preserved."
+    }
+  ],
+  "passed": true,
+  "processLossCases": [
+    {
+      "phase": "fresh-stage-created",
+      "published": false
+    },
+    {
+      "phase": "fresh-catalog-flushed",
+      "published": false
+    },
+    {
+      "phase": "fresh-origin-flushed",
+      "published": false
+    },
+    {
+      "phase": "fresh-compatibility-flushed",
+      "published": false
+    },
+    {
+      "phase": "fresh-stage-sealed",
+      "published": false
+    },
+    {
+      "phase": "fresh-writers-retired",
+      "published": false
+    },
+    {
+      "phase": "fresh-root-published",
+      "published": true
+    },
+    {
+      "phase": "fresh-root-verified",
+      "published": true
+    }
+  ],
+  "scope": "Actual new-folder producer, Manager initialization, ordinary interference and process-loss cuts; existing-root migration disabled."
+}

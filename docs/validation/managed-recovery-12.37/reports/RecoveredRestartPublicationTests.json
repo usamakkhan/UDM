@@ -1,0 +1,579 @@
+{
+  "cases": [
+    {
+      "alreadyFinal": false,
+      "chainLength": 1
+    },
+    {
+      "alreadyFinal": false,
+      "chainLength": 2
+    },
+    {
+      "alreadyFinal": false,
+      "chainLength": 8
+    },
+    {
+      "alreadyFinal": false,
+      "chainLength": 128
+    },
+    {
+      "alreadyFinal": true,
+      "chainLength": 1
+    },
+    {
+      "alreadyFinal": true,
+      "chainLength": 2
+    },
+    {
+      "alreadyFinal": true,
+      "chainLength": 8
+    },
+    {
+      "alreadyFinal": true,
+      "chainLength": 128
+    },
+    {
+      "allocationBudget": 0,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 1,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 2,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 3,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 4,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 5,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 6,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 7,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 8,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 9,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 10,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 11,
+      "interrupted": true
+    },
+    {
+      "allocationBudget": 12,
+      "interrupted": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "recovered-acceptance-before-publication",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "recovered-acceptance-read-pin-retired",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "recovered-acceptance-published",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "recovered-acceptance-rename-handle-closed",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "recovered-acceptance-before-final-pin",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "recovered-acceptance-pinned",
+      "processLoss": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "Metadata cannot construct or copy a recovered original-object publisher",
+      "passed": true
+    },
+    {
+      "name": "Only successful recovered preparation transfers the complete actual original read cohort",
+      "passed": true
+    },
+    {
+      "name": "Recovered publication converges on the same original final object for 1/2/8/128 sources and already-published inputs",
+      "passed": true
+    },
+    {
+      "name": "Recovered final publication changes no containing catalog or immutable preparation descriptor",
+      "passed": true
+    },
+    {
+      "name": "Idempotent retrieval preserves every original source and excludes later final byte writers",
+      "passed": true
+    },
+    {
+      "name": "The recovered result retains its original files and namespace after Manager destruction",
+      "passed": true
+    },
+    {
+      "name": "Only successful recovered preparation transfers the complete actual original read cohort",
+      "passed": true
+    },
+    {
+      "name": "Recovered publication converges on the same original final object for 1/2/8/128 sources and already-published inputs",
+      "passed": true
+    },
+    {
+      "name": "Recovered final publication changes no containing catalog or immutable preparation descriptor",
+      "passed": true
+    },
+    {
+      "name": "Idempotent retrieval preserves every original source and excludes later final byte writers",
+      "passed": true
+    },
+    {
+      "name": "The recovered result retains its original files and namespace after Manager destruction",
+      "passed": true
+    },
+    {
+      "name": "Only successful recovered preparation transfers the complete actual original read cohort",
+      "passed": true
+    },
+    {
+      "name": "Recovered publication converges on the same original final object for 1/2/8/128 sources and already-published inputs",
+      "passed": true
+    },
+    {
+      "name": "Recovered final publication changes no containing catalog or immutable preparation descriptor",
+      "passed": true
+    },
+    {
+      "name": "Idempotent retrieval preserves every original source and excludes later final byte writers",
+      "passed": true
+    },
+    {
+      "name": "The recovered result retains its original files and namespace after Manager destruction",
+      "passed": true
+    },
+    {
+      "name": "Only successful recovered preparation transfers the complete actual original read cohort",
+      "passed": true
+    },
+    {
+      "name": "Recovered publication converges on the same original final object for 1/2/8/128 sources and already-published inputs",
+      "passed": true
+    },
+    {
+      "name": "Recovered final publication changes no containing catalog or immutable preparation descriptor",
+      "passed": true
+    },
+    {
+      "name": "Idempotent retrieval preserves every original source and excludes later final byte writers",
+      "passed": true
+    },
+    {
+      "name": "The recovered result retains its original files and namespace after Manager destruction",
+      "passed": true
+    },
+    {
+      "name": "Only successful recovered preparation transfers the complete actual original read cohort",
+      "passed": true
+    },
+    {
+      "name": "Recovered publication converges on the same original final object for 1/2/8/128 sources and already-published inputs",
+      "passed": true
+    },
+    {
+      "name": "Recovered final publication changes no containing catalog or immutable preparation descriptor",
+      "passed": true
+    },
+    {
+      "name": "Idempotent retrieval preserves every original source and excludes later final byte writers",
+      "passed": true
+    },
+    {
+      "name": "The recovered result retains its original files and namespace after Manager destruction",
+      "passed": true
+    },
+    {
+      "name": "Only successful recovered preparation transfers the complete actual original read cohort",
+      "passed": true
+    },
+    {
+      "name": "Recovered publication converges on the same original final object for 1/2/8/128 sources and already-published inputs",
+      "passed": true
+    },
+    {
+      "name": "Recovered final publication changes no containing catalog or immutable preparation descriptor",
+      "passed": true
+    },
+    {
+      "name": "Idempotent retrieval preserves every original source and excludes later final byte writers",
+      "passed": true
+    },
+    {
+      "name": "The recovered result retains its original files and namespace after Manager destruction",
+      "passed": true
+    },
+    {
+      "name": "Only successful recovered preparation transfers the complete actual original read cohort",
+      "passed": true
+    },
+    {
+      "name": "Recovered publication converges on the same original final object for 1/2/8/128 sources and already-published inputs",
+      "passed": true
+    },
+    {
+      "name": "Recovered final publication changes no containing catalog or immutable preparation descriptor",
+      "passed": true
+    },
+    {
+      "name": "Idempotent retrieval preserves every original source and excludes later final byte writers",
+      "passed": true
+    },
+    {
+      "name": "The recovered result retains its original files and namespace after Manager destruction",
+      "passed": true
+    },
+    {
+      "name": "Only successful recovered preparation transfers the complete actual original read cohort",
+      "passed": true
+    },
+    {
+      "name": "Recovered publication converges on the same original final object for 1/2/8/128 sources and already-published inputs",
+      "passed": true
+    },
+    {
+      "name": "Recovered final publication changes no containing catalog or immutable preparation descriptor",
+      "passed": true
+    },
+    {
+      "name": "Idempotent retrieval preserves every original source and excludes later final byte writers",
+      "passed": true
+    },
+    {
+      "name": "The recovered result retains its original files and namespace after Manager destruction",
+      "passed": true
+    },
+    {
+      "name": "Late preparation cancellation retains the caller's exact original read ownership",
+      "passed": true
+    },
+    {
+      "name": "A missing native read cohort cannot create a recovered publisher",
+      "passed": true
+    },
+    {
+      "name": "Another admitted physical root cannot consume the original cohort",
+      "passed": true
+    },
+    {
+      "name": "Preparation refusal leaves the actual owner usable for an ordinary retry",
+      "passed": true
+    },
+    {
+      "name": "Cancellation before rename preserves the original bridge and stage for same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "The same recovered owner retries without reconstructing a creator or rebasing its fingerprint",
+      "passed": true
+    },
+    {
+      "name": "Cancellation before rename preserves the original bridge and stage for same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "The same recovered owner retries without reconstructing a creator or rebasing its fingerprint",
+      "passed": true
+    },
+    {
+      "name": "An independent readonly observer prevents a rename claim without losing or force-closing either owner",
+      "passed": true
+    },
+    {
+      "name": "Releasing the other reader permits the original recovered bridge to claim and publish",
+      "passed": true
+    },
+    {
+      "name": "Recovered publication never overwrites or adopts a foreign final, including equal bytes",
+      "passed": true
+    },
+    {
+      "name": "Moving the private competitor aside permits exact original-object retry",
+      "passed": true
+    },
+    {
+      "name": "Recovered publication never overwrites or adopts a foreign final, including equal bytes",
+      "passed": true
+    },
+    {
+      "name": "Moving the private competitor aside permits exact original-object retry",
+      "passed": true
+    },
+    {
+      "name": "An equal-byte stage successor cannot replace the original during read-pin retirement",
+      "passed": true
+    },
+    {
+      "name": "Restoring the same original stage name converges using its retained object bridge",
+      "passed": true
+    },
+    {
+      "name": "Post-rename reply loss records the real published state and preserves the original object",
+      "passed": true
+    },
+    {
+      "name": "Same-owner continuation completes final pinning without a second rename after any lost reply",
+      "passed": true
+    },
+    {
+      "name": "Post-rename reply loss records the real published state and preserves the original object",
+      "passed": true
+    },
+    {
+      "name": "Same-owner continuation completes final pinning without a second rename after any lost reply",
+      "passed": true
+    },
+    {
+      "name": "Post-rename reply loss records the real published state and preserves the original object",
+      "passed": true
+    },
+    {
+      "name": "Same-owner continuation completes final pinning without a second rename after any lost reply",
+      "passed": true
+    },
+    {
+      "name": "Post-rename reply loss records the real published state and preserves the original object",
+      "passed": true
+    },
+    {
+      "name": "Same-owner continuation completes final pinning without a second rename after any lost reply",
+      "passed": true
+    },
+    {
+      "name": "A foreign final-name successor cannot be adopted after original rename-handle retirement",
+      "passed": true
+    },
+    {
+      "name": "Retry preserves a foreign final name while holding the actual original object alive",
+      "passed": true
+    },
+    {
+      "name": "Restoring the exact original final name permits binding to finish",
+      "passed": true
+    },
+    {
+      "name": "A late Manager root change is revalidated after read-pin retirement and before rename",
+      "passed": true
+    },
+    {
+      "name": "Repairing a precommit root mutation preserves ordinary same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "A stopped Manager cannot begin recovered publication or result reauthorization",
+      "passed": true
+    },
+    {
+      "name": "Cancellation after the rename reports the real pinned publication without inventing rollback",
+      "passed": true
+    },
+    {
+      "name": "A concurrent publisher refuses before waiting for the model lock; joins occur outside it",
+      "passed": true
+    },
+    {
+      "name": "An executing publisher retains itself through caller abandonment, then releases handles without retaining a dead caller",
+      "passed": true
+    },
+    {
+      "name": "Preparation detects callback destruction of the caller's input before borrowing its fields or transferring handles",
+      "passed": true
+    },
+    {
+      "name": "Abandoning preparation input preserves disk originals for a newly qualified read cohort",
+      "passed": true
+    },
+    {
+      "name": "Allocation interruption during final binding preserves the actual original published object",
+      "passed": true
+    },
+    {
+      "name": "The retained recovered bridge survives final-pin allocation failure for same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "Allocation interruption during final binding preserves the actual original published object",
+      "passed": true
+    },
+    {
+      "name": "The retained recovered bridge survives final-pin allocation failure for same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "Allocation interruption during final binding preserves the actual original published object",
+      "passed": true
+    },
+    {
+      "name": "The retained recovered bridge survives final-pin allocation failure for same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "Allocation interruption during final binding preserves the actual original published object",
+      "passed": true
+    },
+    {
+      "name": "The retained recovered bridge survives final-pin allocation failure for same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "Allocation interruption during final binding preserves the actual original published object",
+      "passed": true
+    },
+    {
+      "name": "The retained recovered bridge survives final-pin allocation failure for same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "Allocation interruption during final binding preserves the actual original published object",
+      "passed": true
+    },
+    {
+      "name": "The retained recovered bridge survives final-pin allocation failure for same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "Allocation interruption during final binding preserves the actual original published object",
+      "passed": true
+    },
+    {
+      "name": "The retained recovered bridge survives final-pin allocation failure for same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "Allocation interruption during final binding preserves the actual original published object",
+      "passed": true
+    },
+    {
+      "name": "The retained recovered bridge survives final-pin allocation failure for same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "Allocation interruption during final binding preserves the actual original published object",
+      "passed": true
+    },
+    {
+      "name": "The retained recovered bridge survives final-pin allocation failure for same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "Allocation interruption during final binding preserves the actual original published object",
+      "passed": true
+    },
+    {
+      "name": "The retained recovered bridge survives final-pin allocation failure for same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "Allocation interruption during final binding preserves the actual original published object",
+      "passed": true
+    },
+    {
+      "name": "The retained recovered bridge survives final-pin allocation failure for same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "Allocation interruption during final binding preserves the actual original published object",
+      "passed": true
+    },
+    {
+      "name": "The retained recovered bridge survives final-pin allocation failure for same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "Allocation interruption during final binding preserves the actual original published object",
+      "passed": true
+    },
+    {
+      "name": "The retained recovered bridge survives final-pin allocation failure for same-owner retry",
+      "passed": true
+    },
+    {
+      "name": "The recovered publisher actually exits at the selected native boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native admission and actual artifact reopening converge after recovered-publisher process loss",
+      "passed": true
+    },
+    {
+      "name": "The recovered publisher actually exits at the selected native boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native admission and actual artifact reopening converge after recovered-publisher process loss",
+      "passed": true
+    },
+    {
+      "name": "The recovered publisher actually exits at the selected native boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native admission and actual artifact reopening converge after recovered-publisher process loss",
+      "passed": true
+    },
+    {
+      "name": "The recovered publisher actually exits at the selected native boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native admission and actual artifact reopening converge after recovered-publisher process loss",
+      "passed": true
+    },
+    {
+      "name": "The recovered publisher actually exits at the selected native boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native admission and actual artifact reopening converge after recovered-publisher process loss",
+      "passed": true
+    },
+    {
+      "name": "The recovered publisher actually exits at the selected native boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native admission and actual artifact reopening converge after recovered-publisher process loss",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "scope": "Recovered original acceptance publication from a qualified physical-root artifact cohort. Actual bridge/rename/pin, collision, cancellation, lost reply, allocation and six process-loss cases. No source creator resurrection, current consumer adoption, inventory/ancestor retirement, normal activation or IDM/UI/browser timing claim."
+}

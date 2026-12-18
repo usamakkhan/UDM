@@ -1,6 +1,6 @@
 # UDM architecture and IDM parity execution plan
 
-Development **UDM 12.36 / browser 0.76.0** enables grouped recovery for new desktop data folders on fixed NTFS storage. Existing catalogs retain their format. [Activation, verification and open work](managed-recovery-12.36.md).
+Development **UDM 12.37 / browser 0.76.1** adds [same-profile recovery images](managed-recovery-12.37.md) for origin-bound profiles. [Fresh desktop activation](managed-recovery-12.36.md) remains enabled on fixed NTFS storage. Existing-profile migration and interactive installation checks remain open.
 
 Development **UDM 12.30 / browser source 0.75.94** adds grouped journal retirement and recovery on explicitly created format-nine roots. Default creation stays at format four. The clean Windows build passed **2,551 assertions across 29 suites**, including 130 grouped retirement checks. All five program hashes and 1,382 input hashes were verified. All 91 installed files checked were unchanged. [Qualification and remaining work](grouped-source-retirement-12.30.md). Caller migration, default activation and installed IDM comparisons remain open. Earlier entries are historical.
 
