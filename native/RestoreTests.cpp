@@ -1,4 +1,6 @@
 #include "Restore.hpp"
+#include "FreshCatalogRoot.hpp"
+#include "RecoverySession.hpp"
 #include "TransferFixture.hpp"
 #include <iostream>
 using namespace udm;
@@ -50,6 +52,44 @@ int wmain(int argc,wchar_t** argv){
  if(argc!=2)return 2;auto root=fs::absolute(argv[1]);if(fs::exists(root))return 2;fs::create_directories(root);
  try{
  Cancel c;
+ {
+  const auto data=root/L"bound",image=root/L"bound-image";
+  FreshCatalogRoot::initializeDesktop(data);
+  RecoveryDataLease directory(data);
+  Json manifest;const auto file=root/L"bound-files"/L"sample.bin";
+  {Manager m(data);m.state["Settings"]["CategoryFolders"]=false;
+   auto job=m.add("https://example.invalid/sample.bin",utf8(file.parent_path().wstring()),"sample.bin","Main queue",true);
+   fs::create_directories(file.parent_path());writeBytes(file,Bytes{'o','k'});job->data["Status"]="Complete";m.save();
+   manifest=writeRecoveryImage(m,image,c);}
+  auto approved=recoveryDestinations(manifest);
+  check(num(manifest,"Version")==2,"Origin-bound backup uses a separate version");
+  for(auto name:recoveryRootFiles)check(!approved.count(backupKey(data/name)),"Physical identity and lease files stay outside the backup");
+  auto origin=fileHash(data/L".udm-root-origin.json");
+  writeBytes(file,Bytes{'x'});
+  {Manager active(data);rejects([&]{restoreRecoveryImage(image,approved,root/L"busy",c);},"Restore refuses an active writer");}
+  check(readText(file)=="x"&&!fs::exists(root/L"busy"),"Busy refusal precedes transaction creation");
+  {Manager changed(data);changed.state["Settings"]["Retries"]=17;changed.save();}
+  auto result=restoreWithSession(directory,image,approved,root/L"restore-bound",c);
+  check(!fs::exists(directory.marker()),"A committed grouped restore clears its session marker");
+  check(str(result,"Status")=="Committed"&&readText(file)=="ok"&&fileHash(data/L".udm-root-origin.json")==origin,"Same-root restore preserves the seal and returns exact bytes");
+  {Manager m(data);check(num(m.snapshot(),"Schema")==9&&m.jobs.size()==1&&num(m.state["Settings"],"Retries")!=17,"Restored grouped profile reopens with saved settings");
+   m.state["BrowserCaptures"]=Json::object({{"later",{{"State","accepted"},{"JobId",m.jobs.front()->id()}}}});m.save();}
+  const auto latest=fileHash(data/L"state.json");
+  rejects([&]{restoreRecoveryImage(image,approved,root/L"stale",c);},"Restore cannot erase newer capture receipts");
+  check(!fs::exists(root/L"stale")&&fileHash(data/L"state.json")==latest,"Stale image refusal preserves the later catalog");
+ }
+ {
+  const auto data=root/L"reused",image=root/L"first-image";Json manifest;
+  FreshCatalogRoot::initializeDesktop(data);
+  {Manager m(data);m.save();manifest=writeRecoveryImage(m,image,c);}
+  fs::rename(data,root/L"prior-profile");FreshCatalogRoot::initializeDesktop(data);
+  const auto before=fileHash(data/L"state.json");
+  rejects([&]{restoreRecoveryImage(image,recoveryDestinations(manifest),root/L"wrong-profile",c);},"Path reuse cannot rebind an old image to another origin");
+  check(!fs::exists(root/L"wrong-profile")&&fileHash(data/L"state.json")==before,"Profile substitution stops before restore staging");
+ }
+ {Fixture f(root/L"legacy-guard");auto marker=f.root/L"data"/L".udm-root-origin.json";
+  writeBytes(marker,Bytes{'x'});rejects([&]{restoreRecoveryImage(f.image,f.approved,f.root/L"guard",c);},"Legacy restore refuses an origin marker");
+  check(!fs::exists(f.root/L"guard")&&readText(marker)=="x","Origin refusal is non-mutating");}
  {Fixture f(root/L"roundtrip");f.change();auto result=restoreRecoveryImage(f.image,f.approved,f.root/L"transaction",c);
  check(str(result,"Status")=="Committed","Restore commits after verification");
  bool exact=true,retained=true;for(auto& row:result["Files"]){exact&=fileHash(fs::path(wide(str(row,"Target"))))==str(row,"After");retained&=readText(fs::path(wide(str(row,"Old"))))=="before";}

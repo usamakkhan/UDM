@@ -2,6 +2,7 @@
 #include "Core.hpp"
 #include "RecoveryIo.hpp"
 #include "CatalogFormat.hpp"
+#include "CatalogRootOrigin.hpp"
 #include "MediaPublication.hpp"
 #include <algorithm>
 #include <regex>
@@ -42,8 +43,13 @@ struct BackupInventory {
   }else throw std::runtime_error("Unsupported backup source.");
  }
 };
+// These objects belong to the live directory. Neither the desktop lease nor
+// the physical origin contract can be moved into a restore transaction.
+inline constexpr const wchar_t* recoveryRootFiles[]={
+ L".udm-data-owner.lock",L".udm-root-origin.json",L".udm-root-ready.json",
+ L".udm-catalog-compatibility.json",L".udm-restore-pending"};
 inline BackupInventory backupInventory(Manager& manager){
- if(readCatalogFormat(manager.snapshot())>=CatalogFormat::OriginBound)throw std::runtime_error("Origin-bound recovery images need their own restore contract. No image was created.");
+ const bool bound=readCatalogFormat(manager.snapshot())>=CatalogFormat::OriginBound;
  BackupInventory result;
  auto visit=[&](auto&& self,JobPtr job,bool retired=false)->void{
   if(manager.isActive(job)||job->liveCapture)throw std::runtime_error("Pause downloads and finish browser capture before backing up.");
@@ -57,7 +63,13 @@ inline BackupInventory backupInventory(Manager& manager){
  const auto retiredInput=[&](const std::string& payload,const std::string& id){const auto retired=Json::parse(reveal(payload));if(str(retired,"Id")!=id)throw std::runtime_error("The retired backup identity does not match its native outcome.");std::vector<const Json*> pending{&retired};while(!pending.empty()){const auto* value=pending.back();pending.pop_back();const auto folder=str(*value,"Folder"),name=str(*value,"FileName");if(!value->is_object()||folder.empty()||!fs::path(wide(folder)).is_absolute()||name.empty()||safeName(name)!=name)throw std::runtime_error("A retired download needs recovery before backup.");for(const auto* field:{"Video","Audio"})if(value->contains(field)&&!value->at(field).is_null()){if(!value->at(field).is_object())throw std::runtime_error("A retired track needs recovery before backup.");pending.push_back(&value->at(field));}}visit(visit,std::make_shared<Job>(retired),true);};
  const auto decisions=manager.state.find("DuplicateDecisions");if(decisions!=manager.state.end()&&decisions->is_object())for(auto row=decisions->begin();row!=decisions->end();++row)if(nativeDuplicateOutcomePending(row.value(),row.key())){if(!nativeRemovalOutcome(row.value(),row.key()))throw std::runtime_error("A native removal outcome needs recovery before backup.");retiredInput(str(row.value(),"RetiredCandidate"),row.key());}
  const auto history=manager.state.find("HistoryRemovals");if(history!=manager.state.end()){if(!history->is_object())throw std::runtime_error("Pending history cleanup needs recovery before backup.");for(auto row=history->begin();row!=history->end();++row){if(nativeHistoryRemovalAcknowledged(row.value(),row.key()))continue;if(!nativeHistoryRemovalReceipt(row.value(),row.key()))throw std::runtime_error("Invalid history cleanup backup owner.");retiredInput(str(row.value(),"RetiredJob"),row.key());}}
- result.add(manager.root);return result;
+ result.add(manager.root);
+ result.files.erase(backupKey(manager.root/L".udm-data-owner.lock"));
+ if(bound){
+  if(fs::exists(manager.root/L".udm-restore-pending"))throw std::runtime_error("Finish the pending restore before backup.");
+  for(auto name:recoveryRootFiles)result.files.erase(backupKey(manager.root/name));
+ }
+ return result;
 }
 inline std::set<std::string> recoveryDestinations(const Json& manifest){
  std::set<std::string> result;
@@ -68,7 +80,7 @@ inline std::set<std::string> recoveryDestinations(const Json& manifest){
 inline Json verifyRecoveryImage(const fs::path& original,const Cancel& cancel=Cancel{}){
  auto root=backupAbsolute(original);backupPlain(root);auto manifestPath=root/L"manifest.json";backupPlain(manifestPath);
  auto manifest=parseCatalogDocument(readText(manifestPath,32*1024*1024));
- if(str(manifest,"Format")!="UDM recovery image"||num(manifest,"Version")!=1||
+ if(str(manifest,"Format")!="UDM recovery image"||(num(manifest,"Version")!=1&&num(manifest,"Version")!=2)||
     !manifest.contains("Files")||!manifest["Files"].is_array()||manifest["Files"].empty()||manifest["Files"].size()>100001)
   throw std::runtime_error("Invalid recovery image.");
  std::set<std::string> paths,originals;bool stateFound=false;
@@ -85,7 +97,9 @@ inline Json verifyRecoveryImage(const fs::path& original,const Cancel& cancel=Ca
   if(yes(entry,"State")){
    if(stateFound)throw std::runtime_error("Duplicate recovery state.");
    stateFound=true;auto state=parseCatalogDocument(readText(path));
-   const auto required=validateCatalogFormat(state);if(required>=CatalogFormat::OriginBound)throw std::runtime_error("Origin-bound recovery images cannot be restored by this image protocol. Original preserved.");
+   const auto required=validateCatalogFormat(state);
+   if((required>=CatalogFormat::OriginBound)!=(num(manifest,"Version")==2))
+    throw std::runtime_error("Recovery image version and catalog origin disagree.");
    if(required!=readCatalogFormat(state))throw std::runtime_error("Recovery state requires catalog migration before restoration. Original image preserved.");
   }
  }
@@ -125,7 +139,7 @@ inline Json writeRecoveryImage(Manager& manager,const fs::path& destination,cons
  auto staging=final.parent_path()/(final.filename().wstring()+L".incomplete-"+wide(guid()));
  if(!fs::create_directory(staging))throw std::runtime_error("Cannot create backup staging folder.");
  fs::create_directory(staging/L"files");
- Json manifest={{"Format","UDM recovery image"},{"Version",1},{"Created",date()},
+ Json manifest={{"Format","UDM recovery image"},{"Version",readCatalogFormat(manager.snapshot())>=CatalogFormat::OriginBound?2:1},{"Created",date()},
   {"DataDirectory",utf8(backupAbsolute(manager.root).wstring())},{"Credentials","Windows account encrypted; original account required"},
   {"Files",Json::array()},{"MissingFiles",inventory.missing},{"Directories",inventory.directories}};
  auto add=[&](const fs::path& original,const fs::path& stored,bool isState){

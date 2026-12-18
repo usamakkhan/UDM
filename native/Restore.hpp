@@ -1,5 +1,7 @@
 #pragma once
 #include "Backup.hpp"
+#include "CatalogRootLease.hpp"
+#include "PinnedCatalogRead.hpp"
 #include "RecoveryDirectories.hpp"
 namespace udm {
 inline void restorePlainPath(const fs::path& path){
@@ -83,10 +85,42 @@ inline Json rollbackRecovery(const fs::path& journalPath,const std::set<std::str
 inline Json restoreRecoveryImage(const fs::path& image,const std::set<std::string>& approved,
  const fs::path& transactionDirectory,const Cancel& cancel,const std::function<void(const char*)>& checkpoint={}){
  cancel.check();if(backupWithin(transactionDirectory,image))throw std::runtime_error("Keep the restore journal outside the backup.");auto manifest=verifyRecoveryImage(image,cancel);
+ const auto data=backupAbsolute(fs::path(wide(str(manifest,"DataDirectory"))));
+ const bool bound=num(manifest,"Version")==2;
+ std::unique_ptr<CatalogRootLease> writer;
+ std::unique_ptr<CatalogRootOrigin> origin;
+ if(bound){
+  writer=std::make_unique<CatalogRootLease>(data);
+  const auto current=parseCatalogDocument(readText(data/L"state.json"));
+  validateCatalogFormat(current);
+  origin=CatalogRootOrigin::inspect(data,current);
+  if(!origin)throw std::runtime_error("This backup requires its original desktop profile.");
+  // Never roll back the origin, accepted restart evidence or cleanup receipts.
+  auto evidence=[](Json state){
+   for(auto key:{"Settings","Queues","Projects","Downloads"})state.erase(key);
+   return state;
+  };
+  for(const auto& entry:manifest.at("Files"))if(yes(entry,"State")){
+   const auto stored=image/L"files"/wide(str(entry,"Stored"));
+   Handle pin(CreateFileW(stored.c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));
+   if(!pin)throw std::runtime_error("Cannot pin the backup catalog.");
+   const auto digest=fileHash(pin.h,[&]{cancel.check();});
+   const auto bytes=readPinnedCatalogText(pin.h,32*1024*1024);
+   if(digest!=str(entry,"Sha256")||
+      evidence(parseCatalogDocument(bytes)).dump()!=evidence(current).dump())
+    throw std::runtime_error("The profile identity or recovery records changed. Keep both the backup and current profile.");
+  }
+ }else if(fs::exists(data/L".udm-root-origin.json")||fs::exists(data/L".udm-root-ready.json")){
+  throw std::runtime_error("A classic image cannot replace an origin-bound profile.");
+ }
  std::set<std::string> targets;std::vector<Json> rows;
  auto id=guid();size_t index=0;
  for(auto row:manifest["Files"]){
   auto target=fs::path(wide(str(row,"Original")));restorePlainPath(target);
+  if(bound&&backupKey(target.parent_path())==backupKey(data)){
+   for(auto name:recoveryRootFiles)if(backupKey(target)==backupKey(data/name))
+    throw std::runtime_error("Recovery cannot replace a live profile seal or lease.");
+  }
   if(backupWithin(target,image)||backupWithin(target,transactionDirectory)||backupWithin(transactionDirectory,target))
    throw std::runtime_error("Restore targets overlap the image or transaction journal.");
   if(!targets.insert(lower(utf8(target.wstring()))).second)throw std::runtime_error("Duplicate restore destination.");
