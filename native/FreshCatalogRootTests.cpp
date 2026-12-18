@@ -121,33 +121,84 @@ int wmain(int argc,wchar_t**argv){
           "Desktop normalizes both migration paths identically");opened.stop();}
    check(inventory(source)==original,"Recovery Center leaves the source inventory intact");
    WSADATA wsa{};if(WSAStartup(MAKEWORD(2,2),&wsa))throw std::runtime_error("Cannot start loopback fixture.");
-   for(bool single:{false,true}){
-    auto profile=root/(single?L"http-data":L"http-parts");
-    auto target=root/(single?L"resume-data":L"resume-parts");
+   for(bool external:{false,true})for(bool single:{false,true}){
+    auto area=root/(external?L"external-http":L"local-http");
+    fs::create_directories(area);
+    auto profile=area/(single?L"http-data":L"http-parts");
+    auto target=area/(single?L"resume-data":L"resume-parts");
+    auto temp=area/L"temporary";
     userDirectory(profile);
     TransferFixture server(1024*1024,0,0);
     auto expected=profile.parent_path()/(single?L"data-expected.bin":L"parts-expected.bin");
     server.expected(expected);auto hash=fileHash(expected);
     {
      Manager m(profile);auto prefs=m.state["Settings"];prefs["ProxyMode"]="Connect directly";
-     prefs["CategoryFolders"]=false;prefs["DownloadFolder"]=utf8((root/L"saved").wstring());m.setSettings(prefs);
+     if(external)prefs["TemporaryFolder"]=utf8(temp.wstring());
+     prefs["CategoryFolders"]=false;prefs["DownloadFolder"]=utf8((area/L"saved").wstring());m.setSettings(prefs);
      auto job=m.add(server.url("/steady"),"",single?"data.bin":"parts.bin","Main queue",true,{},hash);
      job->data["Status"]="Paused";job->data["Size"]=server.size;job->data["ETag"]="\"persistent-fixture-v1\"";
      job->data["RangeSupported"]=true;job->data["Received"]=262144;
      job->data["Segments"]=Json::array({{{"Index",0},{"Start",0},{"End",server.size-1},{"Done",262144}}});
-     auto folder=profile/L"parts"/wide(job->id());fs::create_directories(folder);
+     auto folder=(external?temp/L"UDM-parts":profile/L"parts")/wide(job->id());
+     fs::create_directories(folder.parent_path());userDirectory(folder);
+     if(external)job->data["PartsFolder"]=utf8(folder.wstring());
      Bytes prefix(262144);for(size_t i=0;i<prefix.size();++i)prefix[i]=(unsigned char)TransferFixture::value((i64)i);
      writeBytes(folder/(single?wide(job->id())+L".data":std::wstring(L"0000.part")),prefix);m.save();
     }
     auto before=inventory(profile);
-    FreshCatalogRoot::migrateClassic(profile,target);FreshCatalogRoot::initializeDesktop(target);
+    auto originalTemp=inventory(temp);
+    auto receipt=FreshCatalogRoot::migrateClassic(profile,target);FreshCatalogRoot::initializeDesktop(target);
+    check(num(receipt,"externalPartialDownloads")==int(external),"Receipt identifies external temporary storage");
     {Manager restored(target,Manager::StartupRecovery::Desktop);
-     auto job=restored.jobs.front();transfer(restored,job,std::make_shared<Cancel>());
+     auto job=restored.jobs.front();
+     if(external)check(str(restored.state.at("Settings"),"TemporaryFolder").empty()&&
+       str(job->data,"PartsFolder")==utf8((target/L"parts"/wide(job->id())).wstring()),"Migrated retry cannot reuse configured external storage");
+     transfer(restored,job,std::make_shared<Cancel>());
      check(server.resumedPrefix,"Migrated download issues a range request at the retained prefix boundary");
      check(str(job->data,"Status")=="Complete"&&fileHash(job->target())==hash,"Resume produces the complete expected file");}
-    check(before==inventory(profile),"Finishing the migrated job preserves the original partial profile");
+    check(before==inventory(profile)&&originalTemp==inventory(temp),"Finishing the migrated job preserves the original partial profile");
    }
    WSACleanup();
+   {
+    auto profile=root/L"mixed-profile",target=root/L"mixed-copy",temp=root/L"mixed-temporary";
+    userDirectory(profile);
+    auto record=state;
+    record["Settings"]["TemporaryFolder"]=utf8(temp.wstring());
+    const auto local=wide(str(record["Downloads"][0],"Id")),outside=wide(str(record["Downloads"][1],"Id"));
+    auto storage=temp/L"UDM-parts",folder=storage/outside;
+    fs::create_directories(storage);userDirectory(folder);
+    fs::create_directories(profile/L"parts"/local);
+    for(auto& row:record["Downloads"]){
+     row["Status"]="Paused";row["Received"]=2;row["Size"]=5;
+     row["Segments"]=Json::array({{{"Index",0},{"Start",0},{"End",4},{"Done",2}}});
+    }
+    auto& paused=record["Downloads"][1];paused["PartsFolder"]=utf8(folder.wstring());
+    writeBytes(profile/L"parts"/local/L"0000.part",Bytes{'a','b'});
+    writeBytes(folder/L"0000.part",Bytes{'c','d'});
+    writeBytes(storage/L"unrelated.bin",Bytes{'x'});
+    auto reject=[&](const Json& bad){
+     atomicText(profile/L"state.json",bad.dump(),false);
+     try{FreshCatalogRoot::migrateClassic(profile,target);}catch(...){return !fs::exists(target);}
+     return false;
+    };
+    auto wrong=record;wrong["Downloads"][1]["PartsFolder"]=utf8((storage/local).wstring());
+    check(reject(wrong),"Foreign job path rejected");
+    wrong=record;wrong["Settings"]["TemporaryFolder"]="";
+    check(reject(wrong),"External storage requires its matching setting");
+    wrong=record;wrong["Settings"]["TemporaryFolder"]=utf8((temp/L".." /temp.filename()).wstring());
+    wrong["Downloads"][1]["PartsFolder"]=utf8((temp/L".."/temp.filename()/L"UDM-parts"/outside).wstring());
+    check(reject(wrong),"Traversal aliases cannot select external payloads");
+    writeBytes(folder/L"extra",Bytes{1});check(reject(record),"Unaccounted external job files rejected");fs::remove(folder/L"extra");
+    {Handle writer(CreateFileW((folder/L"0000.part").c_str(),GENERIC_WRITE,FILE_SHARE_READ,nullptr,OPEN_EXISTING,0,nullptr));
+     check(writer&&reject(record),"Active external writer prevents migration");}
+    auto before=inventory(temp);
+    {RecoveryDataLease session(profile);auto receipt=session.migrateClassic(target);
+     check(num(receipt,"partialDownloads")==2&&num(receipt,"externalPartialDownloads")==1,"Mixed migration accounts for both jobs");}
+    check(readText(target/L"parts"/local/L"0000.part")=="ab"&&readText(target/L"parts"/outside/L"0000.part")=="cd"&&
+      !fs::exists(target/L"parts"/L"unrelated.bin"),"Independent local and external payloads share the new profile only");
+    writeBytes(target/L"parts"/outside/L"0000.part",Bytes{1});
+    check(before==inventory(temp),"External siblings and original bytes remain unchanged");
+   }
    for(bool single:{false,true}){
     auto profile=root/(single?L"partial-data":L"partial-parts");
     auto target=root/(single?L"copy-data":L"copy-parts");

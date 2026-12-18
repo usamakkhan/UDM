@@ -9,9 +9,9 @@ class FreshCatalogRoot {
  using Origin=CatalogRootOrigin;
  struct Parent {
   fs::path path;std::vector<Handle> ancestry;HANDLE handle()const{return ancestry.front().h;}
-  explicit Parent(const fs::path& value):path(value){
+  explicit Parent(const fs::path& value,bool publishing=true):path(value){
    for(auto current=path;;current=current.parent_path()){
-    Handle h(CreateFileW(current.c_str(),FILE_LIST_DIRECTORY|FILE_READ_ATTRIBUTES|READ_CONTROL|(current==path?FILE_ADD_SUBDIRECTORY:0),FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,nullptr));
+    Handle h(CreateFileW(current.c_str(),FILE_LIST_DIRECTORY|FILE_READ_ATTRIBUTES|READ_CONTROL|(publishing&&current==path?FILE_ADD_SUBDIRECTORY:0),FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,nullptr));
     FILE_BASIC_INFO info{};if(!h||!GetFileInformationByHandleEx(h.h,FileBasicInfo,&info,sizeof(info))||!(info.FileAttributes&FILE_ATTRIBUTE_DIRECTORY)||(info.FileAttributes&FILE_ATTRIBUTE_REPARSE_POINT))throw std::runtime_error("Fresh root requires existing, unlinked local ancestry. Nothing was replaced.");
     ancestry.push_back(std::move(h));if(current==current.root_path())break;if(ancestry.size()>128)throw std::runtime_error("Fresh-root ancestry exceeds its supported bound.");
    }
@@ -64,14 +64,16 @@ class FreshCatalogRoot {
    throw std::runtime_error("Partial file length disagrees with saved progress.");
   return c;
  }
- static void planPartial(Child& parts,const fs::path& from,const fs::path& to,Json& row){
+ static void planPartial(Child& parts,const fs::path& storage,const fs::path& to,Json& row,bool external=false){
   const auto job=wide(str(row,"Id"));
-  const auto folder=from/L"parts"/job;
+  const auto folder=storage/job;
   const auto size=num(row,"Size",-1),received=num(row,"Received",-1);
-  if(!parts.file||size<=0||received<=0||received>size||!row.contains("Segments")||!row.at("Segments").is_array()||
+  if((!external&&!parts.file)||size<=0||received<=0||received>size||!row.contains("Segments")||!row.at("Segments").is_array()||
      (!str(row,"PartsFolder").empty()&&str(row,"PartsFolder")!=utf8(folder.wstring())))
    throw std::runtime_error("Use a paused download with a complete segment map and local profile storage.");
   auto directory=pinPartial(folder,true);
+  if(external&&str(Origin::physicalIdentity(directory.file.h),"OwnerSid")!=Origin::currentOwner())
+   throw std::runtime_error("External partial storage belongs to a different Windows owner.");
   const auto data=folder/(job+L".data");
   const bool single=fs::exists(data);
   std::map<i64,i64> ranges;
@@ -100,12 +102,14 @@ class FreshCatalogRoot {
   parts.nested.push_back(std::move(directory));
   if(!str(row,"PartsFolder").empty())row["PartsFolder"]=utf8((to/L"parts"/job).wstring());
  }
- static Child copyPartial(HANDLE parent,const Child& source,const std::string& owner){
+ static Child copyPartial(HANDLE parent,const Child& source,const std::string& owner,const Child* external=nullptr){
   Child out;out.name=source.name;out.folder=source.folder;
   if(source.folder){
    auto folder=createDirectory(parent,out.name,owner);out.id=id(folder.h);
    for(const auto& entry:source.nested)out.nested.push_back(copyPartial(folder.h,entry,owner));
-   exactChildren(source.file.h,source.nested);exactChildren(folder.h,out.nested);
+   if(external)for(const auto& entry:external->nested)out.nested.push_back(copyPartial(folder.h,entry,owner));
+   if(source.file)exactChildren(source.file.h,source.nested);
+   exactChildren(folder.h,out.nested);
   }else{
    auto file=Origin::nativeOpen(parent,out.name,GENERIC_READ|GENERIC_WRITE|WRITE_DAC,false,2);
    out.id=id(file.h);
@@ -238,6 +242,9 @@ private:
     throw std::runtime_error("The source has recovery records. Keep the original profile.");
   const std::regex validId("[0-9a-f]{32}");
   std::set<std::string> ids;
+  const auto temporary=str(state.at("Settings"),"TemporaryFolder");
+  std::unique_ptr<Parent> externalParent;
+  Child external;external.folder=true;external.name=L"parts";
   for(auto& row:state.at("Downloads")){
    const auto id=str(row,"Id"),status=str(row,"Status");
    if(!row.is_object()||str(row,"FileName").empty()||safeName(str(row,"FileName"))!=str(row,"FileName")||
@@ -248,8 +255,20 @@ private:
       (row.contains("Video")&&!row.at("Video").is_null())||(row.contains("Audio")&&!row.at("Audio").is_null()))
     throw std::runtime_error("Only completed and paused ordinary downloads can be migrated.");
    if(status=="Paused"&&num(row,"Received")>0){
+    const auto path=str(row,"PartsFolder");
+    if(!path.empty()&&path!=utf8((from/L"parts"/wide(id)).wstring())){
+     // UDM shares the configured temporary area among profiles. Only the
+     // matching job is ours to inspect. Never enumerate unrelated siblings.
+     if(temporary.empty())throw std::runtime_error("Missing temporary folder setting for saved partial files.");
+     const auto storage=targetPath(fs::path(wide(temporary))/L"UDM-parts");
+     if(path!=utf8((storage/wide(id)).wstring()))
+      throw std::runtime_error("Saved parts do not match this job in the configured temporary folder.");
+     if(!externalParent)externalParent=std::make_unique<Parent>(storage,false);
+     planPartial(external,storage,to,row,true);
+     continue;
+    }
     if(!parts)throw std::runtime_error("Missing partial download storage.");
-    planPartial(*parts,from,to,row);
+    planPartial(*parts,from/L"parts",to,row);
    }
   }
   if(state.contains("Projects")&&!state.at("Projects").is_array())
@@ -260,14 +279,19 @@ private:
    if(parts->nested.empty())throw std::runtime_error("Unaccounted partial storage.");
    exactChildren(parts->file.h,parts->nested);
   }
-  auto result=publishCatalog(to,{},CatalogFormat::GroupedSourceRetirement,&state,parts.get());
-  result["partialDownloads"]=parts?parts->nested.size():0;
+  // Reusing the same ids under a shared TemporaryFolder would let a later
+  // retry or a newly started paused job touch the original profile's files.
+  if(!temporary.empty())state["Settings"]["TemporaryFolder"]="";
+  auto result=publishCatalog(to,{},CatalogFormat::GroupedSourceRetirement,&state,parts.get(),
+                             external.nested.empty()?nullptr:&external);
+  result["externalPartialDownloads"]=external.nested.size();
+  result["partialDownloads"]=(parts?parts->nested.size():0)+external.nested.size();
   result["downloads"]=ids.size();
   return result;
  }
 private:
  static Json publishCatalog(const fs::path& input,const std::function<void(const char*,const fs::path&)>& observe,
-                            CatalogFormat format,const Json* classic,const Child* parts=nullptr){
+                            CatalogFormat format,const Json* classic,const Child* parts=nullptr,const Child* external=nullptr){
   if(format!=CatalogFormat::OriginBound&&format!=CatalogFormat::ImmutableRestart&&format!=CatalogFormat::ResolvedRestart&&format!=CatalogFormat::RetiredRestart&&format!=CatalogFormat::GroupedRestart&&format!=CatalogFormat::GroupedSourceRetirement)throw std::runtime_error("Fresh root creation requires an explicitly supported physical-root protocol.");
   const auto target=targetPath(input);Parent parent(target.parent_path());const auto owner=Origin::currentOwner();const auto stage=parent.path/(L".udm-new-root-"+wide(guid())+L".stage");auto directory=createDirectory(parent.handle(),stage.filename().wstring(),owner);const auto identity=Origin::physicalIdentity(directory.h);if(str(identity,"OwnerSid")!=owner)throw std::runtime_error("The created stage has a different owner. Stage preserved.");
   auto notify=[&](const char* phase,const fs::path& location){if(observe)observe(phase,location);};notify("fresh-stage-created",stage);
@@ -285,7 +309,8 @@ private:
   if(format>=CatalogFormat::ImmutableRestart){origin["CatalogSchema"]=static_cast<int>(format);origin["RestartProtocol"]=format>=CatalogFormat::ResolvedRestart?static_cast<int>(format)-4:1;}
   children.push_back(child(directory.h,L".udm-root-origin.json",origin.dump(),owner));notify("fresh-origin-flushed",stage);
   Json features=Json::array({"origin-bound-root-v1"});if(format>=CatalogFormat::ImmutableRestart)features.push_back("immutable-restart-acceptance-v1");if(format>=CatalogFormat::ResolvedRestart)features.push_back("restart-inventory-resolution-v1");if(format>=CatalogFormat::RetiredRestart)features.push_back("restart-source-retirement-v1");if(format>=CatalogFormat::GroupedRestart)features.push_back("restart-grouped-inventory-resolution-v1");if(format==CatalogFormat::GroupedSourceRetirement)features.push_back("restart-grouped-source-retirement-v1");children.push_back(child(directory.h,L".udm-catalog-compatibility.json",Json{{"Schema",1},{"MinimumCatalogSchema",static_cast<int>(format)},{"RequiredFeatures",features}}.dump(),owner));notify("fresh-compatibility-flushed",stage);
-  if(parts)children.push_back(copyPartial(directory.h,*parts,owner));
+  if(parts)children.push_back(copyPartial(directory.h,*parts,owner,external));
+  else if(external)children.push_back(copyPartial(directory.h,*external,owner));
   Origin::setAcl(directory.h,Origin::securityPolicy(owner,false));notify("fresh-stage-sealed",stage);exactChildren(directory.h,children);
   for(auto& c:children){if(c.folder)continue;if(!CloseHandle(c.file.h))throw std::runtime_error("Cannot retire a fresh-root writer. Stage preserved.");c.file.h=INVALID_HANDLE_VALUE;}notify("fresh-writers-retired",stage);exactChildren(directory.h,children);
   publish(directory.h,parent.handle(),target.filename().wstring(),target,[&]{notify("fresh-root-publication-busy",stage);exactChildren(directory.h,children);if(Origin::physicalIdentity(directory.h)!=identity||!Origin::aclMatches(directory.h,Origin::securityPolicy(owner,false)))throw std::runtime_error("The original sealed root changed while publication was busy. Stage preserved.");});notify("fresh-root-published",target);
