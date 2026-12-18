@@ -103,9 +103,10 @@ static void captureAtomicChecks(const fs::path& root){
   check(str(commitPreparedCapture(m,str(spec,"token")),"status")=="accepted"&&m.jobs.size()==1,std::string("Admission exception can be retried once at ")+phase);
  }
  {
-  auto folder=root/L"capture-postcommit-error";auto spec=captureAtomicFixture(folder,"new");Manager m(folder/L"state");
+  auto folder=root/L"capture-postcommit-error";auto spec=captureAtomicFixture(folder,"new");{Manager m(folder/L"state");
   rejects([&]{m.commitBrowserCapture(str(spec,"token"),[](const char* point){if(std::string(point)=="committed")throw std::runtime_error("Reply lost after commit");});},"Failure after commit is reported without rolling the download back");
   check(str(captureTransactionStatus(m,str(spec,"token")),"status")=="accepted"&&m.jobs.size()==1,"Durable accepted receipt survives a post-commit exception");
+  }
   Manager restarted(folder/L"state");check(str(commitPreparedCapture(restarted,str(spec,"token")),"status")=="accepted"&&restarted.jobs.size()==1,"Lost post-commit reply remains idempotent after restart");
  }
 }
