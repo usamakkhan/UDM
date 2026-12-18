@@ -106,6 +106,11 @@ public:
  // Explicit copy only. Pin the source under the same physical writer guard used
  // by Manager, without starting recovery, normalizing rows or saving the source.
  static Json migrateClassic(const fs::path& source,const fs::path& destination){
+  return migrateClassicImpl(source,destination,nullptr);
+ }
+private:
+ friend class RecoveryDataLease;
+ static Json migrateClassicImpl(const fs::path& source,const fs::path& destination,HANDLE heldDirectory){
   const auto from=targetPath(source),to=targetPath(destination);
   if(from.parent_path()!=to.parent_path()||from==to)
    throw std::runtime_error("Choose a new sibling folder for the recovery profile.");
@@ -117,6 +122,8 @@ public:
    FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,nullptr));
   if(!directory||str(Origin::physicalIdentity(directory.h),"OwnerSid")!=Origin::currentOwner())
    throw std::runtime_error("Open the original profile under its owning Windows account.");
+  if(heldDirectory&&Origin::physicalIdentity(heldDirectory)!=Origin::physicalIdentity(directory.h))
+   throw std::runtime_error("The open profile folder changed. Reopen Recovery Center.");
   Handle lease;
   for(const auto& entry:fs::directory_iterator(from)){
    const auto name=entry.path().filename();
@@ -124,6 +131,7 @@ public:
    if(attributes&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT))
     throw std::runtime_error("This profile has additional storage or links. Keep the original profile.");
    if(name==L".udm-data-owner.lock"){
+    if(heldDirectory)continue;
     lease.h=CreateFileW(entry.path().c_str(),GENERIC_READ,0,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr);
     if(!lease)throw std::runtime_error("Close UDM and Recovery Center before migration.");
    }else if(name!=L"state.json"&&name!=L"state.json.bak"&&name!=L"state.before-native.json")

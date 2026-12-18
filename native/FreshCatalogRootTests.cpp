@@ -1,6 +1,8 @@
 #include "FreshCatalogRoot.hpp"
 #include "CatalogDirectoryLease.hpp"
 #include <iostream>
+#include <future>
+#include "RecoverySession.hpp"
 using namespace udm;
 static Json inventory(const fs::path& root){Json value=Json::object();if(fs::exists(root))for(const auto& e:fs::recursive_directory_iterator(root))if(e.is_regular_file())value[utf8(e.path().lexically_relative(root).wstring())]={{"hash",fileHash(e.path())},{"size",e.file_size()},{"stamp",e.last_write_time().time_since_epoch().count()}};return value;}
 static DWORD crash(const fs::path& target,const std::string& phase){wchar_t exe[32768];auto count=GetModuleFileNameW(nullptr,exe,32768);auto command=quote(std::wstring(exe,count))+L" --crash "+quote(target.wstring())+L" "+wide(phase);STARTUPINFOW startup{sizeof(startup)};PROCESS_INFORMATION info{};if(!CreateProcessW(exe,command.data(),nullptr,nullptr,FALSE,CREATE_NO_WINDOW,nullptr,nullptr,&startup,&info))throw std::runtime_error("Cannot launch fresh-root crash child.");Handle process(info.hProcess),thread(info.hThread);if(WaitForSingleObject(process.h,20000)!=WAIT_OBJECT_0)throw std::runtime_error("Fresh-root crash child remains live.");DWORD code=0;GetExitCodeProcess(process.h,&code);return code;}
@@ -97,6 +99,23 @@ int wmain(int argc,wchar_t**argv){
           str(desktop.jobs.back()->data,"Status")=="Paused","Migrated desktop retains file links and paused status");}
    const auto saved=inventory(dest);
    check(refuses(dest)&&inventory(dest)==saved&&inventory(source)==original,"Repeat migration cannot overwrite either catalog");
+   const auto copy=root/L"center-copy";
+   {
+    RecoveryDataLease center(source);
+    check(refuses(copy)&&!fs::exists(copy),"External migration cannot borrow Recovery Center ownership");
+    writeBytes(center.marker(),Bytes{'x'});
+    bool blocked=false;
+    try{center.migrateClassic(copy);}catch(...){blocked=true;}
+    check(blocked&&!fs::exists(copy),"Pending restore blocks the copy before publication");
+    fs::remove(center.marker());
+    auto result=std::async(std::launch::async,[&]{return center.migrateClassic(copy);}).get();
+    check(yes(result,"initialized")&&num(result,"downloads")==2,"Recovery worker initializes the copied profile while retaining ownership");
+    blocked=false;
+    try{center.migrateClassic(copy);}catch(...){blocked=true;}
+    check(blocked,"Recovery Center refuses to overwrite its copy");
+   }
+   {Manager opened(copy);check(opened.snapshot().at("Downloads")==state.at("Downloads"),"Copied profile opens with the original downloads");opened.stop();}
+   check(inventory(source)==original,"Recovery Center leaves the source inventory intact");
   }
   {const auto parent=root/L"success";fs::create_directory(parent);const auto target=parent/L"state";auto receipt=FreshCatalogRoot::create(target);auto state=parseCatalogDocument(readText(target/L"state.json"));check(yes(receipt,"published")&&!yes(receipt,"initialized")&&num(state,"Schema")==4&&state["Downloads"].empty(),"Actual producer publishes a complete empty format-four catalog with pending initialization");check(fs::exists(target/L".udm-root-origin.json")&&fs::exists(target/L".udm-catalog-compatibility.json")&&!fs::exists(target/L".udm-root-ready.json"),"Publication includes origin and compatibility, never premature readiness");auto before=inventory(target);bool refused=false;try{auto pin=CatalogRootOrigin::inspect(target,state);}catch(...){refused=true;}check(refused&&inventory(target)==before,"Read-only inspection preserves a pending producer root and requires desktop initialization");{Manager m(target);check(num(m.snapshot(),"Schema")==4&&str(m.snapshot(),"RootOrigin")==str(receipt,"RootOrigin"),"Actual Manager initializes the producer's exact physical root");m.save();m.stop();}{Manager m(target);check(num(m.snapshot(),"Schema")==4&&m.jobs.empty(),"Produced root survives actual save, shutdown and reopen");m.stop();}before=inventory(target);refused=false;try{FreshCatalogRoot::create(target);}catch(...){refused=true;}check(refused&&inventory(target)==before,"Repeating creation refuses the occupied root without adopting or changing it");}
   for(const std::string mode:{"file","directory","late-directory"}){const auto parent=root/wide(mode);fs::create_directory(parent);auto target=parent/L"state";if(mode=="file")atomicText(target,"foreign file",false);if(mode=="directory"){fs::create_directory(target);atomicText(target/L"foreign.bin","foreign directory",false);}Json before;bool injected=false,refused=false;try{FreshCatalogRoot::create(target,[&](const char* phase,const fs::path&){if(std::string_view(phase)=="fresh-writers-retired"){if(mode=="late-directory"){fs::create_directory(target);atomicText(target/L"foreign.bin","late foreign directory",false);}before=mode=="file"?Json(readText(target)):inventory(target);injected=true;}});}catch(...){refused=true;}check(injected&&refused&&(mode=="file"?Json(readText(target)):inventory(target))==before,"No-replacement publication preserves preexisting and late competing destinations");}

@@ -4,6 +4,7 @@ namespace udm {
 // A kernel file-sharing lease is independent of Windows session and instance
 // tags. Keep this zero-growth owner file: deleting it is not a release protocol.
 class CatalogDirectoryLease {
+ friend class RecoveryDataLease;
  Handle directory,file;
 public:
  explicit CatalogDirectoryLease(const fs::path& root){

@@ -1,5 +1,6 @@
 #pragma once
 #include "Restore.hpp"
+#include "FreshCatalogRoot.hpp"
 #include "CatalogDirectoryLease.hpp"
 namespace udm {
 class RecoveryDataLease{
@@ -21,6 +22,17 @@ public:
  }
  ~RecoveryDataLease(){if(owned)ReleaseMutex(handle.h);}
  RecoveryDataLease(const RecoveryDataLease&)=delete;RecoveryDataLease& operator=(const RecoveryDataLease&)=delete;
+ Json migrateClassic(const fs::path& destination)const{
+  if(fs::exists(marker()))throw std::runtime_error("Finish recovery before copying this profile.");
+  auto receipt=FreshCatalogRoot::migrateClassicImpl(root,destination,directory.directory.h);
+  FreshCatalogRoot::initializeDesktop(destination);
+  const auto state=parseCatalogDocument(readText(destination/L"state.json"));
+  if(!fs::exists(destination/L".udm-root-ready.json")||str(state,"RootOrigin")!=str(receipt,"RootOrigin"))
+   throw std::runtime_error("The new profile could not be confirmed. Keep the original profile.");
+  CatalogRootOrigin::inspect(destination,state);
+  receipt["initialized"]=true;
+  return receipt;
+ }
  fs::path marker()const{return root/L".udm-restore-pending";}
 };
 // Called before constructing Manager, starting queues or exposing browser IPC.

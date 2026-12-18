@@ -21,7 +21,7 @@ public:
    status=label("Working...",16,49,468,40);
    auto bar=make<CProgressCtrl>(PBS_MARQUEE,16,94,468,12);bar->SendMessage(PBM_SETMARQUEE,TRUE,40);
    cancel=[this,allowCancel]{if(!allowCancel)return;cancellation.stop=true;status->SetWindowText(L"Cancelling; preserving your existing files...");cancelButton->EnableWindow(FALSE);};
-   cancelButton=button("Cancel",384,124,100,cancel);cancelButton->EnableWindow(allowCancel);if(!allowCancel){status->SetWindowText(L"Recovering saved files; please wait...");GetSystemMenu(FALSE)->EnableMenuItem(SC_CLOSE,MF_BYCOMMAND|MF_GRAYED);}
+   cancelButton=button("Cancel",384,124,100,cancel);cancelButton->EnableWindow(allowCancel);if(!allowCancel){status->SetWindowText(L"Working on your profile. Please wait...");GetSystemMenu(FALSE)->EnableMenuItem(SC_CLOSE,MF_BYCOMMAND|MF_GRAYED);}
    worker=std::thread([this,operation]{try{value=operation(cancellation);}catch(const Cancelled&){cancelled=true;}catch(const std::exception& e){failure=e.what();}catch(...){failure="Recovery operation failed.";}done.store(true,std::memory_order_release);});
   };
   pulse=[this]{if(done.load(std::memory_order_acquire)){if(worker.joinable())worker.join();close(cancelled?IDCANCEL:IDOK);}};
@@ -52,6 +52,40 @@ class RecoveryCenterDialog:public Form{
   reviewed=result;reviewedImage=utf8(path.wstring());reviewedHash=fileHash(path/L"manifest.json");
   status->SetWindowText(cs("Verified "+std::to_string(result["Files"].size())+" files. Missing at backup: "+std::to_string(result["MissingFiles"].size())+"."));
   return true;
+ }
+ void migrate(){
+  Form review("Copy classic profile for recovery",590,298,this);
+  fs::path target;
+  review.init=[&]{
+   review.label("Original profile",14,12,562);
+   review.edit(utf8(lease.root.wstring()),14,36,562,23,true);
+   review.label("New folder name beside the original",14,70,562);
+   auto name=review.edit("UDM-recovery-"+guid().substr(0,8),14,94,562);
+   review.label("Stop queues first. Only classic profiles with completed downloads or paused ordinary downloads without saved parts are eligible.",14,132,562,55);
+   review.label("Both profiles will use the same downloaded files. Use only one profile at a time. Your default profile and browser settings will stay unchanged.",14,192,562,60);
+   review.button("Create copy",330,258,126,[&,name]{
+    fs::path leaf(wide(trim(text(name))));
+    if(leaf.empty()||leaf!=leaf.filename()||leaf==L"."||leaf==L"..")
+     throw std::runtime_error("Enter one new folder name.");
+    target=lease.root.parent_path()/leaf;
+    review.close();
+   });
+   review.button("Cancel",466,258,110,[&]{review.close(IDCANCEL);});
+  };
+  if(review.DoModal()!=IDOK)return;
+  Json result;
+  RecoveryWorkDialog worker(this,"Creating recovery profile",[&](const Cancel&){return lease.migrateClassic(target);},false);
+  if(!worker.run(result))return;
+  status->SetWindowText(cs("Created "+utf8(target.filename().wstring())+". Open UDM opens the original profile."));
+  Form ready("Recovery profile created",590,180,this);
+  ready.init=[&]{
+   ready.label("Copied "+std::to_string(num(result,"downloads"))+" download records to",14,14,562);
+   ready.edit(utf8(target.wstring()),14,40,562,23,true);
+   ready.label("Open this copy for one session? Future launches still use your usual profile.",14,80,562,50);
+   ready.button("Open copy",330,140,126,[&]{ready.close();});
+   ready.button("Stay here",466,140,110,[&]{ready.close(IDCANCEL);});
+  };
+  if(ready.DoModal()==IDOK){launchRecoveryMode(target,false);close();}
  }
  void restore(){
   if(!verify())return;
@@ -86,6 +120,7 @@ public:
    button("Browse...",542,199,94,[this]{auto folder=chooseFolder(this,lease.root.parent_path().wstring());if(!folder.empty())imagePath->SetWindowText(folder.c_str());});
    button("Verify",14,237,103,[this]{verify();});button("Restore...",129,237,114,[this]{restore();});
    status=label("UDM remains closed while backup and recovery are open.",14,278,622,49);
+   button("Migrate profile...",14,338,154,[this]{migrate();});
    button("Open UDM",412,338,108,[this]{if(fs::exists(lease.marker()))throw std::runtime_error("Finish recovery before opening UDM.");launchRecoveryMode(lease.root,false);close();});
    button("Close",532,338,104,[this]{close(IDCANCEL);});
   };
