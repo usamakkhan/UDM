@@ -44,7 +44,7 @@ static void postChecks(const fs::path& root){
  transfer(fixtureCatalog.current(),job,std::make_shared<Cancel>());auto first=fixture.snapshot();check(readText(job->target())==body&&first.size()==1&&str(first[0],"method")=="POST"&&!yes(first[0],"range")&&!yes(job->data,"RangeSupported"),"One exact POST streams and publishes without probes, ranges or repeat submissions");
 
  {
-  // A POST redirected to GET uses a consolidated file without a trailing hasher.
+  // Check the publication commit separately from later worker cleanup saves.
   std::atomic_int hashSaves=0;
   std::atomic_bool published=false,finished=false;
   Manager managed(root/L"managed-form-finish");
@@ -58,11 +58,11 @@ static void postChecks(const fs::path& root){
    const auto catalog=Json::parse(readText(managed.root/L"state.json"));
    const auto committed=catalog.at("Downloads").at(0);
    published=managed.isActive(saved)&&fs::is_regular_file(saved->target())&&
-     str(committed,"Status")=="Complete"&&str(committed,"Sha256").empty();
+     str(committed,"Status")=="Complete"&&str(committed,"Sha256")==fileHash(saved->target());
   };
   managed.event=[&](const JobPtr& record,bool complete){if(record==saved&&complete)finished=true;};
   CapturedResponseTestAccess::saveCheckpoint(managed,[&](const char* point){
-   if(std::string_view(point)!="temporary-flushed")return;
+   if(std::string_view(point)!="publication-catalog-written")return;
    Lock lock(managed.mutex);
    if(str(saved->data,"Status")=="Complete"&&!str(saved->data,"Sha256").empty())++hashSaves;
   });
@@ -71,8 +71,8 @@ static void postChecks(const fs::path& root){
   while(!finished&&GetTickCount64()<deadline)Sleep(10);
   const auto catalog=Json::parse(readText(managed.root/L"state.json"));
   const auto record=catalog.at("Downloads").at(0);
-  check(finished&&hashSaves==1&&record.at("FinishPhases").contains("LateHash"),
-        "Managed completion saves the deferred hash once before notifying the UI");
+  check(finished&&hashSaves==1&&!record.at("FinishPhases").contains("LateHash"),
+        "One publication commit carries the inline hash before UI completion");
   check(published,"Publication notifies the UI after its catalog commit and before worker cleanup");
   check(readText(saved->target())==fixture.payload&&str(record,"Sha256")==fileHash(saved->target()),
         "The final completion checkpoint contains the exact published file digest");
@@ -110,7 +110,7 @@ static void postChecks(const fs::path& root){
   auto finished=finishStagedPostBody(fixtureCatalog.current(),{{"bodyToken",token}});auto request=finished["request"];
   check(yes(finished,"ok")&&str(request,"bodyFile")==token&&num(request,"bodySize")==(i64)size&&str(request,"bodySha256")==sha&&fs::exists(binOf(token))&&!fs::exists(partOf(token)),"Finishing verifies the checksum and seals the body file");
   auto stored=readText(binOf(token),MaxStagedPostBytes*2);check(stored.size()>=size&&stored.find(std::string(data.begin()+4096,data.begin()+4096+256))==std::string::npos,"The sealed body file holds no plaintext run of the body");
-  rejects([&]{finishStagedPostBody(fixtureCatalog.current(),{{"bodyToken",token}});},"A finished token cannot be finished twice");
+  check(finishStagedPostBody(fixtureCatalog.current(),{{"bodyToken",token}})==finished&&readText(binOf(token),MaxStagedPostBytes*2)==stored,"Retrying a sealed token returns the same receipt without rewriting its contents");
   auto forged=request;forged["bodyFile"]="../state.json";rejects([&]{validatePostRequest(forged,fixture.url("/echo"));},"Body references are bare hex tokens, never paths");
   forged=request;forged["bodySize"]=(i64)MaxBrowserPostBytes;rejects([&]{validatePostRequest(forged,fixture.url("/echo"));},"A staged reference cannot describe an inline-sized body");
   forged=request;forged["body"]="";rejects([&]{validatePostRequest(forged,fixture.url("/echo"));},"A request carries either inline bytes or a staged reference, not both");
@@ -128,7 +128,8 @@ static void postChecks(const fs::path& root){
   auto copy=fixtureCatalog.current().redownload(staged);check(readPostRequest(copy->data)["bodyFile"]==token,"Redownload shares the staged body reference");
   {auto exported=exportCatalog(fixtureCatalog.current(),{copy},true)["Downloads"][0];check(yes(exported,"RequiresRequestCapture")&&!exported.contains("ProtectedRequest")&&!exportCatalog(fixtureCatalog.current(),{staged},true)["Downloads"][0].contains("ProtectedRequest"),"Catalog export never carries a staged body reference, even with credentials");}
   fixtureCatalog.current().remove(staged);check(fs::exists(binOf(token)),"The body file stays while another record references it");fixtureCatalog.current().remove(copy);check(!fs::exists(binOf(token)),"Removing the last reference deletes the body file");
-  auto orphan=fixtureCatalog.current().add(fixture.url("/echo"),"","orphan.bin","Main queue",true,{},"",request);rejects([&]{transfer(fixtureCatalog.current(),orphan,std::make_shared<Cancel>());},"A missing staged body stops the transfer before any request");
+  rejects([&]{fixtureCatalog.current().add(fixture.url("/echo"),"","missing.bin","Main queue",true,{},"",request);},"Admission rejects an already missing body");
+  writeBytes(binOf(token),Bytes(stored.begin(),stored.end()));auto orphan=fixtureCatalog.current().add(fixture.url("/echo"),"","orphan.bin","Main queue",true,{},"",request);check(fs::remove(binOf(token)),"Simulate loss after admission");rejects([&]{transfer(fixtureCatalog.current(),orphan,std::make_shared<Cancel>());},"A missing staged body stops the transfer before any request");
   check(fixture.snapshot().size()==rows.size()&&!yes(orphan->data,"PostAttempted"),"A stopped transfer sends nothing and leaves the form unattempted");fixtureCatalog.current().remove(orphan);
   Bytes other=data;other[100]^=1;auto bad=beginStagedPostBody(fixtureCatalog.current(),{{"size",(i64)size},{"sha256",sha256Hex(other)},{"contentType","application/octet-stream"}});const auto badToken=str(bad,"bodyToken");
   sent=0;while(sent<size){auto n=std::min(PostBodyChunkBytes,size-sent);appendStagedPostBody(fixtureCatalog.current(),{{"bodyToken",badToken},{"offset",(i64)sent},{"data",b64(Bytes(data.begin()+sent,data.begin()+sent+n))}});sent+=n;}

@@ -11,7 +11,7 @@ static void authenticationChecks(const udm::fs::path& root){
  manager.setDownloadLogin(basic,"u","p:2");runUntilStopped(basic);check(str(basic->data,"Status")=="Complete"&&readText(basic->target())==server.payload,"Login and retry downloads exact bytes through parallel authenticated requests");
  check(str(basic->data,"ProtectedHeaders").find("p:2")==std::string::npos&&basicLogin(readHeaders(basic->data)).second=="p:2","Per-download password is protected at rest and preserves colons");
  auto digest=manager.add(server.url("/digest"),"","digest.bin");manager.setDownloadLogin(digest,"u","p:2");runUntilStopped(digest);
- check(str(digest->data,"Status")=="Complete"&&readText(digest->target())==server.payload&&server.digestHeaders>=2,"WinHTTP Digest challenge-response is cryptographically verified by the server for probe and workers");
+ check(str(digest->data,"Status")=="Complete"&&readText(digest->target())==server.payload&&server.digestHeaders==1,"Server verifies Digest authentication for the single small-file response");
  auto denied=manager.add(server.url("/bad-digest"),"","denied-digest.bin");manager.setDownloadLogin(denied,"u","p:2");auto requests=server.requests.load();runUntilStopped(denied);
  check(str(denied->data,"Status")=="Failed"&&canRequestLogin(denied->data)&&server.requests-requests==2,"Rejected Digest credentials stop after one challenge retry");
  auto cross=manager.add(server.url("/cross"),"","cross-origin.bin");manager.setDownloadLogin(cross,"u","p:2");runUntilStopped(cross);

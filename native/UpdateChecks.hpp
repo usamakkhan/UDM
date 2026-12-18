@@ -58,7 +58,7 @@ static void updateChecks(const udm::fs::path& root){
  check(updateSkipped(Json{{"SkippedUpdateVersion","9.9.9"}},"9.9.9")&&!updateSkipped(Json{{"SkippedUpdateVersion","9.9.9"}},"9.9.10")&&!updateSkipped(Json::object(),"9.9.9"),"Skipping a version silences that version only");
  {SniffFixture server({{"/latest.json",{"application/json",key.envelope(manifest)}},{"/page.json",{"application/json","{\"manifest\":\"\",\"signature\":\"\",\"algorithm\":\"ecdsa-p256-sha256\"}"}}});
   Json prefs=defaultSettings();prefs["ProxyMode"]="Connect directly";Cancel cancel;
-  auto fetched=fetchUpdateManifest(prefs,cancel,server.url("/latest.json"),key.publicXY);check(fetched.version=="9.9.9"&&fetched.newer,"The manifest is fetched over HTTP and verified");
+  auto fetched=fetchUpdateManifest(prefs,cancel,server.url("/latest.json"),key.publicXY);check(fetched.version=="9.9.9"&&!fetched.newer&&fetched.setupSha256==parsed.setupSha256,"The manifest is fetched over HTTP and verified");
   rejects([&]{fetchUpdateManifest(prefs,cancel,server.url("/missing.json"),key.publicXY);},"A missing manifest reports that none is published");
   rejects([&]{fetchUpdateManifest(prefs,cancel,server.url("/page.json"),key.publicXY);},"An empty envelope from the host is rejected");}
  // The launch gate: this test executable is unsigned, so it stands in for a tampered or unsigned setup.

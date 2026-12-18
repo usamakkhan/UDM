@@ -42,7 +42,7 @@ class Fixture {
  else if(path=="/expired")sendAll(s,"HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
  else if((path=="/busy-probe"&&probe&&++busyProbe==1)||(path=="/busy-worker"&&!probe&&++busyWorker==1))sendAll(s,"HTTP/1.1 503 Service Unavailable\r\nRetry-After: 1\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
  else if(path=="/forbidden-worker"&&!probe){++forbiddenWorker;sendAll(s,"HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");}
- else if(path=="/always-busy"&&probe){++alwaysBusy;sendAll(s,"HTTP/1.1 503 Service Unavailable\r\nRetry-After: 0\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");}
+ else if(path=="/always-busy"){++alwaysBusy;sendAll(s,"HTTP/1.1 503 Service Unavailable\r\nRetry-After: 0\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");}
  else if(path=="/long-wait"&&probe){++longWait;sendAll(s,"HTTP/1.1 429 Too Many Requests\r\nRetry-After: 9999999999999999999\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");}
  else if(path=="/cancel-retry"&&probe){++cancelRetry;sendAll(s,"HTTP/1.1 429 Too Many Requests\r\nRetry-After: 60\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");}
  else if(path=="/cancel-worker"&&!probe){++cancelWorker;sendAll(s,"HTTP/1.1 429 Too Many Requests\r\nRetry-After: 60\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");}
