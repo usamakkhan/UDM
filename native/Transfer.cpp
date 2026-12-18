@@ -1223,6 +1223,7 @@ static void transferHttp(Manager& m,JobPtr job,const std::shared_ptr<Cancel>& ca
   std::chrono::steady_clock::time_point lastConnectProbe{},recoveryRampUntil{};
   std::chrono::steady_clock::time_point deferRangeExpansionUntil{};
   bool recoveryRampPending=false,rangeExpansionDenied=false;
+  int admissionLimit=connections;
   struct ResponseActivity{
    Manager& manager;
    ULONGLONG& progressTick;
@@ -1235,6 +1236,10 @@ static void transferHttp(Manager& m,JobPtr job,const std::shared_ptr<Cancel>& ca
   // range becoming available cannot be missed between those operations.
   auto claim=[&](int worker,size_t lastCompleted,bool responseDrained)->size_t{
    group->check();auto& segments=job->data["Segments"];
+   // Reserve slots at claim time, including requests still opening. A completed
+   // worker may claim a queued span as soon as its previous slot is free.
+   if(admissionLimit<connections&&std::count_if(owners.begin(),owners.end(),
+       [](int owner){return owner>=0;})>=admissionLimit)return SIZE_MAX;
    if((initialRangeProbe==InitialRangeProbe::Pending||initialRangeProbe==InitialRangeProbe::Unavailable)&&worker!=0)return SIZE_MAX;
    const auto now=std::chrono::steady_clock::now();
    // Once a fresh transfer has an accepted range, try one additional open at
@@ -1486,6 +1491,11 @@ static void transferHttp(Manager& m,JobPtr job,const std::shared_ptr<Cancel>& ca
       responseDrained=false;
       if(fresh&&progressed==0&&failedConnect){
        Lock lock(m.mutex);
+       // An extra open failed while multiple responses were already working.
+       // Keep their demonstrated capacity for this transfer only. A lone
+       // response or a total outage still uses normal reconnect probing.
+       const int live=static_cast<int>(std::count(acceptedResponses.begin(),acceptedResponses.end(),1));
+       if(live>=2)admissionLimit=std::min(admissionLimit,live);
        // Prevent other idle workers from splitting or claiming extra ranges
        // just as this failed open returns its range to the accepted workers.
        if(std::any_of(acceptedResponses.begin(),acceptedResponses.end(),[](unsigned char accepted){return accepted!=0;}))

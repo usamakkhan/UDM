@@ -289,21 +289,21 @@ static void transferChecks(const fs::path& root){
   const auto deadline=GetTickCount64()+7000;
   while(GetTickCount64()<deadline){
    {Lock lock(manager.mutex);if(freshFixture.helperHeadersWaiting){receivedBeforeHelper=num(job->data,"Received");rangesBeforeHelper=yes(job->data,"RangeSupported");}}
-   if(receivedBeforeHelper>(lateHelper?freshFixture.size/2:0)||running.wait_for(std::chrono::seconds(0))==std::future_status::ready)break;
+   if(receivedBeforeHelper>(lateHelper?freshFixture.size/8:0)||running.wait_for(std::chrono::seconds(0))==std::future_status::ready)break;
    Sleep(10);
   }
   freshFixture.allowHelperHeaders=true;
   running.get();
   check(startupCheckpoints==0,"A fresh HTTP download writes its first bytes without flushing the catalog again");
-  check(receivingCheckpoints==0,"Admitting the midpoint helper does not flush the catalog during an active response");
+  check(receivingCheckpoints==0,"Admitting the first bounded helper does not flush the catalog during an active response");
   auto starts=freshFixture.rangeStarts();
   check(rangesBeforeHelper==advertised&&yes(job->data,"RangeSupported"),"An unadvertised range becomes resumable only after the helper validates");
-  check(starts.size()>=2&&starts[0]==0&&starts[1]==freshFixture.size/2-64,"Fresh download opens the full response and a midpoint helper with overlap first");
+  check(starts.size()>=2&&starts[0]==0&&starts[1]==freshFixture.size/8-64,"Fresh download opens the full response and a first bounded helper with overlap first");
   if(lateHelper){
-   check(receivedBeforeHelper>freshFixture.size/2&&receivedBeforeHelper<freshFixture.size,"The primary crosses the midpoint while helper response headers are pending");
+   check(receivedBeforeHelper>freshFixture.size/8&&receivedBeforeHelper<freshFixture.size,"The primary crosses the first span while helper response headers are pending");
    check(starts.size()>2&&starts[2]>receivedBeforeHelper,"A late validated helper allows a new range beyond the already written prefix");
-  }else check(receivedBeforeHelper>0,"The full response writes bytes while midpoint response headers are pending");
-  check(num(job->data,"DynamicSplits")>0&&job->workers.size()==4,"Additional workers obtain ranges by splitting within the connection limit");
+  }else check(receivedBeforeHelper>0,"The full response writes bytes while bounded response headers are pending");
+  check((lateHelper?num(job->data,"DynamicSplits")>0:job->data["Segments"].size()>=8)&&job->workers.size()==4,"Additional workers obtain bounded or late-split ranges within the connection limit");
   check(fileHash(job->target())==hash,"Dynamic startup preserves exact completed bytes");
  }
  {
@@ -315,8 +315,8 @@ static void transferChecks(const fs::path& root){
   job->data["Connections"]=8;
   transfer(manager,job,std::make_shared<Cancel>());
   const auto starts=oddWorkers.rangeStarts();
-  check(job->workers.size()==3&&starts.size()>=3&&starts[0]==0&&starts[1]==oddWorkers.size-oddWorkers.size/3-64,
-   "The first HTTP helper leaves two shares on the full response for a three-worker start");
+  check(job->workers.size()==3&&starts.size()>=3&&starts[0]==0&&starts[1]==oddWorkers.size/3-64,
+   "The first HTTP helper leaves one share on the full response for a three-worker start");
   check(fileHash(job->target())==digest,"An odd HTTP worker set publishes the exact file");
  }
  {
@@ -326,7 +326,7 @@ static void transferChecks(const fs::path& root){
   job->data["Connections"]=2;
   transfer(manager,job,std::make_shared<Cancel>());
   auto starts=boundaryFixture.rangeStarts();
-  check(starts.size()>=3&&starts[1]==boundaryFixture.size/2-64&&starts.back()==0&&std::count(starts.begin(),starts.end(),0)==2&&job->workers.size()==1,"A fresh boundary mismatch retries from zero on a single connection");
+  check(starts.size()>=3&&starts[1]==boundaryFixture.size/4-64&&starts.back()==0&&std::count(starts.begin(),starts.end(),0)==2&&job->workers.size()==1,"A fresh boundary mismatch retries from zero on a single connection");
   check(fileHash(job->target())==hash,"The single-connection retry publishes the exact file");
  }
  {
@@ -571,7 +571,7 @@ static void transferChecks(const fs::path& root){
   check(fileHash(job->target())==hash&&str(job->data,"Status")=="Complete","A two-connection server limit completes the exact file with eight workers requested");
   const auto refused=limitFixture.rejected.load();
   check(refused<=2&&num(job->data,"Received")==limitFixture.size,"A refused extra connection does not trigger a wave of opens ("+std::to_string(refused)+" refused)");
-  check(refused>0&&limitFixture.requests==2,"Refused extra split leaves both original responses covering the file ("+std::to_string(limitFixture.requests.load())+" HTTP requests)");
+  check(refused>0&&limitFixture.requests==8,"Two accepted workers cover all eight bounded ranges without duplicate requests ("+std::to_string(limitFixture.requests.load())+" HTTP requests)");
  }
  {
   TransferFixture forbiddenFixture(32*1024*1024,240,4);
@@ -581,7 +581,7 @@ static void transferChecks(const fs::path& root){
   transfer(manager,job,std::make_shared<Cancel>());
   check(fileHash(job->target())==hash&&num(job->data,"Received")==forbiddenFixture.size,"An HTTP 403 on an extra range preserves the exact file");
   const auto requests=forbiddenFixture.requests.load();
-  check(forbiddenFixture.forbiddenRanges==1&&requests==3,"An HTTP 403 returns the untouched split to the original response ("+std::to_string(requests)+" requests including the rejection)");
+  check(forbiddenFixture.forbiddenRanges==1&&requests==9,"An HTTP 403 requeues only the denied bounded range ("+std::to_string(requests)+" requests including the rejection)");
  }
  {
   TransferFixture recoveryFixture(32*1024*1024,240,4);

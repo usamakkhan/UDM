@@ -112,12 +112,15 @@ static void streamRecoveryChecks(const udm::fs::path& root){
  const auto scratch=mediaWorkingDirectory(manager,canceled);
  fs::create_directories(scratch);
  const std::vector<fs::path> leftovers={L"retained-video-0.sabr",L"audio-w2-init.sabrpart.decoded",
-  L"stream-cache.json.tmp",L"video.mp4",L"audio.mp4.assembling"};
+  L"stream-cache.json.tmp"};
+ // A child destination and an unregistered assembly have no scratch ownership proof.
+ for(auto name:{L"video.mp4",L"audio.mp4.assembling"})writeBytes(scratch/name,Bytes{3});
  for(const auto& file:leftovers)writeBytes(scratch/file,Bytes{1});
  writeBytes(scratch/L"keep.txt",Bytes{2});
  manager.remove(canceled,false,true);
  check(std::none_of(leftovers.begin(),leftovers.end(),[&](const auto& file){return fs::exists(scratch/file);})&&
-       fs::exists(scratch/L"keep.txt"),"Cancel cleans owned streaming scratch files and preserves unrelated files");
+       readText(scratch/L"keep.txt")==std::string(1,2)&&readText(scratch/L"video.mp4")==std::string(1,3)&&
+       readText(scratch/L"audio.mp4.assembling")==std::string(1,3),"Cancel removes owned cache entries and preserves unproven track files");
 
  auto shared=manager.add(source,"","shared-stream.mp4");
  shared->data["SourceUrl"]=source;shared->data["ProtectedSabr"]=protect(offer.dump());

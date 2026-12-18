@@ -29,7 +29,7 @@ static void directMediaRefreshChecks(const fs::path& root){
   route(restored);
   const auto vr=video.requests.load(),ar=audio.requests.load();
   mediaTransfer(reopened,restored,std::make_shared<Cancel>());
-  check(str(restored->data,"Status")=="Complete"&&video.requests-vr==2&&audio.requests-ar==1,"Direct refresh resumes the saved video offset and validates completed audio with one probe");
+  check(str(restored->data,"Status")=="Complete"&&video.requests-vr==1&&audio.requests-ar==1,"Direct refresh uses one overlapping video request and one audio probe (video "+std::to_string(video.requests-vr)+", audio "+std::to_string(audio.requests-ar)+")");
   const auto& recovered=restored->video->data;
   const auto total=static_cast<i64>(video.payload.size());
   check(num(recovered,"Received")==total&&num(recovered,"TransferredBytes")==total-prefix+std::min<i64>(prefix,64)&&

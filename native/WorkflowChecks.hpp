@@ -1,5 +1,6 @@
 #pragma once
 #include "RestartTestCatalog.hpp"
+#include "TransferFixture.hpp"
 static void workflowChecks(const fs::path& root,Fixture& fixture){
  Manager m(root/L"workflow-state");auto prefs=m.state["Settings"];prefs["DownloadFolder"]=utf8((root/L"workflow-files").wstring());prefs["CategoryFolders"]=false;prefs["Connections"]=32;prefs["ServerConnections"]=Json::array({{{"Host","127.0.0.1"},{"Connections",4}}});prefs["QuotaHours"]=6;m.setSettings(prefs);
  auto job=m.add(fixture.url("/range"),"","move-original.bin");check(num(job->data,"Connections")==4,"Per-server connection limit overrides the 32-connection default");
@@ -37,7 +38,11 @@ static void workflowChecks(const fs::path& root,Fixture& fixture){
  auto blocked=m.add(fixture.url("/stall-body"),"","prefetch-stall.bin");m.beginPrefetch(blocked);Sleep(150);auto start=GetTickCount64();m.endPrefetch(blocked);check(!m.isActive(blocked)&&GetTickCount64()-start<2000,"Canceling a stalled prefetch is prompt");
  auto cross=fs::temp_directory_path()/(L"udm-move-"+wide(guid()));fs::create_directories(cross);auto crossFile=cross/L"cross-volume.bin";auto savedTarget=job->target();m.relocate(job,crossFile);check(fs::exists(crossFile)&&!fs::exists(savedTarget)&&fileHash(crossFile)==digest,"Cross-volume Move/Rename preserves exact bytes");m.relocate(job,savedTarget);fs::remove(cross);
  auto datedPrefs=m.state["Settings"];datedPrefs["UseServerDate"]=true;m.setSettings(datedPrefs);auto dated=m.add(fixture.url("/dated"),"","server-date.bin");transfer(m,dated,std::make_shared<Cancel>());FILETIME created{},written{};{Handle handle(CreateFileW(dated->target().c_str(),FILE_READ_ATTRIBUTES,FILE_SHARE_READ,nullptr,OPEN_EXISTING,0,nullptr));GetFileTime(handle.h,&created,nullptr,&written);}SYSTEMTIME observed{};FileTimeToSystemTime(&written,&observed);check(observed.wYear==2015&&observed.wMonth==10&&observed.wDay==21&&observed.wHour==7&&CompareFileTime(&created,&written)==0,"Server date applies to both creation and last-write timestamps");
- auto wideJob=m.add(fixture.url("/range"),"","32-workers.bin");m.configure(wideJob,{{"Connections",32}});transfer(m,wideJob,std::make_shared<Cancel>());check(wideJob->workers.size()==32&&fileHash(wideJob->target())==digest,"The actual HTTP worker pool accepts 32 connections and preserves bytes");
+ // A fresh connection requires a 4 MiB share. Exercise the full pool.
+ TransferFixture wideOrigin(128*1024*1024,0,1);
+ auto wideExpected=root/L"wide-expected.bin";wideOrigin.expected(wideExpected);
+ auto wideDigest=fileHash(wideExpected);fs::remove(wideExpected);
+ auto wideJob=m.add(wideOrigin.url("/steady"),"","32-workers.bin");m.configure(wideJob,{{"Connections",32}});transfer(m,wideJob,std::make_shared<Cancel>());check(wideJob->workers.size()==32&&fileHash(wideJob->target())==wideDigest,"The actual HTTP worker pool accepts 32 connections and preserves bytes");
  m.state["QuotaStart"]=date(epoch()-2*3600000LL);m.state["QuotaBytes"]=17;Rate rate;Cancel quotaCancel;m.charge(1,quotaCancel,rate,wideJob);check(num(m.state,"QuotaBytes")==18,"Six-hour quota does not reset after only two hours");m.state["QuotaStart"]=date(epoch()-7*3600000LL);m.charge(1,quotaCancel,rate,wideJob);check(num(m.state,"QuotaBytes")==1,"Quota resets when its configured period elapses");
  auto ordinary=prefs;ordinary["PrefetchFileInfo"]=false;m.setSettings(ordinary);auto noPrefetch=m.add(fixture.url("/range"),"","prefetch-disabled.bin");m.beginPrefetch(noPrefetch);check(!m.isActive(noPrefetch)&&num(noPrefetch->data,"Received")==0,"Disabled prefetch leaves the server untouched");
  auto savedSettings=m.state["Settings"];savedSettings["CompletedDoubleClick"]="Open";savedSettings["DarkMode"]=true;savedSettings["FontName"]="Segoe UI";savedSettings["FontHeight"]=12;savedSettings["TrayIcon"]="Hidden";m.setSettings(savedSettings);

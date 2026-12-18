@@ -53,8 +53,11 @@ class TransferFixture {
                 bool slow=request.find(" /straggler ")!=std::string::npos&&begin==0&&!probe;
                 const bool advertisedHelper=request.find(" /delayed-helper ")!=std::string::npos;
                 const bool delayedHelper=advertisedHelper||request.find(" /delayed-unadvertised-helper ")!=std::string::npos;
-                const bool midpointRequest=range&&begin==size/2-64&&end==size-1;
-                if(request.find(" /range-forbidden ")!=std::string::npos&&range&&begin>0&&!midpointRequest&&forbiddenRanges.fetch_add(1)==0){
+                const bool boundaryTest=request.find(" /boundary-mismatch ")!=std::string::npos;
+                const bool bounded=delayedHelper||boundaryTest||request.find(" /range-forbidden ")!=std::string::npos;
+                const auto span=size/(boundaryTest?4:8);
+                const bool midpointRequest=range&&(bounded?(begin==span-64&&end==2*span-1):(begin==size/2-64&&end==size-1));
+                if(request.find(" /range-forbidden ")!=std::string::npos&&range&&begin>0&&!midpointRequest&&!forbiddenRanges.exchange(1)){
                     constexpr char refusal[]="HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
                     sendAll(socket,refusal,sizeof(refusal)-1);
                     goto finished;
