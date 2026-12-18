@@ -114,7 +114,10 @@ int wmain(int argc,wchar_t**argv){
     try{center.migrateClassic(copy);}catch(...){blocked=true;}
     check(blocked,"Recovery Center refuses to overwrite its copy");
    }
-   {Manager opened(copy);check(opened.snapshot().at("Downloads")==state.at("Downloads"),"Copied profile opens with the original downloads");opened.stop();}
+   check(parseCatalogDocument(readText(copy/L"state.json")).at("Downloads")==state.at("Downloads"),"Recovery Center publishes the exact original records");
+   {Manager opened(copy,Manager::StartupRecovery::Desktop);
+    check(opened.snapshot().at("Downloads")==parseCatalogDocument(readText(dest/L"state.json")).at("Downloads"),
+          "Desktop normalizes both migration paths identically");opened.stop();}
    check(inventory(source)==original,"Recovery Center leaves the source inventory intact");
   }
   {const auto parent=root/L"success";fs::create_directory(parent);const auto target=parent/L"state";auto receipt=FreshCatalogRoot::create(target);auto state=parseCatalogDocument(readText(target/L"state.json"));check(yes(receipt,"published")&&!yes(receipt,"initialized")&&num(state,"Schema")==4&&state["Downloads"].empty(),"Actual producer publishes a complete empty format-four catalog with pending initialization");check(fs::exists(target/L".udm-root-origin.json")&&fs::exists(target/L".udm-catalog-compatibility.json")&&!fs::exists(target/L".udm-root-ready.json"),"Publication includes origin and compatibility, never premature readiness");auto before=inventory(target);bool refused=false;try{auto pin=CatalogRootOrigin::inspect(target,state);}catch(...){refused=true;}check(refused&&inventory(target)==before,"Read-only inspection preserves a pending producer root and requires desktop initialization");{Manager m(target);check(num(m.snapshot(),"Schema")==4&&str(m.snapshot(),"RootOrigin")==str(receipt,"RootOrigin"),"Actual Manager initializes the producer's exact physical root");m.save();m.stop();}{Manager m(target);check(num(m.snapshot(),"Schema")==4&&m.jobs.empty(),"Produced root survives actual save, shutdown and reopen");m.stop();}before=inventory(target);refused=false;try{FreshCatalogRoot::create(target);}catch(...){refused=true;}check(refused&&inventory(target)==before,"Repeating creation refuses the occupied root without adopting or changing it");}
