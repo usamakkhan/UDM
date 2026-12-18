@@ -40,11 +40,11 @@ class Fixture {
  else if(path=="/sensitive"){sensitiveSeen=req.find("Cookie:")!=std::string::npos||req.find("Authorization:")!=std::string::npos||req.find("Referer:")!=std::string::npos;sendAll(s,"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok");}
  else if(path=="/expired-after-stall"){for(int i=0;i<200&&stalled.load()<failureGate.load();++i)Sleep(10);sendAll(s,"HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");}
  else if(path=="/expired")sendAll(s,"HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
- else if((path=="/busy-probe"&&probe&&++busyProbe==1)||(path=="/busy-worker"&&!probe&&++busyWorker==1))sendAll(s,"HTTP/1.1 503 Service Unavailable\r\nRetry-After: 1\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+ else if((path=="/busy-probe"&&++busyProbe==1)||(path=="/busy-worker"&&!probe&&++busyWorker==1))sendAll(s,"HTTP/1.1 503 Service Unavailable\r\nRetry-After: 1\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
  else if(path=="/forbidden-worker"&&!probe){++forbiddenWorker;sendAll(s,"HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");}
  else if(path=="/always-busy"){++alwaysBusy;sendAll(s,"HTTP/1.1 503 Service Unavailable\r\nRetry-After: 0\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");}
- else if(path=="/long-wait"&&probe){++longWait;sendAll(s,"HTTP/1.1 429 Too Many Requests\r\nRetry-After: 9999999999999999999\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");}
- else if(path=="/cancel-retry"&&probe){++cancelRetry;sendAll(s,"HTTP/1.1 429 Too Many Requests\r\nRetry-After: 60\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");}
+ else if(path=="/long-wait"){++longWait;sendAll(s,"HTTP/1.1 429 Too Many Requests\r\nRetry-After: 9999999999999999999\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");}
+ else if(path=="/cancel-retry"){++cancelRetry;sendAll(s,"HTTP/1.1 429 Too Many Requests\r\nRetry-After: 60\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");}
  else if(path=="/cancel-worker"&&!probe){++cancelWorker;sendAll(s,"HTTP/1.1 429 Too Many Requests\r\nRetry-After: 60\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");}
  else if(path=="/empty")sendAll(s,"HTTP/1.1 416 Range Not Satisfiable\r\nContent-Range: bytes */0\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
  else if(path=="/unknown")sendAll(s,"HTTP/1.1 200 OK\r\nConnection: close\r\n\r\nunknown-size-body");

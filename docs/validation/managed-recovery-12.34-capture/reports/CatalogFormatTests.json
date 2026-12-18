@@ -1,0 +1,215 @@
+{
+  "checks": [
+    {
+      "name": "Ordinary legacy catalog remains supported without an unconditional upgrade",
+      "passed": true
+    },
+    {
+      "name": "A pending removal outcome requires the protected root format",
+      "passed": true
+    },
+    {
+      "name": "An acknowledged retained outcome still requires a compatible reader",
+      "passed": true
+    },
+    {
+      "name": "Declared upgraded catalog remains upgraded without any pending outcome",
+      "passed": true
+    },
+    {
+      "name": "Unsupported or malformed format is rejected without repairing or changing input bytes",
+      "passed": true
+    },
+    {
+      "name": "Unsupported or malformed format is rejected without repairing or changing input bytes",
+      "passed": true
+    },
+    {
+      "name": "Unsupported or malformed format is rejected without repairing or changing input bytes",
+      "passed": true
+    },
+    {
+      "name": "Unsupported or malformed format is rejected without repairing or changing input bytes",
+      "passed": true
+    },
+    {
+      "name": "Unsupported or malformed format is rejected without repairing or changing input bytes",
+      "passed": true
+    },
+    {
+      "name": "Unsupported or malformed format is rejected without repairing or changing input bytes",
+      "passed": true
+    },
+    {
+      "name": "Unsupported or malformed format is rejected without repairing or changing input bytes",
+      "passed": true
+    },
+    {
+      "name": "Unsupported or malformed format is rejected without repairing or changing input bytes",
+      "passed": true
+    },
+    {
+      "name": "Unsupported or malformed format is rejected without repairing or changing input bytes",
+      "passed": true
+    },
+    {
+      "name": "Fresh manager starts at the classic format",
+      "passed": true
+    },
+    {
+      "name": "Ordinary save stays compatible with the classic format",
+      "passed": true
+    },
+    {
+      "name": "Ordinary reopen does not raise the format floor",
+      "passed": true
+    },
+    {
+      "name": "Snapshot promotes the manager-lifetime floor independently of mutable live schema",
+      "passed": true
+    },
+    {
+      "name": "Actual writer publishes the pending outcome and compatibility barrier in the same snapshot",
+      "passed": true
+    },
+    {
+      "name": "New reader reopens protected pending state without losing its outcome",
+      "passed": true
+    },
+    {
+      "name": "Final acknowledgement can prune the outcome without downgrading its format",
+      "passed": true
+    },
+    {
+      "name": "Restoring a stale mutable schema field cannot downgrade a later save",
+      "passed": true
+    },
+    {
+      "name": "Catalog without remaining outcomes keeps its barrier across reopen",
+      "passed": true
+    },
+    {
+      "name": "Unversioned prototype removal state is adopted by the new reader",
+      "passed": true
+    },
+    {
+      "name": "Adopted legacy pending state gains a barrier at its first new save",
+      "passed": true
+    },
+    {
+      "name": "The original first-load forensic backup is preserved exactly",
+      "passed": true
+    },
+    {
+      "name": "Actual format-upgrade writer reaches its native temporary-file flush",
+      "passed": true
+    },
+    {
+      "name": "Independent reader observes the retained format floor while origin IO is held",
+      "passed": true
+    },
+    {
+      "name": "A failed upgrade publication leaves the prior primary catalog byte exact",
+      "passed": true
+    },
+    {
+      "name": "Conservative format promotion survives failed IO and rollback without inventing an accepted outcome",
+      "passed": true
+    },
+    {
+      "name": "Refused load preserves every file, existing backup and staged input before any recovery maintenance",
+      "passed": true
+    },
+    {
+      "name": "Refused load preserves every file, existing backup and staged input before any recovery maintenance",
+      "passed": true
+    },
+    {
+      "name": "Refused load preserves every file, existing backup and staged input before any recovery maintenance",
+      "passed": true
+    },
+    {
+      "name": "Refused load preserves every file, existing backup and staged input before any recovery maintenance",
+      "passed": true
+    },
+    {
+      "name": "Refused load preserves every file, existing backup and staged input before any recovery maintenance",
+      "passed": true
+    },
+    {
+      "name": "Refused load preserves every file, existing backup and staged input before any recovery maintenance",
+      "passed": true
+    },
+    {
+      "name": "Refused load preserves every file, existing backup and staged input before any recovery maintenance",
+      "passed": true
+    },
+    {
+      "name": "Refused load preserves every file, existing backup and staged input before any recovery maintenance",
+      "passed": true
+    },
+    {
+      "name": "Placement fixture obtains the upgraded lifetime floor",
+      "passed": true
+    },
+    {
+      "name": "Constructor failure after a supported-format attachment is reported",
+      "passed": true
+    },
+    {
+      "name": "Manager address reuse and failed construction do not inherit a retired format floor",
+      "passed": true
+    },
+    {
+      "name": "Recovery writer and verifier support the upgraded catalog format",
+      "passed": true
+    },
+    {
+      "name": "Recovery image carries the same barrier as its protected pending outcome",
+      "passed": true
+    },
+    {
+      "name": "Actual reviewed recovery transaction restores a format-two image",
+      "passed": true
+    },
+    {
+      "name": "Restored pending outcome reopens under the new format without metadata loss",
+      "passed": true
+    },
+    {
+      "name": "Pending retired parts, media and previous-file data remain in the recovery inventory outside the data root",
+      "passed": true
+    },
+    {
+      "name": "Retired retained output and nested track parts are preserved despite absent live jobs",
+      "passed": true
+    },
+    {
+      "name": "Undecipherable retired ownership refuses backup instead of advertising a partial recovery image",
+      "passed": true
+    },
+    {
+      "name": "Actual recovery restores every retired external input, retained output and nested part byte",
+      "passed": true
+    },
+    {
+      "name": "Restored retired assets retain their exact protected pending outcome and compatibility barrier",
+      "passed": true
+    },
+    {
+      "name": "Ordinary live retained media is included without forcing a format upgrade",
+      "passed": true
+    },
+    {
+      "name": "Self-consistent unversioned removal image is refused without modifying its payload or manifest",
+      "passed": true
+    },
+    {
+      "name": "Restore refuses an unversioned removal image before creating a journal or changing targets",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "scope": "Native root-format compatibility, monotonic manager floor, actual catalog writes/refusals and same-account recovery image. Production detached removal coordinator, installed app/browser and IDM timing remain outside this suite."
+}

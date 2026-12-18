@@ -1,0 +1,210 @@
+{
+  "checks": [
+    {
+      "name": "Sealed upload rejects late chunks without recreating its plaintext part",
+      "passed": true
+    },
+    {
+      "name": "Sealed body survives cleanup between finish reply and native preparation",
+      "passed": true
+    },
+    {
+      "name": "Actual prepared snapshot publication retires the transient body lease",
+      "passed": true
+    },
+    {
+      "name": "Durable prepared capture retains the complete exact staged body without a download row",
+      "passed": true
+    },
+    {
+      "name": "Captured Review retains its exact form body",
+      "passed": true
+    },
+    {
+      "name": "Discarded final reference retires the adopted body immediately",
+      "passed": true
+    },
+    {
+      "name": "Actual body finisher reaches the selected sealing boundary",
+      "passed": true
+    },
+    {
+      "name": "Concurrent cleanup cannot retire bytes owned by an in-flight sealer",
+      "passed": true
+    },
+    {
+      "name": "In-flight sealing rejects late chunks at the explicit phase boundary",
+      "passed": true
+    },
+    {
+      "name": "The sealer finishes the exact complete body after concurrent cleanup",
+      "passed": true
+    },
+    {
+      "name": "Completed seal is reclaimable after explicit preparation release",
+      "passed": true
+    },
+    {
+      "name": "Actual body finisher reaches the selected sealing boundary",
+      "passed": true
+    },
+    {
+      "name": "Concurrent cleanup cannot retire bytes owned by an in-flight sealer",
+      "passed": true
+    },
+    {
+      "name": "In-flight sealing rejects late chunks at the explicit phase boundary",
+      "passed": true
+    },
+    {
+      "name": "The sealer finishes the exact complete body after concurrent cleanup",
+      "passed": true
+    },
+    {
+      "name": "Completed seal is reclaimable after explicit preparation release",
+      "passed": true
+    },
+    {
+      "name": "Actual body finisher reaches the selected sealing boundary",
+      "passed": true
+    },
+    {
+      "name": "Concurrent cleanup cannot retire bytes owned by an in-flight sealer",
+      "passed": true
+    },
+    {
+      "name": "In-flight sealing rejects late chunks at the explicit phase boundary",
+      "passed": true
+    },
+    {
+      "name": "The sealer finishes the exact complete body after concurrent cleanup",
+      "passed": true
+    },
+    {
+      "name": "Completed seal is reclaimable after explicit preparation release",
+      "passed": true
+    },
+    {
+      "name": "Actual chunk writer holds staging ownership after its bytes are written",
+      "passed": true
+    },
+    {
+      "name": "Exact catalog publication does not wait for another body's chunk IO mutex",
+      "passed": true
+    },
+    {
+      "name": "Queued durable reference proof hands off only the sealed body after chunk ownership releases",
+      "passed": true
+    },
+    {
+      "name": "Independent chunk ownership does not strand an explicitly released sealed body",
+      "passed": true
+    },
+    {
+      "name": "Owned failure is reported at the selected real sealing boundary",
+      "passed": true
+    },
+    {
+      "name": "Unacknowledged storage retains the exact published body or retryable original part",
+      "passed": true
+    },
+    {
+      "name": "Exact finish retry succeeds without asking the client to reupload",
+      "passed": true
+    },
+    {
+      "name": "Owned failure is reported at the selected real sealing boundary",
+      "passed": true
+    },
+    {
+      "name": "Unacknowledged storage retains the exact published body or retryable original part",
+      "passed": true
+    },
+    {
+      "name": "Exact finish retry succeeds without asking the client to reupload",
+      "passed": true
+    },
+    {
+      "name": "Private immutable admission retains an aged body with no live job or prepared receipt",
+      "passed": true
+    },
+    {
+      "name": "Abandoned uncommitted admission releases its otherwise unreferenced body",
+      "passed": true
+    },
+    {
+      "name": "An unreadable protected owner prevents unproven sealed-body deletion",
+      "passed": true
+    },
+    {
+      "name": "An aged unreferenced body becomes reclaimable once reference discovery is complete",
+      "passed": true
+    },
+    {
+      "name": "Missing staged body is rejected before native preparation or download ownership",
+      "passed": true
+    },
+    {
+      "name": "Native accepted staged form waits for explicit Start without a speculative POST",
+      "passed": true
+    },
+    {
+      "name": "Explicit Start completes every response byte and stored SHA-256 after prepared cleanup",
+      "passed": true
+    },
+    {
+      "name": "Exactly one POST carries all 4194321 original binary input bytes",
+      "passed": true
+    },
+    {
+      "name": "Removing the last accepted job retires its input body while preserving its downloaded response",
+      "passed": true
+    },
+    {
+      "name": "Accepted capture replay stays authoritative after its input body is retired and cannot create another POST",
+      "passed": true
+    },
+    {
+      "name": "Owned process exits at its exact body sealing boundary",
+      "passed": true
+    },
+    {
+      "name": "Restart reclaims unacknowledged orphan parts without treating them as a published body",
+      "passed": true
+    },
+    {
+      "name": "Owned process exits at its exact body sealing boundary",
+      "passed": true
+    },
+    {
+      "name": "Restart reclaims unacknowledged orphan parts without treating them as a published body",
+      "passed": true
+    },
+    {
+      "name": "Owned process exits at its exact body sealing boundary",
+      "passed": true
+    },
+    {
+      "name": "Fresh published body survives process loss and constructor cleanup byte-for-byte",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "payloadBytes": 4194321,
+  "processLossCases": [
+    {
+      "phase": "seal-written",
+      "published": false
+    },
+    {
+      "phase": "seal-flushed",
+      "published": false
+    },
+    {
+      "phase": "seal-published",
+      "published": true
+    }
+  ],
+  "scope": "Native staged POST body retention and durable sealing. Actual local POST and response bytes; no installed browser, physical dialog, IDM timing or storage power-loss acceptance."
+}

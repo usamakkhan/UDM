@@ -23,3 +23,7 @@ The [eight-part run](https://github.com/usamakkhan/UDM/actions/runs/50225915891)
 ## Form and HTTP recheck at 9aad8b94
 
 The [clean build](validation/managed-recovery-12.34-forms/results.json), [88 JavaScript tests](validation/managed-recovery-12.34-forms/javascript.json) and [desktop recovery scenarios](validation/managed-recovery-12.34-forms/desktop.json) passed. The [registry](validation/managed-recovery-12.34-forms/backend.json) passed 314 of 315. NativeSuite passed 2,206 assertions before an exclusive writer conflict in the lost browser capture reply test. The previous form, update, queue and authentication failures cleared. The follow-up scopes the original writer to end before replaying the accepted token on the same catalog.
+
+## Capture replay at 108b864d
+
+The [clean Windows build](validation/managed-recovery-12.34-capture/results.json), [JavaScript tests](validation/managed-recovery-12.34-capture/javascript.json) and [desktop recovery checks](validation/managed-recovery-12.34-capture/desktop.json) passed. The [backend run](validation/managed-recovery-12.34-capture/backend.json) passed 313 of 315 cases. NativeSuite passed capture replay and reached 2,423 successes with five checkpoint failures and an invalid queue role change. TerminalActionTests stopped in a JSON assertion. Its underlying cause remains unconfirmed. The follow-up synchronizes model access and waits for worker release before examining the resumed file.
