@@ -1,0 +1,793 @@
+{
+  "cases": [
+    {
+      "length": 1
+    },
+    {
+      "length": 8
+    },
+    {
+      "length": 128
+    },
+    {
+      "invalidRecord": "intent-schema"
+    },
+    {
+      "invalidRecord": "intent-extra"
+    },
+    {
+      "invalidRecord": "intent-kind"
+    },
+    {
+      "invalidRecord": "intent-source"
+    },
+    {
+      "invalidRecord": "intent-resolution"
+    },
+    {
+      "invalidRecord": "intent-count"
+    },
+    {
+      "invalidRecord": "intent-fraction"
+    },
+    {
+      "invalidRecord": "intent-input"
+    },
+    {
+      "invalidRecord": "missing-intent"
+    },
+    {
+      "invalidRecord": "missing-outcome-map"
+    },
+    {
+      "invalidRecord": "outcome-schema"
+    },
+    {
+      "invalidRecord": "outcome-extra"
+    },
+    {
+      "invalidRecord": "outcome-kind"
+    },
+    {
+      "invalidRecord": "outcome-intent"
+    },
+    {
+      "invalidRecord": "outcome-value"
+    },
+    {
+      "exitCode": 197,
+      "phase": "source-retirement-prepared",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "source-retirement-before-intent-save",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "temporary-flushed",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "control-catalog-written",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "source-retirement-intent-acknowledged",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "source-retirement-claims-ready",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "source-retirement-before-source",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "source-retirement-source-handled",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "source-retirement-before-outcome",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "source-retirement-before-outcome-save",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "outcome-flushed",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "outcome-published",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "source-retirement-durable",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "fresh7:fresh-stage-created",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "fresh7:fresh-catalog-flushed",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "fresh7:fresh-stage-sealed",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "fresh7:fresh-writers-retired",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "fresh7:fresh-root-published",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "fresh7:fresh-root-verified",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "init7:root-initialization-validated",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "init7:root-permissions-finished",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "init7:root-readiness-stage-created",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "init7:root-readiness-flushed",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "init7:root-readiness-published",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "init7:root-readiness-before-pin",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "init7:root-readiness-pinned",
+      "rootProcessLoss": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "A source retirement owner cannot be fabricated from JSON or copied native handles",
+      "passed": true
+    },
+    {
+      "name": "The actual fresh producer seals format seven, protocol three, mandatory empty maps and the older-writer barrier",
+      "passed": true
+    },
+    {
+      "name": "Qualification reads every independent accepted original and resolved inventory without deleting a source or inventing a saved intent",
+      "passed": true
+    },
+    {
+      "name": "Every exact original source is retired only after its acknowledged intent and followed by a separately acknowledged durable outcome",
+      "passed": true
+    },
+    {
+      "name": "Retirement retains final acceptance identity, bytes, timestamps and inventory evidence without source request bodies",
+      "passed": true
+    },
+    {
+      "name": "Both acknowledged disposition floors restore omitted source ledgers through ordinary rollback and actual later publication",
+      "passed": true
+    },
+    {
+      "name": "An accepted intent or outcome cannot be replaced by a later mutable model",
+      "passed": true
+    },
+    {
+      "name": "An accepted intent or outcome cannot be replaced by a later mutable model",
+      "passed": true
+    },
+    {
+      "name": "The public original-only chain reader still refuses missing sources rather than acquiring retirement authority",
+      "passed": true
+    },
+    {
+      "name": "The private durable-source recovery path recognizes all retired nodes while pinning every independent final acceptance",
+      "passed": true
+    },
+    {
+      "name": "The actual fresh producer seals format seven, protocol three, mandatory empty maps and the older-writer barrier",
+      "passed": true
+    },
+    {
+      "name": "Qualification reads every independent accepted original and resolved inventory without deleting a source or inventing a saved intent",
+      "passed": true
+    },
+    {
+      "name": "Every exact original source is retired only after its acknowledged intent and followed by a separately acknowledged durable outcome",
+      "passed": true
+    },
+    {
+      "name": "Retirement retains final acceptance identity, bytes, timestamps and inventory evidence without source request bodies",
+      "passed": true
+    },
+    {
+      "name": "Both acknowledged disposition floors restore omitted source ledgers through ordinary rollback and actual later publication",
+      "passed": true
+    },
+    {
+      "name": "An accepted intent or outcome cannot be replaced by a later mutable model",
+      "passed": true
+    },
+    {
+      "name": "An accepted intent or outcome cannot be replaced by a later mutable model",
+      "passed": true
+    },
+    {
+      "name": "The public original-only chain reader still refuses missing sources rather than acquiring retirement authority",
+      "passed": true
+    },
+    {
+      "name": "The private durable-source recovery path recognizes all retired nodes while pinning every independent final acceptance",
+      "passed": true
+    },
+    {
+      "name": "The actual fresh producer seals format seven, protocol three, mandatory empty maps and the older-writer barrier",
+      "passed": true
+    },
+    {
+      "name": "Qualification reads every independent accepted original and resolved inventory without deleting a source or inventing a saved intent",
+      "passed": true
+    },
+    {
+      "name": "Every exact original source is retired only after its acknowledged intent and followed by a separately acknowledged durable outcome",
+      "passed": true
+    },
+    {
+      "name": "Retirement retains final acceptance identity, bytes, timestamps and inventory evidence without source request bodies",
+      "passed": true
+    },
+    {
+      "name": "Both acknowledged disposition floors restore omitted source ledgers through ordinary rollback and actual later publication",
+      "passed": true
+    },
+    {
+      "name": "An accepted intent or outcome cannot be replaced by a later mutable model",
+      "passed": true
+    },
+    {
+      "name": "An accepted intent or outcome cannot be replaced by a later mutable model",
+      "passed": true
+    },
+    {
+      "name": "The public original-only chain reader still refuses missing sources rather than acquiring retirement authority",
+      "passed": true
+    },
+    {
+      "name": "The private durable-source recovery path recognizes all retired nodes while pinning every independent final acceptance",
+      "passed": true
+    },
+    {
+      "name": "Fresh actual admission imports both immutable source disposition ledgers without the prior native owner",
+      "passed": true
+    },
+    {
+      "name": "A durable tombstone preserves every successor and even the restored actual original without rearming source deletion",
+      "passed": true
+    },
+    {
+      "name": "Startup-imported source floors survive rollback without any previous process-local enrollment",
+      "passed": true
+    },
+    {
+      "name": "Missing, foreign, busy or unresolved originals cannot manufacture source-retiring intent",
+      "passed": true
+    },
+    {
+      "name": "Missing, foreign, busy or unresolved originals cannot manufacture source-retiring intent",
+      "passed": true
+    },
+    {
+      "name": "Missing, foreign, busy or unresolved originals cannot manufacture source-retiring intent",
+      "passed": true
+    },
+    {
+      "name": "Missing, foreign, busy or unresolved originals cannot manufacture source-retiring intent",
+      "passed": true
+    },
+    {
+      "name": "Every original source claim precedes the first deletion; an independent reader blocks retirement after safe durable intent",
+      "passed": true
+    },
+    {
+      "name": "The same native owner retains original bridges and retries when the independent reader releases",
+      "passed": true
+    },
+    {
+      "name": "Cancellation preserves final evidence and actual source/intent phases without inventing a completed outcome",
+      "passed": true
+    },
+    {
+      "name": "A retained native owner continues after partial source retirement or reply loss without a second deletion claim",
+      "passed": true
+    },
+    {
+      "name": "Cancellation preserves final evidence and actual source/intent phases without inventing a completed outcome",
+      "passed": true
+    },
+    {
+      "name": "A retained native owner continues after partial source retirement or reply loss without a second deletion claim",
+      "passed": true
+    },
+    {
+      "name": "Cancellation preserves final evidence and actual source/intent phases without inventing a completed outcome",
+      "passed": true
+    },
+    {
+      "name": "A retained native owner continues after partial source retirement or reply loss without a second deletion claim",
+      "passed": true
+    },
+    {
+      "name": "Cancellation preserves final evidence and actual source/intent phases without inventing a completed outcome",
+      "passed": true
+    },
+    {
+      "name": "A retained native owner continues after partial source retirement or reply loss without a second deletion claim",
+      "passed": true
+    },
+    {
+      "name": "Cancellation preserves final evidence and actual source/intent phases without inventing a completed outcome",
+      "passed": true
+    },
+    {
+      "name": "A retained native owner continues after partial source retirement or reply loss without a second deletion claim",
+      "passed": true
+    },
+    {
+      "name": "Cancellation preserves final evidence and actual source/intent phases without inventing a completed outcome",
+      "passed": true
+    },
+    {
+      "name": "A retained native owner continues after partial source retirement or reply loss without a second deletion claim",
+      "passed": true
+    },
+    {
+      "name": "Captured execution ownership survives callback abandonment of the caller's final reference",
+      "passed": true
+    },
+    {
+      "name": "Changed consumer metadata after original claims refuses before source deletion",
+      "passed": true
+    },
+    {
+      "name": "Restoring the exact retained current input image permits the same original owner to continue",
+      "passed": true
+    },
+    {
+      "name": "Structurally valid resolved JSON cannot authorize source retirement unless counts and inventory digest match the actual original body",
+      "passed": true
+    },
+    {
+      "name": "Structurally valid resolved JSON cannot authorize source retirement unless counts and inventory digest match the actual original body",
+      "passed": true
+    },
+    {
+      "name": "Copied retiring JSON and generic root control cannot acknowledge or delete a source",
+      "passed": true
+    },
+    {
+      "name": "The actual native retirement owner still commits after the borrowed generic attempt is refused",
+      "passed": true
+    },
+    {
+      "name": "Only actual containing publication acknowledges retiring/outcome rows; rejected writes and lost replies retain their real source phase",
+      "passed": true
+    },
+    {
+      "name": "Both rejected and acknowledged disposition saves safely continue with the retained original owner",
+      "passed": true
+    },
+    {
+      "name": "Only actual containing publication acknowledges retiring/outcome rows; rejected writes and lost replies retain their real source phase",
+      "passed": true
+    },
+    {
+      "name": "Both rejected and acknowledged disposition saves safely continue with the retained original owner",
+      "passed": true
+    },
+    {
+      "name": "Only actual containing publication acknowledges retiring/outcome rows; rejected writes and lost replies retain their real source phase",
+      "passed": true
+    },
+    {
+      "name": "Both rejected and acknowledged disposition saves safely continue with the retained original owner",
+      "passed": true
+    },
+    {
+      "name": "Only actual containing publication acknowledges retiring/outcome rows; rejected writes and lost replies retain their real source phase",
+      "passed": true
+    },
+    {
+      "name": "Both rejected and acknowledged disposition saves safely continue with the retained original owner",
+      "passed": true
+    },
+    {
+      "name": "No existing format-five or six root is silently promoted into source retirement",
+      "passed": true
+    },
+    {
+      "name": "Older admitted roots cannot add source retirement through an optional mutable field",
+      "passed": true
+    },
+    {
+      "name": "No existing format-five or six root is silently promoted into source retirement",
+      "passed": true
+    },
+    {
+      "name": "Older admitted roots cannot add source retirement through an optional mutable field",
+      "passed": true
+    },
+    {
+      "name": "The sealed fresh contract restores both mandatory empty source maps before any retirement exists",
+      "passed": true
+    },
+    {
+      "name": "Starting and dropping another publication scope cannot pass a restored-looking source input image",
+      "passed": true
+    },
+    {
+      "name": "A new isolated discovery continues safely with retained original claims after transient work ends",
+      "passed": true
+    },
+    {
+      "name": "Saved target provenance protects an original source through a different hardlink name",
+      "passed": true
+    },
+    {
+      "name": "Removing only the fixture's saved alias allows fresh original qualification and retirement",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh admission refuses malformed, future or detached source dispositions before rewriting primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh admission refuses malformed, future or detached source dispositions before rewriting primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh admission refuses malformed, future or detached source dispositions before rewriting primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh admission refuses malformed, future or detached source dispositions before rewriting primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh admission refuses malformed, future or detached source dispositions before rewriting primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh admission refuses malformed, future or detached source dispositions before rewriting primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh admission refuses malformed, future or detached source dispositions before rewriting primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh admission refuses malformed, future or detached source dispositions before rewriting primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh admission refuses malformed, future or detached source dispositions before rewriting primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh admission refuses malformed, future or detached source dispositions before rewriting primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh admission refuses malformed, future or detached source dispositions before rewriting primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh admission refuses malformed, future or detached source dispositions before rewriting primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh admission refuses malformed, future or detached source dispositions before rewriting primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh admission refuses malformed, future or detached source dispositions before rewriting primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh admission refuses malformed, future or detached source dispositions before rewriting primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Restoring the exact valid catalog admits the unchanged final evidence and durable source outcomes",
+      "passed": true
+    },
+    {
+      "name": "A retained real future source-retirement root refuses fresh admission and remains available for actual current-host boundary verification",
+      "passed": true
+    },
+    {
+      "name": "A true per-job confirmation refuses source intent even without a main-window decision flag",
+      "passed": true
+    },
+    {
+      "name": "An unknown confirmation representation cannot be canonicalized into retirement authority",
+      "passed": true
+    },
+    {
+      "name": "Only absent and explicit false idle confirmation representations match across native startup without ignoring other consumer fields",
+      "passed": true
+    },
+    {
+      "name": "Mutable source outcome rows cannot be exposed before durable completion",
+      "passed": true
+    },
+    {
+      "name": "The actual catalog object rejects byte/name writers through source retirement and releases its read pin before the real outcome write",
+      "passed": true
+    },
+    {
+      "name": "Durable source outcome references are immutable across completed retries",
+      "passed": true
+    },
+    {
+      "name": "A rejected outcome publication retains the actual SourcesHandled phase",
+      "passed": true
+    },
+    {
+      "name": "Retry cannot regress actual source phases while rechecking already acknowledged intent",
+      "passed": true
+    },
+    {
+      "name": "An actual child process exits at its selected source-intent, claim, deletion or outcome boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native recovery converges across missing/foreign source nodes only through durable intent while retaining every final acceptance",
+      "passed": true
+    },
+    {
+      "name": "An actual child process exits at its selected source-intent, claim, deletion or outcome boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native recovery converges across missing/foreign source nodes only through durable intent while retaining every final acceptance",
+      "passed": true
+    },
+    {
+      "name": "An actual child process exits at its selected source-intent, claim, deletion or outcome boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native recovery converges across missing/foreign source nodes only through durable intent while retaining every final acceptance",
+      "passed": true
+    },
+    {
+      "name": "An actual child process exits at its selected source-intent, claim, deletion or outcome boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native recovery converges across missing/foreign source nodes only through durable intent while retaining every final acceptance",
+      "passed": true
+    },
+    {
+      "name": "An actual child process exits at its selected source-intent, claim, deletion or outcome boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native recovery converges across missing/foreign source nodes only through durable intent while retaining every final acceptance",
+      "passed": true
+    },
+    {
+      "name": "An actual child process exits at its selected source-intent, claim, deletion or outcome boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native recovery converges across missing/foreign source nodes only through durable intent while retaining every final acceptance",
+      "passed": true
+    },
+    {
+      "name": "An actual child process exits at its selected source-intent, claim, deletion or outcome boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native recovery converges across missing/foreign source nodes only through durable intent while retaining every final acceptance",
+      "passed": true
+    },
+    {
+      "name": "An actual child process exits at its selected source-intent, claim, deletion or outcome boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native recovery converges across missing/foreign source nodes only through durable intent while retaining every final acceptance",
+      "passed": true
+    },
+    {
+      "name": "An actual child process exits at its selected source-intent, claim, deletion or outcome boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native recovery converges across missing/foreign source nodes only through durable intent while retaining every final acceptance",
+      "passed": true
+    },
+    {
+      "name": "An actual child process exits at its selected source-intent, claim, deletion or outcome boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native recovery converges across missing/foreign source nodes only through durable intent while retaining every final acceptance",
+      "passed": true
+    },
+    {
+      "name": "An actual child process exits at its selected source-intent, claim, deletion or outcome boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native recovery converges across missing/foreign source nodes only through durable intent while retaining every final acceptance",
+      "passed": true
+    },
+    {
+      "name": "An actual child process exits at its selected source-intent, claim, deletion or outcome boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native recovery converges across missing/foreign source nodes only through durable intent while retaining every final acceptance",
+      "passed": true
+    },
+    {
+      "name": "An actual child process exits at its selected source-intent, claim, deletion or outcome boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh native recovery converges across missing/foreign source nodes only through durable intent while retaining every final acceptance",
+      "passed": true
+    },
+    {
+      "name": "Fresh format-seven creation and readiness really terminate at the announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual admission finishes or recognizes format-seven readiness without deleting abandoned original stages",
+      "passed": true
+    },
+    {
+      "name": "Fresh format-seven creation and readiness really terminate at the announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual admission finishes or recognizes format-seven readiness without deleting abandoned original stages",
+      "passed": true
+    },
+    {
+      "name": "Fresh format-seven creation and readiness really terminate at the announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual admission finishes or recognizes format-seven readiness without deleting abandoned original stages",
+      "passed": true
+    },
+    {
+      "name": "Fresh format-seven creation and readiness really terminate at the announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual admission finishes or recognizes format-seven readiness without deleting abandoned original stages",
+      "passed": true
+    },
+    {
+      "name": "Fresh format-seven creation and readiness really terminate at the announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual admission finishes or recognizes format-seven readiness without deleting abandoned original stages",
+      "passed": true
+    },
+    {
+      "name": "Fresh format-seven creation and readiness really terminate at the announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual admission finishes or recognizes format-seven readiness without deleting abandoned original stages",
+      "passed": true
+    },
+    {
+      "name": "Fresh format-seven creation and readiness really terminate at the announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual admission finishes or recognizes format-seven readiness without deleting abandoned original stages",
+      "passed": true
+    },
+    {
+      "name": "Fresh format-seven creation and readiness really terminate at the announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual admission finishes or recognizes format-seven readiness without deleting abandoned original stages",
+      "passed": true
+    },
+    {
+      "name": "Fresh format-seven creation and readiness really terminate at the announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual admission finishes or recognizes format-seven readiness without deleting abandoned original stages",
+      "passed": true
+    },
+    {
+      "name": "Fresh format-seven creation and readiness really terminate at the announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual admission finishes or recognizes format-seven readiness without deleting abandoned original stages",
+      "passed": true
+    },
+    {
+      "name": "Fresh format-seven creation and readiness really terminate at the announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual admission finishes or recognizes format-seven readiness without deleting abandoned original stages",
+      "passed": true
+    },
+    {
+      "name": "Fresh format-seven creation and readiness really terminate at the announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual admission finishes or recognizes format-seven readiness without deleting abandoned original stages",
+      "passed": true
+    },
+    {
+      "name": "Fresh format-seven creation and readiness really terminate at the announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual admission finishes or recognizes format-seven readiness without deleting abandoned original stages",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "scope": "Actual opt-in fresh format-seven root, independently accepted chains, durable original inventory closure, exact pinned-source bridges, two-phase actual containing publication, source retirement and fresh recovery across missing/foreign nodes. No acceptance pruning, normal activation, installed UI/browser or IDM timing claim."
+}

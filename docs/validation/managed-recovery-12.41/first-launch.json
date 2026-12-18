@@ -1,0 +1,37 @@
+{
+  "sha256": "06787c22fb36e32895dc0dbddec52c9d847b8df214be34280ef2605d73a316a2",
+  "checks": [
+    {
+      "scenario": "new",
+      "schema": 9,
+      "diagnosticsMatched": true,
+      "secondLaunchExited": true
+    },
+    {
+      "scenario": "reopened",
+      "schema": 9,
+      "diagnosticsMatched": true,
+      "secondLaunchExited": false
+    },
+    {
+      "scenario": "existing-empty",
+      "schema": 1,
+      "diagnosticsMatched": true,
+      "secondLaunchExited": false
+    },
+    {
+      "scenario": "existing-classic",
+      "schema": 1,
+      "diagnosticsMatched": true,
+      "secondLaunchExited": false
+    },
+    {
+      "scenario": "origin-bound",
+      "schema": 4,
+      "diagnosticsMatched": true,
+      "secondLaunchExited": false
+    }
+  ],
+  "originStable": true,
+  "scope": "Clean production executable, isolated local NTFS profiles, instance-tagged background processes terminated after native diagnostic replies. No installation or graceful shutdown test."
+}

@@ -1,5 +1,11 @@
 # Release history
 
+## 12.41 / browser 0.76.5 (development)
+
+- [Copy external partial downloads](docs/managed-recovery-12.41.md) from the configured UDM temporary folder into the new profile with local parts. Leave unrelated jobs and original settings untouched.
+- Reset the temporary folder preference on the copy to prevent later retries from sharing files with the original. Verify the job ID, current folder setting, directory ownership, segment map and copied bytes.
+- Exercise HTTP resume from both layouts and mixed storage migration. Chromium and Firefox receive matching version updates only.
+
 ## 12.40 / browser 0.76.4 (development)
 
 - [Migrate paused ordinary downloads](docs/managed-recovery-12.40.md) with local numbered parts or a single data file. Each profile keeps independent partial files.
