@@ -1,3 +1,4 @@
+#include "RestartTestCatalog.hpp"
 #pragma once
 static void quotaChecks(const fs::path& root,Fixture& fixture){
  Manager m(root/L"quota-state");auto p=m.state["Settings"];p["DownloadFolder"]=utf8((root/L"quota-files").wstring());p["CategoryFolders"]=false;p["QuotaHours"]=1;p["QuotaMb"]=0;m.setSettings(p);
@@ -36,7 +37,7 @@ static void quotaChecks(const fs::path& root,Fixture& fixture){
  {Lock l(m.mutex);m.state["QuotaStart"]=date(epoch()+3600000);m.state["QuotaBytes"]=mb;}
  m.charge(13,c,rate,a);check(num(m.state,"QuotaBytes")==13,"Clock rollback cannot strand a future quota period");
  auto invalid=p;invalid["WarnQuota"]="yes";rejects([&]{m.setSettings(invalid);},"Quota warning setting rejects invalid types");
- reset(mb);m.save();{Manager restored(m.root);auto job=restored.jobs[0];auto token=cancel();auto future=std::async(std::launch::async,[&]{Rate local;try{restored.charge(1,*token,local,job);return true;}catch(const Cancelled&){return false;}});check(wait([&]{return yes(restored.quotaStatus(job),"Waiting");})&&!restored.takeQuotaWarning().empty(),"Restart retains consumed quota and reports a new waiting session");token->stop=true;check(!future.get(),"Restored quota wait remains cancellable");}
+ reset(mb);m.save();{Manager restored(udm::test::savedClassicCatalog(m));auto job=restored.jobs[0];auto token=cancel();auto future=std::async(std::launch::async,[&]{Rate local;try{restored.charge(1,*token,local,job);return true;}catch(const Cancelled&){return false;}});check(wait([&]{return yes(restored.quotaStatus(job),"Waiting");})&&!restored.takeQuotaWarning().empty(),"Restart retains consumed quota and reports a new waiting session");token->stop=true;check(!future.get(),"Restored quota wait remains cancellable");}
  // Exercise the actual segmented HTTP path, not only reservation helpers.
  Manager live(root/L"quota-live");auto settings=live.state["Settings"];settings["DownloadFolder"]=utf8((root/L"quota-live-files").wstring());settings["CategoryFolders"]=false;settings["QuotaMb"]=1;settings["Connections"]=4;settings["Retries"]=0;live.setSettings(settings);auto job=live.add(fixture.url("/range"));live.resume(job);live.tick();
  check(wait([&]{return yes(live.quotaStatus(job),"Waiting");}),"Real segmented HTTP transfer enters quota wait");

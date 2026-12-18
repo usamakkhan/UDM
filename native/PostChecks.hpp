@@ -1,3 +1,4 @@
+#include "RestartTestCatalog.hpp"
 #pragma once
 #include "CapturedResponseTestAccess.hpp"
 #include "PostBodyStore.hpp"
@@ -31,16 +32,16 @@ public:
  Json snapshot(){std::lock_guard<std::mutex> lock(mutex);return records;}
 };
 static void postChecks(const fs::path& root){
- FormFixture fixture;Manager m(root/L"form-downloads");m.state["Settings"]["DownloadFolder"]=utf8((root/L"post-files").wstring());m.state["Settings"]["CategoryFolders"]=false;m.state["Settings"]["ProxyMode"]="Connect directly";
+ FormFixture fixture;udm::test::RestartTestCatalog fixtureCatalog(root/L"form-downloads");fixtureCatalog.current().state["Settings"]["DownloadFolder"]=utf8((root/L"post-files").wstring());fixtureCatalog.current().state["Settings"]["CategoryFolders"]=false;fixtureCatalog.current().state["Settings"]["ProxyMode"]="Connect directly";
  std::string body="export=monthly&token=fixture-secret&name=%E2%9C%93";Json request={{"method","POST"},{"contentType","application/x-www-form-urlencoded"},{"body",b64(Bytes(body.begin(),body.end()))}};
  auto msg=Json{{"action","add"},{"url",fixture.url("/echo")},{"filename","form.bin"},{"request",request},{"downloadLater",true}};
- auto job=m.receive(msg);check(readPostRequest(job->data)["body"]==request["body"]&&job->data.dump().find("fixture-secret")==std::string::npos&&job->data.dump().find(str(request,"body"))==std::string::npos,"POST request survives encrypted browser handoff without plaintext body storage");
- m.beginPrefetch(job);check(!m.isActive(job)&&fixture.snapshot().empty(),"File Info never prefetches or submits a POST");
- auto other=request;other["body"]=b64(Bytes{'x'});auto different=m.offerDownload(fixture.url("/echo"),"","other.bin","Main queue",true,{},other);auto get=m.offerDownload(fixture.url("/echo"),"","get.bin");check(str(different->data,"DuplicateOf").empty()&&str(get->data,"DuplicateOf").empty(),"POST duplicate identity includes method and body, independently of GET");
- job->data["Status"]="Awaiting confirmation";check(m.receive(msg)==job,"Repeated handoff of one pending POST reuses its download record");job->data["Status"]="Paused";
+ auto job=fixtureCatalog.current().receive(msg);check(readPostRequest(job->data)["body"]==request["body"]&&job->data.dump().find("fixture-secret")==std::string::npos&&job->data.dump().find(str(request,"body"))==std::string::npos,"POST request survives encrypted browser handoff without plaintext body storage");
+ fixtureCatalog.current().beginPrefetch(job);check(!fixtureCatalog.current().isActive(job)&&fixture.snapshot().empty(),"File Info never prefetches or submits a POST");
+ auto other=request;other["body"]=b64(Bytes{'x'});auto different=fixtureCatalog.current().offerDownload(fixture.url("/echo"),"","other.bin","Main queue",true,{},other);auto get=fixtureCatalog.current().offerDownload(fixture.url("/echo"),"","get.bin");check(str(different->data,"DuplicateOf").empty()&&str(get->data,"DuplicateOf").empty(),"POST duplicate identity includes method and body, independently of GET");
+ job->data["Status"]="Awaiting confirmation";check(fixtureCatalog.current().receive(msg)==job,"Repeated handoff of one pending POST reuses its download record");job->data["Status"]="Paused";
  auto malformed=request;malformed["contentType"]="text/plain\r\nInjected: yes";rejects([&]{validatePostRequest(malformed,fixture.url("/echo"));},"POST rejects injected Content-Type");malformed=request;malformed["body"]=b64(Bytes(MaxBrowserPostBytes+1,1));rejects([&]{validatePostRequest(malformed,fixture.url("/echo"));},"POST rejects bodies larger than 4 MiB");malformed=request;malformed["body"]="!";rejects([&]{validatePostRequest(malformed,fixture.url("/echo"));},"POST rejects malformed base64");
- rejects([&]{m.configure(job,{{"Url",fixture.url("/other")}});},"POST properties cannot move a stored form body to a different endpoint");check(!m.canRefreshAddress(job),"Generic URL refresh cannot turn a form download into GET");
- transfer(m,job,std::make_shared<Cancel>());auto first=fixture.snapshot();check(readText(job->target())==body&&first.size()==1&&str(first[0],"method")=="POST"&&!yes(first[0],"range")&&!yes(job->data,"RangeSupported"),"One exact POST streams and publishes without probes, ranges or repeat submissions");
+ rejects([&]{fixtureCatalog.current().configure(job,{{"Url",fixture.url("/other")}});},"POST properties cannot move a stored form body to a different endpoint");check(!fixtureCatalog.current().canRefreshAddress(job),"Generic URL refresh cannot turn a form download into GET");
+ transfer(fixtureCatalog.current(),job,std::make_shared<Cancel>());auto first=fixture.snapshot();check(readText(job->target())==body&&first.size()==1&&str(first[0],"method")=="POST"&&!yes(first[0],"range")&&!yes(job->data,"RangeSupported"),"One exact POST streams and publishes without probes, ranges or repeat submissions");
 
  {
   // A POST redirected to GET uses a consolidated file without a trailing hasher.
@@ -82,70 +83,75 @@ static void postChecks(const fs::path& root){
  for(size_t size:{size_t(65537),size_t(262145),size_t(2*1024*1024+17),MaxBrowserPostBytes}){
   Bytes data(size);for(size_t i=0;i<size;++i)data[i]=(unsigned char)((i*37+17)%256);
   auto large=request;large["body"]=b64(data);large["contentType"]="application/octet-stream";
-  auto largeJob=m.add(fixture.url("/echo"),"","large-form.bin","Main queue",true,{},"",large);
-  auto start=fixture.snapshot().size();transfer(m,largeJob,std::make_shared<Cancel>());
+  auto largeJob=fixtureCatalog.current().add(fixture.url("/echo"),"","large-form.bin","Main queue",true,{},"",large);
+  auto start=fixture.snapshot().size();transfer(fixtureCatalog.current(),largeJob,std::make_shared<Cancel>());
   auto rows=fixture.snapshot();auto output=readText(largeJob->target(),MaxBrowserPostBytes+1);
   check(Bytes(output.begin(),output.end())==data&&rows.size()==start+1&&str(rows[start],"body")==str(large,"body")&&!yes(rows[start],"range"),"Large binary POST preserves exact bytes with one native request");
-  Manager reopened(m.root);auto saved=std::find_if(reopened.jobs.begin(),reopened.jobs.end(),[&](const auto& x){return x->id()==largeJob->id();});
+  Manager reopened(udm::test::savedClassicCatalog(fixtureCatalog.current()));auto saved=std::find_if(reopened.jobs.begin(),reopened.jobs.end(),[&](const auto& x){return x->id()==largeJob->id();});
   check(saved!=reopened.jobs.end()&&readPostRequest((*saved)->data)["body"]==large["body"],"Large encrypted POST body survives reopening the saved download catalog");
  }
 
  { // Bodies above the inline limit are staged in chunks over the pipe, sealed outside the catalog, and replayed byte for byte.
   const size_t size=6*1024*1024+13;Bytes data(size);for(size_t i=0;i<size;++i)data[i]=(unsigned char)((i*131+7)%256); // every byte value, including sequences that are not UTF-8
-  const auto sha=sha256Hex(data);auto partOf=[&](const std::string& t){return postBodyPath(m.root,t,L".part");};auto binOf=[&](const std::string& t){return postBodyPath(m.root,t,L".bin");};
-  rejects([&]{beginStagedPostBody(m,{{"size",(i64)MaxBrowserPostBytes},{"sha256",sha},{"contentType","application/octet-stream"}});},"Staging rejects bodies that fit the inline limit");
-  rejects([&]{beginStagedPostBody(m,{{"size",(i64)MaxStagedPostBytes+1},{"sha256",sha},{"contentType","application/octet-stream"}});},"Staging rejects bodies above 64 MiB");
-  rejects([&]{beginStagedPostBody(m,{{"size",(i64)size},{"sha256",sha},{"contentType","text/plain\r\nInjected: yes"}});},"Staging rejects an injected content type");
-  auto begun=beginStagedPostBody(m,{{"size",(i64)size},{"sha256",sha},{"contentType","application/octet-stream"}});const auto token=str(begun,"bodyToken");
+  const auto sha=sha256Hex(data);auto partOf=[&](const std::string& t){return postBodyPath(fixtureCatalog.current().root,t,L".part");};auto binOf=[&](const std::string& t){return postBodyPath(fixtureCatalog.current().root,t,L".bin");};
+  rejects([&]{beginStagedPostBody(fixtureCatalog.current(),{{"size",(i64)MaxBrowserPostBytes},{"sha256",sha},{"contentType","application/octet-stream"}});},"Staging rejects bodies that fit the inline limit");
+  rejects([&]{beginStagedPostBody(fixtureCatalog.current(),{{"size",(i64)MaxStagedPostBytes+1},{"sha256",sha},{"contentType","application/octet-stream"}});},"Staging rejects bodies above 64 MiB");
+  rejects([&]{beginStagedPostBody(fixtureCatalog.current(),{{"size",(i64)size},{"sha256",sha},{"contentType","text/plain\r\nInjected: yes"}});},"Staging rejects an injected content type");
+  auto begun=beginStagedPostBody(fixtureCatalog.current(),{{"size",(i64)size},{"sha256",sha},{"contentType","application/octet-stream"}});const auto token=str(begun,"bodyToken");
   check(yes(begun,"ok")&&postBodyToken(token)&&num(begun,"chunkBytes")==(i64)PostBodyChunkBytes&&fs::exists(partOf(token)),"Staging opens a part file and advertises the chunk size");
-  auto chunk=[&](size_t offset,size_t count){return appendStagedPostBody(m,{{"bodyToken",token},{"offset",(i64)offset},{"data",b64(Bytes(data.begin()+offset,data.begin()+offset+count))}});};
+  auto chunk=[&](size_t offset,size_t count){return appendStagedPostBody(fixtureCatalog.current(),{{"bodyToken",token},{"offset",(i64)offset},{"data",b64(Bytes(data.begin()+offset,data.begin()+offset+count))}});};
   rejects([&]{chunk(PostBodyChunkBytes,size-PostBodyChunkBytes);},"Chunks must arrive in order");
-  rejects([&]{appendStagedPostBody(m,{{"bodyToken","0123456789abcdef0123456789abcdef"},{"offset",0},{"data",b64(Bytes{1})}});},"Unknown body tokens are rejected");
-  rejects([&]{appendStagedPostBody(m,{{"bodyToken",token},{"offset",0},{"data",b64(Bytes(PostBodyChunkBytes+1,1))}});},"Chunks above the frame budget are rejected");
-  rejects([&]{finishStagedPostBody(m,{{"bodyToken",token}});},"An incomplete body cannot be finished");
+  rejects([&]{appendStagedPostBody(fixtureCatalog.current(),{{"bodyToken","0123456789abcdef0123456789abcdef"},{"offset",0},{"data",b64(Bytes{1})}});},"Unknown body tokens are rejected");
+  rejects([&]{appendStagedPostBody(fixtureCatalog.current(),{{"bodyToken",token},{"offset",0},{"data",b64(Bytes(PostBodyChunkBytes+1,1))}});},"Chunks above the frame budget are rejected");
+  rejects([&]{finishStagedPostBody(fixtureCatalog.current(),{{"bodyToken",token}});},"An incomplete body cannot be finished");
   size_t sent=0;bool acknowledged=true;while(sent<size){auto n=std::min(PostBodyChunkBytes,size-sent);auto reply=chunk(sent,n);sent+=n;acknowledged=acknowledged&&yes(reply,"ok")&&num(reply,"received")==(i64)sent;}
   check(acknowledged&&fs::file_size(partOf(token))==size,"Each chunk is acknowledged with the bytes received so far");
-  rejects([&]{appendStagedPostBody(m,{{"bodyToken",token},{"offset",(i64)size},{"data",b64(Bytes{1})}});},"Chunks past the declared size are rejected");
-  auto finished=finishStagedPostBody(m,{{"bodyToken",token}});auto request=finished["request"];
+  rejects([&]{appendStagedPostBody(fixtureCatalog.current(),{{"bodyToken",token},{"offset",(i64)size},{"data",b64(Bytes{1})}});},"Chunks past the declared size are rejected");
+  auto finished=finishStagedPostBody(fixtureCatalog.current(),{{"bodyToken",token}});auto request=finished["request"];
   check(yes(finished,"ok")&&str(request,"bodyFile")==token&&num(request,"bodySize")==(i64)size&&str(request,"bodySha256")==sha&&fs::exists(binOf(token))&&!fs::exists(partOf(token)),"Finishing verifies the checksum and seals the body file");
   auto stored=readText(binOf(token),MaxStagedPostBytes*2);check(stored.size()>=size&&stored.find(std::string(data.begin()+4096,data.begin()+4096+256))==std::string::npos,"The sealed body file holds no plaintext run of the body");
-  rejects([&]{finishStagedPostBody(m,{{"bodyToken",token}});},"A finished token cannot be finished twice");
+  rejects([&]{finishStagedPostBody(fixtureCatalog.current(),{{"bodyToken",token}});},"A finished token cannot be finished twice");
   auto forged=request;forged["bodyFile"]="../state.json";rejects([&]{validatePostRequest(forged,fixture.url("/echo"));},"Body references are bare hex tokens, never paths");
   forged=request;forged["bodySize"]=(i64)MaxBrowserPostBytes;rejects([&]{validatePostRequest(forged,fixture.url("/echo"));},"A staged reference cannot describe an inline-sized body");
   forged=request;forged["body"]="";rejects([&]{validatePostRequest(forged,fixture.url("/echo"));},"A request carries either inline bytes or a staged reference, not both");
-  auto staged=m.add(fixture.url("/echo"),"","staged-form.bin","Main queue",true,{},"",request);
+  auto staged=fixtureCatalog.current().add(fixture.url("/echo"),"","staged-form.bin","Main queue",true,{},"",request);
   check(!str(staged->data,"ProtectedRequest").empty()&&staged->data.dump().size()<8192&&readPostRequest(staged->data)["bodyFile"]==token,"The download record keeps a small reference to the staged body rather than the bytes");
-  auto start=fixture.snapshot().size();transfer(m,staged,std::make_shared<Cancel>());auto rows=fixture.snapshot();auto output=readText(staged->target(),MaxStagedPostBytes+1);
+  auto start=fixture.snapshot().size();transfer(fixtureCatalog.current(),staged,std::make_shared<Cancel>());auto rows=fixture.snapshot();auto output=readText(staged->target(),MaxStagedPostBytes+1);
   check(Bytes(output.begin(),output.end())==data&&rows.size()==start+1&&str(rows[start],"body")==b64(data)&&str(rows[start],"method")=="POST"&&!yes(rows[start],"range"),"A staged body is submitted once with exactly the original bytes");
-  {Manager reopened(m.root);auto saved=std::find_if(reopened.jobs.begin(),reopened.jobs.end(),[&](const auto& x){return x->id()==staged->id();});
+  {auto& reopened=fixtureCatalog.restart();auto saved=std::find_if(reopened.jobs.begin(),reopened.jobs.end(),[&](const auto& x){return x->id()==staged->id();});
    check(saved!=reopened.jobs.end()&&readStagedPostBody(reopened,readPostRequest((*saved)->data))==data&&fs::exists(binOf(token)),"The staged body survives reopening the catalog and still verifies");}
-  auto copy=m.redownload(staged);check(readPostRequest(copy->data)["bodyFile"]==token,"Redownload shares the staged body reference");
-  {auto exported=exportCatalog(m,{copy},true)["Downloads"][0];check(yes(exported,"RequiresRequestCapture")&&!exported.contains("ProtectedRequest")&&!exportCatalog(m,{staged},true)["Downloads"][0].contains("ProtectedRequest"),"Catalog export never carries a staged body reference, even with credentials");}
-  m.remove(staged);check(fs::exists(binOf(token)),"The body file stays while another record references it");m.remove(copy);check(!fs::exists(binOf(token)),"Removing the last reference deletes the body file");
-  auto orphan=m.add(fixture.url("/echo"),"","orphan.bin","Main queue",true,{},"",request);rejects([&]{transfer(m,orphan,std::make_shared<Cancel>());},"A missing staged body stops the transfer before any request");
-  check(fixture.snapshot().size()==rows.size()&&!yes(orphan->data,"PostAttempted"),"A stopped transfer sends nothing and leaves the form unattempted");m.remove(orphan);
-  Bytes other=data;other[100]^=1;auto bad=beginStagedPostBody(m,{{"size",(i64)size},{"sha256",sha256Hex(other)},{"contentType","application/octet-stream"}});const auto badToken=str(bad,"bodyToken");
-  sent=0;while(sent<size){auto n=std::min(PostBodyChunkBytes,size-sent);appendStagedPostBody(m,{{"bodyToken",badToken},{"offset",(i64)sent},{"data",b64(Bytes(data.begin()+sent,data.begin()+sent+n))}});sent+=n;}
-  rejects([&]{finishStagedPostBody(m,{{"bodyToken",badToken}});},"A body whose bytes do not match the declared checksum is rejected");
+  const auto rebind=[&](JobPtr& previous){
+   for(const auto& current:fixtureCatalog.current().jobs)if(current->id()==previous->id()){previous=current;return;}
+   throw std::runtime_error("Saved POST job missing after restart");
+  };
+  rebind(staged);rebind(job);
+  auto copy=fixtureCatalog.current().redownload(staged);check(readPostRequest(copy->data)["bodyFile"]==token,"Redownload shares the staged body reference");
+  {auto exported=exportCatalog(fixtureCatalog.current(),{copy},true)["Downloads"][0];check(yes(exported,"RequiresRequestCapture")&&!exported.contains("ProtectedRequest")&&!exportCatalog(fixtureCatalog.current(),{staged},true)["Downloads"][0].contains("ProtectedRequest"),"Catalog export never carries a staged body reference, even with credentials");}
+  fixtureCatalog.current().remove(staged);check(fs::exists(binOf(token)),"The body file stays while another record references it");fixtureCatalog.current().remove(copy);check(!fs::exists(binOf(token)),"Removing the last reference deletes the body file");
+  auto orphan=fixtureCatalog.current().add(fixture.url("/echo"),"","orphan.bin","Main queue",true,{},"",request);rejects([&]{transfer(fixtureCatalog.current(),orphan,std::make_shared<Cancel>());},"A missing staged body stops the transfer before any request");
+  check(fixture.snapshot().size()==rows.size()&&!yes(orphan->data,"PostAttempted"),"A stopped transfer sends nothing and leaves the form unattempted");fixtureCatalog.current().remove(orphan);
+  Bytes other=data;other[100]^=1;auto bad=beginStagedPostBody(fixtureCatalog.current(),{{"size",(i64)size},{"sha256",sha256Hex(other)},{"contentType","application/octet-stream"}});const auto badToken=str(bad,"bodyToken");
+  sent=0;while(sent<size){auto n=std::min(PostBodyChunkBytes,size-sent);appendStagedPostBody(fixtureCatalog.current(),{{"bodyToken",badToken},{"offset",(i64)sent},{"data",b64(Bytes(data.begin()+sent,data.begin()+sent+n))}});sent+=n;}
+  rejects([&]{finishStagedPostBody(fixtureCatalog.current(),{{"bodyToken",badToken}});},"A body whose bytes do not match the declared checksum is rejected");
   check(!fs::exists(partOf(badToken))&&!fs::exists(binOf(badToken)),"A rejected staging leaves no files behind");
-  {std::ofstream stray(partOf("ffffffffffffffffffffffffffffffff"),std::ios::binary);stray<<"left by a crash";}pruneStagedPostBodies(m);check(!fs::exists(partOf("ffffffffffffffffffffffffffffffff")),"Part files no staging owns are pruned");
+  {std::ofstream stray(partOf("ffffffffffffffffffffffffffffffff"),std::ios::binary);stray<<"left by a crash";}pruneStagedPostBodies(fixtureCatalog.current());check(!fs::exists(partOf("ffffffffffffffffffffffffffffffff")),"Part files no staging owns are pruned");
  }
  {Manager full(root/L"post-catalog-limit");full.state["Settings"]["DownloadFolder"]=utf8((root/L"post-catalog-files").wstring());full.save();auto saved=readText(full.root/L"state.json");
   full.state["FixturePadding"]=std::string(32*1024*1024-512,'x');
   rejects([&]{full.add(fixture.url("/echo"),"","overflow.bin","Main queue",true,{},"",request);},"A POST that would exceed reloadable history size is rejected before acknowledgement");
-  check(full.jobs.empty()&&readText(full.root/L"state.json")==saved&&Manager(full.root).jobs.empty(),"Oversized history keeps the previous catalog readable and rolls back the new job");
+  check(full.jobs.empty()&&readText(full.root/L"state.json")==saved&&Manager(udm::test::savedClassicCatalog(full)).jobs.empty(),"Oversized history keeps the previous catalog readable and rolls back the new job");
   full.state.erase("FixturePadding");
  }
- auto copy=m.redownload(job);check(readPostRequest(copy->data)==readPostRequest(job->data),"Explicit redownload retains the encrypted form request");
- auto normal=exportCatalog(m,{job});check(yes(normal["Downloads"][0],"RequiresRequestCapture")&&!normal["Downloads"][0].contains("ProtectedRequest"),"Catalog omits POST bodies unless encrypted credentials are explicitly included");
- Manager imported(root/L"post-import");importCatalog(imported,normal,utf8((root/L"post-import-files").wstring()));rejects([&]{imported.resume(imported.jobs[0]);},"Catalog without a form body requires browser recapture rather than GET");auto protectedCopy=exportCatalog(m,{job},true);Manager restored(root/L"post-import-encrypted");importCatalog(restored,protectedCopy,utf8((root/L"post-import-encrypted-files").wstring()),true);check(readPostRequest(restored.jobs[0]->data)==readPostRequest(job->data),"Encrypted catalog restores the exact form request for the same Windows account");
- auto make=[&](const char* route){return m.add(fixture.url(route),"","post.bin","Main queue",true,{},"",request);};
- auto redirect=make("/303");size_t before=fixture.snapshot().size();transfer(m,redirect,std::make_shared<Cancel>());auto records=fixture.snapshot();int posts=0,gets=0;for(size_t i=before;i<records.size();++i)(str(records[i],"method")=="POST"?posts:gets)++;check(posts==1&&gets==1&&readText(redirect->target())==fixture.payload,"303 uses one full GET for a file below the parallel threshold");
- auto same=make("/307");before=fixture.snapshot().size();transfer(m,same,std::make_shared<Cancel>());records=fixture.snapshot();check(records.size()==before+2&&str(records[before],"body")==str(records[before+1],"body")&&readText(same->target())==body,"Same-origin 307 preserves exact form body");
- auto cross=make("/cross307");before=fixture.snapshot().size();rejects([&]{transfer(m,cross,std::make_shared<Cancel>());},"Cross-origin 307 does not disclose the form body");check(fixture.snapshot().size()==before+1,"Cross-origin POST redirect sends no request to the new origin");
- auto busy=make("/busy");before=fixture.snapshot().size();rejects([&]{transfer(m,busy,std::make_shared<Cancel>());},"Failed form submission surfaces its HTTP error");check(fixture.snapshot().size()==before+1,"503 does not cause automatic form resubmission");rejects([&]{transfer(m,busy,std::make_shared<Cancel>());},"Repeated worker invocation cannot replay an attempted form");check(fixture.snapshot().size()==before+1,"Attempt marker persists before the first network submission");
- busy->data["Status"]="Failed";m.resume(busy);check(!yes(busy->data,"PostAttempted"),"Explicit Start re-arms a failed form submission");m.pause(busy);
- auto shortJob=make("/short");rejects([&]{transfer(m,shortJob,std::make_shared<Cancel>());},"Truncated POST response is never published as complete");check(!fs::exists(shortJob->target()),"Truncated form response preserves the output destination");
+ auto copy=fixtureCatalog.current().redownload(job);check(readPostRequest(copy->data)==readPostRequest(job->data),"Explicit redownload retains the encrypted form request");
+ auto normal=exportCatalog(fixtureCatalog.current(),{job});check(yes(normal["Downloads"][0],"RequiresRequestCapture")&&!normal["Downloads"][0].contains("ProtectedRequest"),"Catalog omits POST bodies unless encrypted credentials are explicitly included");
+ Manager imported(root/L"post-import");importCatalog(imported,normal,utf8((root/L"post-import-files").wstring()));rejects([&]{imported.resume(imported.jobs[0]);},"Catalog without a form body requires browser recapture rather than GET");auto protectedCopy=exportCatalog(fixtureCatalog.current(),{job},true);Manager restored(root/L"post-import-encrypted");importCatalog(restored,protectedCopy,utf8((root/L"post-import-encrypted-files").wstring()),true);check(readPostRequest(restored.jobs[0]->data)==readPostRequest(job->data),"Encrypted catalog restores the exact form request for the same Windows account");
+ auto make=[&](const char* route){return fixtureCatalog.current().add(fixture.url(route),"","post.bin","Main queue",true,{},"",request);};
+ auto redirect=make("/303");size_t before=fixture.snapshot().size();transfer(fixtureCatalog.current(),redirect,std::make_shared<Cancel>());auto records=fixture.snapshot();int posts=0,gets=0;for(size_t i=before;i<records.size();++i)(str(records[i],"method")=="POST"?posts:gets)++;check(posts==1&&gets==1&&readText(redirect->target())==fixture.payload,"303 uses one full GET for a file below the parallel threshold");
+ auto same=make("/307");before=fixture.snapshot().size();transfer(fixtureCatalog.current(),same,std::make_shared<Cancel>());records=fixture.snapshot();check(records.size()==before+2&&str(records[before],"body")==str(records[before+1],"body")&&readText(same->target())==body,"Same-origin 307 preserves exact form body");
+ auto cross=make("/cross307");before=fixture.snapshot().size();rejects([&]{transfer(fixtureCatalog.current(),cross,std::make_shared<Cancel>());},"Cross-origin 307 does not disclose the form body");check(fixture.snapshot().size()==before+1,"Cross-origin POST redirect sends no request to the new origin");
+ auto busy=make("/busy");before=fixture.snapshot().size();rejects([&]{transfer(fixtureCatalog.current(),busy,std::make_shared<Cancel>());},"Failed form submission surfaces its HTTP error");check(fixture.snapshot().size()==before+1,"503 does not cause automatic form resubmission");rejects([&]{transfer(fixtureCatalog.current(),busy,std::make_shared<Cancel>());},"Repeated worker invocation cannot replay an attempted form");check(fixture.snapshot().size()==before+1,"Attempt marker persists before the first network submission");
+ busy->data["Status"]="Failed";fixtureCatalog.current().resume(busy);check(!yes(busy->data,"PostAttempted"),"Explicit Start re-arms a failed form submission");fixtureCatalog.current().pause(busy);
+ auto shortJob=make("/short");rejects([&]{transfer(fixtureCatalog.current(),shortJob,std::make_shared<Cancel>());},"Truncated POST response is never published as complete");check(!fs::exists(shortJob->target()),"Truncated form response preserves the output destination");
 }
 static void completionActionChecks(const fs::path& root){
  Manager m(root/L"completion-actions");auto job=m.add("https://example.test/file.bin",utf8((root/L"completion-files").wstring()));

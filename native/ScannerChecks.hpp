@@ -1,3 +1,4 @@
+#include "RestartTestCatalog.hpp"
 #pragma once
 #include "Scanner.hpp"
 #include <shellapi.h>
@@ -53,7 +54,7 @@ static void scannerChecks(const udm::fs::path& root,Fixture& fixture){
  auto configure=[&](Manager& m,const char* scenario,int code,int delay){auto p=m.state["Settings"];p["DownloadFolder"]=utf8((base/wide(scenario)).wstring());p["CategoryFolders"]=false;p["ProxyMode"]="Connect directly";p["Connections"]=2;p["ScanProgram"]=utf8(exe);p["ScanArguments"]=specification(scenario,code,delay);m.setSettings(p);};
  auto wait=[&](Manager& m,JobPtr job){for(int i=0;i<1200;++i){m.tick();if(!m.isActive(job)&&str(job->data,"Status")=="Complete")return;Sleep(10);}throw std::runtime_error("Scanner manager fixture timed out.");};
  {
-  Manager m(base/L"manager-success");configure(m,"managed",0,1200);auto q=defaultQueue();q["FinishAction"]="Exit UDM";m.setQueue(q);std::atomic_int completed{0};m.event=[&](JobPtr j,bool done){if(done&&str(j->data.value("ScanResult",Json::object()),"Status")=="Finished")++completed;};
+  udm::test::RestartTestCatalog fixtureCatalog(base/L"manager-success");auto& m=fixtureCatalog.current();configure(m,"managed",0,1200);auto q=defaultQueue();q["FinishAction"]="Exit UDM";m.setQueue(q);std::atomic_int completed{0};m.event=[&](JobPtr j,bool done){if(done&&str(j->data.value("ScanResult",Json::object()),"Status")=="Finished")++completed;};
   auto job=m.add(fixture.url("/range"),"","managed.bin","Main queue",false);m.setCompletionAction(job,"Open downloaded file",30,false);m.tick();
   for(int i=0;i<700&&!fs::exists(base/L"managed-receipt.json");++i)Sleep(10);
   check(m.isActive(job)&&str(job->data["ScanResult"],"Status")=="Running"&&completed==0&&m.takeDownloadCompletion(job).empty()&&m.takeQueueCompletions().empty(),"Downloads retain active ownership and defer events/actions while scanning");
@@ -61,7 +62,7 @@ static void scannerChecks(const udm::fs::path& root,Fixture& fixture){
   wait(m,job);m.tick();check(readText(job->target())==fixture.payload&&completed==1&&!m.takeDownloadCompletion(job).empty(),"Completion event follows scanner exit and exact downloaded bytes survive");
   check(m.takeQueueCompletions().size()==1,"Queue completion is released after a successful scanner exit");
   auto before=fixture.requests.load();m.scanAgain(job);wait(m,job);check(fixture.requests==before&&completed==1,"Manual rescan makes no network request and does not replay download completion");
-  m.stop();Manager restored(m.root);check(str(restored.jobs[0]->data["ScanResult"],"Status")=="Finished"&&str(restored.jobs[0]->data,"Status")=="Complete","Scanner result survives app restart");
+  auto& restored=fixtureCatalog.restart();check(str(restored.jobs[0]->data["ScanResult"],"Status")=="Finished"&&str(restored.jobs[0]->data,"Status")=="Complete","Scanner result survives app restart");
  }
  {
   Manager m(base/L"manager-attention");configure(m,"managed-error",7,10);auto q=defaultQueue();q["FinishAction"]="Exit UDM";m.setQueue(q);auto job=m.add(fixture.url("/range"),"","attention.bin","Main queue",false);m.setCompletionAction(job,"Open downloaded file",30,false);wait(m,job);m.tick();
@@ -80,6 +81,6 @@ static void scannerChecks(const udm::fs::path& root,Fixture& fixture){
   check(fs::exists(base/L"sync-replaced-receipt.json")&&m.jobs.size()==2,"Synchronized replacement files also run the configured scanner");
  }
  {
-  Manager m(base/L"manager-restore");auto job=m.add(fixture.url("/range"),utf8(base.wstring()),"restore.bin");job->data["Status"]="Complete";job->data["ScanResult"]={{"Status","Running"}};m.save();Manager reopened(m.root);check(str(reopened.jobs[0]->data["ScanResult"],"Status")=="Interrupted","Persisted running scan is recovered without relaunching an external process");
+  udm::test::RestartTestCatalog fixtureCatalog(base/L"manager-restore");auto& m=fixtureCatalog.current();auto job=m.add(fixture.url("/range"),utf8(base.wstring()),"restore.bin");job->data["Status"]="Complete";job->data["ScanResult"]={{"Status","Running"}};m.save();auto& reopened=fixtureCatalog.restart();check(str(reopened.jobs[0]->data["ScanResult"],"Status")=="Interrupted","Persisted running scan is recovered without relaunching an external process");
  }
 }

@@ -447,7 +447,7 @@ void Manager::saveCatalog(bool changedOnly,const std::function<void(const char*)
  // Publish the cached checkpoint only after its file replacement succeeds.
  // The manager lock is never taken while the write mutex is held: a worker that
  // saves under the manager lock may be waiting for this write to finish.
- bool controlsPublished=false,nonControl=false;
+ bool deliveringPublicationReply=false;
  try{
  if(enclosingImage&&enclosingImage->isProposal()){if(checkpoint)checkpoint("restart-catalog-proposal-frozen");enclosingImage->validate(*this);return;}
  if(enclosingImage&&checkpoint)checkpoint("restart-catalog-image-frozen");
@@ -476,17 +476,24 @@ void Manager::saveCatalog(bool changedOnly,const std::function<void(const char*)
  adoptStagedPostBodies(root,current);
  publication.published(sequence);
  duplicateChoice.published(sequence);
- controlsPublished=publicationProof.controlsPublished(sequence);nonControl=publicationProof.nonControl();
+ const bool controlsPublished=publicationProof.controlsPublished(sequence),nonControl=publicationProof.nonControl();
  publicationProof.published(sequence);
  // Install the proven checkpoint before fallible reply/observer delivery. A
  // lost reply must not make shutdown repeat the same durable catalog write.
  {Lock l(mutex);if(sequence==catalogSequence){checkpointState=std::move(current);if(enclosingImage)checkpointText=output;else checkpointText=std::move(serialized);checkpointSequence=sequence;PublicationCatalogProof::projectRetainedRestarts(*this,state);storageError.clear();}}
- }catch(const std::exception& e){Lock l(mutex);if(sequence==catalogSequence)storageError=e.what();throw;}
- // Reply observers may throw after all durable proofs and the checkpoint are
- // installed. Propagate their error without marking the disk write as failed.
  if(controlsPublished&&checkpoint)checkpoint("control-catalog-written");
- if(nonControl&&checkpoint)checkpoint("publication-catalog-written");
+ // Only this callback reports an already proven file publication. Preserve
+ // independent control and duplicate participants' own error reporting.
+ if(nonControl&&checkpoint){
+  deliveringPublicationReply=true;
+  checkpoint("publication-catalog-written");
+  deliveringPublicationReply=false;
+ }
  if(duplicateChoice&&checkpoint)checkpoint("duplicate-choice-catalog-written");
+ }catch(const std::exception& e){
+  if(!deliveringPublicationReply){Lock l(mutex);if(sequence==catalogSequence)storageError=e.what();}
+  throw;
+ }
 }
 bool Manager::jobMatchesCheckpoint(const Job& job,const Json& saved){
  if(!saved.is_object()||saved.size()!=job.data.size()+!job.data.contains("Video")+!job.data.contains("Audio"))return false;
