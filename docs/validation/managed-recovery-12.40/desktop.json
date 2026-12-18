@@ -1,0 +1,20 @@
+{
+  "exeSha256": "fa11f3b60bb3f00090e5eed55c84f7280e407f39db1c5fe6a2e9b0669572c5aa",
+  "checks": [
+    {
+      "phase": "group-source-claims-ready",
+      "sourceNamesBefore": 3,
+      "remainingOriginals": 0,
+      "finalAndCurrentIdentityAndContentPreserved": true,
+      "durableOutcome": true
+    },
+    {
+      "phase": "group-source-source-handled",
+      "sourceNamesBefore": 2,
+      "remainingOriginals": 0,
+      "finalAndCurrentIdentityAndContentPreserved": true,
+      "durableOutcome": true
+    }
+  ],
+  "scope": "Isolated production desktop, synthetic crash fixtures created with a development actor linked to 12.30 core objects. Only the test instances were terminated after observation. No installation or normal shutdown claim."
+}

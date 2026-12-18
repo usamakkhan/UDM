@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "name": "An actual accepted parent captures unsaved native BEFORE metadata without an extra primary save",
+      "passed": true
+    },
+    {
+      "name": "Foreign managers cannot reuse the native parent capture",
+      "passed": true
+    },
+    {
+      "name": "The parent capture remains bound to its actual thread",
+      "passed": true
+    },
+    {
+      "name": "A changed live BEFORE is rejected",
+      "passed": true
+    },
+    {
+      "name": "An equal-JSON replacement does not inherit native producer identity",
+      "passed": true
+    },
+    {
+      "name": "The actual newly created source binds the captured unsaved BEFORE and independent parent",
+      "passed": true
+    },
+    {
+      "name": "Read-only parent binding neither publishes a catalog nor retires original input bytes",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "scope": "Native live-parent capture and genuine new-source BEFORE binding only. No original creator reconstruction, containing continuation enrollment, retired-source bridge or adoption/retirement."
+}

@@ -1,5 +1,11 @@
 # Release history
 
+## 12.40 / browser 0.76.4 (development)
+
+- [Migrate paused ordinary downloads](docs/managed-recovery-12.40.md) with local numbered parts or a single data file. Each profile keeps independent partial files.
+- Check ranges, progress totals, file lengths and SHA-256 digests. Reject extra files, hard links, inconsistent progress and active writers.
+- Test HTTP range resume and completed content from both layouts. Chromium and Firefox versions advance together with no browser behavior changes.
+
 ## 12.39 / browser 0.76.3 (development)
 
 - Use [Migrate profile in Recovery Center](docs/managed-recovery-12.39.md) to copy an eligible classic catalog beside the original and optionally open the copy for one session.

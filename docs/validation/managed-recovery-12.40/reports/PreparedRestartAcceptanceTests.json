@@ -1,0 +1,476 @@
+{
+  "cases": [
+    {
+      "closedChain": 1
+    },
+    {
+      "closedChain": 2
+    },
+    {
+      "closedChain": 8
+    },
+    {
+      "closedChain": 128
+    },
+    {
+      "refusal": "empty"
+    },
+    {
+      "refusal": "null"
+    },
+    {
+      "refusal": "released"
+    },
+    {
+      "refusal": "foreign-origin"
+    },
+    {
+      "refusal": "foreign-directory"
+    },
+    {
+      "refusal": "missing-tail"
+    },
+    {
+      "refusal": "reverse"
+    },
+    {
+      "refusal": "foreign-job"
+    },
+    {
+      "refusal": "foreign-root"
+    },
+    {
+      "refusal": "changed-generation"
+    },
+    {
+      "refusal": "changed-routing"
+    },
+    {
+      "refusal": "ambiguous-catalog"
+    },
+    {
+      "refusal": "too-many"
+    },
+    {
+      "cancellation": "before",
+      "sameOwnerRetry": true,
+      "stages": 0
+    },
+    {
+      "cancellation": "created",
+      "sameOwnerRetry": true,
+      "stages": 1
+    },
+    {
+      "cancellation": "flushed",
+      "sameOwnerRetry": true,
+      "stages": 1
+    },
+    {
+      "cancellation": "descriptor",
+      "sameOwnerRetry": true,
+      "stages": 1
+    }
+  ],
+  "checks": [
+    {
+      "name": "The native source cohort owns an unpublished acceptance stage and no final record",
+      "passed": true
+    },
+    {
+      "name": "Typed preparation creates and flushes without publishing or closing the writer",
+      "passed": true
+    },
+    {
+      "name": "Actual original creators produce the complete closed ancestry in newest-first order",
+      "passed": true
+    },
+    {
+      "name": "Prepared proof retains bounded identities and digests without request or routing bodies",
+      "passed": true
+    },
+    {
+      "name": "A stable snapshot cannot bypass the still-held native writer",
+      "passed": true
+    },
+    {
+      "name": "The actual flushed writer object and payload match the generated descriptor",
+      "passed": true
+    },
+    {
+      "name": "Descriptor names come from the original stage writer and captured attempt",
+      "passed": true
+    },
+    {
+      "name": "Preparation retains every original source pin and the candidate writer exclusion",
+      "passed": true
+    },
+    {
+      "name": "Releasing an unpublished owner preserves its stage and releases only its original source handles",
+      "passed": true
+    },
+    {
+      "name": "Preparation and abandonment preserve all original catalog, source and unrelated bytes and timestamps",
+      "passed": true
+    },
+    {
+      "name": "The native source cohort owns an unpublished acceptance stage and no final record",
+      "passed": true
+    },
+    {
+      "name": "Typed preparation creates and flushes without publishing or closing the writer",
+      "passed": true
+    },
+    {
+      "name": "Actual original creators produce the complete closed ancestry in newest-first order",
+      "passed": true
+    },
+    {
+      "name": "Prepared proof retains bounded identities and digests without request or routing bodies",
+      "passed": true
+    },
+    {
+      "name": "A stable snapshot cannot bypass the still-held native writer",
+      "passed": true
+    },
+    {
+      "name": "The actual flushed writer object and payload match the generated descriptor",
+      "passed": true
+    },
+    {
+      "name": "Descriptor names come from the original stage writer and captured attempt",
+      "passed": true
+    },
+    {
+      "name": "Preparation retains every original source pin and the candidate writer exclusion",
+      "passed": true
+    },
+    {
+      "name": "Releasing an unpublished owner preserves its stage and releases only its original source handles",
+      "passed": true
+    },
+    {
+      "name": "Preparation and abandonment preserve all original catalog, source and unrelated bytes and timestamps",
+      "passed": true
+    },
+    {
+      "name": "The native source cohort owns an unpublished acceptance stage and no final record",
+      "passed": true
+    },
+    {
+      "name": "Typed preparation creates and flushes without publishing or closing the writer",
+      "passed": true
+    },
+    {
+      "name": "Actual original creators produce the complete closed ancestry in newest-first order",
+      "passed": true
+    },
+    {
+      "name": "Prepared proof retains bounded identities and digests without request or routing bodies",
+      "passed": true
+    },
+    {
+      "name": "A stable snapshot cannot bypass the still-held native writer",
+      "passed": true
+    },
+    {
+      "name": "The actual flushed writer object and payload match the generated descriptor",
+      "passed": true
+    },
+    {
+      "name": "Descriptor names come from the original stage writer and captured attempt",
+      "passed": true
+    },
+    {
+      "name": "Preparation retains every original source pin and the candidate writer exclusion",
+      "passed": true
+    },
+    {
+      "name": "Releasing an unpublished owner preserves its stage and releases only its original source handles",
+      "passed": true
+    },
+    {
+      "name": "Preparation and abandonment preserve all original catalog, source and unrelated bytes and timestamps",
+      "passed": true
+    },
+    {
+      "name": "The native source cohort owns an unpublished acceptance stage and no final record",
+      "passed": true
+    },
+    {
+      "name": "Typed preparation creates and flushes without publishing or closing the writer",
+      "passed": true
+    },
+    {
+      "name": "Actual original creators produce the complete closed ancestry in newest-first order",
+      "passed": true
+    },
+    {
+      "name": "Prepared proof retains bounded identities and digests without request or routing bodies",
+      "passed": true
+    },
+    {
+      "name": "A stable snapshot cannot bypass the still-held native writer",
+      "passed": true
+    },
+    {
+      "name": "The actual flushed writer object and payload match the generated descriptor",
+      "passed": true
+    },
+    {
+      "name": "Descriptor names come from the original stage writer and captured attempt",
+      "passed": true
+    },
+    {
+      "name": "Preparation retains every original source pin and the candidate writer exclusion",
+      "passed": true
+    },
+    {
+      "name": "Releasing an unpublished owner preserves its stage and releases only its original source handles",
+      "passed": true
+    },
+    {
+      "name": "Preparation and abandonment preserve all original catalog, source and unrelated bytes and timestamps",
+      "passed": true
+    },
+    {
+      "name": "Incomplete, foreign, unavailable or ambiguous source/decision inputs refuse typed staging",
+      "passed": true
+    },
+    {
+      "name": "Invalid inputs create no stage or final file and preserve all original bytes and timestamps",
+      "passed": true
+    },
+    {
+      "name": "Refused preparation retains the caller cohort and every still-live original source pin",
+      "passed": true
+    },
+    {
+      "name": "Incomplete, foreign, unavailable or ambiguous source/decision inputs refuse typed staging",
+      "passed": true
+    },
+    {
+      "name": "Invalid inputs create no stage or final file and preserve all original bytes and timestamps",
+      "passed": true
+    },
+    {
+      "name": "Refused preparation retains the caller cohort and every still-live original source pin",
+      "passed": true
+    },
+    {
+      "name": "Incomplete, foreign, unavailable or ambiguous source/decision inputs refuse typed staging",
+      "passed": true
+    },
+    {
+      "name": "Invalid inputs create no stage or final file and preserve all original bytes and timestamps",
+      "passed": true
+    },
+    {
+      "name": "Refused preparation retains the caller cohort and every still-live original source pin",
+      "passed": true
+    },
+    {
+      "name": "Incomplete, foreign, unavailable or ambiguous source/decision inputs refuse typed staging",
+      "passed": true
+    },
+    {
+      "name": "Invalid inputs create no stage or final file and preserve all original bytes and timestamps",
+      "passed": true
+    },
+    {
+      "name": "Refused preparation retains the caller cohort and every still-live original source pin",
+      "passed": true
+    },
+    {
+      "name": "Incomplete, foreign, unavailable or ambiguous source/decision inputs refuse typed staging",
+      "passed": true
+    },
+    {
+      "name": "Invalid inputs create no stage or final file and preserve all original bytes and timestamps",
+      "passed": true
+    },
+    {
+      "name": "Refused preparation retains the caller cohort and every still-live original source pin",
+      "passed": true
+    },
+    {
+      "name": "Incomplete, foreign, unavailable or ambiguous source/decision inputs refuse typed staging",
+      "passed": true
+    },
+    {
+      "name": "Invalid inputs create no stage or final file and preserve all original bytes and timestamps",
+      "passed": true
+    },
+    {
+      "name": "Refused preparation retains the caller cohort and every still-live original source pin",
+      "passed": true
+    },
+    {
+      "name": "Incomplete, foreign, unavailable or ambiguous source/decision inputs refuse typed staging",
+      "passed": true
+    },
+    {
+      "name": "Invalid inputs create no stage or final file and preserve all original bytes and timestamps",
+      "passed": true
+    },
+    {
+      "name": "Refused preparation retains the caller cohort and every still-live original source pin",
+      "passed": true
+    },
+    {
+      "name": "Incomplete, foreign, unavailable or ambiguous source/decision inputs refuse typed staging",
+      "passed": true
+    },
+    {
+      "name": "Invalid inputs create no stage or final file and preserve all original bytes and timestamps",
+      "passed": true
+    },
+    {
+      "name": "Refused preparation retains the caller cohort and every still-live original source pin",
+      "passed": true
+    },
+    {
+      "name": "Incomplete, foreign, unavailable or ambiguous source/decision inputs refuse typed staging",
+      "passed": true
+    },
+    {
+      "name": "Invalid inputs create no stage or final file and preserve all original bytes and timestamps",
+      "passed": true
+    },
+    {
+      "name": "Refused preparation retains the caller cohort and every still-live original source pin",
+      "passed": true
+    },
+    {
+      "name": "Incomplete, foreign, unavailable or ambiguous source/decision inputs refuse typed staging",
+      "passed": true
+    },
+    {
+      "name": "Invalid inputs create no stage or final file and preserve all original bytes and timestamps",
+      "passed": true
+    },
+    {
+      "name": "Refused preparation retains the caller cohort and every still-live original source pin",
+      "passed": true
+    },
+    {
+      "name": "Incomplete, foreign, unavailable or ambiguous source/decision inputs refuse typed staging",
+      "passed": true
+    },
+    {
+      "name": "Invalid inputs create no stage or final file and preserve all original bytes and timestamps",
+      "passed": true
+    },
+    {
+      "name": "Refused preparation retains the caller cohort and every still-live original source pin",
+      "passed": true
+    },
+    {
+      "name": "Incomplete, foreign, unavailable or ambiguous source/decision inputs refuse typed staging",
+      "passed": true
+    },
+    {
+      "name": "Invalid inputs create no stage or final file and preserve all original bytes and timestamps",
+      "passed": true
+    },
+    {
+      "name": "Refused preparation retains the caller cohort and every still-live original source pin",
+      "passed": true
+    },
+    {
+      "name": "Incomplete, foreign, unavailable or ambiguous source/decision inputs refuse typed staging",
+      "passed": true
+    },
+    {
+      "name": "Invalid inputs create no stage or final file and preserve all original bytes and timestamps",
+      "passed": true
+    },
+    {
+      "name": "Refused preparation retains the caller cohort and every still-live original source pin",
+      "passed": true
+    },
+    {
+      "name": "Cancellation propagates through validation, native creation, flush and descriptor construction",
+      "passed": true
+    },
+    {
+      "name": "Only an actually created original stage remains after cancellation; no prefix cleanup runs",
+      "passed": true
+    },
+    {
+      "name": "Cancellation preserves the original caller creator capability and write exclusion",
+      "passed": true
+    },
+    {
+      "name": "The same original creator cohort retries successfully without reopening or rebasing source files",
+      "passed": true
+    },
+    {
+      "name": "Cancellation propagates through validation, native creation, flush and descriptor construction",
+      "passed": true
+    },
+    {
+      "name": "Interrupted preparation never publishes a final acceptance record",
+      "passed": true
+    },
+    {
+      "name": "Only an actually created original stage remains after cancellation; no prefix cleanup runs",
+      "passed": true
+    },
+    {
+      "name": "Cancellation preserves the original caller creator capability and write exclusion",
+      "passed": true
+    },
+    {
+      "name": "The same original creator cohort retries successfully without reopening or rebasing source files",
+      "passed": true
+    },
+    {
+      "name": "Cancellation propagates through validation, native creation, flush and descriptor construction",
+      "passed": true
+    },
+    {
+      "name": "Interrupted preparation never publishes a final acceptance record",
+      "passed": true
+    },
+    {
+      "name": "Only an actually created original stage remains after cancellation; no prefix cleanup runs",
+      "passed": true
+    },
+    {
+      "name": "Cancellation preserves the original caller creator capability and write exclusion",
+      "passed": true
+    },
+    {
+      "name": "The same original creator cohort retries successfully without reopening or rebasing source files",
+      "passed": true
+    },
+    {
+      "name": "Cancellation propagates through validation, native creation, flush and descriptor construction",
+      "passed": true
+    },
+    {
+      "name": "Interrupted preparation never publishes a final acceptance record",
+      "passed": true
+    },
+    {
+      "name": "Only an actually created original stage remains after cancellation; no prefix cleanup runs",
+      "passed": true
+    },
+    {
+      "name": "Cancellation preserves the original caller creator capability and write exclusion",
+      "passed": true
+    },
+    {
+      "name": "The same original creator cohort retries successfully without reopening or rebasing source files",
+      "passed": true
+    },
+    {
+      "name": "An existing final name is neither adopted nor replaced during preparation",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "scope": "Native-created source-chain and actual flushed candidate writer ownership; captured catalog observations only. No retained catalog acknowledgement, final publication, root trust, retirement or format-five activation."
+}
