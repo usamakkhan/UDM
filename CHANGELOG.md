@@ -1,5 +1,11 @@
 # Release history
 
+## 12.36 / browser 0.76.0 (development)
+
+- Enable grouped restart recovery when the desktop creates a new profile on fixed NTFS storage. Verify the sealed profile before taking the ordinary directory lease.
+- Preserve existing folder formats and resume interrupted root initialization. Both browser manifests advance with the desktop.
+- [Clean build, full backend results and isolated desktop checks](docs/managed-recovery-12.36.md).
+
 ## 12.35 / browser 0.75.99 (development)
 
 - When an additional connection fails before delivering data while at least two workers are receiving, UDM limits new range claims to the observed capacity for that transfer. Already active requests continue. An outage with no active peers keeps its reconnect behavior.
