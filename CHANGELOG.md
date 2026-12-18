@@ -1,5 +1,12 @@
 # Release history
 
+## 12.38 / browser 0.76.2 (development)
+
+- Move an eligible classic download history to a new recovery-enabled sibling profile with an explicit automation command. The original catalog stays intact. Downloaded files stay in their existing locations.
+- The migrated catalog gets a distinct origin record, empty restart ledgers and the original settings, queues, projects and download IDs. Ordinary first launch still requires an empty new profile.
+- Both browser manifests advance together. No change to permissions.
+- [Eligibility, command and verification](docs/managed-recovery-12.38.md).
+
 ## 12.37 / browser 0.76.1 (development)
 
 - Recovery Center can now back up and restore a profile bound to its original Windows account and physical directory. The new image format excludes live identity, lease and pending-restore files.

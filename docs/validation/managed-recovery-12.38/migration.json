@@ -1,0 +1,25 @@
+{
+  "desktopSha256": "920c435a4d38bfa7d3f45ef07d413341c0dd520970ac4fd7da23bc4915caf2b1",
+  "automationSha256": "4ce6c76270a275fca154e5b96320f3f9def47891c10956389b5c70c012091e73",
+  "checks": [
+    {
+      "scenario": "migrated",
+      "schema": 9,
+      "diagnosticsMatched": true,
+      "secondLaunchExited": true
+    },
+    {
+      "scenario": "migration-reopen",
+      "schema": 9,
+      "diagnosticsMatched": true,
+      "secondLaunchExited": false
+    }
+  ],
+  "records": 2,
+  "sourceFilesUnchanged": true,
+  "settingsQueuesProjectsAndJobsMatchedBeforeLaunch": true,
+  "repeatRefusedWithoutOverwrite": true,
+  "originAndJobIdsStable": true,
+  "completedFileUnchanged": true,
+  "scope": "Clean binaries with a synthetic complete and paused profile. Processes terminated after diagnostics. No installed data used."
+}

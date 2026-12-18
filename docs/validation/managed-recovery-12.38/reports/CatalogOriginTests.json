@@ -1,0 +1,449 @@
+{
+  "cases": [
+    {
+      "mode": "ready"
+    },
+    {
+      "mode": "readonly-pending"
+    },
+    {
+      "mode": "normal-pending"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Real startup adopts only the matching origin-bound catalog",
+      "passed": true
+    },
+    {
+      "name": "Initialization reaches pinned readiness before normal forensic/adoption work",
+      "passed": true
+    },
+    {
+      "name": "Actual save preserves origin and the strongest format after mutable schema rollback",
+      "passed": true
+    },
+    {
+      "name": "Changed origin nonce refuses publication without altering primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Origin/readiness pins exclude normal byte and namespace writers for the Manager lifetime",
+      "passed": true
+    },
+    {
+      "name": "Format four exports only through the bound recovery protocol",
+      "passed": true
+    },
+    {
+      "name": "A classic image cannot claim a format-four catalog",
+      "passed": true
+    },
+    {
+      "name": "Portable paused-record export remains distinct from physical root identity",
+      "passed": true
+    },
+    {
+      "name": "A saved origin-bound download reopens through the actual Manager",
+      "passed": true
+    },
+    {
+      "name": "Startup, save, rollback and stop never rewrite immutable origin/compatibility bytes",
+      "passed": true
+    },
+    {
+      "name": "Stateless browser inspection refuses pending initialization without files or permission changes",
+      "passed": true
+    },
+    {
+      "name": "Real startup adopts only the matching origin-bound catalog",
+      "passed": true
+    },
+    {
+      "name": "Initialization reaches pinned readiness before normal forensic/adoption work",
+      "passed": true
+    },
+    {
+      "name": "Actual save preserves origin and the strongest format after mutable schema rollback",
+      "passed": true
+    },
+    {
+      "name": "Changed origin nonce refuses publication without altering primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Origin/readiness pins exclude normal byte and namespace writers for the Manager lifetime",
+      "passed": true
+    },
+    {
+      "name": "Format four exports only through the bound recovery protocol",
+      "passed": true
+    },
+    {
+      "name": "A classic image cannot claim a format-four catalog",
+      "passed": true
+    },
+    {
+      "name": "Portable paused-record export remains distinct from physical root identity",
+      "passed": true
+    },
+    {
+      "name": "A saved origin-bound download reopens through the actual Manager",
+      "passed": true
+    },
+    {
+      "name": "Startup, save, rollback and stop never rewrite immutable origin/compatibility bytes",
+      "passed": true
+    },
+    {
+      "name": "Stateless browser inspection refuses pending initialization without files or permission changes",
+      "passed": true
+    },
+    {
+      "name": "Real startup adopts only the matching origin-bound catalog",
+      "passed": true
+    },
+    {
+      "name": "Initialization reaches pinned readiness before normal forensic/adoption work",
+      "passed": true
+    },
+    {
+      "name": "Actual save preserves origin and the strongest format after mutable schema rollback",
+      "passed": true
+    },
+    {
+      "name": "Changed origin nonce refuses publication without altering primary bytes",
+      "passed": true
+    },
+    {
+      "name": "Origin/readiness pins exclude normal byte and namespace writers for the Manager lifetime",
+      "passed": true
+    },
+    {
+      "name": "Format four exports only through the bound recovery protocol",
+      "passed": true
+    },
+    {
+      "name": "A classic image cannot claim a format-four catalog",
+      "passed": true
+    },
+    {
+      "name": "Portable paused-record export remains distinct from physical root identity",
+      "passed": true
+    },
+    {
+      "name": "A saved origin-bound download reopens through the actual Manager",
+      "passed": true
+    },
+    {
+      "name": "Startup, save, rollback and stop never rewrite immutable origin/compatibility bytes",
+      "passed": true
+    },
+    {
+      "name": "Missing, malformed, foreign, future or busy root records refuse real startup",
+      "passed": true
+    },
+    {
+      "name": "Refused startup preserves catalog, metadata, inventory and current permissions before forensic copy",
+      "passed": true
+    },
+    {
+      "name": "Missing, malformed, foreign, future or busy root records refuse real startup",
+      "passed": true
+    },
+    {
+      "name": "Refused startup preserves catalog, metadata, inventory and current permissions before forensic copy",
+      "passed": true
+    },
+    {
+      "name": "Missing, malformed, foreign, future or busy root records refuse real startup",
+      "passed": true
+    },
+    {
+      "name": "Refused startup preserves catalog, metadata, inventory and current permissions before forensic copy",
+      "passed": true
+    },
+    {
+      "name": "Missing, malformed, foreign, future or busy root records refuse real startup",
+      "passed": true
+    },
+    {
+      "name": "Refused startup preserves catalog, metadata, inventory and current permissions before forensic copy",
+      "passed": true
+    },
+    {
+      "name": "Missing, malformed, foreign, future or busy root records refuse real startup",
+      "passed": true
+    },
+    {
+      "name": "Refused startup preserves catalog, metadata, inventory and current permissions before forensic copy",
+      "passed": true
+    },
+    {
+      "name": "Missing, malformed, foreign, future or busy root records refuse real startup",
+      "passed": true
+    },
+    {
+      "name": "Refused startup preserves catalog, metadata, inventory and current permissions before forensic copy",
+      "passed": true
+    },
+    {
+      "name": "Missing, malformed, foreign, future or busy root records refuse real startup",
+      "passed": true
+    },
+    {
+      "name": "Refused startup preserves catalog, metadata, inventory and current permissions before forensic copy",
+      "passed": true
+    },
+    {
+      "name": "Missing, malformed, foreign, future or busy root records refuse real startup",
+      "passed": true
+    },
+    {
+      "name": "Refused startup preserves catalog, metadata, inventory and current permissions before forensic copy",
+      "passed": true
+    },
+    {
+      "name": "Missing, malformed, foreign, future or busy root records refuse real startup",
+      "passed": true
+    },
+    {
+      "name": "Refused startup preserves catalog, metadata, inventory and current permissions before forensic copy",
+      "passed": true
+    },
+    {
+      "name": "Missing, malformed, foreign, future or busy root records refuse real startup",
+      "passed": true
+    },
+    {
+      "name": "Refused startup preserves catalog, metadata, inventory and current permissions before forensic copy",
+      "passed": true
+    },
+    {
+      "name": "Missing, malformed, foreign, future or busy root records refuse real startup",
+      "passed": true
+    },
+    {
+      "name": "Refused startup preserves catalog, metadata, inventory and current permissions before forensic copy",
+      "passed": true
+    },
+    {
+      "name": "Missing, malformed, foreign, future or busy root records refuse real startup",
+      "passed": true
+    },
+    {
+      "name": "Refused startup preserves catalog, metadata, inventory and current permissions before forensic copy",
+      "passed": true
+    },
+    {
+      "name": "Missing, malformed, foreign, future or busy root records refuse real startup",
+      "passed": true
+    },
+    {
+      "name": "Refused startup preserves catalog, metadata, inventory and current permissions before forensic copy",
+      "passed": true
+    },
+    {
+      "name": "Missing, malformed, foreign, future or busy root records refuse real startup",
+      "passed": true
+    },
+    {
+      "name": "Refused startup preserves catalog, metadata, inventory and current permissions before forensic copy",
+      "passed": true
+    },
+    {
+      "name": "Custom pending permissions, changed initial bytes and legacy fallback cannot rebase origin or initialize over metadata",
+      "passed": true
+    },
+    {
+      "name": "Custom pending permissions, changed initial bytes and legacy fallback cannot rebase origin or initialize over metadata",
+      "passed": true
+    },
+    {
+      "name": "Custom pending permissions, changed initial bytes and legacy fallback cannot rebase origin or initialize over metadata",
+      "passed": true
+    },
+    {
+      "name": "Custom pending permissions, changed initial bytes and legacy fallback cannot rebase origin or initialize over metadata",
+      "passed": true
+    },
+    {
+      "name": "Copied valid catalog/origin/readiness bytes cannot adopt a different physical directory",
+      "passed": true
+    },
+    {
+      "name": "Real private history removal supports the higher origin-bound format",
+      "passed": true
+    },
+    {
+      "name": "History serialization preserves format four and its pending receipt",
+      "passed": true
+    },
+    {
+      "name": "Retained maintenance retires only declared inputs and acknowledges under the bound format",
+      "passed": true
+    },
+    {
+      "name": "Private acknowledgement/pruning preserves origin and strongest format while joining work",
+      "passed": true
+    },
+    {
+      "name": "Mutable state cannot promote a legacy Manager to an unowned bound root",
+      "passed": true
+    },
+    {
+      "name": "A rejected unbound promotion remains refused during destructor save",
+      "passed": true
+    },
+    {
+      "name": "Fresh reopen of a preserved unbound catalog retains its original format",
+      "passed": true
+    },
+    {
+      "name": "Readiness publication never replaces a competing name, including identical bytes",
+      "passed": true
+    },
+    {
+      "name": "Competing readiness preserves primary/origin bytes without admitting normal startup",
+      "passed": true
+    },
+    {
+      "name": "Readiness publication never replaces a competing name, including identical bytes",
+      "passed": true
+    },
+    {
+      "name": "Competing readiness preserves primary/origin bytes without admitting normal startup",
+      "passed": true
+    },
+    {
+      "name": "Equal-byte foreign readiness cannot inherit the writer object's publication identity",
+      "passed": true
+    },
+    {
+      "name": "Readiness name replacement refuses admission while preserving catalog and both records",
+      "passed": true
+    },
+    {
+      "name": "Completed roots still adopt their valid binding under later user permissions",
+      "passed": true
+    },
+    {
+      "name": "A valid readiness disposition prevents repeated factory-policy normalization",
+      "passed": true
+    },
+    {
+      "name": "Hash-consistent origin-bound image payload refuses verification/restore before target or journal writes",
+      "passed": true
+    },
+    {
+      "name": "The initialization child actually exits at its chosen durable/access boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual Manager startup completes or recognizes initialization after real process loss",
+      "passed": true
+    },
+    {
+      "name": "Crash completion preserves immutable origin bytes",
+      "passed": true
+    },
+    {
+      "name": "The initialization child actually exits at its chosen durable/access boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual Manager startup completes or recognizes initialization after real process loss",
+      "passed": true
+    },
+    {
+      "name": "Crash completion preserves immutable origin bytes",
+      "passed": true
+    },
+    {
+      "name": "The initialization child actually exits at its chosen durable/access boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual Manager startup completes or recognizes initialization after real process loss",
+      "passed": true
+    },
+    {
+      "name": "Crash completion preserves immutable origin bytes",
+      "passed": true
+    },
+    {
+      "name": "The initialization child actually exits at its chosen durable/access boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual Manager startup completes or recognizes initialization after real process loss",
+      "passed": true
+    },
+    {
+      "name": "Crash completion preserves immutable origin bytes",
+      "passed": true
+    },
+    {
+      "name": "The initialization child actually exits at its chosen durable/access boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual Manager startup completes or recognizes initialization after real process loss",
+      "passed": true
+    },
+    {
+      "name": "Crash completion preserves immutable origin bytes",
+      "passed": true
+    },
+    {
+      "name": "The initialization child actually exits at its chosen durable/access boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual Manager startup completes or recognizes initialization after real process loss",
+      "passed": true
+    },
+    {
+      "name": "Crash completion preserves immutable origin bytes",
+      "passed": true
+    },
+    {
+      "name": "The initialization child actually exits at its chosen durable/access boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual Manager startup completes or recognizes initialization after real process loss",
+      "passed": true
+    },
+    {
+      "name": "Crash completion preserves immutable origin bytes",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "processLossCases": [
+    {
+      "phase": "root-initialization-validated"
+    },
+    {
+      "phase": "root-permissions-finished"
+    },
+    {
+      "phase": "root-readiness-stage-created"
+    },
+    {
+      "phase": "root-readiness-flushed"
+    },
+    {
+      "phase": "root-readiness-published"
+    },
+    {
+      "phase": "root-readiness-before-pin"
+    },
+    {
+      "phase": "root-readiness-pinned"
+    }
+  ],
+  "scope": "Actual origin-bound startup/save/reopen, reader initialization, strict metadata refusal, immutable pins and process-loss completion on isolated newly minted fixtures. No production root creator or existing-root migration."
+}
