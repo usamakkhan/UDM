@@ -1,7 +1,9 @@
 #pragma once
 #include "CatalogRootOrigin.hpp"
+#include "CatalogAdmissionRegistry.hpp"
+#include "PinnedCatalogRead.hpp"
 namespace udm {
-// Opt-in creation only. Never adopt, upgrade or repair an existing destination.
+// Fresh creation only. Never adopt, upgrade or repair an existing destination.
 // Protects against ordinary file IO, not owner/admin security-policy tampering.
 class FreshCatalogRoot {
  using Origin=CatalogRootOrigin;
@@ -59,6 +61,43 @@ class FreshCatalogRoot {
   }
  }
 public:
+ // Pending roots deny writes, including creation of the directory lease file.
+ // Use the same physical owner, pinned catalog and compatibility checks as Manager.
+ // Never run normal recovery or save a profile before obtaining the desktop lease.
+ static void initializeDesktop(const fs::path& root){
+  prepareDesktop(root);
+  if(!fs::exists(root/L".udm-root-origin.json")||fs::exists(root/L".udm-root-ready.json")||
+     fs::exists(root/L".udm-restore-pending"))return;
+  CatalogAdmissionRegistry admission;
+  admission.claimRoot(root);
+  Handle input(CreateFileW((root/L"state.json").c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,
+                           OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));
+  if(!input)throw std::runtime_error("Cannot pin the pending desktop catalog.");
+  const auto state=parseCatalogDocument(readPinnedCatalogText(input.h,32*1024*1024));
+  const auto format=validateCatalogFormat(state);
+  auto compatibility=admission.checkCompatibility(root,static_cast<int>(format));
+  admission.establishRootOrigin(root,state,input.h);
+ }
+ // Run after instance selection but before the directory lease creates a folder.
+ // Existing folders (including empty or interrupted ones) stay on normal admission.
+ static bool prepareDesktop(const fs::path& input){
+  if(GetFileAttributesW(input.c_str())!=INVALID_FILE_ATTRIBUTES)return false;
+  const auto error=GetLastError();
+  if(error!=ERROR_FILE_NOT_FOUND&&error!=ERROR_PATH_NOT_FOUND)
+   throw std::system_error(error,std::system_category(),"Cannot inspect the desktop data folder");
+  const auto drive=input.root_path();
+  if(!input.is_absolute()||GetDriveTypeW(drive.c_str())!=DRIVE_FIXED)return false;
+  const auto target=targetPath(input);
+  if(error==ERROR_PATH_NOT_FOUND)fs::create_directories(target.parent_path());
+  wchar_t volume[MAX_PATH]{},system[64]{};
+  if(!GetVolumePathNameW(target.parent_path().c_str(),volume,MAX_PATH)||
+     !GetVolumeInformationW(volume,nullptr,0,nullptr,nullptr,nullptr,system,64))
+   throw std::system_error(GetLastError(),std::system_category(),"Cannot identify desktop storage");
+  if(_wcsicmp(system,L"NTFS")!=0)return false;
+  // A competing creator or publication failure must never trigger a classic retry.
+  create(target,{},CatalogFormat::GroupedSourceRetirement);
+  return true;
+ }
  // Returns a fully published, pending-initialization root. Manager performs the
  // existing origin-bound initialization. A retry never adopts an existing root.
  static Json create(const fs::path& input,const std::function<void(const char*,const fs::path&)>& observe={},CatalogFormat format=CatalogFormat::OriginBound){

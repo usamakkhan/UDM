@@ -1,4 +1,5 @@
 #include "FreshCatalogRoot.hpp"
+#include "CatalogDirectoryLease.hpp"
 #include <iostream>
 using namespace udm;
 static Json inventory(const fs::path& root){Json value=Json::object();if(fs::exists(root))for(const auto& e:fs::recursive_directory_iterator(root))if(e.is_regular_file())value[utf8(e.path().lexically_relative(root).wstring())]={{"hash",fileHash(e.path())},{"size",e.file_size()},{"stamp",e.last_write_time().time_since_epoch().count()}};return value;}
@@ -11,6 +12,29 @@ int wmain(int argc,wchar_t**argv){
  if(argc==4&&std::wstring_view(argv[1])==L"--crash"){FreshCatalogRoot::create(argv[2],[&](const char* phase,const fs::path&){if(phase==utf8(argv[3])){TerminateProcess(GetCurrentProcess(),197);ExitProcess(198);}});return 9;}
  if(argc!=2)return 2;const auto root=fs::absolute(argv[1]);if(fs::exists(root))return 3;fs::create_directories(root);Json checks=Json::array(),cuts=Json::array(),extraChildren=Json::array();std::string error;auto check=[&](bool ok,const char* label){checks.push_back({{"name",label},{"passed",ok}});if(!ok)throw std::runtime_error(label);};
  try{
+  {
+   const auto data=root/L"desktop-parent"/L"new-profile";
+   check(FreshCatalogRoot::prepareDesktop(data),"Desktop publishes a new nested profile");
+   const auto pending=inventory(data);
+   check(!FreshCatalogRoot::prepareDesktop(data)&&inventory(data)==pending,"Retry leaves the pending published profile intact");
+   FreshCatalogRoot::initializeDesktop(data);
+   {CatalogDirectoryLease lease(data);Manager desktop(data,Manager::StartupRecovery::Desktop);
+    const auto image=desktop.snapshot();
+    check(num(image,"Schema")==9&&num(image,"RestartProtocol")==5,"Desktop admits grouped recovery before the first download");
+    desktop.save();desktop.stop();}
+   const auto ready=inventory(data);
+   check(!FreshCatalogRoot::prepareDesktop(data)&&inventory(data)==ready,"Reopening a ready profile never republishes it");
+   {CatalogDirectoryLease lease(data);Manager desktop(data,Manager::StartupRecovery::Desktop);
+    check(num(desktop.snapshot(),"Schema")==9,"Desktop reopens the initialized recovery profile");}
+   const auto classic=root/L"classic";fs::create_directory(classic);
+   check(!FreshCatalogRoot::prepareDesktop(classic)&&fs::is_empty(classic),"An existing empty directory is not adopted");
+   {Manager legacy(classic);legacy.save();}
+   const auto saved=inventory(classic);
+   check(!FreshCatalogRoot::prepareDesktop(classic)&&inventory(classic)==saved,"Classic profile bytes and timestamps remain unchanged");
+   const auto origin=root/L"explicit-origin";FreshCatalogRoot::create(origin);
+   const auto original=inventory(origin);
+   check(!FreshCatalogRoot::prepareDesktop(origin)&&inventory(origin)==original,"Explicit format four remains unchanged");
+  }
   {const auto parent=root/L"success";fs::create_directory(parent);const auto target=parent/L"state";auto receipt=FreshCatalogRoot::create(target);auto state=parseCatalogDocument(readText(target/L"state.json"));check(yes(receipt,"published")&&!yes(receipt,"initialized")&&num(state,"Schema")==4&&state["Downloads"].empty(),"Actual producer publishes a complete empty format-four catalog with pending initialization");check(fs::exists(target/L".udm-root-origin.json")&&fs::exists(target/L".udm-catalog-compatibility.json")&&!fs::exists(target/L".udm-root-ready.json"),"Publication includes origin and compatibility, never premature readiness");auto before=inventory(target);bool refused=false;try{auto pin=CatalogRootOrigin::inspect(target,state);}catch(...){refused=true;}check(refused&&inventory(target)==before,"Read-only inspection preserves a pending producer root and requires desktop initialization");{Manager m(target);check(num(m.snapshot(),"Schema")==4&&str(m.snapshot(),"RootOrigin")==str(receipt,"RootOrigin"),"Actual Manager initializes the producer's exact physical root");m.save();m.stop();}{Manager m(target);check(num(m.snapshot(),"Schema")==4&&m.jobs.empty(),"Produced root survives actual save, shutdown and reopen");m.stop();}before=inventory(target);refused=false;try{FreshCatalogRoot::create(target);}catch(...){refused=true;}check(refused&&inventory(target)==before,"Repeating creation refuses the occupied root without adopting or changing it");}
   for(const std::string mode:{"file","directory","late-directory"}){const auto parent=root/wide(mode);fs::create_directory(parent);auto target=parent/L"state";if(mode=="file")atomicText(target,"foreign file",false);if(mode=="directory"){fs::create_directory(target);atomicText(target/L"foreign.bin","foreign directory",false);}Json before;bool injected=false,refused=false;try{FreshCatalogRoot::create(target,[&](const char* phase,const fs::path&){if(std::string_view(phase)=="fresh-writers-retired"){if(mode=="late-directory"){fs::create_directory(target);atomicText(target/L"foreign.bin","late foreign directory",false);}before=mode=="file"?Json(readText(target)):inventory(target);injected=true;}});}catch(...){refused=true;}check(injected&&refused&&(mode=="file"?Json(readText(target)):inventory(target))==before,"No-replacement publication preserves preexisting and late competing destinations");}
   for(const std::string phase:{"fresh-stage-created","fresh-catalog-flushed","fresh-origin-flushed","fresh-compatibility-flushed"}){const auto parent=root/L"extra"/wide(phase);fs::create_directories(parent);auto target=parent/L"state";fs::path stage;bool refused=false,injected=false;std::string reason;try{FreshCatalogRoot::create(target,[&](const char* current,const fs::path& location){if(phase==current){stage=location;const std::string body="preserve extra child";Handle child(CreateFileW((location/L"foreign.bin").c_str(),GENERIC_WRITE,FILE_SHARE_READ,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr));if(!child)throw std::runtime_error("Cannot create interference fixture child (Windows error "+std::to_string(GetLastError())+").");DWORD written=0;if(!WriteFile(child.h,body.data(),static_cast<DWORD>(body.size()),&written,nullptr)||written!=body.size()||!FlushFileBuffers(child.h))throw std::runtime_error("Cannot flush interference fixture child (Windows error "+std::to_string(GetLastError())+").");injected=true;}});}catch(const std::exception& e){refused=true;reason=e.what();}extraChildren.push_back({{"phase",phase},{"injected",injected},{"producerRefused",refused},{"reason",reason}});check(injected,"The interference fixture creates and flushes an actual extra child before resuming the producer");check(refused&&!stage.empty()&&!fs::exists(target)&&readText(stage/L"foreign.bin")=="preserve extra child","Extra children before sealing refuse publication and remain preserved in the private stage");}

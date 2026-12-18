@@ -82,6 +82,7 @@
 #include "LaunchFailure.hpp"
 #include "CliCompletion.hpp"
 #include "RecoverySession.hpp"
+#include "FreshCatalogRoot.hpp"
 #include "RecoveryUi.hpp"
 namespace udm {
 inline constexpr wchar_t mainWindowTitle[]=L"UDM " UDM_VERSION_WSTRING;
@@ -2652,6 +2653,7 @@ public:BOOL InitInstance()override{
    if(!yes(reply,"ok"))throw std::runtime_error(str(reply,"error","UDM did not accept this command."));
    return FALSE;
   }
+  FreshCatalogRoot::initializeDesktop(options.data);
   recoveryLease=std::make_unique<RecoveryDataLease>(options.data);{RecoveryAvailability availability;recoverPendingRestore(*recoveryLease);}
   manager=std::make_unique<Manager>(options.data,Manager::StartupRecovery::Desktop);
 #ifdef UDM_PRODUCTION_UI_TIMING_TEST
