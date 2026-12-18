@@ -4,6 +4,8 @@
 #include <future>
 #include <iostream>
 namespace udm {struct CatalogCheckpointTestAccess {
+ static bool storageFailed(Manager& m){Lock lock(m.mutex);return !m.storageError.empty();}
+
  static void observe(Manager& m,std::function<void(const char*)> fn){Lock lock(m.mutex);m.catalogCheckpoint=std::move(fn);}
  static void batch(Manager& m,bool value){Lock lock(m.mutex);m.catalogTransaction=value;}
  static bool closing(Manager& m){Lock lock(m.mutex);return m.stopping;}
@@ -67,7 +69,8 @@ int wmain(int argc,wchar_t** argv){
    }
    if(fault=="shutdown"){stopper=std::async(std::launch::async,[&]{m.stop();});const auto until=GetTickCount64()+3000;while(!CatalogCheckpointTestAccess::closing(m)&&GetTickCount64()<until)Sleep(1);check(CatalogCheckpointTestAccess::closing(m)&&stopper.wait_for(std::chrono::milliseconds(10))!=std::future_status::ready,"Shutdown waits for owned pruning IO and acceptance");}
    gate->release();std::string failure;try{work.get();}catch(const std::exception& e){failure=e.what();}CatalogCheckpointTestAccess::observe(m,{});CatalogCheckpointTestAccess::batch(m,false);if(stopper.valid())stopper.get();
-   const bool refused=fault=="inventory-failure"||fault=="known-destination"||fault=="failure"||fault=="failure-successor"||fault=="lost-ack"||fault=="deferred"||fault=="batch"||fault=="removed"||(fault=="successor"&&phase!="temporary-flushed")||(fault=="shutdown"&&phase=="receipt-prune-inventory");
+   if(fault=="lost-ack")check(failure.empty()&&!CatalogCheckpointTestAccess::storageFailed(m),"A proven publication survives a lost reply without a false disk failure");
+   const bool refused=fault=="inventory-failure"||fault=="known-destination"||fault=="failure"||fault=="failure-successor"||fault=="deferred"||fault=="batch"||fault=="removed"||(fault=="successor"&&phase!="temporary-flushed")||(fault=="shutdown"&&phase=="receipt-prune-inventory");
    check(refused?!failure.empty():(failure.empty()||(fault=="shutdown"&&failure=="UDM is closing.")),"Failed, stale, deferred and accepted pruning outcomes are distinguished");check(!gate->expired,"The owned IO hold was released explicitly");check(!PublicationOwnership::reserved(m,target),"Pruning releases every reserved destination on success and refusal");bool exact=true;for(const auto& output:completed)exact=exact&&fileHash(output.first)==output.second;check(exact,"Pruning never changes completed file bytes");
    {Lock lock(m.mutex);
     const auto store=m.state.find("PublicationReceipts");const auto current=[&](const std::string& key)->Json{return store!=m.state.end()&&store->is_object()&&store->contains(key)?store->at(key):Json();};

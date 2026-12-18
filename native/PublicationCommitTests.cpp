@@ -3,7 +3,9 @@
 #include "PublicationOwnership.hpp"
 #include <future>
 #include <iostream>
-namespace udm {struct CatalogCheckpointTestAccess {static void observe(Manager& m,std::function<void(const char*)> f){Lock lock(m.mutex);m.catalogCheckpoint=std::move(f);}static void batch(Manager& m,bool value){Lock lock(m.mutex);m.catalogTransaction=value;}static bool closing(Manager& m){Lock lock(m.mutex);return m.stopping;}};}
+namespace udm {struct CatalogCheckpointTestAccess {
+ static bool storageFailed(Manager& m){Lock lock(m.mutex);return !m.storageError.empty();}
+static void observe(Manager& m,std::function<void(const char*)> f){Lock lock(m.mutex);m.catalogCheckpoint=std::move(f);}static void batch(Manager& m,bool value){Lock lock(m.mutex);m.catalogTransaction=value;}static bool closing(Manager& m){Lock lock(m.mutex);return m.stopping;}};}
 using namespace udm;
 struct CommitGate {
  std::string point;std::promise<void> entered,released;std::shared_future<void> ready=entered.get_future().share(),wait=released.get_future().share();std::atomic_bool held=false,done=false;
@@ -83,7 +85,8 @@ int wmain(int argc,wchar_t** argv){
    if(mode=="catalog-written"||mode=="catalog-lost-ack"){auto saved=Json::parse(readText(manager.root/L"state.json"));const auto& row=child?saved["Downloads"][0]["Video"]:saved["Downloads"][0];check(str(row,"PublicationCommitId")==str(job->data,"PublicationCommitId"),"The lost-ack boundary follows actual publication of the correlated catalog bytes");}
    if(mode=="shutdown-catalog"){stopped=std::async(std::launch::async,[&]{manager.stop();});auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(2);while(!CatalogCheckpointTestAccess::closing(manager)&&std::chrono::steady_clock::now()<deadline)Sleep(1);check(CatalogCheckpointTestAccess::closing(manager)&&stopped.wait_for(std::chrono::milliseconds(40))==std::future_status::timeout,"Shutdown closes admission and waits for the detached catalog outcome");{std::unique_lock<ModelMutex> lock(manager.mutex,std::try_to_lock);check(lock.owns_lock(),"Shutdown's publication wait leaves the catalog model accessible");}}
    gate->release();std::string failure;try{work.get();}catch(const std::exception& e){failure=e.what();}if(other.valid())other.get();if(stopped.valid()){check(stopped.wait_for(std::chrono::seconds(5))==std::future_status::ready,"Shutdown completes after correlated catalog publication retires");stopped.get();}CatalogCheckpointTestAccess::observe(manager,{});if(mode=="late-batch"||mode=="deferred-save")CatalogCheckpointTestAccess::batch(manager,false);
-   const bool fails=mode=="catalog-failure"||mode=="catalog-lost-ack"||mode=="metadata-rollback"||mode=="deferred-save"||mode=="late-batch";
+   if(mode=="catalog-lost-ack")check(failure.empty()&&!CatalogCheckpointTestAccess::storageFailed(manager),"A proven publication survives a lost reply without a false disk failure");
+   const bool fails=mode=="catalog-failure"||mode=="metadata-rollback"||mode=="deferred-save"||mode=="late-batch";
    if(fails){
     check(!failure.empty()&&str(job->data,"Status")!="Complete"&&readText(job->target())=="verified bytes"&&fs::exists(journal),"Unproved or deferred catalog completion preserves its file and journal without a false success");check(str(job->data,"Description")=="metadata during catalog I/O"&&str(manager.state["Settings"],"PublicationCatalogMarker")==mode,"Owned rollback preserves independent current metadata and settings");if(mode=="metadata-rollback")check(str(job->data,"Error")=="independent later error","Rollback does not overwrite an independently changed completion field");manager.recoverReplacements(job);check(str(job->data,"Status")=="Complete"&&fileHash(job->target())==hash&&!fs::exists(journal)&&str(job->data,"Description")=="metadata during catalog I/O","Explicit recovery resolves catalog failure/uncertainty locally with exact bytes and current metadata");
    }else{

@@ -3,6 +3,8 @@
 #include <future>
 #include <iostream>
 namespace udm {struct CatalogCheckpointTestAccess {
+ static bool storageFailed(Manager& m){Lock lock(m.mutex);return !m.storageError.empty();}
+
  static void observe(Manager& m,std::function<void(const char*)> callback){Lock lock(m.mutex);m.catalogCheckpoint=std::move(callback);}
  static void batch(Manager& m,bool value){Lock lock(m.mutex);m.catalogTransaction=value;}
  static bool closing(Manager& m){Lock lock(m.mutex);return m.stopping;}
@@ -66,7 +68,8 @@ int wmain(int argc,wchar_t** argv){
     later=std::async(std::launch::async,[&]{m.save();});check(otherReady.wait_for(std::chrono::seconds(5))==std::future_status::ready,"The later writer captures an actual containing snapshot");if(fault=="later-containing")later.get();gate->release();
    }
    std::string failure;try{work.get();}catch(const std::exception& e){failure=e.what();}if(later.valid())later.get();CatalogCheckpointTestAccess::observe(m,{});CatalogCheckpointTestAccess::batch(m,false);
-   const bool failed=fault=="catalog-failure"||fault=="noncontaining"||fault=="lost-ack"||fault=="deferred"||fault=="receipt-removed"||fault=="removed-field";
+   if(fault=="lost-ack")check(failure.empty()&&!CatalogCheckpointTestAccess::storageFailed(m),"A proven publication survives a lost reply without a false disk failure");
+   const bool failed=fault=="catalog-failure"||fault=="noncontaining"||fault=="deferred"||fault=="receipt-removed"||fault=="removed-field";
    check(failed?!failure.empty():failure.empty(),"Only a snapshot-bound durable outcome acknowledges recovery");
    if(fault=="noncontaining"||fault=="receipt-removed"||fault=="removed-field")check(rejected,"A later noncontaining row, removed-field regression or missing private receipt is rejected before writing");
    if(privateRow&&fault=="noncontaining"){Lock lock(m.mutex);m.jobs.erase(std::find(m.jobs.begin(),m.jobs.end(),job));}
