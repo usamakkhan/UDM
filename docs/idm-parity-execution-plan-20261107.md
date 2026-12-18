@@ -1,6 +1,6 @@
 # UDM versus IDM 6.43 build 10 — parity execution plan
 
-Development **UDM 12.34 / browser 0.75.98** improves startup recovery and publication error reporting. Format nine remains opt-in. [Qualification and remaining gates](managed-recovery-12.34.md).
+Development **UDM 12.35 / browser 0.75.99** passed all 315 backend cases, 29 focused suites and 88 JavaScript tests. Format nine remains opt-in. [Evidence and next activation steps](managed-recovery-12.35.md).
 
 Development **UDM 12.30 / browser source 0.75.94** adds grouped journal retirement and recovery on explicitly created format-nine roots. Default creation stays at format four. The clean Windows build passed **2,551 assertions across 29 suites**, including 130 grouped retirement checks. All five program hashes and 1,382 input hashes were verified. All 91 installed files checked were unchanged. [Qualification and remaining work](grouped-source-retirement-12.30.md). Caller migration, default activation and installed IDM comparisons remain open. Earlier entries are historical.
 

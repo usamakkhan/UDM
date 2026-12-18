@@ -1,0 +1,632 @@
+{
+  "cases": [
+    {
+      "chainLength": 1,
+      "inventoriedOriginals": 2
+    },
+    {
+      "chainLength": 8,
+      "inventoriedOriginals": 16
+    },
+    {
+      "chainLength": 128,
+      "inventoriedOriginals": 256
+    },
+    {
+      "terminal": "missing"
+    },
+    {
+      "terminal": "equal-successor"
+    },
+    {
+      "terminal": "modified-original"
+    },
+    {
+      "exitCode": 197,
+      "phase": "fresh6:fresh-stage-created",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "fresh6:fresh-catalog-flushed",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "fresh6:fresh-stage-sealed",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "fresh6:fresh-writers-retired",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "fresh6:fresh-root-published",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "fresh6:fresh-root-verified",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "init6:root-initialization-validated",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "init6:root-permissions-finished",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "init6:root-readiness-stage-created",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "init6:root-readiness-flushed",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "init6:root-readiness-published",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "init6:root-readiness-before-pin",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "init6:root-readiness-pinned",
+      "rootProcessLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "restart-resolution-preflight-ready",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "restart-resolution-before-file",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "restart-resolution-file-retired",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "restart-resolution-before-result",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "restart-resolution-before-enrollment",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "restart-resolution-before-save",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "temporary-flushed",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "control-catalog-written",
+      "processLoss": true
+    },
+    {
+      "exitCode": 197,
+      "phase": "restart-resolution-acknowledged",
+      "processLoss": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "Plain JSON cannot construct native inventory resolution ownership or its containing disposition",
+      "passed": true
+    },
+    {
+      "name": "The original fresh producer seals and announces format six and restart protocol two before native admission",
+      "passed": true
+    },
+    {
+      "name": "All independently accepted originals precede exact partial retirement; preparation rewrites neither source/acceptance bytes nor the catalog",
+      "passed": true
+    },
+    {
+      "name": "The native result contains bounded original proof/digests and exact outcomes without copying protected request or inventory bodies",
+      "passed": true
+    },
+    {
+      "name": "Actual containing publication acknowledges every resolved inventory while leaving all immutable original records pinned and present",
+      "passed": true
+    },
+    {
+      "name": "An accepted resolution floor restores omitted records through ordinary mutable rollback and real later writes",
+      "passed": true
+    },
+    {
+      "name": "Conflicting replacement of accepted resolution data refuses without changing primary bytes",
+      "passed": true
+    },
+    {
+      "name": "A durable resolved disposition never probes or rearms deletion against later successors at any old inventory name",
+      "passed": true
+    },
+    {
+      "name": "The original fresh producer seals and announces format six and restart protocol two before native admission",
+      "passed": true
+    },
+    {
+      "name": "All independently accepted originals precede exact partial retirement; preparation rewrites neither source/acceptance bytes nor the catalog",
+      "passed": true
+    },
+    {
+      "name": "The native result contains bounded original proof/digests and exact outcomes without copying protected request or inventory bodies",
+      "passed": true
+    },
+    {
+      "name": "Actual containing publication acknowledges every resolved inventory while leaving all immutable original records pinned and present",
+      "passed": true
+    },
+    {
+      "name": "An accepted resolution floor restores omitted records through ordinary mutable rollback and real later writes",
+      "passed": true
+    },
+    {
+      "name": "Conflicting replacement of accepted resolution data refuses without changing primary bytes",
+      "passed": true
+    },
+    {
+      "name": "A durable resolved disposition never probes or rearms deletion against later successors at any old inventory name",
+      "passed": true
+    },
+    {
+      "name": "The original fresh producer seals and announces format six and restart protocol two before native admission",
+      "passed": true
+    },
+    {
+      "name": "All independently accepted originals precede exact partial retirement; preparation rewrites neither source/acceptance bytes nor the catalog",
+      "passed": true
+    },
+    {
+      "name": "The native result contains bounded original proof/digests and exact outcomes without copying protected request or inventory bodies",
+      "passed": true
+    },
+    {
+      "name": "Actual containing publication acknowledges every resolved inventory while leaving all immutable original records pinned and present",
+      "passed": true
+    },
+    {
+      "name": "An accepted resolution floor restores omitted records through ordinary mutable rollback and real later writes",
+      "passed": true
+    },
+    {
+      "name": "Conflicting replacement of accepted resolution data refuses without changing primary bytes",
+      "passed": true
+    },
+    {
+      "name": "A durable resolved disposition never probes or rearms deletion against later successors at any old inventory name",
+      "passed": true
+    },
+    {
+      "name": "Fresh actual native admission imports only the exact structurally valid durable resolution ledger",
+      "passed": true
+    },
+    {
+      "name": "Startup-admitted resolution data survives rollback without the old caller, candidate owner or process-local floor",
+      "passed": true
+    },
+    {
+      "name": "A restarted Manager preserves every post-resolution successor while recognizing the actual durable outcome",
+      "passed": true
+    },
+    {
+      "name": "Missing or changed original inventory permanently withdraws that exact old deletion right without deleting a named successor",
+      "passed": true
+    },
+    {
+      "name": "Even restoration of the actual old original after durable resolution cannot rearm its retired deletion right",
+      "passed": true
+    },
+    {
+      "name": "Missing or changed original inventory permanently withdraws that exact old deletion right without deleting a named successor",
+      "passed": true
+    },
+    {
+      "name": "Even restoration of the actual old original after durable resolution cannot rearm its retired deletion right",
+      "passed": true
+    },
+    {
+      "name": "Missing or changed original inventory permanently withdraws that exact old deletion right without deleting a named successor",
+      "passed": true
+    },
+    {
+      "name": "Even restoration of the actual old original after durable resolution cannot rearm its retired deletion right",
+      "passed": true
+    },
+    {
+      "name": "Preflight claims every original before the first deletion and preserves all files when any writer or non-delete-sharing reader is busy",
+      "passed": true
+    },
+    {
+      "name": "Releasing the private holder permits exact original inventory resolution without loosening sharing or ACLs",
+      "passed": true
+    },
+    {
+      "name": "Preflight claims every original before the first deletion and preserves all files when any writer or non-delete-sharing reader is busy",
+      "passed": true
+    },
+    {
+      "name": "Releasing the private holder permits exact original inventory resolution without loosening sharing or ACLs",
+      "passed": true
+    },
+    {
+      "name": "Missing original file IDs and unmanaged inventory locations defer before any retirement",
+      "passed": true
+    },
+    {
+      "name": "Missing original file IDs and unmanaged inventory locations defer before any retirement",
+      "passed": true
+    },
+    {
+      "name": "An ordinary explicitly managed custom UDM-parts generation resolves through its original directory ancestry",
+      "passed": true
+    },
+    {
+      "name": "A linked parts namespace cannot borrow deletion authority from an accepted original source",
+      "passed": true
+    },
+    {
+      "name": "Restoring the same ordinary original directory permits resolution retry",
+      "passed": true
+    },
+    {
+      "name": "Live folders, saved hardlink aliases, changed current inputs and uninspectable provenance cannot authorize inventory retirement",
+      "passed": true
+    },
+    {
+      "name": "Repairing the exact current input/provenance scope permits a fresh native resolution",
+      "passed": true
+    },
+    {
+      "name": "Live folders, saved hardlink aliases, changed current inputs and uninspectable provenance cannot authorize inventory retirement",
+      "passed": true
+    },
+    {
+      "name": "Repairing the exact current input/provenance scope permits a fresh native resolution",
+      "passed": true
+    },
+    {
+      "name": "Live folders, saved hardlink aliases, changed current inputs and uninspectable provenance cannot authorize inventory retirement",
+      "passed": true
+    },
+    {
+      "name": "Repairing the exact current input/provenance scope permits a fresh native resolution",
+      "passed": true
+    },
+    {
+      "name": "Live folders, saved hardlink aliases, changed current inputs and uninspectable provenance cannot authorize inventory retirement",
+      "passed": true
+    },
+    {
+      "name": "Repairing the exact current input/provenance scope permits a fresh native resolution",
+      "passed": true
+    },
+    {
+      "name": "Cancellation preserves immutable accepted sources and never fabricates a durable resolution for a partial pass",
+      "passed": true
+    },
+    {
+      "name": "After partial inventory retirement a fresh pass resolves only still-original or absent declared files",
+      "passed": true
+    },
+    {
+      "name": "Cancellation preserves immutable accepted sources and never fabricates a durable resolution for a partial pass",
+      "passed": true
+    },
+    {
+      "name": "After partial inventory retirement a fresh pass resolves only still-original or absent declared files",
+      "passed": true
+    },
+    {
+      "name": "Cancellation preserves immutable accepted sources and never fabricates a durable resolution for a partial pass",
+      "passed": true
+    },
+    {
+      "name": "After partial inventory retirement a fresh pass resolves only still-original or absent declared files",
+      "passed": true
+    },
+    {
+      "name": "Cancellation preserves immutable accepted sources and never fabricates a durable resolution for a partial pass",
+      "passed": true
+    },
+    {
+      "name": "After partial inventory retirement a fresh pass resolves only still-original or absent declared files",
+      "passed": true
+    },
+    {
+      "name": "Only the actual containing write acknowledges resolution; a lost reply retains its real durable outcome and a rejected save grants none",
+      "passed": true
+    },
+    {
+      "name": "The same native completed inventory owner retries safely after rejected writes or accepted reply loss",
+      "passed": true
+    },
+    {
+      "name": "Only the actual containing write acknowledges resolution; a lost reply retains its real durable outcome and a rejected save grants none",
+      "passed": true
+    },
+    {
+      "name": "The same native completed inventory owner retries safely after rejected writes or accepted reply loss",
+      "passed": true
+    },
+    {
+      "name": "A structurally correct copied resolution plus generic root proof cannot replace the actual native owner enrollment",
+      "passed": true
+    },
+    {
+      "name": "The genuine native owner still commits after an unowned generic attempt is refused",
+      "passed": true
+    },
+    {
+      "name": "A prepared inventory outcome cannot be acknowledged under a changed current consumer snapshot",
+      "passed": true
+    },
+    {
+      "name": "Restoring the exact current input snapshot permits the retained native owner to commit",
+      "passed": true
+    },
+    {
+      "name": "The older format-five contract cannot run destructive resolved-inventory work",
+      "passed": true
+    },
+    {
+      "name": "An older admitted root cannot announce resolution support through a mutable optional field",
+      "passed": true
+    },
+    {
+      "name": "Changing schema/protocol JSON cannot promote an existing sealed root into format six",
+      "passed": true
+    },
+    {
+      "name": "Even an empty mandatory format-six resolution map survives mutable omission and real saving",
+      "passed": true
+    },
+    {
+      "name": "Closed resolution records reject future fields/contracts, foreign originals and unsupported counts/digests",
+      "passed": true
+    },
+    {
+      "name": "Closed resolution records reject future fields/contracts, foreign originals and unsupported counts/digests",
+      "passed": true
+    },
+    {
+      "name": "Closed resolution records reject future fields/contracts, foreign originals and unsupported counts/digests",
+      "passed": true
+    },
+    {
+      "name": "Closed resolution records reject future fields/contracts, foreign originals and unsupported counts/digests",
+      "passed": true
+    },
+    {
+      "name": "Closed resolution records reject future fields/contracts, foreign originals and unsupported counts/digests",
+      "passed": true
+    },
+    {
+      "name": "Closed resolution records reject future fields/contracts, foreign originals and unsupported counts/digests",
+      "passed": true
+    },
+    {
+      "name": "Closed resolution records reject future fields/contracts, foreign originals and unsupported counts/digests",
+      "passed": true
+    },
+    {
+      "name": "Closed resolution records reject future fields/contracts, foreign originals and unsupported counts/digests",
+      "passed": true
+    },
+    {
+      "name": "Closed resolution records reject future fields/contracts, foreign originals and unsupported counts/digests",
+      "passed": true
+    },
+    {
+      "name": "Closed resolution records reject future fields/contracts, foreign originals and unsupported counts/digests",
+      "passed": true
+    },
+    {
+      "name": "Actual fresh native admission refuses future durable resolution records before rewriting the primary",
+      "passed": true
+    },
+    {
+      "name": "Format-six creation or readiness actually terminates at its announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual native admission finishes or recognizes format-six readiness while preserving every abandoned original stage",
+      "passed": true
+    },
+    {
+      "name": "Format-six creation or readiness actually terminates at its announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual native admission finishes or recognizes format-six readiness while preserving every abandoned original stage",
+      "passed": true
+    },
+    {
+      "name": "Format-six creation or readiness actually terminates at its announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual native admission finishes or recognizes format-six readiness while preserving every abandoned original stage",
+      "passed": true
+    },
+    {
+      "name": "Format-six creation or readiness actually terminates at its announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual native admission finishes or recognizes format-six readiness while preserving every abandoned original stage",
+      "passed": true
+    },
+    {
+      "name": "Format-six creation or readiness actually terminates at its announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual native admission finishes or recognizes format-six readiness while preserving every abandoned original stage",
+      "passed": true
+    },
+    {
+      "name": "Format-six creation or readiness actually terminates at its announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual native admission finishes or recognizes format-six readiness while preserving every abandoned original stage",
+      "passed": true
+    },
+    {
+      "name": "Format-six creation or readiness actually terminates at its announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual native admission finishes or recognizes format-six readiness while preserving every abandoned original stage",
+      "passed": true
+    },
+    {
+      "name": "Format-six creation or readiness actually terminates at its announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual native admission finishes or recognizes format-six readiness while preserving every abandoned original stage",
+      "passed": true
+    },
+    {
+      "name": "Format-six creation or readiness actually terminates at its announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual native admission finishes or recognizes format-six readiness while preserving every abandoned original stage",
+      "passed": true
+    },
+    {
+      "name": "Format-six creation or readiness actually terminates at its announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual native admission finishes or recognizes format-six readiness while preserving every abandoned original stage",
+      "passed": true
+    },
+    {
+      "name": "Format-six creation or readiness actually terminates at its announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual native admission finishes or recognizes format-six readiness while preserving every abandoned original stage",
+      "passed": true
+    },
+    {
+      "name": "Format-six creation or readiness actually terminates at its announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual native admission finishes or recognizes format-six readiness while preserving every abandoned original stage",
+      "passed": true
+    },
+    {
+      "name": "Format-six creation or readiness actually terminates at its announced native boundary",
+      "passed": true
+    },
+    {
+      "name": "Actual native admission finishes or recognizes format-six readiness while preserving every abandoned original stage",
+      "passed": true
+    },
+    {
+      "name": "The resolution child actually exits at a selected inventory or containing-save boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "A fresh native Manager converges after real process loss and never deletes the post-crash successor of an already retired original",
+      "passed": true
+    },
+    {
+      "name": "The resolution child actually exits at a selected inventory or containing-save boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "A fresh native Manager converges after real process loss and never deletes the post-crash successor of an already retired original",
+      "passed": true
+    },
+    {
+      "name": "The resolution child actually exits at a selected inventory or containing-save boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "A fresh native Manager converges after real process loss and never deletes the post-crash successor of an already retired original",
+      "passed": true
+    },
+    {
+      "name": "The resolution child actually exits at a selected inventory or containing-save boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "A fresh native Manager converges after real process loss and never deletes the post-crash successor of an already retired original",
+      "passed": true
+    },
+    {
+      "name": "The resolution child actually exits at a selected inventory or containing-save boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "A fresh native Manager converges after real process loss and never deletes the post-crash successor of an already retired original",
+      "passed": true
+    },
+    {
+      "name": "The resolution child actually exits at a selected inventory or containing-save boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "A fresh native Manager converges after real process loss and never deletes the post-crash successor of an already retired original",
+      "passed": true
+    },
+    {
+      "name": "The resolution child actually exits at a selected inventory or containing-save boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "A fresh native Manager converges after real process loss and never deletes the post-crash successor of an already retired original",
+      "passed": true
+    },
+    {
+      "name": "The resolution child actually exits at a selected inventory or containing-save boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "A fresh native Manager converges after real process loss and never deletes the post-crash successor of an already retired original",
+      "passed": true
+    },
+    {
+      "name": "The resolution child actually exits at a selected inventory or containing-save boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "A fresh native Manager converges after real process loss and never deletes the post-crash successor of an already retired original",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "scope": "Actual opt-in fresh format-six root, complete independent acceptances, exact original partial claims, native inventory retirement, actual containing resolution publication and retained/startup floors. Nine actual process-loss cuts. No source/acceptance retirement, tombstones, normal activation, installed browser/UI or IDM timing claim."
+}

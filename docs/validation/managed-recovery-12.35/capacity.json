@@ -1,0 +1,70 @@
+{
+  "commit": "3f7975fa",
+  "scope": "Local incremental transfer and cancellation checks. Synthetic loopback responses. Independent of clean-build results.",
+  "transferChecks": 39,
+  "additionalChecks": 2,
+  "serverLimit": 2,
+  "requestedWorkers": 8,
+  "refusedBefore": 8,
+  "refusedAfter": 1,
+  "acceptedRequests": 8,
+  "deniedRangeRequestsIncludingRetry": 9,
+  "widePoolWorkers": 32,
+  "removedPayloads": [
+    {
+      "name": "32-workers.bin",
+      "bytes": 134217728,
+      "sha256": "BCFA76D0D16CD07D8E887FB0759F089A74E473AF111C183AC0A3646B790A1123"
+    },
+    {
+      "name": "expected.bin",
+      "bytes": 33554432,
+      "sha256": "66B984D4671B3299BE00D015D20E04E59412D99FCC8BF6EE933A6038632044F5"
+    },
+    {
+      "name": "forbidden-range.bin",
+      "bytes": 33554432,
+      "sha256": "66B984D4671B3299BE00D015D20E04E59412D99FCC8BF6EE933A6038632044F5"
+    },
+    {
+      "name": "fresh-plan (1).bin",
+      "bytes": 33554432,
+      "sha256": "66B984D4671B3299BE00D015D20E04E59412D99FCC8BF6EE933A6038632044F5"
+    },
+    {
+      "name": "fresh-plan (2).bin",
+      "bytes": 33554432,
+      "sha256": "66B984D4671B3299BE00D015D20E04E59412D99FCC8BF6EE933A6038632044F5"
+    },
+    {
+      "name": "fresh-plan (3).bin",
+      "bytes": 33554432,
+      "sha256": "66B984D4671B3299BE00D015D20E04E59412D99FCC8BF6EE933A6038632044F5"
+    },
+    {
+      "name": "fresh-plan.bin",
+      "bytes": 33554432,
+      "sha256": "66B984D4671B3299BE00D015D20E04E59412D99FCC8BF6EE933A6038632044F5"
+    },
+    {
+      "name": "http-adjacent-overlap.bin",
+      "bytes": 33554432,
+      "sha256": "66B984D4671B3299BE00D015D20E04E59412D99FCC8BF6EE933A6038632044F5"
+    },
+    {
+      "name": "limited.bin",
+      "bytes": 33554432,
+      "sha256": "66B984D4671B3299BE00D015D20E04E59412D99FCC8BF6EE933A6038632044F5"
+    },
+    {
+      "name": "odd-worker-expected.bin",
+      "bytes": 12582912,
+      "sha256": "7D9273728ED359302687F8C937FEC077D542E0D3237EFFE06F64E7F7DE4F6BA0"
+    },
+    {
+      "name": "odd-worker-start.bin",
+      "bytes": 12582912,
+      "sha256": "7D9273728ED359302687F8C937FEC077D542E0D3237EFFE06F64E7F7DE4F6BA0"
+    }
+  ]
+}

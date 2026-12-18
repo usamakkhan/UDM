@@ -1,5 +1,11 @@
 # Release history
 
+## 12.35 / browser 0.75.99 (development)
+
+- When an additional connection fails before delivering data while at least two workers are receiving, UDM limits new range claims to the observed capacity for that transfer. Already active requests continue. An outage with no active peers keeps its reconnect behavior.
+- Both browser manifests advance with the desktop. Extension permissions and functionality are unchanged.
+- The [local transfer checks](docs/validation/managed-recovery-12.35/capacity.json) include a two-connection server, delayed headers, a corrupt overlap, a rejected range and a 128 MiB file with 32 workers. On the two-connection fixture, rejected opens fell from eight to one. This is a single loopback comparison.
+
 ## 12.34 / browser 0.75.98 (development)
 
 Preserve control and duplicate errors while handling lost publication replies. [Qualification](docs/managed-recovery-12.34.md).
