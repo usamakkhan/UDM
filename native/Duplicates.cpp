@@ -349,6 +349,15 @@ void Manager::recoverRestarts(){try{
    if(!entry.markedThisPass)acceptedReceipt=RecoveryJournal::claim(entry.path,*entry.receipt);
    const auto parts=fs::path(wide(str(entry.operation,"Parts"))),expected=partsOf(entry.operation.at("Before"));
    if(!parts.is_absolute()||!windowsPath::equal(windowsPath::key(parts),windowsPath::key(expected))||!ordinaryPath(parts)||occupiedParts.count(windowsPath::key(parts)))continue;
+   // A previously committed, claimed receipt with no files and no parts
+   // directory has no inventory to compare with live folders. Retire only
+   // the pinned receipt. Never touch a later occupant of the missing path.
+   if(acceptedReceipt&&entry.operation.at("Files").empty()&&
+      GetFileAttributesW(parts.c_str())==INVALID_FILE_ATTRIBUTES){
+    const auto error=GetLastError();
+    if(error==ERROR_FILE_NOT_FOUND||error==ERROR_PATH_NOT_FOUND)acceptedReceipt->retire();
+    continue;
+   }
    bool shared=false;for(const auto& other:occupied){std::error_code failure;if(fs::equivalent(parts,other,failure)){shared=true;break;}if(failure&&failure!=std::errc::no_such_file_or_directory)throw std::runtime_error("Cannot establish parts ownership.");}if(shared)continue;
    bool retained=false;for(const auto& file:entry.operation.at("Files")){const auto name=str(file,"Name");if(!partialFileName(name)){retained=true;continue;}const auto path=parts/wide(name);
     if(historyProtectsPath(*this,path,true))continue; // Saved provenance permanently retires this deletion right.

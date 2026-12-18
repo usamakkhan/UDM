@@ -40,7 +40,7 @@ int wmain(int argc,wchar_t** argv){
   fs::create_directories(recovery);
   for(int i=0;i<receipts;++i){
    std::ostringstream id;id<<std::hex<<std::setw(32)<<std::setfill('0')<<i;
-   auto attempt="startup-receipt-"+std::to_string(i);
+   auto attempt=guid();
    auto parts=data/L"retired-parts"/wide(attempt);
    Json receipt={{"Schema",1},{"Id",id.str()},{"Attempt",attempt},{"Parts",utf8(parts.wstring())},
     {"Files",Json::array()},{"Before",{{"Id",id.str()},{"PartsFolder",utf8(parts.wstring())}}},{"Committed",true}};
@@ -53,6 +53,21 @@ int wmain(int argc,wchar_t** argv){
   }
   auto recoveryMs=std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now()-recoveryStart).count();
   if(!fs::is_empty(recovery))throw std::runtime_error("Startup left completed restart receipts behind.");
+  // A later directory and a foreign receipt must survive the fast path.
+  const auto foreign=recovery/L"startup-receipt-invalid.json";
+  atomicText(foreign,"{}",false);
+  const auto id=guid(),attempt=guid();
+  const auto parts=data/L"retired-parts"/wide(attempt);
+  fs::create_directories(parts);
+  atomicText(parts/L"later.bin","unrelated",false);
+  const auto name=utf8(parts.wstring());
+  const auto receiptPath=recovery/(wide(attempt)+L".json");
+  Json receipt={{"Schema",1},{"Id",id},{"Attempt",attempt},{"Parts",name},
+   {"Files",Json::array()},{"Before",{{"Id",id},{"PartsFolder",name}}},{"Committed",true}};
+  atomicText(receiptPath,receipt.dump(),false);
+  {Manager reopened(data);}
+  if(fs::exists(receiptPath)||readText(parts/L"later.bin")!="unrelated"||readText(foreign)!="{}")
+   throw std::runtime_error("Recovery changed unrelated bytes or retained a settled receipt.");
   Json tickSamples=Json::array();
   {
    Manager manager(data);
