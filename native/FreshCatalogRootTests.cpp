@@ -37,6 +37,20 @@ int wmain(int argc,wchar_t**argv){
   }
   {
    const auto source=root/L"classic-profile",dest=root/L"migrated",file=root/L"saved"/L"complete.bin";
+   // Elevated runners may assign Administrators as the default owner. Model
+   // the per-user profile explicitly without changing an existing directory.
+   auto userDirectory=[](const fs::path& path){
+    HANDLE token=nullptr;DWORD length=0;
+    if(!OpenProcessToken(GetCurrentProcess(),TOKEN_QUERY,&token))throw std::runtime_error("Cannot query fixture user.");
+    Handle guard(token);GetTokenInformation(token,TokenUser,nullptr,0,&length);Bytes bytes(length);
+    if(!GetTokenInformation(token,TokenUser,bytes.data(),length,&length))throw std::runtime_error("Cannot identify fixture user.");
+    SECURITY_DESCRIPTOR descriptor{};
+    SECURITY_ATTRIBUTES attributes{sizeof(SECURITY_ATTRIBUTES),&descriptor,FALSE};
+    if(!InitializeSecurityDescriptor(&descriptor,SECURITY_DESCRIPTOR_REVISION)||
+       !SetSecurityDescriptorOwner(&descriptor,reinterpret_cast<TOKEN_USER*>(bytes.data())->User.Sid,FALSE)||
+       !CreateDirectoryW(path.c_str(),&attributes))throw std::runtime_error("Cannot create per-user fixture directory.");
+   };
+   userDirectory(source);
    auto refuses=[&](const fs::path& target){
     try{FreshCatalogRoot::migrateClassic(source,target);}catch(const std::exception&){return true;}return false;
    };
@@ -55,7 +69,7 @@ int wmain(int argc,wchar_t**argv){
    fs::create_directory(source/L"parts");
    check(refuses(dest)&&!fs::exists(dest),"Unaccounted parts prevent profile publication");
    fs::remove(source/L"parts");
-   const auto invalid=root/L"invalid-profile";fs::create_directory(invalid);
+   const auto invalid=root/L"invalid-profile";userDirectory(invalid);
    for(const auto& issue:{"partial","duplicate","active","receipt"}){
     auto bad=state;auto& paused=bad["Downloads"][1];
     if(std::string(issue)=="partial")paused["Received"]=1;
