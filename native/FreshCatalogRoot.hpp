@@ -18,7 +18,7 @@ class FreshCatalogRoot {
    Origin::physicalIdentity(handle());Handle named(CreateFileW(path.c_str(),FILE_LIST_DIRECTORY|FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_WRITE,nullptr,OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,nullptr));if(!named||!Origin::same(id(handle()),id(named.h)))throw std::runtime_error("Fresh-root parent changed while pinning ancestry. Nothing was created.");wchar_t system[64]{};if(!GetVolumeInformationByHandleW(handle(),nullptr,0,nullptr,nullptr,nullptr,system,64)||_wcsicmp(system,L"NTFS")!=0)throw std::runtime_error("Fresh-root creation currently requires local NTFS.");
   }
  };
- struct Child {std::wstring name;Handle file;FILE_ID_INFO id{};std::string bytes;};
+ struct Child {std::wstring name;Handle file;FILE_ID_INFO id{};std::string bytes;bool folder=false;std::vector<Child> nested;};
  static void name(const std::wstring& text){
   if(text.empty()||text.size()>120||text==L"."||text==L".."||text.back()==L'.'||text.back()==L' '||text.find_first_of(L"<>:\"/\\|?*")!=std::wstring::npos||std::any_of(text.begin(),text.end(),[](wchar_t c){return c<32;}))throw std::runtime_error("Use an ordinary new folder name.");
   auto base=text.substr(0,text.find(L'.'));for(auto& c:base)c=static_cast<wchar_t>(towupper(c));
@@ -43,9 +43,94 @@ class FreshCatalogRoot {
  static void exactChildren(HANDLE directory,const std::vector<Child>& children){
   std::map<std::wstring,FILE_ID_128> found;std::vector<BYTE> buffer(65536);bool first=true;
   for(;;){if(!GetFileInformationByHandleEx(directory,first?FileIdExtdDirectoryRestartInfo:FileIdExtdDirectoryInfo,buffer.data(),static_cast<DWORD>(buffer.size()))){if(GetLastError()==ERROR_NO_MORE_FILES)break;throw std::runtime_error("Cannot enumerate sealed root contents.");}first=false;size_t offset=0;
-   for(;;){if(offset+offsetof(FILE_ID_EXTD_DIR_INFO,FileName)>buffer.size())throw std::runtime_error("Invalid root directory inventory.");auto* e=reinterpret_cast<FILE_ID_EXTD_DIR_INFO*>(buffer.data()+offset);if(e->FileNameLength%2||offset+offsetof(FILE_ID_EXTD_DIR_INFO,FileName)+e->FileNameLength>buffer.size())throw std::runtime_error("Invalid root child name.");std::wstring leaf(e->FileName,e->FileNameLength/sizeof(wchar_t));if(leaf!=L"."&&leaf!=L".."){if(e->FileAttributes&(FILE_ATTRIBUTE_REPARSE_POINT|FILE_ATTRIBUTE_DIRECTORY)||!found.emplace(leaf,e->FileId).second)throw std::runtime_error("Unexpected or linked root child. Private stage preserved.");}if(!e->NextEntryOffset)break;if(e->NextEntryOffset<offsetof(FILE_ID_EXTD_DIR_INFO,FileName)||e->NextEntryOffset>buffer.size()-offset)throw std::runtime_error("Invalid root inventory offset.");offset+=e->NextEntryOffset;}
+   for(;;){if(offset+offsetof(FILE_ID_EXTD_DIR_INFO,FileName)>buffer.size())throw std::runtime_error("Invalid root directory inventory.");auto* e=reinterpret_cast<FILE_ID_EXTD_DIR_INFO*>(buffer.data()+offset);if(e->FileNameLength%2||offset+offsetof(FILE_ID_EXTD_DIR_INFO,FileName)+e->FileNameLength>buffer.size())throw std::runtime_error("Invalid root child name.");std::wstring leaf(e->FileName,e->FileNameLength/sizeof(wchar_t));if(leaf!=L"."&&leaf!=L".."){if((e->FileAttributes&FILE_ATTRIBUTE_REPARSE_POINT)||
+     ((e->FileAttributes&FILE_ATTRIBUTE_DIRECTORY)&&std::none_of(children.begin(),children.end(),[&](const Child& c){return c.folder&&c.name==leaf;}))||!found.emplace(leaf,e->FileId).second)throw std::runtime_error("Unexpected or linked root child. Private stage preserved.");}if(!e->NextEntryOffset)break;if(e->NextEntryOffset<offsetof(FILE_ID_EXTD_DIR_INFO,FileName)||e->NextEntryOffset>buffer.size()-offset)throw std::runtime_error("Invalid root inventory offset.");offset+=e->NextEntryOffset;}
   }
   if(found.size()!=children.size())throw std::runtime_error("Unexpected root contents. Private stage preserved.");for(const auto& c:children){auto it=found.find(c.name);if(it==found.end()||memcmp(it->second.Identifier,c.id.FileId.Identifier,16))throw std::runtime_error("Root child identity changed before publication.");}
+ }
+ // Only migrate ordinary, catalog-accounted payloads. Pin every source
+ // until publication, and create independent files under the new root.
+ static Child pinPartial(const fs::path& path,bool folder,i64 low=0,i64 high=0){
+  Child c;c.name=path.filename().wstring();c.folder=folder;
+  c.file.h=CreateFileW(path.c_str(),GENERIC_READ,FILE_SHARE_READ|(folder?FILE_SHARE_WRITE:0),nullptr,
+    OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT|(folder?FILE_FLAG_BACKUP_SEMANTICS:0),nullptr);
+  BY_HANDLE_FILE_INFORMATION info{};
+  if(!c.file||!GetFileInformationByHandle(c.file.h,&info)||(info.dwFileAttributes&FILE_ATTRIBUTE_REPARSE_POINT)||
+     bool(info.dwFileAttributes&FILE_ATTRIBUTE_DIRECTORY)!=folder||(!folder&&info.nNumberOfLinks!=1))
+   throw std::runtime_error("Close all writers and check for missing or linked partial storage.");
+  c.id=id(c.file.h);
+  LARGE_INTEGER length{};
+  if(!folder&&(!GetFileSizeEx(c.file.h,&length)||length.QuadPart<low||length.QuadPart>high))
+   throw std::runtime_error("Partial file length disagrees with saved progress.");
+  return c;
+ }
+ static void planPartial(Child& parts,const fs::path& from,const fs::path& to,Json& row){
+  const auto job=wide(str(row,"Id"));
+  const auto folder=from/L"parts"/job;
+  const auto size=num(row,"Size",-1),received=num(row,"Received",-1);
+  if(!parts.file||size<=0||received<=0||received>size||!row.contains("Segments")||!row.at("Segments").is_array()||
+     (!str(row,"PartsFolder").empty()&&str(row,"PartsFolder")!=utf8(folder.wstring())))
+   throw std::runtime_error("Use a paused download with a complete segment map and local profile storage.");
+  auto directory=pinPartial(folder,true);
+  const auto data=folder/(job+L".data");
+  const bool single=fs::exists(data);
+  std::map<i64,i64> ranges;
+  i64 total=0,needed=0,index=0;
+  for(const auto& segment:row.at("Segments")){
+   const auto start=num(segment,"Start",-1),end=num(segment,"End",-1),done=num(segment,"Done",-1);
+   if(num(segment,"Index",-1)!=index||index>100000||start<0||end<start||end>=size||
+      done<0||done>end-start+1||done>received-total||!ranges.emplace(start,end+1).second)
+    throw std::runtime_error("Invalid partial download segment.");
+   total+=done;
+   if(done)needed=std::max(needed,start+done);
+   if(!single){
+    wchar_t leaf[32];swprintf_s(leaf,L"%04lld.part",index);
+    if(done||fs::exists(folder/leaf))directory.nested.push_back(pinPartial(folder/leaf,false,done,done));
+   }
+   ++index;
+  }
+  i64 position=0;
+  for(const auto& range:ranges){
+   if(range.first!=position)throw std::runtime_error("Overlapping or missing download ranges.");
+   position=range.second;
+  }
+  if(total!=received||position!=size)throw std::runtime_error("Saved progress does not match the partial download.");
+  if(single)directory.nested.push_back(pinPartial(data,false,needed,size));
+  exactChildren(directory.file.h,directory.nested);
+  parts.nested.push_back(std::move(directory));
+  if(!str(row,"PartsFolder").empty())row["PartsFolder"]=utf8((to/L"parts"/job).wstring());
+ }
+ static Child copyPartial(HANDLE parent,const Child& source,const std::string& owner){
+  Child out;out.name=source.name;out.folder=source.folder;
+  if(source.folder){
+   auto folder=createDirectory(parent,out.name,owner);out.id=id(folder.h);
+   for(const auto& entry:source.nested)out.nested.push_back(copyPartial(folder.h,entry,owner));
+   exactChildren(source.file.h,source.nested);exactChildren(folder.h,out.nested);
+  }else{
+   auto file=Origin::nativeOpen(parent,out.name,GENERIC_READ|GENERIC_WRITE|WRITE_DAC,false,2);
+   out.id=id(file.h);
+   Bytes buffer(1024*1024);
+   for(;;){
+    DWORD count=0,written=0;
+    if(!ReadFile(source.file.h,buffer.data(),static_cast<DWORD>(buffer.size()),&count,nullptr))
+     throw std::runtime_error("Cannot read the original partial file.");
+    if(!count)break;
+    if(!WriteFile(file.h,buffer.data(),count,&written,nullptr)||written!=count)
+     throw std::runtime_error("Cannot copy partial data. Check free disk space.");
+   }
+   if(!FlushFileBuffers(file.h))throw std::runtime_error("Cannot flush copied partial data.");
+   out.bytes=fileHash(source.file.h);
+   if(fileHash(file.h)!=out.bytes)throw std::runtime_error("Copied partial data failed verification.");
+  }
+  return out;
+ }
+ static void verifyPartial(HANDLE parent,const Child& entry){
+  auto pin=Origin::nativeOpen(parent,entry.name,GENERIC_READ,entry.folder,1);
+  if(!Origin::same(id(pin.h),entry.id))throw std::runtime_error("Partial storage identity changed.");
+  if(entry.folder){
+   exactChildren(pin.h,entry.nested);
+   for(const auto& item:entry.nested)verifyPartial(pin.h,item);
+  }else if(fileHash(pin.h)!=entry.bytes)throw std::runtime_error("Partial data changed during publication.");
  }
  static void publish(HANDLE directory,HANDLE parent,const std::wstring& leaf,const fs::path& target,const std::function<void()>& busy){
   std::vector<BYTE> buffer(offsetof(FILE_RENAME_INFO,FileName)+leaf.size()*sizeof(wchar_t));auto* info=reinterpret_cast<FILE_RENAME_INFO*>(buffer.data());info->ReplaceIfExists=FALSE;info->RootDirectory=parent;info->FileNameLength=static_cast<DWORD>(leaf.size()*sizeof(wchar_t));memcpy(info->FileName,leaf.data(),info->FileNameLength);
@@ -124,10 +209,13 @@ private:
    throw std::runtime_error("Open the original profile under its owning Windows account.");
   if(heldDirectory&&Origin::physicalIdentity(heldDirectory)!=Origin::physicalIdentity(directory.h))
    throw std::runtime_error("The open profile folder changed. Reopen Recovery Center.");
-  Handle lease;
+  Handle lease;std::unique_ptr<Child> parts;
   for(const auto& entry:fs::directory_iterator(from)){
    const auto name=entry.path().filename();
    const auto attributes=GetFileAttributesW(entry.path().c_str());
+   if(name==L"parts"){
+    parts=std::make_unique<Child>(pinPartial(entry.path(),true));continue;
+   }
    if(attributes&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT))
     throw std::runtime_error("This profile has additional storage or links. Keep the original profile.");
    if(name==L".udm-data-owner.lock"){
@@ -150,27 +238,36 @@ private:
     throw std::runtime_error("The source has recovery records. Keep the original profile.");
   const std::regex validId("[0-9a-f]{32}");
   std::set<std::string> ids;
-  for(const auto& row:state.at("Downloads")){
+  for(auto& row:state.at("Downloads")){
    const auto id=str(row,"Id"),status=str(row,"Status");
    if(!row.is_object()||str(row,"FileName").empty()||safeName(str(row,"FileName"))!=str(row,"FileName")||
       !fs::path(wide(str(row,"Folder"))).is_absolute()||!std::regex_match(id,validId)||!ids.insert(id).second||
-      (status!="Complete"&&status!="Paused")||(status=="Paused"&&num(row,"Received")!=0)||
-      !str(row,"RestartAttempt").empty()||!str(row,"PartsFolder").empty()||!str(row,"MediaFolder").empty()||
+      (status!="Complete"&&status!="Paused")||(status=="Paused"&&num(row,"Received")<0)||
+      !str(row,"RestartAttempt").empty()||(!(status=="Paused"&&num(row,"Received")>0)&&!str(row,"PartsFolder").empty())||!str(row,"MediaFolder").empty()||
       !str(row,"ProtectedRequest").empty()||!str(row,"ReplacementOf").empty()||!str(row,"DuplicateOf").empty()||
       (row.contains("Video")&&!row.at("Video").is_null())||(row.contains("Audio")&&!row.at("Audio").is_null()))
-    throw std::runtime_error("Only complete downloads and paused ordinary downloads without retained parts can be migrated.");
+    throw std::runtime_error("Only completed and paused ordinary downloads can be migrated.");
+   if(status=="Paused"&&num(row,"Received")>0){
+    if(!parts)throw std::runtime_error("Missing partial download storage.");
+    planPartial(*parts,from,to,row);
+   }
   }
   if(state.contains("Projects")&&!state.at("Projects").is_array())
    throw std::runtime_error("The project list is not valid.");
   for(const auto& queue:state.at("Queues"))if(!queue.is_object()||str(queue,"Name").empty()||yes(queue,"Running"))
    throw std::runtime_error("Stop all queues before migrating the profile.");
-  auto result=publishCatalog(to,{},CatalogFormat::GroupedSourceRetirement,&state);
+  if(parts){
+   if(parts->nested.empty())throw std::runtime_error("Unaccounted partial storage.");
+   exactChildren(parts->file.h,parts->nested);
+  }
+  auto result=publishCatalog(to,{},CatalogFormat::GroupedSourceRetirement,&state,parts.get());
+  result["partialDownloads"]=parts?parts->nested.size():0;
   result["downloads"]=ids.size();
   return result;
  }
 private:
  static Json publishCatalog(const fs::path& input,const std::function<void(const char*,const fs::path&)>& observe,
-                            CatalogFormat format,const Json* classic){
+                            CatalogFormat format,const Json* classic,const Child* parts=nullptr){
   if(format!=CatalogFormat::OriginBound&&format!=CatalogFormat::ImmutableRestart&&format!=CatalogFormat::ResolvedRestart&&format!=CatalogFormat::RetiredRestart&&format!=CatalogFormat::GroupedRestart&&format!=CatalogFormat::GroupedSourceRetirement)throw std::runtime_error("Fresh root creation requires an explicitly supported physical-root protocol.");
   const auto target=targetPath(input);Parent parent(target.parent_path());const auto owner=Origin::currentOwner();const auto stage=parent.path/(L".udm-new-root-"+wide(guid())+L".stage");auto directory=createDirectory(parent.handle(),stage.filename().wstring(),owner);const auto identity=Origin::physicalIdentity(directory.h);if(str(identity,"OwnerSid")!=owner)throw std::runtime_error("The created stage has a different owner. Stage preserved.");
   auto notify=[&](const char* phase,const fs::path& location){if(observe)observe(phase,location);};notify("fresh-stage-created",stage);
@@ -188,12 +285,13 @@ private:
   if(format>=CatalogFormat::ImmutableRestart){origin["CatalogSchema"]=static_cast<int>(format);origin["RestartProtocol"]=format>=CatalogFormat::ResolvedRestart?static_cast<int>(format)-4:1;}
   children.push_back(child(directory.h,L".udm-root-origin.json",origin.dump(),owner));notify("fresh-origin-flushed",stage);
   Json features=Json::array({"origin-bound-root-v1"});if(format>=CatalogFormat::ImmutableRestart)features.push_back("immutable-restart-acceptance-v1");if(format>=CatalogFormat::ResolvedRestart)features.push_back("restart-inventory-resolution-v1");if(format>=CatalogFormat::RetiredRestart)features.push_back("restart-source-retirement-v1");if(format>=CatalogFormat::GroupedRestart)features.push_back("restart-grouped-inventory-resolution-v1");if(format==CatalogFormat::GroupedSourceRetirement)features.push_back("restart-grouped-source-retirement-v1");children.push_back(child(directory.h,L".udm-catalog-compatibility.json",Json{{"Schema",1},{"MinimumCatalogSchema",static_cast<int>(format)},{"RequiredFeatures",features}}.dump(),owner));notify("fresh-compatibility-flushed",stage);
+  if(parts)children.push_back(copyPartial(directory.h,*parts,owner));
   Origin::setAcl(directory.h,Origin::securityPolicy(owner,false));notify("fresh-stage-sealed",stage);exactChildren(directory.h,children);
-  for(auto& c:children){if(!CloseHandle(c.file.h))throw std::runtime_error("Cannot retire a fresh-root writer. Stage preserved.");c.file.h=INVALID_HANDLE_VALUE;}notify("fresh-writers-retired",stage);exactChildren(directory.h,children);
+  for(auto& c:children){if(c.folder)continue;if(!CloseHandle(c.file.h))throw std::runtime_error("Cannot retire a fresh-root writer. Stage preserved.");c.file.h=INVALID_HANDLE_VALUE;}notify("fresh-writers-retired",stage);exactChildren(directory.h,children);
   publish(directory.h,parent.handle(),target.filename().wstring(),target,[&]{notify("fresh-root-publication-busy",stage);exactChildren(directory.h,children);if(Origin::physicalIdentity(directory.h)!=identity||!Origin::aclMatches(directory.h,Origin::securityPolicy(owner,false)))throw std::runtime_error("The original sealed root changed while publication was busy. Stage preserved.");});notify("fresh-root-published",target);
   // Original directory handle still excludes namespace retirement. Reopen each
   // child via that capability, then validate both object identity and raw bytes.
-  std::vector<Handle> pins;for(const auto& c:children){auto pin=Origin::nativeOpen(directory.h,c.name,GENERIC_READ,false,1);if(!Origin::same(id(pin.h),c.id)||readPinnedCatalogText(pin.h,c.bytes.size())!=c.bytes)throw std::runtime_error("Published root contents changed. Root preserved for inspection.");pins.push_back(std::move(pin));}
+  std::vector<Handle> pins;for(const auto& c:children){if(c.folder){verifyPartial(directory.h,c);continue;}auto pin=Origin::nativeOpen(directory.h,c.name,GENERIC_READ,false,1);if(!Origin::same(id(pin.h),c.id)||readPinnedCatalogText(pin.h,c.bytes.size())!=c.bytes)throw std::runtime_error("Published root contents changed. Root preserved for inspection.");pins.push_back(std::move(pin));}
   if(Origin::physicalIdentity(directory.h)!=identity)throw std::runtime_error("Published physical root identity changed.");notify("fresh-root-verified",target);
   return {{"path",utf8(target.wstring())},{"RootOrigin",nonce},{"DirectoryId",str(identity,"DirectoryId")},{"published",true},{"initialized",false}};
  }

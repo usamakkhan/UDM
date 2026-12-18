@@ -61,7 +61,7 @@ class RecoveryCenterDialog:public Form{
    review.edit(utf8(lease.root.wstring()),14,36,562,23,true);
    review.label("New folder name beside the original",14,70,562);
    auto name=review.edit("UDM-recovery-"+guid().substr(0,8),14,94,562);
-   review.label("Stop queues first. Only classic profiles with completed downloads or paused ordinary downloads without saved parts are eligible.",14,132,562,55);
+   review.label("Stop queues first. Paused ordinary downloads can include local partial files. The copy needs enough space for those files.",14,132,562,55);
    review.label("Both profiles will use the same downloaded files. Use only one profile at a time. Your default profile and browser settings will stay unchanged.",14,192,562,60);
    review.button("Create copy",330,258,126,[&,name]{
     fs::path leaf(wide(trim(text(name))));

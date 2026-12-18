@@ -2,6 +2,7 @@
 #include "CatalogDirectoryLease.hpp"
 #include <iostream>
 #include <future>
+#include "TransferFixture.hpp"
 #include "RecoverySession.hpp"
 using namespace udm;
 static Json inventory(const fs::path& root){Json value=Json::object();if(fs::exists(root))for(const auto& e:fs::recursive_directory_iterator(root))if(e.is_regular_file())value[utf8(e.path().lexically_relative(root).wstring())]={{"hash",fileHash(e.path())},{"size",e.file_size()},{"stamp",e.last_write_time().time_since_epoch().count()}};return value;}
@@ -119,6 +120,82 @@ int wmain(int argc,wchar_t**argv){
     check(opened.snapshot().at("Downloads")==parseCatalogDocument(readText(dest/L"state.json")).at("Downloads"),
           "Desktop normalizes both migration paths identically");opened.stop();}
    check(inventory(source)==original,"Recovery Center leaves the source inventory intact");
+   WSADATA wsa{};if(WSAStartup(MAKEWORD(2,2),&wsa))throw std::runtime_error("Cannot start loopback fixture.");
+   for(bool single:{false,true}){
+    auto profile=root/(single?L"http-data":L"http-parts");
+    auto target=root/(single?L"resume-data":L"resume-parts");
+    userDirectory(profile);
+    TransferFixture server(1024*1024,0,0);
+    auto expected=profile.parent_path()/(single?L"data-expected.bin":L"parts-expected.bin");
+    server.expected(expected);auto hash=fileHash(expected);
+    {
+     Manager m(profile);auto prefs=m.state["Settings"];prefs["ProxyMode"]="Connect directly";
+     prefs["CategoryFolders"]=false;prefs["DownloadFolder"]=utf8((root/L"saved").wstring());m.setSettings(prefs);
+     auto job=m.add(server.url("/steady"),"",single?"data.bin":"parts.bin","Main queue",true,{},hash);
+     job->data["Status"]="Paused";job->data["Size"]=server.size;job->data["ETag"]="\"persistent-fixture-v1\"";
+     job->data["RangeSupported"]=true;job->data["Received"]=262144;
+     job->data["Segments"]=Json::array({{{"Index",0},{"Start",0},{"End",server.size-1},{"Done",262144}}});
+     auto folder=profile/L"parts"/wide(job->id());fs::create_directories(folder);
+     Bytes prefix(262144);for(size_t i=0;i<prefix.size();++i)prefix[i]=(unsigned char)TransferFixture::value((i64)i);
+     writeBytes(folder/(single?wide(job->id())+L".data":std::wstring(L"0000.part")),prefix);m.save();
+    }
+    auto before=inventory(profile);
+    FreshCatalogRoot::migrateClassic(profile,target);FreshCatalogRoot::initializeDesktop(target);
+    {Manager restored(target,Manager::StartupRecovery::Desktop);
+     auto job=restored.jobs.front();transfer(restored,job,std::make_shared<Cancel>());
+     check(server.resumedPrefix,"Migrated download issues a range request at the retained prefix boundary");
+     check(str(job->data,"Status")=="Complete"&&fileHash(job->target())==hash,"Resume produces the complete expected file");}
+    check(before==inventory(profile),"Finishing the migrated job preserves the original partial profile");
+   }
+   WSACleanup();
+   for(bool single:{false,true}){
+    auto profile=root/(single?L"partial-data":L"partial-parts");
+    auto target=root/(single?L"copy-data":L"copy-parts");
+    userDirectory(profile);
+    auto record=state;
+    auto& paused=record.at("Downloads")[1];const auto key=wide(str(paused,"Id"));
+    auto relative=fs::path(L"parts")/key;
+    fs::create_directories(profile/relative);
+    paused["Size"]=12;paused["Received"]=7;paused["ETag"]="\"fixed\"";
+    paused["Segments"]=Json::array({Json{{"Index",0},{"Start",0},{"End",5},{"Done",4}},
+                                    Json{{"Index",1},{"Start",6},{"End",11},{"Done",3}}});
+    if(single)paused["PartsFolder"]=utf8((profile/relative).wstring());
+    auto payload=relative/(single?key+L".data":std::wstring(L"0000.part"));
+    if(!single)writeBytes(profile/relative/L"0001.part",Bytes{'g','h','i'});
+    auto reject=[&](const Json& input){
+     atomicText(profile/L"state.json",input.dump(),false);
+     try{FreshCatalogRoot::migrateClassic(profile,target);}catch(...){return !fs::exists(target);}
+     return false;
+    };
+    writeBytes(profile/payload,Bytes{'a'});
+    check(reject(record),"Truncated payload cannot be published");
+    writeBytes(profile/payload,single?Bytes{'a','b','c','d',0,0,'g','h','i',0,0,0}:Bytes{'a','b','c','d'});
+    auto wrong=record;wrong["Downloads"][1]["Segments"][1]["Start"]=5;
+    check(reject(wrong),"Overlapping partial map rejected");
+    wrong=record;wrong["Downloads"][1]["Received"]=8;
+    check(reject(wrong),"Incorrect total rejected");
+    wrong=record;wrong["Downloads"][1]["PartsFolder"]=utf8((profile/L"external").wstring());
+    check(reject(wrong),"External storage never shared by accident");
+    auto extra=profile/relative/L"stray.part";writeBytes(extra,Bytes{1});
+    check(reject(record),"Stray payload rejected");fs::remove(extra);
+    auto link=root/L"alias.bin";fs::create_hard_link(profile/payload,link);
+    check(reject(record),"Hard-linked payload rejected");fs::remove(link);
+    {Handle writer(CreateFileW((profile/payload).c_str(),GENERIC_WRITE,FILE_SHARE_READ,nullptr,OPEN_EXISTING,0,nullptr));
+     check(writer&&reject(record),"Concurrent writer prevents partial migration");}
+    {RecoveryDataLease session(profile);}
+    auto before=inventory(profile);
+    {RecoveryDataLease session(profile);auto result=session.migrateClassic(target);
+     check(yes(result,"initialized")&&num(result,"partialDownloads")==1,"Recovery Center activates a profile with verified partial storage");}
+    check(fileHash(profile/payload)==fileHash(target/payload)&&
+          (single||readText(target/relative/L"0001.part")=="ghi"),"Payloads retain exact bytes");
+    {Manager restored(target,Manager::StartupRecovery::Desktop);
+     auto job=restored.jobs.back()->data;
+     check(num(job,"Received")==7&&job.at("Segments")==paused.at("Segments")&&str(job,"ETag")==str(paused,"ETag")&&
+           str(job,"Status")=="Paused"&&str(job,"PartsFolder")== (single?utf8((target/relative).wstring()):std::string{}),
+           "Desktop preserves segment progress, validator and independent storage");restored.stop();}
+    writeBytes(target/payload,Bytes{42});
+    check(before==inventory(profile),"Writing migrated payload cannot alter original files");
+   }
   }
   {const auto parent=root/L"success";fs::create_directory(parent);const auto target=parent/L"state";auto receipt=FreshCatalogRoot::create(target);auto state=parseCatalogDocument(readText(target/L"state.json"));check(yes(receipt,"published")&&!yes(receipt,"initialized")&&num(state,"Schema")==4&&state["Downloads"].empty(),"Actual producer publishes a complete empty format-four catalog with pending initialization");check(fs::exists(target/L".udm-root-origin.json")&&fs::exists(target/L".udm-catalog-compatibility.json")&&!fs::exists(target/L".udm-root-ready.json"),"Publication includes origin and compatibility, never premature readiness");auto before=inventory(target);bool refused=false;try{auto pin=CatalogRootOrigin::inspect(target,state);}catch(...){refused=true;}check(refused&&inventory(target)==before,"Read-only inspection preserves a pending producer root and requires desktop initialization");{Manager m(target);check(num(m.snapshot(),"Schema")==4&&str(m.snapshot(),"RootOrigin")==str(receipt,"RootOrigin"),"Actual Manager initializes the producer's exact physical root");m.save();m.stop();}{Manager m(target);check(num(m.snapshot(),"Schema")==4&&m.jobs.empty(),"Produced root survives actual save, shutdown and reopen");m.stop();}before=inventory(target);refused=false;try{FreshCatalogRoot::create(target);}catch(...){refused=true;}check(refused&&inventory(target)==before,"Repeating creation refuses the occupied root without adopting or changing it");}
   for(const std::string mode:{"file","directory","late-directory"}){const auto parent=root/wide(mode);fs::create_directory(parent);auto target=parent/L"state";if(mode=="file")atomicText(target,"foreign file",false);if(mode=="directory"){fs::create_directory(target);atomicText(target/L"foreign.bin","foreign directory",false);}Json before;bool injected=false,refused=false;try{FreshCatalogRoot::create(target,[&](const char* phase,const fs::path&){if(std::string_view(phase)=="fresh-writers-retired"){if(mode=="late-directory"){fs::create_directory(target);atomicText(target/L"foreign.bin","late foreign directory",false);}before=mode=="file"?Json(readText(target)):inventory(target);injected=true;}});}catch(...){refused=true;}check(injected&&refused&&(mode=="file"?Json(readText(target)):inventory(target))==before,"No-replacement publication preserves preexisting and late competing destinations");}
