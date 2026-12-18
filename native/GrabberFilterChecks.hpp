@@ -15,9 +15,14 @@ class GrabberFilterFixture {
   if(head){int active=++heads;int before=peakHeads.load();while(active>before&&!peakHeads.compare_exchange_weak(before,active)){};}if(reply.delay)Sleep(reply.delay);
   int status=head&&reply.headUnsupported?405:reply.status;std::string body=reply.body,headers=reply.headers;
   if(status==200&&ranged&&!reply.unknown){auto total=body.size(),begin=(size_t)std::stoull(range[1]),end=range[2].str().empty()?(total?total-1:0):std::min<size_t>((size_t)std::stoull(range[2]),total?total-1:0);status=begin>=total||begin>end?416:206;headers+="Content-Range: "+(status==416?"bytes */"+std::to_string(total):"bytes "+std::to_string(begin)+"-"+std::to_string(end)+"/"+std::to_string(total))+"\r\n";body=status==416?"":body.substr(begin,end-begin+1);}
-  if(status==405)body.clear();std::string response="HTTP/1.1 "+std::to_string(status)+" Fixture\r\n"+headers;if(!reply.unknown)response+="Content-Length: "+std::to_string(body.size())+"\r\n";response+="Connection: close\r\n\r\n";sendAll(s,response);if(!head)sendAll(s,body);if(head)--heads;
+  if(status==405)body.clear();std::string response="HTTP/1.1 "+std::to_string(status)+" Fixture\r\n"+headers;if(!reply.unknown)response+="Content-Length: "+std::to_string(body.size())+"\r\n";response+="Connection: close\r\n\r\n";sendAll(s,response);if(!head&&!ranged&&deferred(path))Sleep(250);if(!head)sendAll(s,body);if(head)--heads;
  }catch(...){}shutdown(s,SD_BOTH);closesocket(s);}
 public:
+ void deferFullBody(std::string path){std::lock_guard<std::mutex> lock(mutex);delayedBody=std::move(path);}
+ private:
+ std::string delayedBody;
+ bool deferred(const std::string& path)const{std::lock_guard<std::mutex> lock(mutex);return path==delayedBody;}
+ public:
  unsigned short port=0;std::atomic_int heads{0},peakHeads{0};
  GrabberFilterFixture(){listener=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);sockaddr_in a{};a.sin_family=AF_INET;a.sin_addr.s_addr=htonl(INADDR_LOOPBACK);if(bind(listener,(sockaddr*)&a,sizeof(a))||listen(listener,32))throw std::runtime_error("Grabber fixture bind failed.");int n=sizeof(a);getsockname(listener,(sockaddr*)&a,&n);port=ntohs(a.sin_port);server=std::thread([this]{while(!stop){fd_set set;FD_ZERO(&set);FD_SET(listener,&set);timeval wait{0,100000};if(select(0,&set,nullptr,nullptr,&wait)>0){auto s=accept(listener,nullptr,nullptr);if(s!=INVALID_SOCKET)clients.emplace_back([this,s]{serve(s);});}}});}
  ~GrabberFilterFixture(){stop=true;if(server.joinable())server.join();closesocket(listener);for(auto& thread:clients)thread.join();}
