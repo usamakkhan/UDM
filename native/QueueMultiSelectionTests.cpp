@@ -1,3 +1,4 @@
+#include "RestartTestCatalog.hpp"
 #include "QueueMembership.hpp"
 #include <iostream>
 using namespace udm;
@@ -33,12 +34,12 @@ int wmain(int argc,wchar_t**argv){if(argc!=2)return 2;fs::path root=fs::absolute
  if(!fs::is_empty(tmp))throw std::runtime_error("Fault directory not empty");fs::remove(tmp);
  fs::create_directories(j[1]->target().parent_path());atomicText(j[1]->target(),"retained",false);
  setQueueMembershipBatch(m,{j[1],j[3]},false);check(!yes(j[1]->data,"QueueMember")&&!yes(j[3]->data,"QueueMember"),"Removal updates entire selection");check(str(j[1]->data,"Status")=="Paused"&&str(j[3]->data,"Status")=="Paused","Removed queued jobs become paused");check(fs::is_regular_file(j[1]->target())&&m.jobs.size()==6,"Removal retains downloaded file and catalog records");
- {Manager reopened(root/L"data");check(reopened.jobs.size()==6&&!yes(reopened.jobs[2]->data,"QueueMember")&&!yes(reopened.jobs[4]->data,"QueueMember"),"Removal persists across catalog reopen");}
- for(auto p:j)p->data["QueueMember"]=true;reset();moveQueueSelection(m,{j[1],j[2]},-1);{Manager reopened(root/L"data");check(reopened.jobs[0]->id()==j[1]->id()&&reopened.jobs[2]->id()==j[2]->id(),"Arrow group order persists across catalog reopen");}
+ {Manager reopened(udm::test::savedClassicCatalog(m));check(reopened.jobs.size()==6&&!yes(reopened.jobs[2]->data,"QueueMember")&&!yes(reopened.jobs[4]->data,"QueueMember"),"Removal persists across catalog reopen");}
+ for(auto p:j)p->data["QueueMember"]=true;reset();moveQueueSelection(m,{j[1],j[2]},-1);{Manager reopened(udm::test::savedClassicCatalog(m));check(reopened.jobs[0]->id()==j[1]->id()&&reopened.jobs[2]->id()==j[2]->id(),"Arrow group order persists across catalog reopen");}
  reset();auto beforeA=j[1]->data,beforeB=j[3]->data;fs::create_directory(tmp);
  rejects([&]{setQueueMembershipBatch(m,{j[1],j[3]},true,"Synchronization queue");},"Cross-queue save failure reported");check(j[1]->data==beforeA&&j[3]->data==beforeB,"Cross-queue failure restores every original membership");if(!fs::is_empty(tmp))throw std::runtime_error("Fault directory not empty");fs::remove(tmp);
  setQueueMembershipBatch(m,{j[1],j[3]},true,"Synchronization queue");check(str(j[1]->data,"Queue")=="Synchronization queue"&&str(j[3]->data,"Queue")=="Synchronization queue","Cross-queue batch changes both memberships");
- {Manager reopened(root/L"data");check(str(reopened.jobs[2]->data,"Queue")=="Synchronization queue"&&str(reopened.jobs[4]->data,"Queue")=="Synchronization queue","Cross-queue membership persists on reopen");}
+ {Manager reopened(udm::test::savedClassicCatalog(m));check(str(reopened.jobs[2]->data,"Queue")=="Synchronization queue"&&str(reopened.jobs[4]->data,"Queue")=="Synchronization queue","Cross-queue membership persists on reopen");}
  j[1]->data["Status"]="Complete";beforeA=j[1]->data;beforeB=j[3]->data;
  rejects([&]{setQueueMembershipBatch(m,{j[3],j[1]},true,"Main queue");},"Completed member prevents entire batch entering ordinary download queue");check(j[1]->data==beforeA&&j[3]->data==beforeB,"Completed-file rejection leaves earlier validated members unchanged");
  setQueueMembershipBatch(m,{j[1],j[3]},true,"Synchronization queue");check(str(j[1]->data,"Status")=="Complete"&&yes(j[1]->data,"QueueMember"),"Saved completed HTTP file may stay in synchronization queue");

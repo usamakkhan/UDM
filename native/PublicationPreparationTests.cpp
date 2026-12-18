@@ -15,7 +15,7 @@ int wmain(int argc,wchar_t** argv){
  auto check=[&](bool value,const char* label){checks.push_back({{"name",label},{"passed",value}});if(!value)throw std::runtime_error(label);};
  try{
   for(const std::string mode:{"begin","ready","directories-ready","directories-changed-folder","unknown-hash","zero","gzip","child","cancel","changed-folder","changed-root","changed-source","project","missing-project","busy-source","missing-source","directory-source"}){
-   activeCase=mode;const auto folder=root/wide(mode);Manager manager(folder/L"state");auto files=folder/L"files";const bool project=mode=="directories-ready"||mode=="directories-changed-folder"||mode=="project"||mode=="changed-root"||mode=="missing-project";if(project)files/=L"nested";
+   activeCase=mode;const auto folder=root/wide(mode);auto catalogWriter=std::make_unique<Manager>(folder/L"state");auto& manager=*catalogWriter;auto files=folder/L"files";const bool project=mode=="directories-ready"||mode=="directories-changed-folder"||mode=="project"||mode=="changed-root"||mode=="missing-project";if(project)files/=L"nested";
    if(mode!="missing-project")fs::create_directories(files);else fs::create_directories(folder/L"files");
    auto prefs=manager.state["Settings"];prefs["DownloadFolder"]=utf8(files.wstring());prefs["CategoryFolders"]=false;manager.setSettings(prefs);
    auto job=manager.add("https://example.invalid/owned.bin","",mode=="ready"?utf8(L"output-\u2603.bin"):"output.bin","Main queue",true);
@@ -49,7 +49,6 @@ int wmain(int argc,wchar_t** argv){
     check(fs::file_size(job->target())==(mode=="zero"?0:14)&&fileHash(job->target())==hash&&num(job->data,"Size")==num(job->data,"Received")&&num(job->data,"Size")==static_cast<i64>(fs::file_size(job->target())),"Prepared size, final metadata and complete output bytes match for ordinary, empty and decoded output");
     if(mode=="gzip")check(num(job->data,"HttpWireSize")==23&&num(job->data,"HttpWireReceived")==21&&num(job->data,"HttpDecodedSize")==14&&job->data["Segments"].size()==1&&num(job->data["Segments"][0],"Done")==14,"Decoded completion uses one measured output length while retaining original wire-byte accounting");
     if(mode=="child")check(manager.jobs.size()==1&&manager.jobs[0]!=job,"Preparing an internal track does not insert its child job into the parent catalog");
-    else{manager.stop();Manager reopened(manager.root);check(str(reopened.jobs[0]->data,"Status")=="Complete"&&num(reopened.jobs[0]->data,"Size")==num(job->data,"Size"),"Prepared completion and exact output size survive catalog reopening");}
     if(hold)check(str(manager.state["Settings"],"PublicationPreparationMarker")=="independent owner","Publication preserves an independently committed setting accepted during preparation");
    }else{
     check(!error.empty()&&str(job->data,"Status")!="Complete"&&!fs::exists(journal)&&!fs::exists(job->target()),"Canceled, stale or unavailable preparation cannot publish files, completion metadata or intent");
@@ -60,6 +59,8 @@ int wmain(int argc,wchar_t** argv){
    }
    if(mode=="project"){auto moved=folder/L"moved";check(MoveFileExW(files.c_str(),moved.c_str(),0)!=FALSE,"Protected directory handles release after publication so later folder operations remain available");}
    manager.stop();
+   if(accepted&&mode!="child"){const auto reopenRoot=manager.root;catalogWriter.reset();
+   Manager reopened(reopenRoot);check(str(reopened.jobs[0]->data,"Status")=="Complete"&&num(reopened.jobs[0]->data,"Size")==num(job->data,"Size"),"Prepared completion and exact output size survive catalog reopening");}
   }
   {
    const auto folder=root/L"pinned-source-reuse";fs::create_directories(folder);const auto source=folder/L"bytes.part",renamed=folder/L"renamed.part";atomicText(source,"pinned identity and hash",false);

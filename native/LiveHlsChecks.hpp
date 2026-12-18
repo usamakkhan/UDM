@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 #include "LiveHls.hpp"
 class LiveHlsFixture {
  SOCKET listener=INVALID_SOCKET;std::thread server;std::vector<std::thread> clients;std::atomic_bool stopping{false};
@@ -34,89 +35,89 @@ static void liveHlsChecks(const fs::path& root,bool stopOnly=false){
  auto tools=appDir()/L"tools",source=root/L"live-source";fs::create_directories(source);Cancel cancel;
  execute(tools/L"ffmpeg.exe",{L"-hide_banner",L"-loglevel",L"error",L"-nostdin",L"-y",L"-f",L"lavfi",L"-i",L"testsrc2=size=320x180:rate=10",L"-f",L"lavfi",L"-i",L"sine=frequency=440:sample_rate=48000",L"-t",L"12",L"-c:v",L"libx264",L"-preset",L"ultrafast",L"-g",L"20",L"-sc_threshold",L"0",L"-c:a",L"aac",L"-b:a",L"64k",L"-f",L"hls",L"-hls_time",L"2",L"-hls_list_size",L"0",L"-hls_segment_filename",(source/L"segment%d.ts").wstring(),(source/L"source.m3u8").wstring()},40,cancel);
  std::vector<std::string> media;for(int index=0;index<6;++index)media.push_back(readText(source/(L"segment"+std::to_wstring(index)+L".ts")));
- Manager manager(root/L"live-native-catalog");manager.state["Settings"]["CategoryFolders"]=false;manager.state["Settings"]["DownloadFolder"]=utf8((root/L"live-outputs").wstring());manager.state["Settings"]["Retries"]=0;
- auto create=[&](LiveHlsFixture& server,const std::string& name,const std::string& playlist="/live.m3u8"){Json plan={{"type","hls"},{"live",true},{"height",180},{"audioExpected",true},{"container","mp4"},{"tracks",Json::array({{{"kind","video"},{"playlist",server.url(playlist)},{"segments",Json::array({{{"url",server.url("/segment0.ts")}}})}}})}};return manager.receive({{"action","adaptive"},{"url",server.url("/player")},{"filename",name},{"plan",plan},{"originCookies",Json::object()}});};
+ udm::test::RestartTestCatalog fixtureCatalog(root/L"live-native-catalog");fixtureCatalog.current().state["Settings"]["CategoryFolders"]=false;fixtureCatalog.current().state["Settings"]["DownloadFolder"]=utf8((root/L"live-outputs").wstring());fixtureCatalog.current().state["Settings"]["Retries"]=0;
+ auto create=[&](LiveHlsFixture& server,const std::string& name,const std::string& playlist="/live.m3u8"){Json plan={{"type","hls"},{"live",true},{"height",180},{"audioExpected",true},{"container","mp4"},{"tracks",Json::array({{{"kind","video"},{"playlist",server.url(playlist)},{"segments",Json::array({{{"url",server.url("/segment0.ts")}}})}}})}};return fixtureCatalog.current().receive({{"action","adaptive"},{"url",server.url("/player")},{"filename",name},{"plan",plan},{"originCookies",Json::object()}});};
  auto probe=[&](JobPtr job){return Json::parse(execute(tools/L"ffprobe.exe",{L"-v",L"error",L"-show_entries",L"format=duration:stream=codec_type,height",L"-of",L"json",job->target().wstring()},20,cancel));};
  if(!stopOnly){
  check(liveHlsFullPlaylistUrl("https://media.example.test/live.m3u8?token=keep%2Fme&_HLS_skip=YES&_HLS_msn=5&_HLS_part=2") == "https://media.example.test/live.m3u8?token=keep%2Fme","Full HLS retry removes only delivery directives and preserves signed query bytes");
  {
   LiveHlsFixture server({media[0],media[0]},"ended");Json recorded={{"type","hls"},{"height",180},{"audioExpected",true},{"tracks",Json::array({{{"kind","video"},{"segments",Json::array({{{"url",server.url("/segment0.ts")},{"duration",2.0}},{{"url",server.url("/segment1.ts")},{"duration",2.0},{"discontinuity",true}}})}}})}};
   auto invalid=recorded;invalid["tracks"][0]["segments"][1].erase("duration");rejects([&]{validateAdaptive(invalid);},"Recorded HLS discontinuity requires segment durations");
-  auto job=manager.receive({{"action","adaptive"},{"url",server.url("/player")},{"filename","recorded-discontinuity.mp4"},{"plan",recorded},{"originCookies",Json::object()}});adaptiveTransfer(manager,job,std::make_shared<Cancel>());
+  auto job=fixtureCatalog.current().receive({{"action","adaptive"},{"url",server.url("/player")},{"filename","recorded-discontinuity.mp4"},{"plan",recorded},{"originCookies",Json::object()}});adaptiveTransfer(fixtureCatalog.current(),job,std::make_shared<Cancel>());
   check(str(job->data,"Status")=="Complete"&&server.segments==2&&std::stod(str(probe(job)["format"],"duration"))>=3.9,"Recorded HLS timestamp reset assembles two complete transport segments");
   execute(tools/L"ffmpeg.exe",{L"-v",L"error",L"-i",job->target().wstring(),L"-f",L"null",L"-"},20,cancel);check(true,"Recorded discontinuity output fully decodes");
  }
  {
-  LiveHlsFixture server(media);auto job=create(server,"live-endlist");check(yes(job->data,"LiveRecording")&&str(job->data,"Status")=="Awaiting confirmation","Browser live-HLS handoff creates an unconfirmed native recording");auto control=std::make_shared<Cancel>();control->deadline=GetTickCount64()+20000;adaptiveTransfer(manager,job,control);
+  LiveHlsFixture server(media);auto job=create(server,"live-endlist");check(yes(job->data,"LiveRecording")&&str(job->data,"Status")=="Awaiting confirmation","Browser live-HLS handoff creates an unconfirmed native recording");auto control=std::make_shared<Cancel>();control->deadline=GetTickCount64()+20000;adaptiveTransfer(fixtureCatalog.current(),job,control);
   auto metadata=probe(job);bool video=false,audio=false;for(const auto& stream:metadata["streams"]){video|=str(stream,"codec_type")=="video"&&num(stream,"height")==180;audio|=str(stream,"codec_type")=="audio";}
   check(str(job->data,"Status")=="Complete"&&fileHash(job->target())==str(job->data,"Sha256")&&video&&audio&&std::stod(str(metadata["format"],"duration"))>=11.9,"A rolling HLS stream publishes verified video and audio after ENDLIST");
   check(server.polls==3&&server.segments==6&&server.peak>=2&&num(job->data,"AdaptiveCompletedSegments")==6,"Live HLS downloads new segments in parallel without duplicating overlapping windows");
   execute(tools/L"ffmpeg.exe",{L"-v",L"error",L"-i",job->target().wstring(),L"-f",L"null",L"-"},20,cancel);check(true,"Recorded live HLS output fully decodes");
-  check(fs::is_empty(mediaWorkingDirectory(manager,job)/L"live-hls"),"Successful live publication removes its recording cache");
+  check(fs::is_empty(mediaWorkingDirectory(fixtureCatalog.current(),job)/L"live-hls"),"Successful live publication removes its recording cache");
  }
  {
-  LiveHlsFixture server(media,"delta");auto job=create(server,"live-delta-endlist");adaptiveTransfer(manager,job,std::make_shared<Cancel>());
+  LiveHlsFixture server(media,"delta");auto job=create(server,"live-delta-endlist");adaptiveTransfer(fixtureCatalog.current(),job,std::make_shared<Cancel>());
   auto metadata=probe(job);check(str(job->data,"Status")=="Complete"&&server.polls==3&&server.segments==6&&std::stod(str(metadata["format"],"duration"))>=11.9,"Delta playlist reloads merge retained segments and publish a full recording");
   execute(tools/L"ffmpeg.exe",{L"-v",L"error",L"-i",job->target().wstring(),L"-f",L"null",L"-"},20,cancel);check(true,"Recorded HLS delta output fully decodes");
  }
  {
-  LiveHlsFixture server(media,"initial-delta");auto job=create(server,"live-initial-delta","/live.m3u8?token=kept&&_HLS_skip=YES&_HLS_msn=1&flag=");adaptiveTransfer(manager,job,std::make_shared<Cancel>());
+  LiveHlsFixture server(media,"initial-delta");auto job=create(server,"live-initial-delta","/live.m3u8?token=kept&&_HLS_skip=YES&_HLS_msn=1&flag=");adaptiveTransfer(fixtureCatalog.current(),job,std::make_shared<Cancel>());
   check(str(job->data,"Status")=="Complete"&&server.polls==2&&server.segments==2&&std::stod(str(probe(job)["format"],"duration"))>=3.9,"Initial delta response preserves signed query bytes when retrying a complete playlist");
  }
  {
-  LiveHlsFixture server(media,"delta-expired");auto job=create(server,"live-expired-delta","/live.m3u8?_HLS_skip=YES&_HLS_msn=1&token=kept");adaptiveTransfer(manager,job,std::make_shared<Cancel>());
+  LiveHlsFixture server(media,"delta-expired");auto job=create(server,"live-expired-delta","/live.m3u8?_HLS_skip=YES&_HLS_msn=1&token=kept");adaptiveTransfer(fixtureCatalog.current(),job,std::make_shared<Cancel>());
   check(str(job->data,"Status")=="Complete"&&server.polls==3&&server.segments==4&&std::stod(str(probe(job)["format"],"duration"))>=7.9,"Expired delta history retries a complete playlist and records each segment once");
  }
- manager.state["Queues"][0]["Retries"]=2;
+ fixtureCatalog.current().state["Queues"][0]["Retries"]=2;
  for(const std::string mode:{"busy-playlist","busy-segment"}){
-  LiveHlsFixture server(media,mode);auto job=create(server,"live-"+mode);auto started=GetTickCount64();adaptiveTransfer(manager,job,std::make_shared<Cancel>());
+  LiveHlsFixture server(media,mode);auto job=create(server,"live-"+mode);auto started=GetTickCount64();adaptiveTransfer(fixtureCatalog.current(),job,std::make_shared<Cancel>());
   check(str(job->data,"Status")=="Complete"&&GetTickCount64()-started>=1000&&(mode=="busy-playlist"?server.polls==2:server.busySegments==2),"Live capture honors Retry-After and recovers a temporary playlist or segment rejection");
  }
  {
-  LiveHlsFixture server(media,"expired");auto job=create(server,"live-no-forbidden-retry");rejects([&]{adaptiveTransfer(manager,job,std::make_shared<Cancel>());},"Live capture reports a permanent source rejection with retries enabled");
+  LiveHlsFixture server(media,"expired");auto job=create(server,"live-no-forbidden-retry");rejects([&]{adaptiveTransfer(fixtureCatalog.current(),job,std::make_shared<Cancel>());},"Live capture reports a permanent source rejection with retries enabled");
   check(server.polls==2&&real(job->data,"LiveCapturedSeconds")==4,"A forbidden live playlist is not retried and its captured media remains saveable");
  }
  }
  for(const std::string mode:{"stall-headers","stall-body"}){
   LiveHlsFixture server(media,mode);auto job=create(server,"live-"+mode);job->data["Status"]="Downloading";auto control=std::make_shared<Cancel>();control->deadline=GetTickCount64()+15000;
-  auto task=std::async(std::launch::async,[&]{adaptiveTransfer(manager,job,control);});auto limit=GetTickCount64()+6000;while(!server.stalled&&GetTickCount64()<limit)Sleep(10);
-  bool stalled=server.stalled>0;auto start=GetTickCount64();if(stalled)requestLiveHlsFinish(manager,job);else control->stop=true;auto requested=GetTickCount64();task.get();
+  auto task=std::async(std::launch::async,[&]{adaptiveTransfer(fixtureCatalog.current(),job,control);});auto limit=GetTickCount64()+6000;while(!server.stalled&&GetTickCount64()<limit)Sleep(10);
+  bool stalled=server.stalled>0;auto start=GetTickCount64();if(stalled)requestLiveHlsFinish(fixtureCatalog.current(),job);else control->stop=true;auto requested=GetTickCount64();task.get();
   auto elapsed=GetTickCount64()-start;std::cout<<"Live HLS stop timing: "<<Json{{"mode",mode},{"stalled",stalled},{"elapsedMs",elapsed},{"requestMs",requested-start},{"mergeMs",real(job->data,"MergeSeconds")*1000},{"status",str(job->data,"Status")},{"root",utf8(root.wstring())}}.dump()<<std::endl;
   check(stalled&&elapsed<1500&&str(job->data,"Status")=="Complete","Stop and save cancels stalled live HTTP headers or body and publishes promptly");
  }
  if(stopOnly)return;
  {
   LiveHlsFixture server(media,"hold");auto job=create(server,"live-pause-restart");job->data["Status"]="Downloading";auto control=std::make_shared<Cancel>();control->deadline=GetTickCount64()+10000;
-  auto task=std::async(std::launch::async,[&]{try{adaptiveTransfer(manager,job,control);return false;}catch(const Cancelled&){return true;}});auto limit=GetTickCount64()+5000;bool ready=false;
-  while(GetTickCount64()<limit){{Lock lock(manager.mutex);ready=real(job->data,"LiveCapturedSeconds")>=4;}if(ready)break;Sleep(10);}control->stop=true;
-  check(task.get()&&ready&&!fs::exists(job->target()),"Pausing a live capture retains verified segments without publishing a partial file");job->data["Status"]="Paused";manager.save();
-  Manager restored(manager.root);JobPtr saved;for(auto candidate:restored.jobs)if(candidate->id()==job->id())saved=candidate;auto before=server.requests.load();requestLiveHlsFinish(restored,saved);adaptiveTransfer(restored,saved,std::make_shared<Cancel>());
+  auto task=std::async(std::launch::async,[&]{try{adaptiveTransfer(fixtureCatalog.current(),job,control);return false;}catch(const Cancelled&){return true;}});auto limit=GetTickCount64()+5000;bool ready=false;
+  while(GetTickCount64()<limit){{Lock lock(fixtureCatalog.current().mutex);ready=real(job->data,"LiveCapturedSeconds")>=4;}if(ready)break;Sleep(10);}control->stop=true;
+  check(task.get()&&ready&&!fs::exists(job->target()),"Pausing a live capture retains verified segments without publishing a partial file");job->data["Status"]="Paused";fixtureCatalog.current().save();
+  auto& restored=fixtureCatalog.restart();JobPtr saved;for(auto candidate:restored.jobs)if(candidate->id()==job->id())saved=candidate;auto before=server.requests.load();requestLiveHlsFinish(restored,saved);adaptiveTransfer(restored,saved,std::make_shared<Cancel>());
   check(str(saved->data,"Status")=="Complete"&&server.requests==before&&fileHash(saved->target())==str(saved->data,"Sha256"),"Restarted live recording saves its durable prefix without contacting the source");
  }
  {
   LiveHlsFixture server(media,"ended");auto job=create(server,"live-publish-conflict");job->data["LiveRecording"]=false;fs::create_directories(job->target().parent_path());writeBytes(job->target(),Bytes{'k','e','e','p'});
-  rejects([&]{adaptiveTransfer(manager,job,std::make_shared<Cancel>());},"A live recording refuses to overwrite a destination created while downloading");
-  check(yes(job->data,"LiveRecording")&&readText(job->target())=="keep"&&fs::exists(mediaWorkingDirectory(manager,job)/L"live-hls"/L"recording.json"),"Protected live selection controls dispatch and a publication conflict preserves both files and receipts");
-  job->data["FileName"]="live-publish-recovered.mp4";job->data["Status"]="Failed";auto requests=server.requests.load();adaptiveTransfer(manager,job,std::make_shared<Cancel>());
-  check(str(job->data,"Status")=="Complete"&&server.requests==requests&&fs::is_empty(mediaWorkingDirectory(manager,job)/L"live-hls"),"Publication retry uses sealed live media offline and cleans it only after success");
+  rejects([&]{adaptiveTransfer(fixtureCatalog.current(),job,std::make_shared<Cancel>());},"A live recording refuses to overwrite a destination created while downloading");
+  check(yes(job->data,"LiveRecording")&&readText(job->target())=="keep"&&fs::exists(mediaWorkingDirectory(fixtureCatalog.current(),job)/L"live-hls"/L"recording.json"),"Protected live selection controls dispatch and a publication conflict preserves both files and receipts");
+  job->data["FileName"]="live-publish-recovered.mp4";job->data["Status"]="Failed";auto requests=server.requests.load();adaptiveTransfer(fixtureCatalog.current(),job,std::make_shared<Cancel>());
+  check(str(job->data,"Status")=="Complete"&&server.requests==requests&&fs::is_empty(mediaWorkingDirectory(fixtureCatalog.current(),job)/L"live-hls"),"Publication retry uses sealed live media offline and cleans it only after success");
  }
  {
   LiveHlsFixture server(media,"hold");auto job=create(server,"live-stop-save");job->data["Status"]="Downloading";auto control=std::make_shared<Cancel>();control->deadline=GetTickCount64()+15000;
-  auto recording=std::async(std::launch::async,[&]{adaptiveTransfer(manager,job,control);});bool ready=false;auto limit=GetTickCount64()+6000;
-  while(GetTickCount64()<limit){if(recording.wait_for(std::chrono::milliseconds(0))==std::future_status::ready)break;{Lock lock(manager.mutex);ready=real(job->data,"LiveCapturedSeconds")>=4;}if(ready)break;Sleep(20);}
+  auto recording=std::async(std::launch::async,[&]{adaptiveTransfer(fixtureCatalog.current(),job,control);});bool ready=false;auto limit=GetTickCount64()+6000;
+  while(GetTickCount64()<limit){if(recording.wait_for(std::chrono::milliseconds(0))==std::future_status::ready)break;{Lock lock(fixtureCatalog.current().mutex);ready=real(job->data,"LiveCapturedSeconds")>=4;}if(ready)break;Sleep(20);}
   check(ready,"Live recording exposes a durable playable prefix while waiting for more media");
-  if(ready)requestLiveHlsFinish(manager,job);else control->stop=true;recording.get();auto metadata=probe(job);auto seconds=std::stod(str(metadata["format"],"duration"));
+  if(ready)requestLiveHlsFinish(fixtureCatalog.current(),job);else control->stop=true;recording.get();auto metadata=probe(job);auto seconds=std::stod(str(metadata["format"],"duration"));
   check(str(job->data,"Status")=="Complete"&&yes(job->data,"LiveStopRequested")&&seconds>=3.9&&seconds<5,"Stop and save publishes the captured live portion before ENDLIST");
   check(server.segments==2&&job->liveCapture==nullptr,"Stop and save releases live network control without downloading another window");
  }
  {
   LiveHlsFixture server(media,"expired");auto job=create(server,"live-expired-save");auto control=std::make_shared<Cancel>();control->deadline=GetTickCount64()+15000;
-  rejects([&]{adaptiveTransfer(manager,job,control);},"An expired live playlist stops capture and preserves its media");check(real(job->data,"LiveCapturedSeconds")==4&&!fs::exists(job->target()),"Expired live capture retains a saveable prefix without claiming completion");
-  job->data["Status"]="Failed";requestLiveHlsFinish(manager,job);auto requests=server.requests.load();adaptiveTransfer(manager,job,std::make_shared<Cancel>());
+  rejects([&]{adaptiveTransfer(fixtureCatalog.current(),job,control);},"An expired live playlist stops capture and preserves its media");check(real(job->data,"LiveCapturedSeconds")==4&&!fs::exists(job->target()),"Expired live capture retains a saveable prefix without claiming completion");
+  job->data["Status"]="Failed";requestLiveHlsFinish(fixtureCatalog.current(),job);auto requests=server.requests.load();adaptiveTransfer(fixtureCatalog.current(),job,std::make_shared<Cancel>());
   check(str(job->data,"Status")=="Complete"&&server.requests==requests,"A retained live recording saves offline after its source expires");
  }
  {
-  LiveHlsFixture server(media,"gap");auto job=create(server,"live-gap-save");adaptiveTransfer(manager,job,std::make_shared<Cancel>());
+  LiveHlsFixture server(media,"gap");auto job=create(server,"live-gap-save");adaptiveTransfer(fixtureCatalog.current(),job,std::make_shared<Cancel>());
   check(str(job->data,"Status")=="Complete"&&real(job->data,"LiveCapturedSeconds")==4&&server.segments==2&&num(job->data,"AdaptiveTotalSegments")==2,"A live gap is skipped while later playable media is captured and published");
  }
  auto invalid=Json{{"type","hls"},{"live",true},{"height",180},{"tracks",Json::array({{{"kind","video"},{"playlist","file:///C:/secret"},{"segments",Json::array({{{"url","https://media.example.test/segment.ts"}}})}}})}};

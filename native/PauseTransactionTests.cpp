@@ -22,7 +22,7 @@ int wmain(int argc,wchar_t** argv){
  auto check=[&](bool ok,const char* name){checks.push_back({{"name",name},{"passed",ok}});if(!ok)++failed;};
  try{
   {
-   Manager m(root/L"queued");auto job=m.add("https://example.invalid/queued.bin");m.resume(job);
+   auto catalogWriter=std::make_unique<Manager>(root/L"queued");auto& m=*catalogWriter;auto job=m.add("https://example.invalid/queued.bin");m.resume(job);
    m.state["BrowserCaptures"]["fixture"]={{"presentation",{{"id",job->id()},{"kind","progress"}}}};m.save();
    const auto before=m.snapshot(),disk=Json::parse(readText(m.root/L"state.json"));bool rejected=false;
    {CatalogLease lease(m.root/L"state.json");try{m.pause(job);}catch(const std::exception&){rejected=true;}}
@@ -32,7 +32,8 @@ int wmain(int argc,wchar_t** argv){
    m.pause(job);
    check(str(job->data,"Status")=="Paused"&&!yes(job->data,"IndividualStart"),"Queued Pause can be retried after the lock is released");
    check(!m.state["BrowserCaptures"]["fixture"].contains("presentation"),"Successful Pause consumes its capture presentation");
-   const auto id=job->id();m.stop();Manager reopened(root/L"queued");
+   const auto id=job->id();m.stop();catalogWriter.reset();
+   Manager reopened(root/L"queued");
    check(reopened.jobs.size()==1&&reopened.jobs[0]->id()==id&&str(reopened.jobs[0]->data,"Status")=="Paused","Successful Pause survives reopening the catalog");
   }
   {

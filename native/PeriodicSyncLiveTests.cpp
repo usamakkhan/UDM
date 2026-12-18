@@ -23,7 +23,7 @@ public:
 };
 int wmain(int argc,wchar_t**argv){if(argc!=2)return 2;fs::path root=argv[1];if(fs::exists(root))return 3;fs::create_directories(root);Json checks=Json::array(),timings=Json::object();std::string failure;WSADATA w{};WSAStartup(MAKEWORD(2,2),&w);CoInitializeEx(nullptr,COINIT_MULTITHREADED);
  auto check=[&](bool b,const char* label){checks.push_back({{"name",label},{"passed",b}});if(!b)throw std::runtime_error(label);};
- try{Server server;Manager m(root/L"data");auto settings=m.state["Settings"];settings["DownloadFolder"]=utf8((root/L"files").wstring());settings["CategoryFolders"]=false;settings["Connections"]=1;settings["Parallel"]=1;settings["Retries"]=0;settings["Proxy"]="";m.setSettings(settings);
+ try{Server server;auto catalogWriter=std::make_unique<Manager>(root/L"data");auto& m=*catalogWriter;auto settings=m.state["Settings"];settings["DownloadFolder"]=utf8((root/L"files").wstring());settings["CategoryFolders"]=false;settings["Connections"]=1;settings["Parallel"]=1;settings["Retries"]=0;settings["Proxy"]="";m.setSettings(settings);
  auto q=defaultQueue("Periodic fixture");q["Enabled"]=false;q["Synchronize"]=true;q["RepeatMinutes"]=1;m.setQueue(q);
  auto job=m.add("http://127.0.0.1:"+std::to_string(server.port)+"/payload.bin","","payload.bin","Periodic fixture");m.queueRun("Periodic fixture",true);
  auto queue=[&](){for(auto v:m.state["Queues"])if(str(v,"Name")=="Periodic fixture")return v;throw std::runtime_error("Queue missing");};
@@ -40,7 +40,8 @@ int wmain(int argc,wchar_t**argv){if(argc!=2)return 2;fs::path root=argv[1];if(f
  {Lock l(m.mutex);check(m.jobs.size()==2,"Unchanged synchronization does not create another version");check(readText(updated->target())==Server::payload(2),"Unchanged cycle preserves current bytes");check(timings["unchangedCycleSeconds"].get<double>()>=59,"Unchanged check also waited the real minute");}
  auto requests=server.log();check(requests.size()>requestsBefore,"Unchanged cycle contacts the server");bool onlyProbe=true;for(size_t i=requestsBefore;i<requests.size();++i)onlyProbe&=yes(requests[i],"head")||num(requests[i],"last")-num(requests[i],"first")+1<=1;check(onlyProbe,"Unchanged cycle transfers only metadata or one-byte probes");
  m.queueRun("Periodic fixture",false);m.stop();atomicText(root/L"requests.json",requests.dump(2),false);
- {Manager reopened(root/L"data");check(reopened.jobs.size()==2,"Both versions survive catalog reopen");check(readText(reopened.jobs.back()->target())==Server::payload(2),"Current synchronized file survives reopen");reopened.stop();}
+ {catalogWriter.reset();
+   Manager reopened(root/L"data");check(reopened.jobs.size()==2,"Both versions survive catalog reopen");check(readText(reopened.jobs.back()->target())==Server::payload(2),"Current synchronized file survives reopen");reopened.stop();}
  }catch(const std::exception&e){failure=e.what();}
  bool passed=failure.empty();atomicText(root/L"results.json",Json{{"passed",passed},{"error",failure},{"checks",checks},{"timings",timings},{"clockAdvanced",false}}.dump(2),false);CoUninitialize();WSACleanup();return passed?0:1;
 }

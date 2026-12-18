@@ -102,7 +102,7 @@ int wmain(int argc,wchar_t** argv){
   ProbeServer server;
   struct Scenario{int mode;const char* name;bool accepted;};
   for(const auto& scenario:std::vector<Scenario>{{1,"truncated range",false},{2,"wrong range",false},{3,"missing range",false},{4,"encoded range",false},{5,"oversized body",false},{6,"empty chunked body",false},{7,"empty resource",true},{8,"nonempty unsatisfied range",false},{9,"overflow size",false},{10,"range ignored",true},{11,"identity range",true},{12,"chunked range",true},{13,"cancel pending body",false},{14,"impossible range size",false}}){
-   auto folder=root/wide(std::to_string(scenario.mode));Manager manager(folder/L"data");
+   auto folder=root/wide(std::to_string(scenario.mode));auto catalogWriter=std::make_unique<Manager>(folder/L"data");auto& manager=*catalogWriter;
    auto prefs=manager.state["Settings"];prefs["DownloadFolder"]=utf8((folder/L"files").wstring());prefs["CategoryFolders"]=false;prefs["Connections"]=1;prefs["Parallel"]=1;prefs["Retries"]=0;manager.setSettings(prefs);
    auto queue=defaultQueue("Probe sync");queue["Enabled"]=false;queue["Synchronize"]=true;queue["FileRetryLimitEnabled"]=true;queue["FileRetries"]=0;queue["FinishAction"]="Exit UDM";manager.setQueue(queue);
    server.mode=scenario.mode==7?7:0;
@@ -127,7 +127,7 @@ int wmain(int argc,wchar_t** argv){
     check(manager.jobs.size()==1&&fileHash(job->target())==originalHash,"Canceled probe preserves saved file and catalog membership");
     check(manager.takeQueueCompletions().empty(),"Canceled probe emits no completion action");
     manager.stop();
-    Manager reopened(folder/L"data");
+    catalogWriter.reset();Manager reopened(folder/L"data");
     check(reopened.jobs.size()==1&&str(reopened.jobs[0]->data,"SyncStatus")=="Check canceled"&&fileHash(reopened.jobs[0]->target())==originalHash,"Canceled probe result and file survive restart");
     continue;
    }
@@ -141,7 +141,7 @@ int wmain(int argc,wchar_t** argv){
    auto events=manager.takeQueueCompletions();
    check(events.size()==1&&num(events[0],"FailedFiles")== (scenario.accepted?0:1),prefix+"completion event discloses failures");
    manager.stop();
-   Manager reopened(folder/L"data");
+   catalogWriter.reset();Manager reopened(folder/L"data");
    check(reopened.jobs.size()==1&&str(reopened.jobs[0]->data,"SyncStatus")==str(job->data,"SyncStatus")&&fileHash(reopened.jobs[0]->target())==originalHash,prefix+"result and file survive restart");
   }
  }catch(const std::exception& e){error=e.what();}

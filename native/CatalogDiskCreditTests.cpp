@@ -18,7 +18,7 @@ int wmain(int argc,wchar_t** argv){
  auto refused=[&](auto&& f){try{f();return false;}catch(const std::exception&){return true;}};
  try{
   for(const bool fail:{false,true}){
-   Manager m(root/(fail?L"failed":L"success"));auto c=std::make_shared<Cancel>();
+   auto catalogWriter=std::make_unique<Manager>(root/(fail?L"failed":L"success"));auto& m=*catalogWriter;auto c=std::make_shared<Cancel>();
    const auto id=guid();auto parts=m.root/L"parts"/wide(id);fs::create_directories(parts);auto path=parts/(wide(id)+L".data");
    Handle file(CreateFileW(path.c_str(),GENERIC_READ|GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr));
    check(static_cast<bool>(file),"The Manager fixture owns the expected root parts file");
@@ -85,7 +85,8 @@ int wmain(int argc,wchar_t** argv){
    Bytes expected(8192);for(size_t i=0;i<expected.size();++i)expected[i]=static_cast<unsigned char>(i%251);writeBytes(m.root/L"expected.bin",expected);
    check(fileHash(file.h)==fileHash(m.root/L"expected.bin"),"The acknowledged actual parts file matches independent complete fixture bytes and hash");
    CatalogCheckpointTestAccess::active(m,job,{});m.stop();
-   {Manager reload(m.root);check(reload.jobs.size()==2&&reload.jobs[0]->id()==id&&num(reload.jobs[0]->data,"Received")==8192&&num(reload.jobs[0]->data["Segments"][0],"Done")==8192,"The actual Manager reload restores disk-backed progress and the independently admitted job");}
+   {const auto reopenRoot=m.root;catalogWriter.reset();
+   Manager reload(reopenRoot);check(reload.jobs.size()==2&&reload.jobs[0]->id()==id&&num(reload.jobs[0]->data,"Received")==8192&&num(reload.jobs[0]->data["Segments"][0],"Done")==8192,"The actual Manager reload restores disk-backed progress and the independently admitted job");}
   }
   {
    Manager m(root/L"network-accounting");auto c=std::make_shared<Cancel>();auto job=std::make_shared<Job>(Json{{"Id",guid()},{"FileName","counter.bin"},{"Received",0},{"TransferredBytes",20},{"Segments",Json::array({{{"Index",0},{"Start",0},{"End",99},{"Done",0}}})}});Worker worker;
