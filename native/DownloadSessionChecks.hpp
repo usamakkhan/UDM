@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 #include "BrowserRequest.hpp"
 static void downloadSessionChecks(const fs::path& root){
  const std::string address="http://127.0.0.1:9191/private/report.bin";
@@ -13,7 +14,7 @@ static void downloadSessionChecks(const fs::path& root){
  Manager manager(root/L"ordinary-session");manager.state["Settings"]["DownloadFolder"]=utf8((root/L"ordinary-files").wstring());manager.state["Settings"]["CategoryFolders"]=false;
  Json message={{"action","add"},{"url",address},{"filename","report.bin"},{"headers",Json(headers)},{"browserSession",session},{"downloadLater",true}};
  auto job=manager.receive(message);check(readBrowserSession(job->data)==canonical,"Browser add saves a managed session before returning its job");check(readText(manager.root/L"state.json").find("secret")==std::string::npos,"Ordinary browser session is encrypted in the catalog");
- {Manager reopened(manager.root);check(readBrowserSession(reopened.jobs.at(0)->data)==canonical,"Ordinary session survives reopening the native catalog");}
+ {Manager reopened(udm::test::savedClassicCatalog(manager));check(readBrowserSession(reopened.jobs.at(0)->data)==canonical,"Ordinary session survives reopening the native catalog");}
  auto choice=manager.receive(message);check(choice!=job&&str(choice->data,"DuplicateOf")==job->id()&&readBrowserSession(choice->data)==canonical,"Duplicate choice retains the new capture's encrypted session");check(manager.resolveDuplicate(choice,"Existing")==job,"Choosing the existing duplicate retains its original record");manager.state["Settings"]["DuplicatePolicy"]="Existing";check(manager.receive(message)==job,"The existing-download policy reuses an identical captured session");
  job->data["Status"]="Paused";manager.state["Settings"]["DuplicatePolicy"]="Existing";auto changed=message;changed["browserSession"]["Cookies"][0]["path"]="/";rejects([&]{manager.receive(changed);},"Existing downloads cannot silently acquire a different session scope");check(readBrowserSession(job->data)==canonical,"Rejected duplicate preserves the existing encrypted session");
  manager.state["Settings"]["DuplicatePolicy"]="Replace";auto replacement=manager.receive(changed);check(replacement==job&&str(readBrowserSession(job->data)["Cookies"][0],"path")=="/","Unfinished duplicate replacement commits its new session atomically");

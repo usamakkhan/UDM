@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 #include "GrabberAuth.hpp"
 static void grabberContextChecks(const fs::path& root){
  auto description=[](const std::string& html){for(auto ref:siteReferences(html))if(ref.page)return ref.description;return std::string();};
@@ -37,7 +38,7 @@ static void grabberContextChecks(const fs::path& root){
  AuthenticationFixture digest;auto digestProject=modernGrabber(digest.url("/digest"));setGrabberLogin(digestProject,"u","p:2");auto digestHeaders=grabberRequestHeaders(digestProject,"",digest.url("/digest"));Http digestResponse(digest.url("/digest"),digestHeaders,settings,cancel);check(digestResponse.status==200&&digest.digestHeaders>0&&digest.accepted>0,"Project logins negotiate server-verified Digest authentication");
  Manager manager(root/L"grabber-context-state");manager.setSettings(settings);manager.saveProject(resumed);
  check(readText(manager.root/L"state.json").find("test:password")==std::string::npos&&readText(manager.root/L"state.json").find(authorization)==std::string::npos,"Saved projects do not contain plaintext passwords or Authorization values");
- {Manager reopened(manager.root);auto saved=grabberProject(reopened,str(project,"Id"));check(str(grabberLogin(saved),"Password")=="test:password"&&saved["Links"]==resumed["Links"],"Protected login and descriptions survive catalog restart");}
+ {Manager reopened(udm::test::savedClassicCatalog(manager));auto saved=grabberProject(reopened,str(project,"Id"));check(str(grabberLogin(saved),"Password")=="test:password"&&saved["Links"]==resumed["Links"],"Protected login and descriptions survive catalog restart");}
  check(manager.addProject(resumed,"Main queue",true)==3,"Authenticated collected files can be added for later downloading");
  bool downloaded=true;for(auto job:manager.jobs){transfer(manager,job,std::make_shared<Cancel>());downloaded&=fs::exists(job->target())&&fs::file_size(job->target())>0&&basicLogin(readHeaders(job->data)).second=="test:password";}
  check(downloaded&&readText(manager.jobs.front()->target())=="exact-report-bytes","Queued project downloads retain authentication and publish exact bytes");

@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 static void schedulerChecks(const udm::fs::path& root,Fixture& fixture){
  using namespace udm;
  const i64 now=epoch();auto once=defaultQueue("One-time");once["RunOnce"]=true;once["StartOnceUtc"]=date(now+60000);once["StopOnceUtc"]=date(now+120000);
@@ -8,7 +9,7 @@ static void schedulerChecks(const udm::fs::path& root,Fixture& fixture){
  once["OnceStarted"]=true;once["Enabled"]=false;manager.setQueue(once);auto rescheduled=once;rescheduled["Enabled"]=true;rescheduled["StartOnceUtc"]=date(now+180000);rescheduled["StopOnceUtc"]=date(now+240000);manager.setQueue(rescheduled);manager.tick();
  auto findQueue=[&](const std::string& name){for(const auto& q:manager.state["Queues"])if(str(q,"Name")==name)return q;throw std::runtime_error("Missing test queue");};
  check(yes(findQueue("One-time"),"Enabled")&&!yes(findQueue("One-time"),"OnceStarted"),"Rescheduling a finished one-time queue resets its run and remains armed while empty");
- {Manager reopened(manager.root);bool armed=false;for(const auto& q:reopened.state["Queues"])if(str(q,"Name")=="One-time")armed=yes(q,"Enabled")&&!yes(q,"OnceStarted");check(armed,"Rearmed one-time schedule survives restart");}
+ {Manager reopened(udm::test::savedClassicCatalog(manager));bool armed=false;for(const auto& q:reopened.state["Queues"])if(str(q,"Name")=="One-time")armed=yes(q,"Enabled")&&!yes(q,"OnceStarted");check(armed,"Rearmed one-time schedule survives restart");}
  auto armed=manager.add(fixture.url("/range"),"","future.bin","One-time",false);auto requests=fixture.requests.load();manager.tick();check(!manager.isActive(armed)&&fixture.requests==requests,"Future scheduled downloads make no premature network requests");
  auto first=defaultQueue("First");first["Parallel"]=1;manager.setQueue(first);auto second=defaultQueue("Second");second["Parallel"]=2;manager.setQueue(second);
  auto a=manager.add(fixture.url("/stall-headers"),"","first-a.bin","First",false);auto b=manager.add(fixture.url("/stall-headers"),"","first-b.bin","First",false);auto c=manager.add(fixture.url("/stall-headers"),"","second-a.bin","Second",false);auto d=manager.add(fixture.url("/stall-headers"),"","second-b.bin","Second",false);

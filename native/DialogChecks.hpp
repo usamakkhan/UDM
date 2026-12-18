@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 #include "DialogGeometry.hpp"
 static void dialogChecks(const udm::fs::path& root){
  using namespace udm;
@@ -22,7 +23,7 @@ static void dialogChecks(const udm::fs::path& root){
  auto before=job->data;rejects([&]{setProgressLimit(manager,job,-1,true);},"Limiter rejects a negative rate");rejects([&]{setProgressLimit(manager,job,1000001,true);},"Limiter rejects a rate above the supported ceiling");check(before==job->data,"Rejected limiter edits leave all download metadata unchanged");
  setProgressLimit(manager,job,96,false);auto folder=manager.root;manager.root=root/L"dialog-save-blocker";writeBytes(manager.root,Bytes{1});rejects([&]{setProgressLimit(manager,job,64,true);},"Remembered limiter reports failed persistence");manager.root=folder;
  check(job->sessionLimit==96&&num(job->data,"LimitKbps")==256,"Failed remembered limiter save rolls back both stored and temporary limits");
- setProgressLimit(manager,job,0,true);{Manager reopened(folder);check(num(reopened.jobs.at(0)->data,"LimitKbps")==0&&!reopened.jobs.at(0)->sessionLimit,"Disabling a remembered limiter stays disabled after process restart");}
+ setProgressLimit(manager,job,0,true);{Manager reopened(udm::test::savedClassicCatalog(manager));check(num(reopened.jobs.at(0)->data,"LimitKbps")==0&&!reopened.jobs.at(0)->sessionLimit,"Disabling a remembered limiter stays disabled after process restart");}
  auto orphan=std::make_shared<Job>(job->data);rejects([&]{setProgressLimit(manager,orphan,12,true);},"Limiter cannot mutate a detached record");
- auto prefs=manager.state["Settings"];prefs["ProgressCompletionTab"]=false;prefs["ProgressHideTabButtons"]=false;manager.setSettings(prefs);{Manager reopened(folder);check(!yes(reopened.state["Settings"],"ProgressCompletionTab",true)&&!yes(reopened.state["Settings"],"ProgressHideTabButtons",true),"Completion tab and Hide tab controls retain their preferences after restart");}
+ auto prefs=manager.state["Settings"];prefs["ProgressCompletionTab"]=false;prefs["ProgressHideTabButtons"]=false;manager.setSettings(prefs);{Manager reopened(udm::test::savedClassicCatalog(manager));check(!yes(reopened.state["Settings"],"ProgressCompletionTab",true)&&!yes(reopened.state["Settings"],"ProgressHideTabButtons",true),"Completion tab and Hide tab controls retain their preferences after restart");}
 }

@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 #include "ToolbarModel.hpp"
 static void toolbarChecks(const fs::path& root){
  check(toolbarLayout(Json::object())==defaultToolbarLayout()&&defaultToolbarLayout()==std::vector<int>({0,1,2,3,4,5,6,7,8,9,11}),"Toolbar defaults match the eleven IDM buttons without Grabber");
@@ -17,7 +18,7 @@ static void toolbarChecks(const fs::path& root){
   Json p;p[pair.first]=pair.second;rejects([&]{validateToolbarSettings(p);},"Toolbar preferences reject unsupported or malformed fields");
  }
  Manager manager(root/L"toolbar-settings");auto prefs=manager.state["Settings"];saveToolbarLayout(prefs,{0,-1,8,10});prefs["ToolbarStyle"]="Icons only";prefs["ToolbarSize"]="Small";manager.setSettings(prefs);
- {Manager reopened(manager.root);check(toolbarLayout(reopened.state["Settings"])==std::vector<int>({0,-1,8,10}),"Toolbar separators and order survive catalog restart");}
+ {Manager reopened(udm::test::savedClassicCatalog(manager));check(toolbarLayout(reopened.state["Settings"])==std::vector<int>({0,-1,8,10}),"Toolbar separators and order survive catalog restart");}
  // Small independent BMP layout: twelve cells, two rows; bottom-up 24-bit data.
  Bytes bmp(54+12*3*2,0);auto put=[&](size_t at,uint32_t n,int count){for(int i=0;i<count;++i)bmp[at+i]=(BYTE)(n>>(8*i));};
  put(0,0x4d42,2);put(2,(uint32_t)bmp.size(),4);put(10,54,4);put(14,40,4);put(18,12,4);put(22,2,4);put(26,1,2);put(28,24,2);

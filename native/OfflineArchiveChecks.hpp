@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 #include "OfflineArchive.hpp"
 static void offlineArchiveChecks(const fs::path& root){
  OfflineArchiveLayout layout("https://example.test/docs/start.html");
@@ -39,7 +40,7 @@ static void offlineArchiveChecks(const fs::path& root){
  check(manager.addProject(project,"Main queue",true)==1,"Offline ZIP projects accept original subfolders with an explicit destination");
  auto job=manager.jobs.back();
  check(job->target().parent_path()==folder&&yes(job->data["OfflineProject"],"OriginalSubfolders"),"The archive stays in the selected folder and stores its internal layout option");
- Manager restored(manager.root);check(yes(restored.jobs[0]->data["OfflineProject"],"OriginalSubfolders"),"Offline hierarchy persists across application restart");
+ Manager restored(udm::test::savedClassicCatalog(manager));check(yes(restored.jobs[0]->data["OfflineProject"],"OriginalSubfolders"),"Offline hierarchy persists across application restart");
  auto catalog=exportCatalog(manager,{job});Manager imported(root/L"offline-layout-catalog");importCatalog(imported,catalog,utf8((root/L"offline-layout-imported").wstring()));
  check(imported.jobs[0]->data["OfflineProject"]==job->data["OfflineProject"],"Offline hierarchy survives catalog export and import");
 }

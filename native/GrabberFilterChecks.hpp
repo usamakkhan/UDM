@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 #include "GrabberFilters.hpp"
 // HTTP fixture records requests so exclusions are checked at the transport boundary.
 class GrabberFilterFixture {
@@ -105,7 +106,7 @@ static void grabberFilterChecks(const fs::path& root){
  p=modernGrabber(fixture.url("/independent.html"));p["Depth"]=0;p["FileInclude"]="excluded-page.html, *.css";p["PageExcludePaths"]="/excluded-page.html";result=explore(p,settings,cancel);
  check(result["Links"].size()==2&&grabberHas(result,fixture.url("/excluded-page.html"))&&grabberHas(result,fixture.url("/style.css")),"Page exploration exclusions do not suppress matching HTML or CSS file collection");
  check(fixture.count("/excluded-page.html","HEAD")==1&&fixture.count("/excluded-page.html","GET")==0&&fixture.count("/never-follow.pdf")==0,"Collecting an excluded HTML file does not explore its children");
- p=modernGrabber(fixture.url("/resume.html"));p["MaxPages"]=1;auto persisted=explore(p,settings,cancel);manager.saveProject(persisted);Json restored;{Manager reopened(root/L"filter-state");for(const auto& candidate:reopened.state["Projects"])if(str(candidate,"Id")==str(persisted,"Id"))restored=candidate;}
+ p=modernGrabber(fixture.url("/resume.html"));p["MaxPages"]=1;auto persisted=explore(p,settings,cancel);manager.saveProject(persisted);Json restored;{Manager reopened(udm::test::savedClassicCatalog(manager));for(const auto& candidate:reopened.state["Projects"])if(str(candidate,"Id")==str(persisted,"Id"))restored=candidate;}
  restored["MaxPages"]=2;auto fromDisk=explore(restored,settings,cancel);check(fromDisk["Links"].size()==2&&!yes(fromDisk,"ExplorationLimited"),"Actual saved project reload preserves the pending scan and collected files");
  p=modernGrabber(fixture.url("/scope/start.html"));p["FileInclude"]="<start page>";p["Depth"]=0;result=explore(p,settings,cancel);check(result["Links"].size()==1&&grabberHas(result,str(p,"StartUrl")),"Start-page token collects only the requested HTML document");
  auto capped=modernGrabber(fixture.url("/resume.html"));for(int i=0;i<1999;++i)capped["Links"].push_back({{"Url",fixture.url("/existing-"+std::to_string(i)+".pdf")},{"FileName","existing-"+std::to_string(i)+".pdf"},{"Size",1}});

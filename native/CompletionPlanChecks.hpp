@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 #include "CompletionPolicy.hpp"
 static void completionPlanChecks(const udm::fs::path& root){
  using namespace udm;
@@ -8,7 +9,7 @@ static void completionPlanChecks(const udm::fs::path& root){
  manager.setCompletionPlan(job,{"Exit UDM","Shut down","Disconnect dial-up / VPN"},true,45,false);
  const auto steps=std::vector<std::string>{"Disconnect dial-up / VPN","Shut down","Exit UDM"};
  check(completionSteps(job->data)==steps&&yes(job->data,"CompletionForce"),"Combined plan preserves separate disconnect, power and exit choices in dispatch order");
- {Manager reopened(manager.root);check(completionSteps(reopened.jobs.at(0)->data)==steps&&yes(reopened.jobs.at(0)->data,"CompletionActionArmed"),"Combined completion options survive process restart");}
+ {Manager reopened(udm::test::savedClassicCatalog(manager));check(completionSteps(reopened.jobs.at(0)->data)==steps&&yes(reopened.jobs.at(0)->data,"CompletionActionArmed"),"Combined completion options survive process restart");}
  check(manager.takeDownloadCompletion(job).empty(),"Combined actions wait for successful completion");
  auto before=job->data;
  rejects([&]{manager.setCompletionPlan(job,{"Sleep","Restart"});},"Conflicting power choices are rejected");
@@ -26,7 +27,7 @@ static void completionPlanChecks(const udm::fs::path& root){
  job->data.erase("ScanResult");auto spec=manager.takeDownloadCompletion(job);
  check(spec.at("Actions")==Json(steps)&&yes(spec,"Force")&&num(spec,"DelaySeconds")==45&&!yes(spec,"WaitForOthers",true),"Completion dispatch carries all selected actions, force flag, delay and wait policy");
  check(manager.takeDownloadCompletion(job).empty(),"A combined completion plan is dispatched only once");
- {Manager reopened(folder);check(reopened.takeDownloadCompletion(reopened.jobs.at(0)).empty(),"Restart cannot replay consumed completion actions");}
+ {Manager reopened(udm::test::savedClassicCatalog(manager));check(reopened.takeDownloadCompletion(reopened.jobs.at(0)).empty(),"Restart cannot replay consumed completion actions");}
  job->data["Status"]="Paused";manager.setCompletionAction(job,"Sleep");
  check(completionSteps(job->data)==std::vector<std::string>{"Sleep"}&&!yes(job->data,"CompletionForce"),"Legacy single-action editing replaces a composite plan and resets force");
  manager.setCompletionPlan(job,{});check(!yes(job->data,"CompletionActionArmed")&&completionSteps(job->data).empty(),"Clearing all completion checkboxes disarms the plan");

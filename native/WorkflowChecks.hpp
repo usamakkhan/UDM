@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 static void workflowChecks(const fs::path& root,Fixture& fixture){
  Manager m(root/L"workflow-state");auto prefs=m.state["Settings"];prefs["DownloadFolder"]=utf8((root/L"workflow-files").wstring());prefs["CategoryFolders"]=false;prefs["Connections"]=32;prefs["ServerConnections"]=Json::array({{{"Host","127.0.0.1"},{"Connections",4}}});prefs["QuotaHours"]=6;m.setSettings(prefs);
  auto job=m.add(fixture.url("/range"),"","move-original.bin");check(num(job->data,"Connections")==4,"Per-server connection limit overrides the 32-connection default");
@@ -40,6 +41,6 @@ static void workflowChecks(const fs::path& root,Fixture& fixture){
  m.state["QuotaStart"]=date(epoch()-2*3600000LL);m.state["QuotaBytes"]=17;Rate rate;Cancel quotaCancel;m.charge(1,quotaCancel,rate,wideJob);check(num(m.state,"QuotaBytes")==18,"Six-hour quota does not reset after only two hours");m.state["QuotaStart"]=date(epoch()-7*3600000LL);m.charge(1,quotaCancel,rate,wideJob);check(num(m.state,"QuotaBytes")==1,"Quota resets when its configured period elapses");
  auto ordinary=prefs;ordinary["PrefetchFileInfo"]=false;m.setSettings(ordinary);auto noPrefetch=m.add(fixture.url("/range"),"","prefetch-disabled.bin");m.beginPrefetch(noPrefetch);check(!m.isActive(noPrefetch)&&num(noPrefetch->data,"Received")==0,"Disabled prefetch leaves the server untouched");
  auto savedSettings=m.state["Settings"];savedSettings["CompletedDoubleClick"]="Open";savedSettings["DarkMode"]=true;savedSettings["FontName"]="Segoe UI";savedSettings["FontHeight"]=12;savedSettings["TrayIcon"]="Hidden";m.setSettings(savedSettings);
- {Manager reopened(m.root);check(str(reopened.state["Settings"],"CompletedDoubleClick")=="Open"&&yes(reopened.state["Settings"],"DarkMode")&&num(reopened.state["Settings"],"FontHeight")==12&&str(reopened.state["Settings"],"TrayIcon")=="Hidden","Interaction and appearance preferences survive restart");}
+ {Manager reopened(udm::test::savedClassicCatalog(m));check(str(reopened.state["Settings"],"CompletedDoubleClick")=="Open"&&yes(reopened.state["Settings"],"DarkMode")&&num(reopened.state["Settings"],"FontHeight")==12&&str(reopened.state["Settings"],"TrayIcon")=="Hidden","Interaction and appearance preferences survive restart");}
  m.stop();
 }

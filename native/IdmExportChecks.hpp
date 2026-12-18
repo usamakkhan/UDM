@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 #include "ExportScope.hpp"
 static void idmExportChecks(const udm::fs::path& root){
  using namespace udm;
@@ -30,7 +31,7 @@ static void idmExportChecks(const udm::fs::path& root){
  auto exportPath=root/L"preserved.ef2";atomicText(exportPath,"keep",false);rejects([&]{writeDownloadExport(m,{first},exportPath,false,false,true);},"Sensitive EF2 export requires explicit plain-text opt-in");check(readText(exportPath)=="keep","Rejected export never replaces an existing file");writeDownloadExport(m,{first},exportPath,false,true,true);check(parseIdmExport(readText(exportPath)).size()==1,"Selected EF2 export writes only the chosen record");
  before=m.snapshot();auto invalid=parsed;invalid.back().url="javascript:bad";rejects([&]{importIdmFile(m,invalid,folder,"Imported",true);},"Invalid final entry rejects the whole import before saving");check(m.snapshot()==before,"Invalid later entry leaves earlier records untouched");
  auto newRow=parsed[1];newRow.url="https://example.test/new.zip";fs::create_directory(m.root/L"state.json.tmp");rejects([&]{importIdmFile(m,{newRow},folder,"New import queue",false);},"Import surfaces a catalog persistence failure");fs::remove(m.root/L"state.json.tmp");check(m.snapshot()==before,"Persistence failure rolls back all jobs and the newly created queue");
- {Manager reopened(m.root);check(readHeaders(reopened.jobs[0]->data)==headers&&readPostRequest(reopened.jobs[0]->data)==request,"Imported request context survives application restart");}
+ {Manager reopened(udm::test::savedClassicCatalog(m));check(readHeaders(reopened.jobs[0]->data)==headers&&readPostRequest(reopened.jobs[0]->data)==request,"Imported request context survives application restart");}
  auto authorization=m.add("https://example.test/auth",folder,"auth.bin","Main queue",true,{{"Authorization","Bearer fixture"}});rejects([&]{exportIdmFile(m,{authorization},true);},"EF2 cannot silently drop unsupported authentication headers");
  authorization->data["SourceUrl"]="https://example.test/watch";rejects([&]{exportIdmFile(m,{authorization},true);},"Media download plans are not silently reduced to an ordinary GET");
  {

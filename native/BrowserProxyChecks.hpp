@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 #include "BrowserProxy.hpp"
 #include "DownloadPreview.hpp"
 static void browserProxyChecks(const fs::path& root,Fixture& fixture){
@@ -48,7 +49,7 @@ static void browserProxyChecks(const fs::path& root,Fixture& fixture){
  auto j=m.receive({{"action","add"},{"url",address},{"filename","captured.bin"},{"downloadLater",true},{"browserProxy",direct}});
  check(readBrowserProxy(j->data)==direct&&str(j->data,"Status")=="Paused","Browser handoff saves its protected proxy with the first download record");
  auto stored=readText(m.root/L"state.json");check(stored.find("\"type\":\"direct\"")==std::string::npos,"Browser routing metadata is encrypted in saved history");
- Manager reopened(m.root);check(readBrowserProxy(reopened.jobs[0]->data)==direct,"Captured routes survive a desktop restart");
+ Manager reopened(udm::test::savedClassicCatalog(m));check(readBrowserProxy(reopened.jobs[0]->data)==direct,"Captured routes survive a desktop restart");
  auto preview=probeDownload(j->data,m.state["Settings"],Cancel{});check(str(preview,"Status")=="Ready"&&num(preview,"Size")==fixture.payload.size(),"File Info metadata uses the browser route despite a blocked desktop default");
  transfer(m,j,std::make_shared<Cancel>());check(str(j->data,"Status")=="Complete"&&readText(j->target())==fixture.payload,"Native segmented download uses the captured route and publishes exact bytes");
  auto copy=m.redownload(j);check(readBrowserProxy(copy->data)==direct,"Redownload preserves the browser route before its initial save");

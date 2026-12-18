@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 #include "GrabberProject.hpp"
 static void grabberActionChecks(const fs::path& root){
  auto base=root/L"grabber-actions";Manager manager(base/L"state");manager.state["Settings"]["DownloadFolder"]=utf8((base/L"downloads").wstring());manager.state["Settings"]["ProxyMode"]="Connect directly";manager.state["Settings"]["Retries"]=0;manager.state["Settings"]["Parallel"]=3;manager.state["Queues"][0]["Enabled"]=false;manager.save();
@@ -11,7 +12,7 @@ static void grabberActionChecks(const fs::path& root){
  check(str(applied,"FileExclude")=="secret*"&&!applied.contains("ExploreState"),"Applying a template resets stale scan continuation");
  rejects([&]{saveGrabberTemplate(manager,project,"REPORTS");},"Duplicate template names are rejected case insensitively");rejects([&]{saveGrabberTemplate(manager,project,"bad\nname");},"Template labels reject control characters");
  auto replaced=project;replaced["FileInclude"]="*.zip";auto updated=saveGrabberTemplate(manager,replaced,"Archives",str(saved,"Id"));check(str(updated,"Id")==str(saved,"Id")&&grabberTemplates(manager).size()==1&&str(updated["Settings"],"FileInclude")=="*.zip","Replacing a template preserves its identity without creating a duplicate");
- {Manager reopened(base/L"state");check(grabberTemplates(reopened)==grabberTemplates(manager),"Saved templates survive an actual catalog reload");}
+ {Manager reopened(udm::test::savedClassicCatalog(manager));check(grabberTemplates(reopened)==grabberTemplates(manager),"Saved templates survive an actual catalog reload");}
  auto before=manager.snapshot();{
   Handle lock(CreateFileW((manager.root/L"state.json").c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,0,nullptr));check(bool(lock),"Template rollback fixture holds the catalog read-only");rejects([&]{saveGrabberTemplate(manager,project,"Blocked");},"Template persistence failure is reported");check(manager.snapshot()==before,"Failed template save restores the entire in-memory catalog");rejects([&]{deleteGrabberTemplate(manager,str(saved,"Id"));},"Template delete persistence failure is reported");check(manager.snapshot()==before,"Failed template deletion preserves the template");
  }
@@ -26,7 +27,7 @@ static void grabberActionChecks(const fs::path& root){
  if(!first){scanCancel.stop=true;work.get();throw std::runtime_error("Live Grabber fixture did not create its first download.");}{Lock lock(manager.mutex);check(!yes(manager.state["Queues"][0],"Enabled")&&yes(first->data,"GrabberImmediate"),"Explicit project downloads do not enable a stopped queue");}
  scanCancel.stop=true;auto stopped=work.get();check(yes(stopped,"ExplorationStopped")&&stopped["Links"].size()==1&&!stopped["ExploreState"]["Pending"].empty()&&updates>0,"Live scan cancellation retains published files and pending exploration");
  check(str(stopped["Links"][0],"DownloadId")==first->id()&&!yes(stopped,"ExplorationRunning"),"Incremental checkpoint records real job identities and terminal scan state");
- {Manager reopened(base/L"state");auto restored=grabberProject(reopened,str(live,"Id"));check(restored["Links"]==stopped["Links"]&&restored["ExploreState"]==stopped["ExploreState"],"Interrupted incremental scan survives a real catalog reload");}
+ {Manager reopened(udm::test::savedClassicCatalog(manager));auto restored=grabberProject(reopened,str(live,"Id"));check(restored["Links"]==stopped["Links"]&&restored["ExploreState"]==stopped["ExploreState"],"Interrupted incremental scan survives a real catalog reload");}
  stopped["DownloadWhileExploring"]=false;Cancel resumedCancel;auto resumed=runGrabber(manager,stopped,resumedCancel);check(resumed["Links"].size()==2&&manager.jobs.size()==1,"Resuming in exploration-only mode finds new files without auto-starting them");
  setGrabberSelection(manager,str(live,"Id"),{{fixture.url("/one.pdf"),false},{fixture.url("/two.pdf"),true}});auto selected=grabberProject(manager,str(live,"Id"));check(!yes(selected["Links"][0],"Selected")&&yes(selected["Links"][1],"Selected"),"Selection changes affect only the requested project links");
  renameGrabberFile(manager,str(live,"Id"),fixture.url("/two.pdf"),"renamed.pdf");selected=grabberProject(manager,str(live,"Id"));check(str(selected["Links"][1],"SaveName")=="renamed.pdf"&&str(selected["Links"][1],"FileName")=="two.pdf","Output-name editing preserves the server name used for file filters");

@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 #include "OptionsModel.hpp"
 #include "BrowserSettings.hpp"
 #include "BrowserIdentity.hpp"
@@ -52,7 +53,7 @@ static void optionsChecks(const fs::path& root){
  check(str(manager.add("https://elsewhere.example/private.txt")->data,"Category")!="Renamed","Adding a host restriction clears the old global extension override");
  check(str(manager.add("https://files.restricted.example/private.txt")->data,"Category")=="Renamed","Host-restricted category still routes matching subdomains");
  manager.deleteCategory("Renamed");check(!manager.state["Settings"]["CategoryRememberLast"].contains("Renamed")&&!manager.state["Settings"]["CategoryTypeOverrides"].contains("Renamed"),"Deleting a category removes its folder-memory and type overrides");
- prefs=manager.state["Settings"];prefs["QueuePromptLater"]=false;prefs["QueuePromptBatch"]=false;prefs["BrowserCaptureTargets"]={{"msedge.exe",{{"Name","Edge"},{"Enabled",false}}}};manager.setSettings(prefs);{Manager reopened(manager.root);check(!yes(reopened.state["Settings"],"QueuePromptLater",true)&&!yes(reopened.state["Settings"],"QueuePromptBatch",true)&&!yes(browserPreferences(reopened.state["Settings"],"msedge.exe"),"captureAllowed"),"Queue prompt and browser settings persist after reopening the database");}
+ prefs=manager.state["Settings"];prefs["QueuePromptLater"]=false;prefs["QueuePromptBatch"]=false;prefs["BrowserCaptureTargets"]={{"msedge.exe",{{"Name","Edge"},{"Enabled",false}}}};manager.setSettings(prefs);{Manager reopened(udm::test::savedClassicCatalog(manager));check(!yes(reopened.state["Settings"],"QueuePromptLater",true)&&!yes(reopened.state["Settings"],"QueuePromptBatch",true)&&!yes(browserPreferences(reopened.state["Settings"],"msedge.exe"),"captureAllowed"),"Queue prompt and browser settings persist after reopening the database");}
  for(auto key:{"BrowserDownloadLater","QueuePromptLater","QueuePromptBatch"}){auto bad=prefs;bad[key]="false";rejects([&]{manager.setSettings(bad);},"New download dialog preferences reject non-boolean values");}
  bad=prefs;bad["CategoryRememberLast"]["Missing"]=true;rejects([&]{manager.setSettings(bad);},"Category memory cannot refer to a deleted category");
  bad=prefs;bad["CategoryTypeOverrides"]["Video"]="mp4 ../bin";rejects([&]{manager.setSettings(bad);},"Category file types reject path syntax");

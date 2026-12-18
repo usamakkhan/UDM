@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 #include "SiteLogins.hpp"
 #include "DialUp.hpp"
 #include "ClipboardPolicy.hpp"
@@ -23,7 +24,7 @@ static void connectionChecks(const fs::path& root){
  Manager manager(root/L"connection-models");prefs["DownloadFolder"]=utf8((root/L"connection-files").wstring());manager.setSettings(prefs);auto job=manager.add("https://example.test/private/file");check(readHeaders(job->data).empty(),"Automatic saved credentials are not frozen in each download record");
  prefs["SiteLogins"][1]=login("https://example.test/private/","updated");manager.setSettings(prefs);check(basicLogin(siteRequestHeaders(str(job->data,"Url"),readHeaders(job->data),manager.state["Settings"])).first=="updated","Editing a saved login reaches previously added downloads");
  check(manager.findDuplicate(str(job->data,"Url"),{})==job,"Duplicate detection uses current scoped credentials consistently");
- {Manager reopened(manager.root);check(basicLogin(siteRequestHeaders(str(job->data,"Url"),{},reopened.state["Settings"])).first=="updated"&&readText(manager.root/L"state.json").find("fixture-secret")==std::string::npos,"Directory credentials survive restart and remain protected at rest");}
+ {Manager reopened(udm::test::savedClassicCatalog(manager));check(basicLogin(siteRequestHeaders(str(job->data,"Url"),{},reopened.state["Settings"])).first=="updated"&&readText(manager.root/L"state.json").find("fixture-secret")==std::string::npos,"Directory credentials survive restart and remain protected at rest");}
  Json socks={{"ProxyMode","Use a SOCKS4 / 4a proxy"},{"Proxy","127.0.0.1:1080"},{"ProxyUser","user-id"}};validateSocksSettings(socks);check(true,"SOCKS4 accepts a user ID without a password");socks["ProxySecret"]=protect("not-supported");rejects([&]{validateSocksSettings(socks);},"SOCKS4 cannot silently discard a configured password");socks["ProxySecret"]="";
  rejects([&]{validateSocksDestination(Url("http://[2001:db8::1]/"),socks);},"SOCKS4 IPv6 requests fail before a direct connection");rejects([&]{validateSocksDestination(Url("http://127.0.0.1/"),socks);},"SOCKS4 keeps the loopback bypass guard");
  struct Fake:DialBackend {std::atomic<int> calls{0};std::atomic_bool online{false};int failures=0,delay=5;bool stall=false;bool connected(const Json&)override{return online;}void connect(const Json&,const Cancel& c)override{++calls;if(stall){for(;;)c.wait(10);}c.wait(delay);if(calls<=failures)throw std::runtime_error("Fixture dial failure");online=true;}};

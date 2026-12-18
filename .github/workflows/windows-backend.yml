@@ -40,6 +40,11 @@ jobs:
           foreach($udmCiLine in $udmCiEnvironment){if($udmCiLine -match '^([^=]+)=(.*)$'){[Environment]::SetEnvironmentVariable($Matches[1],$Matches[2],'Process')}}
           $cases = Get-Content native/backend-tests.json -Raw | ConvertFrom-Json
           $selected = for ($i=${{ matrix.shard }}; $i -lt $cases.Count; $i+=8) { $cases[$i] }
+          # Exercise the Pacific clock-change fixture with Windows DST rules
+          # enabled on the disposable hosted runner, including the main suite.
+          if ('QueueSnapshotTests' -in $selected.source -or ${{ matrix.shard }} -eq 0) {
+            Set-TimeZone -Id 'Pacific Standard Time'
+          }
           if ('AutomationTests' -in $selected.source) {
             ./native/build.ps1 -ProductionOnly -OmitDebugSymbols -UseInstalledToolchain -OutputRoot "$env:RUNNER_TEMP/backend"
           }

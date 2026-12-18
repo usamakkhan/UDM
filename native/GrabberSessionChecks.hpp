@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 #include "GrabberBrowserSession.hpp"
 static Json sessionCookie(std::string name,std::string value,std::string path="/",bool secure=false,std::string domain="127.0.0.1"){
  return {{"name",name},{"value",value},{"domain",domain},{"path",path},{"secure",secure},{"hostOnly",true}};
@@ -42,7 +43,7 @@ static void grabberSessionChecks(const fs::path& root){
  check(yes(completeGrabberBrowserLogin(manager,message),"alreadySaved"),"Repeated completion safely acknowledges the same saved session");
  wrong=message;wrong["session"]["Cookies"][0]["value"]="changed";rejects([&]{completeGrabberBrowserLogin(manager,wrong);},"A replayed ticket cannot replace the session with different cookies");
  project=grabberProject(manager,str(project,"Id"));check(!project.contains("PendingBrowserLogin")&&readText(manager.root/L"state.json").find("root-secret")==std::string::npos,"Completed sign-in consumes its ticket and encrypts cookie values");
- {Manager reopened(manager.root);check(readBrowserSession(grabberProject(reopened,str(project,"Id")))==session,"A saved browser session survives an application restart");}
+ {Manager reopened(udm::test::savedClassicCatalog(manager));check(readBrowserSession(grabberProject(reopened,str(project,"Id")))==session,"A saved browser session survives an application restart");}
  auto collected=explore(project,settings,cancel);check(collected["Links"].size()==2&&fixture.count("/logout")==0,"Signed-in exploration collects files without visiting logout pages");
  check(fixture.has("/private/report.bin","Cookie: private=private-secret; root=root-secret")&&fixture.has("/public/result.bin","Cookie: root=root-secret")&&!fixture.has("/public/result.bin","private-secret"),"Metadata redirects recalculate cookie paths instead of forwarding the original header");
  manager.saveProject(collected);check(manager.addProject(collected,"Main queue",true)==2,"New collected downloads retain their protected browser session");
@@ -65,7 +66,7 @@ static void grabberSessionChecks(const fs::path& root){
  check(!cancelledSaved.contains("PendingBrowserLogin"),"Saving a stale wizard draft cannot resurrect a cancelled browser sign-in ticket");
  wrong=message;wrong["ticket"]=str(cancelledDraft["PendingBrowserLogin"],"Token");rejects([&]{completeGrabberBrowserLogin(manager,wrong);},"Cancelled ticket remains rejected after a stale project save");
  check(str(cancelledSaved,"Name")=="Edited after cancellation","Cancellation reconciliation preserves unrelated wizard edits");
- {Manager reopened(manager.root);check(!grabberProject(reopened,str(project,"Id")).contains("PendingBrowserLogin"),"Cancelled sign-in remains cancelled after application restart");}
+ {Manager reopened(udm::test::savedClassicCatalog(manager));check(!grabberProject(reopened,str(project,"Id")).contains("PendingBrowserLogin"),"Cancelled sign-in remains cancelled after application restart");}
  auto replacement=beginGrabberBrowserLogin(manager,cancelledSaved);manager.saveProject(cancelledDraft);
  check(str(grabberProject(manager,str(project,"Id"))["PendingBrowserLogin"],"Token")==str(replacement["PendingBrowserLogin"],"Token"),"Stale draft preserves the replacement sign-in request");
  auto replacementMessage=message;replacementMessage["ticket"]=str(replacement["PendingBrowserLogin"],"Token");completeGrabberBrowserLogin(manager,replacementMessage);manager.saveProject(cancelledDraft);

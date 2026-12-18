@@ -34,7 +34,8 @@ static void startupExportChecks(const udm::fs::path& root,Fixture& fixture){
   Manager m(state);auto before=m.snapshot();m.startQueuesOnStartup();check(m.snapshot()==before&&!yes(m.state["Queues"][0],"Enabled"),"Clearing the startup preference preserves a stopped queue at the next launch");
  }
  {
-  Manager legacy(root/L"startup-legacy");auto job=legacy.add(fixture.url("/range"),"","legacy.bin");legacy.state["Queues"][0].erase("StartOnStartup");legacy.save();Manager restored(legacy.root);restored.startQueuesOnStartup();check(str(restored.jobs[0]->data,"Status")=="Paused"&&!restored.state["Queues"][0].contains("StartOnStartup"),"Legacy queues without the setting remain unarmed and need no history migration");
+  {Manager legacy(root/L"startup-legacy");legacy.add(fixture.url("/range"),"","legacy.bin");legacy.state["Queues"][0].erase("StartOnStartup");legacy.save();}
+  Manager restored(root/L"startup-legacy");restored.startQueuesOnStartup();check(str(restored.jobs[0]->data,"Status")=="Paused"&&!restored.state["Queues"][0].contains("StartOnStartup"),"Legacy queues without the setting remain unarmed and need no history migration");
  }
  {
   Manager m(root/L"export-scopes");auto q=defaultQueue("Other");q["Enabled"]=false;m.setQueue(q);

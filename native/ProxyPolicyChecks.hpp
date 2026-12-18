@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 #include "ProxyPolicy.hpp"
 #include "FtpProxyPolicy.hpp"
 static void proxyPolicyChecks(const fs::path& root){
@@ -19,12 +20,12 @@ static void proxyPolicyChecks(const fs::path& root){
   auto bad=prefs;bad["ProtocolProxies"]["https"]=row;rejects([&]{validateProtocolProxies(bad);},"Invalid endpoint, login or injected proxy values cannot be saved");
  }
  {auto corrupt=prefs;corrupt["ProtocolProxies"]=Json::array();rejects([&]{HttpSession session(corrupt);},"Corrupt saved protocol settings cannot fall back to a default HTTP route");}
- Manager m(root/L"protocol-proxies");m.setSettings(prefs);m.save();Manager reopened(m.root);auto stored=readText(m.root/L"state.json");
+ Manager m(root/L"protocol-proxies");m.setSettings(prefs);m.save();Manager reopened(udm::test::savedClassicCatalog(m));auto stored=readText(m.root/L"state.json");
  check(!stored.empty()&&stored.find("global-secret")==std::string::npos&&stored.find("secure-secret")==std::string::npos,"Both default and per-protocol passwords are protected at rest");
  check(reveal(str(protocolProxySettings(reopened.state["Settings"],Url("https://example.test/file")),"ProxySecret"))=="secure-secret","Per-protocol credentials survive application restart");
  validateConnectProxy({{"Proxy","[::1]:3128"},{"ProxyUser","user"},{"ProxySecret",protect("password")}});check(true,"HTTP CONNECT accepts an IPv6 endpoint and independent login");
  auto bad=prefs;bad["ProtocolProxies"]["https"]["Proxy"]=std::string("host\0:3128",10);rejects([&]{m.setSettings(bad);},"Settings validation rejects an embedded null in the proxy endpoint");
- auto pac=defaultSettings();pac["ProxyMode"]="Use automatic configuration script";pac["ProxyAutoConfigUrl"]="https://proxy.example.test/config.pac";validatePacSettings(pac);m.setSettings(pac);m.save();Manager pacReloaded(m.root);
+ auto pac=defaultSettings();pac["ProxyMode"]="Use automatic configuration script";pac["ProxyAutoConfigUrl"]="https://proxy.example.test/config.pac";validatePacSettings(pac);m.setSettings(pac);m.save();Manager pacReloaded(udm::test::savedClassicCatalog(m));
  check(pacReloaded.state["Settings"]["ProxyAutoConfigUrl"]==pac["ProxyAutoConfigUrl"],"Custom PAC URL survives saving and reopening settings");
  check(!yes(pac,"IgnoreLastModified")&&yes(pac,"UseTls13")&&yes(pac,"UseHttp3"),"Default transport settings keep date validation and enable supported TLS 1.3 and HTTP/3");
  for(const auto& value:std::vector<Json>{"","file:///C:/proxy.pac","ftp://proxy.test/a",123,"http://proxy.test/a b","http://proxy.test/a\r\n"}){auto invalid=pac;invalid["ProxyAutoConfigUrl"]=value;rejects([&]{m.setSettings(invalid);},"Unsafe or missing PAC addresses cannot be saved");}

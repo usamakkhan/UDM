@@ -1,4 +1,5 @@
 #pragma once
+#include "RestartTestCatalog.hpp"
 // Loopback proxy auto-configuration: a script served over HTTP is fetched and
 // evaluated by the Windows resolver, so PAC route order, bypass and failover
 // can be checked without a real proxy deployment. WPAD discovery (DHCP/DNS)
@@ -60,7 +61,7 @@ static void pacChecks(const udm::fs::path& root){
   auto job=m.receive({{"action","add"},{"url",address},{"filename","browser-pac.bin"},{"downloadLater",true},{"browserProxy",config}});
   check(readBrowserProxy(job->data)==config,"Browser PAC configuration survives capture admission");
   check(readText(m.root/L"state.json").find(inlineScript?script:browserPac.url())==std::string::npos,"Browser PAC configuration is encrypted in the catalog");
-  Manager reopened(m.root);check(readBrowserProxy(reopened.jobs[0]->data)==config,"Browser PAC configuration survives desktop restart");
+  Manager reopened(udm::test::savedClassicCatalog(m));check(readBrowserProxy(reopened.jobs[0]->data)==config,"Browser PAC configuration survives desktop restart");
   auto preview=probeDownload(job->data,m.state["Settings"],Cancel{});
   check(str(preview,"Status")=="Ready"&&num(preview,"Size")==origin.payload.size(),"Captured PAC configuration resolves File Info before downloading");
   transfer(m,job,std::make_shared<Cancel>());

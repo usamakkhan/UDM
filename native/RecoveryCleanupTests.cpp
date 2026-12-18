@@ -62,8 +62,10 @@ int wmain(int argc,wchar_t** argv){
    if(!legacy)check(!fs::exists(journal),"Successful cleanup or explicit retry retires its exact journal");
    if(fault=="metadata-save")check(str(selected->data,"Description")=="independent cleanup metadata","Cleanup preserves independent current metadata");
    if(fault=="retained-lock")check(fs::exists(retained),"Best-effort retained-output failure preserves the locked source and accepted final file");
-   if((fault=="none"||fault=="retained-alias")&&!legacy&&!paused)check(!fs::exists(retained),"Successful metadata cleanup removes the separate retained source");
-   cases.push_back({{"kind",kind},{"phase",phase},{"fault",fault},{"error",workflowError},{"acceptedBeforeCleanup",true},{"modelAvailable",true}});m.stop();
+   if(fault=="retained-alias")check(fs::equivalent(retained,target)&&fileHash(retained)==digest,"Cleanup preserves a hard link to the published file");
+   if(fault=="none"&&!legacy&&!paused)check(!fs::exists(retained),"Successful metadata cleanup removes the separate retained source");
+   cases.push_back({{"kind",kind},{"phase",phase},{"fault",fault},{"error",workflowError},{"acceptedBeforeCleanup",true},{"modelAvailable",true}});
+   if(catalogWriter)catalogWriter->stop();
   }
  }catch(const std::exception& e){error=e.what();}
  atomicText(root/L"results.json",Json{{"passed",error.empty()},{"error",error},{"case",activeCase},{"workflowError",workflowError},{"checks",checks},{"cases",cases}}.dump(2),false);std::cout<<checks.size()<<" checks; "<<(error.empty()?"passed":error)<<"\n";return error.empty()?0:1;
