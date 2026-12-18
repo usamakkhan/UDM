@@ -1,6 +1,6 @@
 # UDM architecture and IDM parity execution plan
 
-Development **UDM 12.31 / browser 0.75.95** connects desktop maintenance to grouped inventory cleanup and interrupted journal retirement. Production creation of fresh format-nine catalogs is opt-in. The clean build passed 2,565 focused assertions and 88 JavaScript tests passed. The full backend run passed 280 of 315 cases. Default activation remains open. [Evidence and open failures](managed-recovery-12.31.md).
+Development **UDM 12.34 / browser 0.75.98** improves startup recovery and publication error reporting. Format nine remains opt-in. [Qualification and remaining gates](managed-recovery-12.34.md).
 
 Development **UDM 12.30 / browser source 0.75.94** adds grouped journal retirement and recovery on explicitly created format-nine roots. Default creation stays at format four. The clean Windows build passed **2,551 assertions across 29 suites**, including 130 grouped retirement checks. All five program hashes and 1,382 input hashes were verified. All 91 installed files checked were unchanged. [Qualification and remaining work](grouped-source-retirement-12.30.md). Caller migration, default activation and installed IDM comparisons remain open. Earlier entries are historical.
 

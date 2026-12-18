@@ -1,0 +1,379 @@
+{
+  "cases": [
+    {
+      "chainLength": 1,
+      "containingWrites": 1,
+      "firstWriteAnchored": true,
+      "heads": 1,
+      "proposals": 1
+    },
+    {
+      "chainLength": 2,
+      "containingWrites": 1,
+      "firstWriteAnchored": true,
+      "heads": 1,
+      "proposals": 1
+    },
+    {
+      "chainLength": 4,
+      "containingWrites": 1,
+      "firstWriteAnchored": true,
+      "heads": 1,
+      "proposals": 1
+    },
+    {
+      "chainLength": 1,
+      "containingWrites": 1,
+      "firstWriteAnchored": true,
+      "heads": 2,
+      "proposals": 1
+    },
+    {
+      "chainLength": 2,
+      "containingWrites": 1,
+      "firstWriteAnchored": true,
+      "heads": 2,
+      "proposals": 1
+    },
+    {
+      "chainLength": 4,
+      "containingWrites": 1,
+      "firstWriteAnchored": true,
+      "heads": 2,
+      "proposals": 1
+    }
+  ],
+  "checks": [
+    {
+      "name": "Foreign, empty, expired and wrong-thread coordinator scopes refuse before locking a foreign model or writing a catalog",
+      "passed": true
+    },
+    {
+      "name": "Foreign, empty, expired and wrong-thread coordinator scopes refuse before locking a foreign model or writing a catalog",
+      "passed": true
+    },
+    {
+      "name": "Foreign, empty, expired and wrong-thread coordinator scopes refuse before locking a foreign model or writing a catalog",
+      "passed": true
+    },
+    {
+      "name": "Foreign, empty, expired and wrong-thread coordinator scopes refuse before locking a foreign model or writing a catalog",
+      "passed": true
+    },
+    {
+      "name": "The pre-enrollment view is explicitly a proposal, never a containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "The final serializer image has the distinct containing role",
+      "passed": true
+    },
+    {
+      "name": "All native candidates precede the first and only containing write; no preliminary primary is published",
+      "passed": true
+    },
+    {
+      "name": "The complete saved containing result agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Each actual final head retains its complete co-created chain in the first saved decision",
+      "passed": true
+    },
+    {
+      "name": "The saved preparation matches the actual original candidate and every physical source object",
+      "passed": true
+    },
+    {
+      "name": "The proposal fingerprint remains distinct from the final containing bytes, avoiding a self-hash dependency",
+      "passed": true
+    },
+    {
+      "name": "Containing acceptance alone does not adopt or retire original partials",
+      "passed": true
+    },
+    {
+      "name": "The pre-enrollment view is explicitly a proposal, never a containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "The final serializer image has the distinct containing role",
+      "passed": true
+    },
+    {
+      "name": "All native candidates precede the first and only containing write; no preliminary primary is published",
+      "passed": true
+    },
+    {
+      "name": "The complete saved containing result agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Each actual final head retains its complete co-created chain in the first saved decision",
+      "passed": true
+    },
+    {
+      "name": "The saved preparation matches the actual original candidate and every physical source object",
+      "passed": true
+    },
+    {
+      "name": "The proposal fingerprint remains distinct from the final containing bytes, avoiding a self-hash dependency",
+      "passed": true
+    },
+    {
+      "name": "Containing acceptance alone does not adopt or retire original partials",
+      "passed": true
+    },
+    {
+      "name": "The pre-enrollment view is explicitly a proposal, never a containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "The final serializer image has the distinct containing role",
+      "passed": true
+    },
+    {
+      "name": "All native candidates precede the first and only containing write; no preliminary primary is published",
+      "passed": true
+    },
+    {
+      "name": "The complete saved containing result agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Each actual final head retains its complete co-created chain in the first saved decision",
+      "passed": true
+    },
+    {
+      "name": "The saved preparation matches the actual original candidate and every physical source object",
+      "passed": true
+    },
+    {
+      "name": "The proposal fingerprint remains distinct from the final containing bytes, avoiding a self-hash dependency",
+      "passed": true
+    },
+    {
+      "name": "Containing acceptance alone does not adopt or retire original partials",
+      "passed": true
+    },
+    {
+      "name": "The pre-enrollment view is explicitly a proposal, never a containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "The final serializer image has the distinct containing role",
+      "passed": true
+    },
+    {
+      "name": "All native candidates precede the first and only containing write; no preliminary primary is published",
+      "passed": true
+    },
+    {
+      "name": "The complete saved containing result agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Each actual final head retains its complete co-created chain in the first saved decision",
+      "passed": true
+    },
+    {
+      "name": "The saved preparation matches the actual original candidate and every physical source object",
+      "passed": true
+    },
+    {
+      "name": "The proposal fingerprint remains distinct from the final containing bytes, avoiding a self-hash dependency",
+      "passed": true
+    },
+    {
+      "name": "Containing acceptance alone does not adopt or retire original partials",
+      "passed": true
+    },
+    {
+      "name": "Each actual final head retains its complete co-created chain in the first saved decision",
+      "passed": true
+    },
+    {
+      "name": "The saved preparation matches the actual original candidate and every physical source object",
+      "passed": true
+    },
+    {
+      "name": "The proposal fingerprint remains distinct from the final containing bytes, avoiding a self-hash dependency",
+      "passed": true
+    },
+    {
+      "name": "Containing acceptance alone does not adopt or retire original partials",
+      "passed": true
+    },
+    {
+      "name": "The pre-enrollment view is explicitly a proposal, never a containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "The final serializer image has the distinct containing role",
+      "passed": true
+    },
+    {
+      "name": "All native candidates precede the first and only containing write; no preliminary primary is published",
+      "passed": true
+    },
+    {
+      "name": "The complete saved containing result agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Each actual final head retains its complete co-created chain in the first saved decision",
+      "passed": true
+    },
+    {
+      "name": "The saved preparation matches the actual original candidate and every physical source object",
+      "passed": true
+    },
+    {
+      "name": "The proposal fingerprint remains distinct from the final containing bytes, avoiding a self-hash dependency",
+      "passed": true
+    },
+    {
+      "name": "Containing acceptance alone does not adopt or retire original partials",
+      "passed": true
+    },
+    {
+      "name": "Each actual final head retains its complete co-created chain in the first saved decision",
+      "passed": true
+    },
+    {
+      "name": "The saved preparation matches the actual original candidate and every physical source object",
+      "passed": true
+    },
+    {
+      "name": "The proposal fingerprint remains distinct from the final containing bytes, avoiding a self-hash dependency",
+      "passed": true
+    },
+    {
+      "name": "Containing acceptance alone does not adopt or retire original partials",
+      "passed": true
+    },
+    {
+      "name": "The pre-enrollment view is explicitly a proposal, never a containing acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "The final serializer image has the distinct containing role",
+      "passed": true
+    },
+    {
+      "name": "All native candidates precede the first and only containing write; no preliminary primary is published",
+      "passed": true
+    },
+    {
+      "name": "The complete saved containing result agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Each actual final head retains its complete co-created chain in the first saved decision",
+      "passed": true
+    },
+    {
+      "name": "The saved preparation matches the actual original candidate and every physical source object",
+      "passed": true
+    },
+    {
+      "name": "The proposal fingerprint remains distinct from the final containing bytes, avoiding a self-hash dependency",
+      "passed": true
+    },
+    {
+      "name": "Containing acceptance alone does not adopt or retire original partials",
+      "passed": true
+    },
+    {
+      "name": "Each actual final head retains its complete co-created chain in the first saved decision",
+      "passed": true
+    },
+    {
+      "name": "The saved preparation matches the actual original candidate and every physical source object",
+      "passed": true
+    },
+    {
+      "name": "The proposal fingerprint remains distinct from the final containing bytes, avoiding a self-hash dependency",
+      "passed": true
+    },
+    {
+      "name": "Containing acceptance alone does not adopt or retire original partials",
+      "passed": true
+    },
+    {
+      "name": "A rejected proposal, preparation or pre-publication boundary never publishes an unanchored generation",
+      "passed": true
+    },
+    {
+      "name": "Rejected all-head enrollment restores model/owned metadata and preserves original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "The original producer can retry after all pending native group floors and slots unwind",
+      "passed": true
+    },
+    {
+      "name": "A rejected proposal, preparation or pre-publication boundary never publishes an unanchored generation",
+      "passed": true
+    },
+    {
+      "name": "Rejected all-head enrollment restores model/owned metadata and preserves original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "The original producer can retry after all pending native group floors and slots unwind",
+      "passed": true
+    },
+    {
+      "name": "A rejected proposal, preparation or pre-publication boundary never publishes an unanchored generation",
+      "passed": true
+    },
+    {
+      "name": "Rejected all-head enrollment restores model/owned metadata and preserves original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "The original producer can retry after all pending native group floors and slots unwind",
+      "passed": true
+    },
+    {
+      "name": "A rejected proposal, preparation or pre-publication boundary never publishes an unanchored generation",
+      "passed": true
+    },
+    {
+      "name": "Rejected all-head enrollment restores model/owned metadata and preserves original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "The original producer can retry after all pending native group floors and slots unwind",
+      "passed": true
+    },
+    {
+      "name": "A rejected proposal, preparation or pre-publication boundary never publishes an unanchored generation",
+      "passed": true
+    },
+    {
+      "name": "Rejected all-head enrollment restores model/owned metadata and preserves original partial bytes",
+      "passed": true
+    },
+    {
+      "name": "The original producer can retry after all pending native group floors and slots unwind",
+      "passed": true
+    },
+    {
+      "name": "Acknowledged reply loss causes no redundant catalog write during final Stop",
+      "passed": true
+    },
+    {
+      "name": "A lost reply after actual group acknowledgement retains every accepted head instead of rolling back",
+      "passed": true
+    },
+    {
+      "name": "Ordinary independently accepted live-parent continuation retains its earlier acknowledgement and complete original chain",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "scope": "Actual native batch admission, complete closed co-created cohorts, proposal/final serializer roles, physical anchored artifact verification, all-head rollback/retry, acknowledged lost replies and independently accepted live-parent continuation. Retired-parent continuation, adoption/retirement, installed UI and IDM timing remain incomplete."
+}

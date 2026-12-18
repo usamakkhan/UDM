@@ -1,0 +1,109 @@
+{
+  "previous": {
+    "downloads": 5000,
+    "idValidationChecks": 3,
+    "passed": true,
+    "quotaRows": {
+      "perJobUs": 3772056,
+      "snapshotUs": 3442,
+      "waitingRows": 0
+    },
+    "recoveryStartupMs": 59069,
+    "restartReceipts": 500,
+    "startupMs": [
+      284,
+      299,
+      297
+    ],
+    "tickMs": [
+      7,
+      8,
+      7,
+      7,
+      6,
+      6
+    ],
+    "variant": "runner"
+  },
+  "current": [
+    {
+      "downloads": 5000,
+      "idValidationChecks": 3,
+      "passed": true,
+      "quotaRows": {
+        "perJobUs": 3930827,
+        "snapshotUs": 3278,
+        "waitingRows": 0
+      },
+      "recoveryStartupMs": 1211,
+      "restartReceipts": 500,
+      "startupMs": [
+        321,
+        324,
+        311
+      ],
+      "tickMs": [
+        7,
+        7,
+        7,
+        6,
+        6,
+        7
+      ],
+      "variant": "runner"
+    },
+    {
+      "downloads": 5000,
+      "idValidationChecks": 3,
+      "passed": true,
+      "quotaRows": {
+        "perJobUs": 3683761,
+        "snapshotUs": 3528,
+        "waitingRows": 0
+      },
+      "recoveryStartupMs": 1075,
+      "restartReceipts": 500,
+      "startupMs": [
+        278,
+        299,
+        297
+      ],
+      "tickMs": [
+        6,
+        8,
+        7,
+        7,
+        6,
+        6
+      ],
+      "variant": "runner"
+    },
+    {
+      "downloads": 5000,
+      "idValidationChecks": 3,
+      "passed": true,
+      "quotaRows": {
+        "perJobUs": 4250474,
+        "snapshotUs": 3049,
+        "waitingRows": 0
+      },
+      "recoveryStartupMs": 1069,
+      "restartReceipts": 500,
+      "startupMs": [
+        289,
+        298,
+        294
+      ],
+      "tickMs": [
+        11,
+        9,
+        8,
+        9,
+        9,
+        8
+      ],
+      "variant": "runner"
+    }
+  ],
+  "scope": "Local synthetic startup on the same PC with 5000 downloads and 500 committed empty inventories with absent folders. Prior probe linked with 12.30 objects and valid GUID attempts. Current probes use incremental 12.33 objects. Recovery includes manager creation and destruction. No IDM timing."
+}

@@ -1,0 +1,305 @@
+{
+  "cases": [
+    {
+      "attempts": [
+        "8415435506d84912b67fcaa2af599a6c"
+      ],
+      "callerFailed": true,
+      "fault": true,
+      "inspected": true,
+      "mode": "batch",
+      "oldPartialPreservedBeforeAcceptance": true,
+      "published": false,
+      "sourcesStayedOriginalBeforeAcceptance": true
+    },
+    {
+      "attempts": [
+        "5f829259ee4c4722aa22aeb78177e308"
+      ],
+      "callerFailed": false,
+      "fault": true,
+      "inspected": true,
+      "mode": "batch",
+      "oldPartialPreservedBeforeAcceptance": true,
+      "published": true,
+      "sourcesStayedOriginalBeforeAcceptance": true
+    },
+    {
+      "attempts": [
+        "eb5d2b7e64c240df80279704e5c750bc"
+      ],
+      "callerFailed": true,
+      "fault": true,
+      "inspected": true,
+      "mode": "canonical",
+      "oldPartialPreservedBeforeAcceptance": true,
+      "published": false,
+      "sourcesStayedOriginalBeforeAcceptance": true
+    },
+    {
+      "attempts": [
+        "98ca012fc4a347b0b16053299f1af4a6"
+      ],
+      "callerFailed": false,
+      "fault": true,
+      "inspected": true,
+      "mode": "canonical",
+      "oldPartialPreservedBeforeAcceptance": true,
+      "published": true,
+      "sourcesStayedOriginalBeforeAcceptance": true
+    },
+    {
+      "attempts": [
+        "42cd0ee135a64eb789bf194beb61e0e5"
+      ],
+      "callerFailed": true,
+      "fault": true,
+      "inspected": true,
+      "mode": "browser",
+      "oldPartialPreservedBeforeAcceptance": true,
+      "published": false,
+      "sourcesStayedOriginalBeforeAcceptance": true
+    },
+    {
+      "attempts": [
+        "b9646f3fdf64436da9b8b05cf1a25421"
+      ],
+      "callerFailed": false,
+      "fault": true,
+      "inspected": true,
+      "mode": "browser",
+      "oldPartialPreservedBeforeAcceptance": true,
+      "published": true,
+      "sourcesStayedOriginalBeforeAcceptance": true
+    },
+    {
+      "attempts": [
+        "9d578990fa3c4a7ab451d533f117aa26"
+      ],
+      "callerFailed": true,
+      "fault": true,
+      "inspected": true,
+      "mode": "audio",
+      "oldPartialPreservedBeforeAcceptance": true,
+      "published": false,
+      "sourcesStayedOriginalBeforeAcceptance": true
+    },
+    {
+      "attempts": [
+        "1de4bef1944d4f119016b306c9b86bd5"
+      ],
+      "callerFailed": false,
+      "fault": true,
+      "inspected": true,
+      "mode": "audio",
+      "oldPartialPreservedBeforeAcceptance": true,
+      "published": true,
+      "sourcesStayedOriginalBeforeAcceptance": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "Reentrant recovery before the containing save cannot retire the previous partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Original guarded source records remain unchanged before containing acceptance",
+      "passed": true
+    },
+    {
+      "name": "Containing acceptance survives its own lost save reply; rejection still fails the caller",
+      "passed": true
+    },
+    {
+      "name": "Containing decisions preserve complete live/disk catalog agreement",
+      "passed": true
+    },
+    {
+      "name": "Rejected containing decision restores the exact original state and partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Resolved containing decisions release every source pin before canonical cleanup",
+      "passed": true
+    },
+    {
+      "name": "Reentrant recovery before the containing save cannot retire the previous partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Original guarded source records remain unchanged before containing acceptance",
+      "passed": true
+    },
+    {
+      "name": "Containing acceptance survives its own lost save reply; rejection still fails the caller",
+      "passed": true
+    },
+    {
+      "name": "Containing decisions preserve complete live/disk catalog agreement",
+      "passed": true
+    },
+    {
+      "name": "Only accepted containing restart retires the previous generation",
+      "passed": true
+    },
+    {
+      "name": "Resolved containing decisions release every source pin before canonical cleanup",
+      "passed": true
+    },
+    {
+      "name": "Reentrant recovery before the containing save cannot retire the previous partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Original guarded source records remain unchanged before containing acceptance",
+      "passed": true
+    },
+    {
+      "name": "Containing acceptance survives its own lost save reply; rejection still fails the caller",
+      "passed": true
+    },
+    {
+      "name": "Containing decisions preserve complete live/disk catalog agreement",
+      "passed": true
+    },
+    {
+      "name": "Rejected containing decision restores the exact original state and partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Resolved containing decisions release every source pin before canonical cleanup",
+      "passed": true
+    },
+    {
+      "name": "Reentrant recovery before the containing save cannot retire the previous partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Original guarded source records remain unchanged before containing acceptance",
+      "passed": true
+    },
+    {
+      "name": "Containing acceptance survives its own lost save reply; rejection still fails the caller",
+      "passed": true
+    },
+    {
+      "name": "Containing decisions preserve complete live/disk catalog agreement",
+      "passed": true
+    },
+    {
+      "name": "Only accepted containing restart retires the previous generation",
+      "passed": true
+    },
+    {
+      "name": "Resolved containing decisions release every source pin before canonical cleanup",
+      "passed": true
+    },
+    {
+      "name": "Reentrant recovery before the containing save cannot retire the previous partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Original guarded source records remain unchanged before containing acceptance",
+      "passed": true
+    },
+    {
+      "name": "Containing acceptance survives its own lost save reply; rejection still fails the caller",
+      "passed": true
+    },
+    {
+      "name": "Containing decisions preserve complete live/disk catalog agreement",
+      "passed": true
+    },
+    {
+      "name": "Rejected containing decision restores the exact original state and partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Resolved containing decisions release every source pin before canonical cleanup",
+      "passed": true
+    },
+    {
+      "name": "Reentrant recovery before the containing save cannot retire the previous partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Original guarded source records remain unchanged before containing acceptance",
+      "passed": true
+    },
+    {
+      "name": "Containing acceptance survives its own lost save reply; rejection still fails the caller",
+      "passed": true
+    },
+    {
+      "name": "Containing decisions preserve complete live/disk catalog agreement",
+      "passed": true
+    },
+    {
+      "name": "Only accepted containing restart retires the previous generation",
+      "passed": true
+    },
+    {
+      "name": "Resolved containing decisions release every source pin before canonical cleanup",
+      "passed": true
+    },
+    {
+      "name": "Reentrant recovery before the containing save cannot retire the previous partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Original guarded source records remain unchanged before containing acceptance",
+      "passed": true
+    },
+    {
+      "name": "Containing acceptance survives its own lost save reply; rejection still fails the caller",
+      "passed": true
+    },
+    {
+      "name": "Containing decisions preserve complete live/disk catalog agreement",
+      "passed": true
+    },
+    {
+      "name": "Rejected containing decision restores the exact original state and partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Resolved containing decisions release every source pin before canonical cleanup",
+      "passed": true
+    },
+    {
+      "name": "Reentrant recovery before the containing save cannot retire the previous partial bytes",
+      "passed": true
+    },
+    {
+      "name": "Original guarded source records remain unchanged before containing acceptance",
+      "passed": true
+    },
+    {
+      "name": "Containing acceptance survives its own lost save reply; rejection still fails the caller",
+      "passed": true
+    },
+    {
+      "name": "Containing decisions preserve complete live/disk catalog agreement",
+      "passed": true
+    },
+    {
+      "name": "Only accepted containing restart retires the previous generation",
+      "passed": true
+    },
+    {
+      "name": "Resolved containing decisions release every source pin before canonical cleanup",
+      "passed": true
+    },
+    {
+      "name": "Repeated restart generation chain keeps both native source guards through one enclosing save",
+      "passed": true
+    },
+    {
+      "name": "Repeated restart preserves the original description and retires only the accepted old generation",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "scope": "Actual enclosing batch/canonical/browser publication, reentrant pre-acceptance recovery and accepted/rejected source lifetimes. No durable source descriptor or installed UI/IDM timing claim."
+}

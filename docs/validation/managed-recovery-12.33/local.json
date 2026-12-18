@@ -1,0 +1,18 @@
+{
+  "incrementalNativeChecks": {
+    "RecoveryCatalog": 551,
+    "RecoveryPruning": 269,
+    "PublicationCommit": 352,
+    "RestartOwnership": 78,
+    "AcknowledgementBinding": 40,
+    "ReplacementCommit": 387,
+    "RecoveryCleanup": 4471,
+    "QueueSnapshot": 176
+  },
+  "previousCoreProbe": {
+    "priorCore": "12.30",
+    "case": "ordinary-complete-lost-ack",
+    "failure": "A proven publication survives a lost reply without a false disk failure"
+  },
+  "scope": "Local development runs are independent of the clean build. Do not add counts across overlapping suites."
+}

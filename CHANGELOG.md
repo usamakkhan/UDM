@@ -1,5 +1,17 @@
 # Release history
 
+## 12.34 / browser 0.75.98 (development)
+
+Preserve control and duplicate errors while handling lost publication replies. [Qualification](docs/managed-recovery-12.34.md).
+
+## 12.33 / browser 0.75.97 (development)
+
+Record a durable checkpoint before notifying publication observers.
+
+## 12.32 / browser 0.75.96 (development)
+
+Skip redundant filesystem comparisons for validated empty restart receipts with absent folders.
+
 ## 12.31 / browser 0.75.95 - managed restart recovery (development)
 
 Development **UDM 12.31 / browser 0.75.95** connects desktop maintenance to grouped inventory cleanup and interrupted journal retirement. Production creation of fresh format-nine catalogs is opt-in. The clean build passed 2,565 focused assertions and 88 JavaScript tests passed. The full backend run passed 280 of 315 cases. Default activation remains open. [Evidence and open failures](docs/managed-recovery-12.31.md).

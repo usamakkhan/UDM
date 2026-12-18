@@ -1,0 +1,157 @@
+{
+  "cases": [
+    {
+      "abandonedCaller": true,
+      "outcome": "accepted"
+    },
+    {
+      "abandonedCaller": true,
+      "outcome": "lost-reply"
+    },
+    {
+      "abandonedCaller": true,
+      "outcome": "rejected"
+    }
+  ],
+  "checks": [
+    {
+      "name": "A live native stage enrolls its own exact containing publication",
+      "passed": true
+    },
+    {
+      "name": "Dropping the caller keeps the actual original source pins and stage writer alive through the lease",
+      "passed": true
+    },
+    {
+      "name": "Actual accepted publication retains its native owner while the enclosing lease is still active",
+      "passed": true
+    },
+    {
+      "name": "The last terminal owner releases native handles instead of retaining them in the metadata floor",
+      "passed": true
+    },
+    {
+      "name": "Handle retirement preserves both original file identities and every raw byte without final publication",
+      "passed": true
+    },
+    {
+      "name": "Accepted descriptor data survives independently after its native owner is released",
+      "passed": true
+    },
+    {
+      "name": "Enrollment retains a native owner before any writer has captured its outcome",
+      "passed": true
+    },
+    {
+      "name": "An uncaptured owning lease does not invent acceptance",
+      "passed": true
+    },
+    {
+      "name": "Releasing an unaccepted uncaptured lease closes its source and stage ownership",
+      "passed": true
+    },
+    {
+      "name": "The released provisional owner cannot be promoted by an unrelated later save",
+      "passed": true
+    },
+    {
+      "name": "A null native owner cannot enroll a persistence operation",
+      "passed": true
+    },
+    {
+      "name": "A prepared-looking stage without its original creator pins refuses before enrollment",
+      "passed": true
+    },
+    {
+      "name": "Refused native ownership creates no retained metadata disposition",
+      "passed": true
+    },
+    {
+      "name": "The actual writer has captured its outcome before the caller abandons ownership",
+      "passed": true
+    },
+    {
+      "name": "A captured writer retains the same original objects after both caller and lease disappear",
+      "passed": true
+    },
+    {
+      "name": "Every actual terminal write outcome retires the abandoned native owner after its capture completes",
+      "passed": true
+    },
+    {
+      "name": "Acceptance, lost reply and rejection close handles while preserving raw originals and final-name absence",
+      "passed": true
+    },
+    {
+      "name": "Only published accepted outcomes leave a metadata floor after the source owner retires",
+      "passed": true
+    },
+    {
+      "name": "The actual writer has captured its outcome before the caller abandons ownership",
+      "passed": true
+    },
+    {
+      "name": "A captured writer retains the same original objects after both caller and lease disappear",
+      "passed": true
+    },
+    {
+      "name": "Every actual terminal write outcome retires the abandoned native owner after its capture completes",
+      "passed": true
+    },
+    {
+      "name": "Acceptance, lost reply and rejection close handles while preserving raw originals and final-name absence",
+      "passed": true
+    },
+    {
+      "name": "Only published accepted outcomes leave a metadata floor after the source owner retires",
+      "passed": true
+    },
+    {
+      "name": "The actual writer has captured its outcome before the caller abandons ownership",
+      "passed": true
+    },
+    {
+      "name": "A captured writer retains the same original objects after both caller and lease disappear",
+      "passed": true
+    },
+    {
+      "name": "Every actual terminal write outcome retires the abandoned native owner after its capture completes",
+      "passed": true
+    },
+    {
+      "name": "Acceptance, lost reply and rejection close handles while preserving raw originals and final-name absence",
+      "passed": true
+    },
+    {
+      "name": "Only published accepted outcomes leave a metadata floor after the source owner retires",
+      "passed": true
+    },
+    {
+      "name": "The first owned writer pauses after capturing the native operation",
+      "passed": true
+    },
+    {
+      "name": "A second actual writer captures the same native owner before abandonment",
+      "passed": true
+    },
+    {
+      "name": "An abandoned pending outcome retains its guard and refuses a late unowned capture",
+      "passed": true
+    },
+    {
+      "name": "An accepted first writer cannot release native pins still needed by a second captured writer",
+      "passed": true
+    },
+    {
+      "name": "Only the last captured writer retires the final abandoned original-owner reference",
+      "passed": true
+    },
+    {
+      "name": "The terminal accepted metadata remains after all native captured work has joined",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "scope": "Native stage/source ownership through actual catalog captures, accepted/rejected/lost replies and abandoned callers. File identity/raw bytes and live write exclusion verified; no final acceptance publication, startup import, format-five activation, cleanup or IDM timing claim."
+}
