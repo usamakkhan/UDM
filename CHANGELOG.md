@@ -1,5 +1,11 @@
 # Release history
 
+## 12.42 / browser 0.76.6 (development)
+
+- Copy eligible paused browser media jobs and verified completed tracks into an independent media workspace during classic profile migration.
+- Preserve track metadata and local or configured external storage paths. Reject mismatched track hashes, unexpected workspace contents, active jobs and prepared assembled output pending separate recovery.
+- Advance Chromium and Firefox manifest versions together. Browser behavior is unchanged.
+
 ## 12.41 / browser 0.76.5 (development)
 
 - [Copy external partial downloads](docs/managed-recovery-12.41.md) from the configured UDM temporary folder into the new profile with local parts. Leave unrelated jobs and original settings untouched.

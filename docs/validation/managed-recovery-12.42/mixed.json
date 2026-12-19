@@ -1,0 +1,24 @@
+{
+  "desktopSha256": "75f4fbe1bfac45f1986f845baee072905447dfce780efc4f78eebc377d576d90",
+  "automationSha256": "e88a0f99f33451aa15aa651e26c3dff7d8e1173d03e9a790ea4592709cc50754",
+  "checks": [
+    {
+      "scenario": "mixed-0",
+      "schema": 9,
+      "diagnosticsMatched": true,
+      "secondLaunchExited": true
+    },
+    {
+      "scenario": "mixed-1",
+      "schema": 9,
+      "diagnosticsMatched": true,
+      "secondLaunchExited": true
+    }
+  ],
+  "distinctFileIds": true,
+  "matchingPayloadHashes": true,
+  "originalAndExternalInventoryUnchanged": true,
+  "independentTemporarySetting": true,
+  "repeatRejected": true,
+  "scope": "Synthetic profile with one external and one local paused job. HTTP transfer checked separately by FreshCatalogRootTests."
+}
