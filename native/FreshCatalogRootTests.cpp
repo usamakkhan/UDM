@@ -159,6 +159,48 @@ int wmain(int argc,wchar_t**argv){
     check(before==inventory(profile)&&originalTemp==inventory(temp),"Finishing the migrated job preserves the original partial profile");
    }
    WSACleanup();
+   for(bool remote:{false,true}){
+    auto area=root/(remote?L"remote-media":L"local-media");fs::create_directories(area);
+    auto source=area/L"classic",target=area/L"copy",temporary=area/L"temporary";
+    userDirectory(source);
+    auto catalog=state;
+    auto& job=catalog["Downloads"][1];
+    const auto id=str(job,"Id"),trackId=guid();
+    auto folder=(remote?temporary/L"UDM-media":source/L"media")/wide(id);
+    if(remote){fs::create_directories(folder.parent_path());userDirectory(folder);}else fs::create_directories(folder);
+    auto track=Json{{"Id",trackId},{"Url","https://r1---sn.googlevideo.com/videoplayback"},
+      {"Folder",utf8(folder.wstring())},{"FileName","audio.mp4"},{"Status","Complete"},
+      {"Size",4},{"Received",4},{"Sha256",""}};
+    if(remote){
+     track["Status"]="Paused";track["Size"]=8;track["Received"]=4;
+     track["Segments"]=Json::array({{{"Index",0},{"Start",0},{"End",7},{"Done",4}}});
+     auto part=folder/L"parts"/wide(trackId);fs::create_directories(part);
+     track["PartsFolder"]=utf8(part.wstring());
+     writeBytes(part/L"0000.part",Bytes{'t','e','s','t'});
+    }else{
+     writeBytes(folder/L"audio.mp4",Bytes{'t','e','s','t'});
+     track["Sha256"]=fileHash(folder/L"audio.mp4");
+    }
+    job["Audio"]=track;job["Video"]=nullptr;job["MediaOutput"]="audio";
+    job["SourceUrl"]="https://www.youtube.com/watch?v=abcdefghijk";
+    job["MediaFolder"]=utf8(folder.wstring());
+    if(remote)catalog["Settings"]["TemporaryFolder"]=utf8(temporary.wstring());
+    atomicText(source/L"state.json",catalog.dump(),false);
+    const auto original=inventory(folder);
+    auto receipt=FreshCatalogRoot::migrateClassic(source,target);
+    check(num(receipt,"mediaDownloads")==1,"Migration accounts for a saved media job");
+    FreshCatalogRoot::initializeDesktop(target);
+    {Manager opened(target,Manager::StartupRecovery::Desktop);
+     auto restored=opened.jobs.back();
+     const auto copied=target/L"media"/wide(id);
+     check(restored->audio&&str(restored->audio->data,"Folder")==utf8(copied.wstring())&&
+       (remote?(str(restored->audio->data,"PartsFolder")==utf8((copied/L"parts"/wide(trackId)).wstring())&&
+                readText(copied/L"parts"/wide(trackId)/L"0000.part")=="test"):
+               fileHash(restored->audio->target())==str(track,"Sha256")),
+       "Saved track progress and catalog reopen from the copy");
+     opened.stop();}
+    check(inventory(folder)==original,"The original media workspace remains unchanged");
+   }
    {
     auto profile=root/L"mixed-profile",target=root/L"mixed-copy",temp=root/L"mixed-temporary";
     userDirectory(profile);

@@ -2,7 +2,9 @@
 #include "CatalogRootOrigin.hpp"
 #include "CatalogAdmissionRegistry.hpp"
 #include "PinnedCatalogRead.hpp"
+#include "RetainedMediaPath.hpp"
 namespace udm {
+std::string retainedYouTubeOutputBinding(const Job&);
 // Fresh creation only. Never adopt, upgrade or repair an existing destination.
 // Protects against ordinary file IO, not owner/admin security-policy tampering.
 class FreshCatalogRoot {
@@ -113,6 +115,8 @@ class FreshCatalogRoot {
   }else{
    auto file=Origin::nativeOpen(parent,out.name,GENERIC_READ|GENERIC_WRITE|WRITE_DAC,false,2);
    out.id=id(file.h);
+   LARGE_INTEGER zero{};
+   if(!SetFilePointerEx(source.file.h,zero,nullptr,FILE_BEGIN))throw std::runtime_error("Cannot rewind verified input.");
    Bytes buffer(1024*1024);
    for(;;){
     DWORD count=0,written=0;
@@ -213,10 +217,13 @@ private:
    throw std::runtime_error("Open the original profile under its owning Windows account.");
   if(heldDirectory&&Origin::physicalIdentity(heldDirectory)!=Origin::physicalIdentity(directory.h))
    throw std::runtime_error("The open profile folder changed. Reopen Recovery Center.");
-  Handle lease;std::unique_ptr<Child> parts;
+  Handle lease;std::unique_ptr<Child> parts,media;
   for(const auto& entry:fs::directory_iterator(from)){
    const auto name=entry.path().filename();
    const auto attributes=GetFileAttributesW(entry.path().c_str());
+   if(name==L"media"){
+    media=std::make_unique<Child>(pinPartial(entry.path(),true));continue;
+   }
    if(name==L"parts"){
     parts=std::make_unique<Child>(pinPartial(entry.path(),true));continue;
    }
@@ -245,16 +252,8 @@ private:
   const auto temporary=str(state.at("Settings"),"TemporaryFolder");
   std::unique_ptr<Parent> externalParent;
   Child external;external.folder=true;external.name=L"parts";
-  for(auto& row:state.at("Downloads")){
-   const auto id=str(row,"Id"),status=str(row,"Status");
-   if(!row.is_object()||str(row,"FileName").empty()||safeName(str(row,"FileName"))!=str(row,"FileName")||
-      !fs::path(wide(str(row,"Folder"))).is_absolute()||!std::regex_match(id,validId)||!ids.insert(id).second||
-      (status!="Complete"&&status!="Paused")||(status=="Paused"&&num(row,"Received")<0)||
-      !str(row,"RestartAttempt").empty()||(!(status=="Paused"&&num(row,"Received")>0)&&!str(row,"PartsFolder").empty())||!str(row,"MediaFolder").empty()||
-      !str(row,"ProtectedRequest").empty()||!str(row,"ReplacementOf").empty()||!str(row,"DuplicateOf").empty()||
-      (row.contains("Video")&&!row.at("Video").is_null())||(row.contains("Audio")&&!row.at("Audio").is_null()))
-    throw std::runtime_error("Only completed and paused ordinary downloads can be migrated.");
-   if(status=="Paused"&&num(row,"Received")>0){
+  auto planJobParts=[&](Json& row){
+    const auto id=str(row,"Id");
     const auto path=str(row,"PartsFolder");
     if(!path.empty()&&path!=utf8((from/L"parts"/wide(id)).wstring())){
      // UDM shares the configured temporary area among profiles. Only the
@@ -265,11 +264,94 @@ private:
       throw std::runtime_error("Saved parts do not match this job in the configured temporary folder.");
      if(!externalParent)externalParent=std::make_unique<Parent>(storage,false);
      planPartial(external,storage,to,row,true);
-     continue;
+     return;
     }
     if(!parts)throw std::runtime_error("Missing partial download storage.");
     planPartial(*parts,from/L"parts",to,row);
+  };
+  Child remoteMedia;remoteMedia.folder=true;remoteMedia.name=L"media";
+  std::unique_ptr<Parent> mediaParent;
+  auto present=[](const Json& value,const char* key){return value.contains(key)&&!value.at(key).is_null();};
+  for(auto& row:state.at("Downloads")){
+   const auto id=str(row,"Id"),status=str(row,"Status");
+   if(!row.is_object()||str(row,"FileName").empty()||safeName(str(row,"FileName"))!=str(row,"FileName")||
+      !fs::path(wide(str(row,"Folder"))).is_absolute()||!std::regex_match(id,validId)||!ids.insert(id).second||
+      (status!="Complete"&&status!="Paused")||(status=="Paused"&&num(row,"Received")<0)||
+      !str(row,"RestartAttempt").empty()||(!(status=="Paused"&&num(row,"Received")>0)&&!str(row,"PartsFolder").empty())||
+      !str(row,"ProtectedRequest").empty()||!str(row,"ReplacementOf").empty()||!str(row,"DuplicateOf").empty())
+    throw std::runtime_error("Stop downloads and resolve pending recovery records before migration.");
+   const bool retained=present(row,"RetainedMediaOutput");
+   if(present(row,"Video")||present(row,"Audio")){
+    const bool audioOnly=str(row,"MediaOutput")=="audio";
+    if(status!="Paused"||yes(row,"LiveRecording")||yes(row,"ConfirmationPending")||!str(row,"PartsFolder").empty()||
+       (audioOnly?(!present(row,"Audio")||present(row,"Video")):!present(row,"Video")))
+     throw std::runtime_error("Only paused, confirmed browser media jobs can be copied.");
+    validateSource(str(row,"SourceUrl"));
+    const auto job=wide(id);
+    const auto folder=targetPath(fs::path(wide(str(row,"MediaFolder"))));
+    const auto destination=to/L"media"/job;
+    const bool remote=folder!=from/L"media"/job;
+    if(remote){
+     if(temporary.empty()||folder!=fs::path(wide(temporary))/L"UDM-media"/job)
+      throw std::runtime_error("The media workspace does not match the configured temporary folder.");
+     if(!mediaParent)mediaParent=std::make_unique<Parent>(folder.parent_path(),false);
+    }else if(!media)throw std::runtime_error("Missing media storage.");
+    auto workspace=pinPartial(folder,true);
+    if(remote&&str(Origin::physicalIdentity(workspace.file.h),"OwnerSid")!=Origin::currentOwner())
+     throw std::runtime_error("External media workspace has a different owner.");
+    for(const char* kind:{"Video","Audio"})if(present(row,kind)){
+     auto& track=row.at(kind);
+     const auto trackId=str(track,"Id"),trackStatus=str(track,"Status");
+     const auto leaf=kind[0]=='V'?"video.mp4":"audio.mp4";
+     if(!std::regex_match(trackId,validId)||!ids.insert(trackId).second||str(track,"FileName")!=leaf||
+        str(track,"Folder")!=utf8(folder.wstring())||present(track,"Video")||present(track,"Audio")||
+        present(track,"RetainedMediaOutput")||!str(track,"MediaFolder").empty()||!str(track,"RestartAttempt").empty()||
+        !str(track,"ProtectedRequest").empty()||num(track,"Received")<0)
+      throw std::runtime_error("Invalid saved media track.");
+     validateStream(str(track,"Url"));
+     if(trackStatus=="Complete"){
+      const auto size=num(track,"Size",-1);
+      if(size<=0||!str(track,"PartsFolder").empty())throw std::runtime_error("Invalid completed track storage.");
+      auto inputTrack=pinPartial(folder/wide(leaf),false,size,size);
+      const auto digest=lower(str(track,"Sha256"));
+      if(!digest.empty()&&fileHash(inputTrack.file.h)!=digest)throw std::runtime_error("Saved track hash mismatch.");
+      workspace.nested.push_back(std::move(inputTrack));
+     }else if(trackStatus=="Paused"||trackStatus=="Queued"){
+      if(num(track,"Received")>0){
+       const auto trackParts=folder/L"parts"/wide(trackId);
+       if(str(track,"PartsFolder")!=utf8(trackParts.wstring()))
+        throw std::runtime_error("The media track parts do not match its workspace.");
+       Child tracks;tracks.folder=true;tracks.name=L"parts";
+       auto pinnedParts=pinPartial(folder/L"parts",true);
+       std::swap(tracks.file.h,pinnedParts.file.h);
+       tracks.id=pinnedParts.id;
+       planPartial(tracks,folder/L"parts",destination/L"parts",track);
+       track["PartsFolder"]=utf8((destination/L"parts"/wide(trackId)).wstring());
+       workspace.nested.push_back(std::move(tracks));
+      }
+      else if(!str(track,"PartsFolder").empty())throw std::runtime_error("Unexpected empty track storage.");
+     }else throw std::runtime_error("Stop active media tracks before copying.");
+     track["Folder"]=utf8(destination.wstring());
+    }
+    const auto partsPath=folder/L"parts";
+    if(fs::exists(partsPath)){
+     auto emptyParts=pinPartial(partsPath,true);
+     const bool planned=std::any_of(workspace.nested.begin(),workspace.nested.end(),
+       [](const Child& child){return child.folder&&child.name==L"parts";});
+     if(!planned){exactChildren(emptyParts.file.h,{});workspace.nested.push_back(std::move(emptyParts));}
+    }
+    exactChildren(workspace.file.h,workspace.nested);
+    row["MediaFolder"]=utf8(destination.wstring());
+    if(retained)throw std::runtime_error("Prepared media output requires separate recovery.");
+    (remote?remoteMedia:*media).nested.push_back(std::move(workspace));
+    continue;
    }
+   if(retained||!str(row,"MediaFolder").empty())throw std::runtime_error("Unsupported media storage.");
+   if(status=="Paused"&&num(row,"Received")>0)planJobParts(row);
+  }
+  if(media){
+   if(media->nested.empty())throw std::runtime_error("Unaccounted media storage.");
+   exactChildren(media->file.h,media->nested);
   }
   if(state.contains("Projects")&&!state.at("Projects").is_array())
    throw std::runtime_error("The project list is not valid.");
@@ -283,15 +365,18 @@ private:
   // retry or a newly started paused job touch the original profile's files.
   if(!temporary.empty())state["Settings"]["TemporaryFolder"]="";
   auto result=publishCatalog(to,{},CatalogFormat::GroupedSourceRetirement,&state,parts.get(),
-                             external.nested.empty()?nullptr:&external);
+                             external.nested.empty()?nullptr:&external,media.get(),remoteMedia.nested.empty()?nullptr:&remoteMedia);
+  result["mediaDownloads"]=(media?media->nested.size():0)+remoteMedia.nested.size();
+  result["preparedOutputs"]=0;
   result["externalPartialDownloads"]=external.nested.size();
   result["partialDownloads"]=(parts?parts->nested.size():0)+external.nested.size();
-  result["downloads"]=ids.size();
+  result["downloads"]=state.at("Downloads").size();
   return result;
  }
 private:
  static Json publishCatalog(const fs::path& input,const std::function<void(const char*,const fs::path&)>& observe,
-                            CatalogFormat format,const Json* classic,const Child* parts=nullptr,const Child* external=nullptr){
+                            CatalogFormat format,const Json* classic,const Child* parts=nullptr,const Child* external=nullptr,
+                            const Child* media=nullptr,const Child* remoteMedia=nullptr){
   if(format!=CatalogFormat::OriginBound&&format!=CatalogFormat::ImmutableRestart&&format!=CatalogFormat::ResolvedRestart&&format!=CatalogFormat::RetiredRestart&&format!=CatalogFormat::GroupedRestart&&format!=CatalogFormat::GroupedSourceRetirement)throw std::runtime_error("Fresh root creation requires an explicitly supported physical-root protocol.");
   const auto target=targetPath(input);Parent parent(target.parent_path());const auto owner=Origin::currentOwner();const auto stage=parent.path/(L".udm-new-root-"+wide(guid())+L".stage");auto directory=createDirectory(parent.handle(),stage.filename().wstring(),owner);const auto identity=Origin::physicalIdentity(directory.h);if(str(identity,"OwnerSid")!=owner)throw std::runtime_error("The created stage has a different owner. Stage preserved.");
   auto notify=[&](const char* phase,const fs::path& location){if(observe)observe(phase,location);};notify("fresh-stage-created",stage);
@@ -311,6 +396,8 @@ private:
   Json features=Json::array({"origin-bound-root-v1"});if(format>=CatalogFormat::ImmutableRestart)features.push_back("immutable-restart-acceptance-v1");if(format>=CatalogFormat::ResolvedRestart)features.push_back("restart-inventory-resolution-v1");if(format>=CatalogFormat::RetiredRestart)features.push_back("restart-source-retirement-v1");if(format>=CatalogFormat::GroupedRestart)features.push_back("restart-grouped-inventory-resolution-v1");if(format==CatalogFormat::GroupedSourceRetirement)features.push_back("restart-grouped-source-retirement-v1");children.push_back(child(directory.h,L".udm-catalog-compatibility.json",Json{{"Schema",1},{"MinimumCatalogSchema",static_cast<int>(format)},{"RequiredFeatures",features}}.dump(),owner));notify("fresh-compatibility-flushed",stage);
   if(parts)children.push_back(copyPartial(directory.h,*parts,owner,external));
   else if(external)children.push_back(copyPartial(directory.h,*external,owner));
+  if(media)children.push_back(copyPartial(directory.h,*media,owner,remoteMedia));
+  else if(remoteMedia)children.push_back(copyPartial(directory.h,*remoteMedia,owner));
   Origin::setAcl(directory.h,Origin::securityPolicy(owner,false));notify("fresh-stage-sealed",stage);exactChildren(directory.h,children);
   for(auto& c:children){if(c.folder)continue;if(!CloseHandle(c.file.h))throw std::runtime_error("Cannot retire a fresh-root writer. Stage preserved.");c.file.h=INVALID_HANDLE_VALUE;}notify("fresh-writers-retired",stage);exactChildren(directory.h,children);
   publish(directory.h,parent.handle(),target.filename().wstring(),target,[&]{notify("fresh-root-publication-busy",stage);exactChildren(directory.h,children);if(Origin::physicalIdentity(directory.h)!=identity||!Origin::aclMatches(directory.h,Origin::securityPolicy(owner,false)))throw std::runtime_error("The original sealed root changed while publication was busy. Stage preserved.");});notify("fresh-root-published",target);
