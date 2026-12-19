@@ -271,6 +271,7 @@ private:
   };
   Child remoteMedia;remoteMedia.folder=true;remoteMedia.name=L"media";
   std::unique_ptr<Parent> mediaParent;
+  std::vector<Child> prepared;
   auto present=[](const Json& value,const char* key){return value.contains(key)&&!value.at(key).is_null();};
   for(auto& row:state.at("Downloads")){
    const auto id=str(row,"Id"),status=str(row,"Status");
@@ -299,6 +300,8 @@ private:
     auto workspace=pinPartial(folder,true);
     if(remote&&str(Origin::physicalIdentity(workspace.file.h),"OwnerSid")!=Origin::currentOwner())
      throw std::runtime_error("External media workspace has a different owner.");
+    const auto originalBinding=retained?retainedYouTubeOutputBinding(Job(row)):std::string{};
+    const auto originalReceiptPath=retained?retainedMediaOutputPath(row):fs::path{};
     for(const char* kind:{"Video","Audio"})if(present(row,kind)){
      auto& track=row.at(kind);
      const auto trackId=str(track,"Id"),trackStatus=str(track,"Status");
@@ -341,8 +344,24 @@ private:
      if(!planned){exactChildren(emptyParts.file.h,{});workspace.nested.push_back(std::move(emptyParts));}
     }
     exactChildren(workspace.file.h,workspace.nested);
+    if(retained){
+     const auto& saved=row.at("RetainedMediaOutput");
+     const auto path=originalReceiptPath;
+     const auto size=num(saved,"Size",-1);
+     const auto digest=lower(str(saved,"Sha256"));
+     const auto expected=lower(str(row,"ExpectedSha256"));
+     if(path.empty())throw std::runtime_error("Prepared media path is invalid.");
+     if(path.parent_path()!=fs::path(wide(str(row,"Folder"))))throw std::runtime_error("Prepared media folder is invalid.");
+     if(!str(saved,"Kind").empty()||!str(saved,"Container").empty())throw std::runtime_error("Prepared media kind is unsupported.");
+     if(size<=0||digest.size()!=64||(!expected.empty()&&expected!=digest))throw std::runtime_error("Prepared media size or digest is invalid.");
+     if(str(saved,"Binding")!=originalBinding)throw std::runtime_error("Prepared media selection changed.");
+     Parent outputParent(targetPath(path).parent_path(),false);
+     auto pinned=pinPartial(path,false,size,size);
+     if(fileHash(pinned.file.h)!=digest)throw std::runtime_error("Prepared media hash mismatch.");
+     prepared.push_back(std::move(pinned));
+     row["RetainedMediaOutput"]["Path"]=utf8((to/L"prepared"/path.filename()).wstring());
+    }
     row["MediaFolder"]=utf8(destination.wstring());
-    if(retained)throw std::runtime_error("Prepared media output requires separate recovery.");
     (remote?remoteMedia:*media).nested.push_back(std::move(workspace));
     continue;
    }
@@ -365,9 +384,10 @@ private:
   // retry or a newly started paused job touch the original profile's files.
   if(!temporary.empty())state["Settings"]["TemporaryFolder"]="";
   auto result=publishCatalog(to,{},CatalogFormat::GroupedSourceRetirement,&state,parts.get(),
-                             external.nested.empty()?nullptr:&external,media.get(),remoteMedia.nested.empty()?nullptr:&remoteMedia);
+                             external.nested.empty()?nullptr:&external,media.get(),remoteMedia.nested.empty()?nullptr:&remoteMedia,
+                             prepared.empty()?nullptr:&prepared);
   result["mediaDownloads"]=(media?media->nested.size():0)+remoteMedia.nested.size();
-  result["preparedOutputs"]=0;
+  result["preparedOutputs"]=prepared.size();
   result["externalPartialDownloads"]=external.nested.size();
   result["partialDownloads"]=(parts?parts->nested.size():0)+external.nested.size();
   result["downloads"]=state.at("Downloads").size();
@@ -376,7 +396,8 @@ private:
 private:
  static Json publishCatalog(const fs::path& input,const std::function<void(const char*,const fs::path&)>& observe,
                             CatalogFormat format,const Json* classic,const Child* parts=nullptr,const Child* external=nullptr,
-                            const Child* media=nullptr,const Child* remoteMedia=nullptr){
+                            const Child* media=nullptr,const Child* remoteMedia=nullptr,
+                            const std::vector<Child>* prepared=nullptr){
   if(format!=CatalogFormat::OriginBound&&format!=CatalogFormat::ImmutableRestart&&format!=CatalogFormat::ResolvedRestart&&format!=CatalogFormat::RetiredRestart&&format!=CatalogFormat::GroupedRestart&&format!=CatalogFormat::GroupedSourceRetirement)throw std::runtime_error("Fresh root creation requires an explicitly supported physical-root protocol.");
   const auto target=targetPath(input);Parent parent(target.parent_path());const auto owner=Origin::currentOwner();const auto stage=parent.path/(L".udm-new-root-"+wide(guid())+L".stage");auto directory=createDirectory(parent.handle(),stage.filename().wstring(),owner);const auto identity=Origin::physicalIdentity(directory.h);if(str(identity,"OwnerSid")!=owner)throw std::runtime_error("The created stage has a different owner. Stage preserved.");
   auto notify=[&](const char* phase,const fs::path& location){if(observe)observe(phase,location);};notify("fresh-stage-created",stage);
@@ -398,6 +419,13 @@ private:
   else if(external)children.push_back(copyPartial(directory.h,*external,owner));
   if(media)children.push_back(copyPartial(directory.h,*media,owner,remoteMedia));
   else if(remoteMedia)children.push_back(copyPartial(directory.h,*remoteMedia,owner));
+  if(prepared){
+   Child output;output.folder=true;output.name=L"prepared";
+   auto folder=createDirectory(directory.h,output.name,owner);output.id=id(folder.h);
+   for(const auto& source:*prepared)output.nested.push_back(copyPartial(folder.h,source,owner));
+   exactChildren(folder.h,output.nested);
+   children.push_back(std::move(output));
+  }
   Origin::setAcl(directory.h,Origin::securityPolicy(owner,false));notify("fresh-stage-sealed",stage);exactChildren(directory.h,children);
   for(auto& c:children){if(c.folder)continue;if(!CloseHandle(c.file.h))throw std::runtime_error("Cannot retire a fresh-root writer. Stage preserved.");c.file.h=INVALID_HANDLE_VALUE;}notify("fresh-writers-retired",stage);exactChildren(directory.h,children);
   publish(directory.h,parent.handle(),target.filename().wstring(),target,[&]{notify("fresh-root-publication-busy",stage);exactChildren(directory.h,children);if(Origin::physicalIdentity(directory.h)!=identity||!Origin::aclMatches(directory.h,Origin::securityPolicy(owner,false)))throw std::runtime_error("The original sealed root changed while publication was busy. Stage preserved.");});notify("fresh-root-published",target);

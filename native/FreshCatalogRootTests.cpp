@@ -184,11 +184,34 @@ int wmain(int argc,wchar_t**argv){
     job["Audio"]=track;job["Video"]=nullptr;job["MediaOutput"]="audio";
     job["SourceUrl"]="https://www.youtube.com/watch?v=abcdefghijk";
     job["MediaFolder"]=utf8(folder.wstring());
+    if(!remote){
+     auto prepared=fs::path(wide(str(job,"Folder")))/(L".udm-"+wide(id)+L".muxing.m4a");
+     fs::create_directories(prepared.parent_path());
+     writeBytes(prepared,Bytes{'s','a','v','e','d'});
+     auto selection=Job(job);
+     job["RetainedMediaOutput"]={{"Version",1},{"Path",utf8(prepared.wstring())},
+       {"Size",5},{"Sha256",fileHash(prepared)},
+       {"Binding",retainedYouTubeOutputBinding(selection)}};
+    }
     if(remote)catalog["Settings"]["TemporaryFolder"]=utf8(temporary.wstring());
     atomicText(source/L"state.json",catalog.dump(),false);
     const auto original=inventory(folder);
     auto receipt=FreshCatalogRoot::migrateClassic(source,target);
     check(num(receipt,"mediaDownloads")==1,"Migration accounts for a saved media job");
+    if(!remote){
+     const auto copied=fs::path(wide(str(job["RetainedMediaOutput"],"Path")));
+     auto rewritten=parseCatalogDocument(readText(target/L"state.json"));
+     auto prepared=retainedMediaOutputPath(rewritten["Downloads"][1]);
+     check(prepared==target/L"prepared"/copied.filename()&&fileHash(prepared)==fileHash(copied)&&
+       num(receipt,"preparedOutputs")==1,"Prepared output is copied independently with its receipt");
+     auto altered=catalog;
+     altered["Downloads"][1]["RetainedMediaOutput"]["Sha256"]=std::string(64,'0');
+     atomicText(source/L"state.json",altered.dump(),false);
+     bool refused=false;
+     try{FreshCatalogRoot::migrateClassic(source,area/L"bad-copy");}catch(...){refused=true;}
+     check(refused&&!fs::exists(area/L"bad-copy"),"Changed prepared digest is rejected before publication");
+     atomicText(source/L"state.json",catalog.dump(),false);
+    }
     FreshCatalogRoot::initializeDesktop(target);
     {Manager opened(target,Manager::StartupRecovery::Desktop);
      auto restored=opened.jobs.back();
@@ -200,6 +223,18 @@ int wmain(int argc,wchar_t**argv){
        "Saved track progress and catalog reopen from the copy");
      opened.stop();}
     check(inventory(folder)==original,"The original media workspace remains unchanged");
+    if(!remote){
+     auto originalPrepared=fs::path(wide(str(job["RetainedMediaOutput"],"Path")));
+     auto originalHash=fileHash(originalPrepared);
+     {Manager opened(target,Manager::StartupRecovery::Desktop);
+      auto restored=opened.jobs.back();
+      auto reused=publishRetainedMediaOutput(opened,restored,std::make_shared<Cancel>(),retainedYouTubeOutputBinding);
+      check(reused&&fileHash(restored->target())==originalHash&&
+        yes(restored->data,"ReusedPrefetchedOutput"),"Copied prepared output publishes to the final destination");
+      opened.stop();}
+     check(fs::exists(originalPrepared)&&fileHash(originalPrepared)==originalHash,
+       "Publishing the copied output leaves the original prepared file intact");
+    }
    }
    {
     auto profile=root/L"mixed-profile",target=root/L"mixed-copy",temp=root/L"mixed-temporary";
