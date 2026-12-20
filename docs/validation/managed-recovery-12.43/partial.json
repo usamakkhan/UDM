@@ -1,0 +1,35 @@
+{
+  "desktopSha256": "f1a0299c784f15186f8d6f8136c70bf7be9df8428587c601e2433bfb5869bdda",
+  "automationSha256": "a2a72acc747641e9b3048de8cbe3b28b72c26927bf7f17f28806d6d79b174434",
+  "checks": [
+    {
+      "scenario": "parts-0",
+      "schema": 9,
+      "diagnosticsMatched": true,
+      "secondLaunchExited": true
+    },
+    {
+      "scenario": "parts-1",
+      "schema": 9,
+      "diagnosticsMatched": true,
+      "secondLaunchExited": true
+    },
+    {
+      "scenario": "data-0",
+      "schema": 9,
+      "diagnosticsMatched": true,
+      "secondLaunchExited": true
+    },
+    {
+      "scenario": "data-1",
+      "schema": 9,
+      "diagnosticsMatched": true,
+      "secondLaunchExited": true
+    }
+  ],
+  "distinctFileIds": true,
+  "matchingPayloadHashes": true,
+  "originalUnchanged": true,
+  "progressAndValidatorStable": true,
+  "scope": "Disposable paused profiles. Desktop startup and second instance only. HTTP resume exercised separately in FreshCatalogRootTests."
+}
