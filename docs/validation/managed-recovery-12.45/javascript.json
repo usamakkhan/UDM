@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "hostCommit": "9daadf9aece9a4723705aea24ebd804cf9c2e876",
+  "command": "node --test --test-concurrency=2 --test-reporter=tap tests/*.test.cjs",
+  "tests": 88,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0
+}

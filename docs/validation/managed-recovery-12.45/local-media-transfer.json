@@ -1,0 +1,647 @@
+{
+  "checks": [
+    {
+      "name": "Desktop publishes a new nested profile",
+      "passed": true
+    },
+    {
+      "name": "Retry leaves the pending published profile intact",
+      "passed": true
+    },
+    {
+      "name": "Desktop admits grouped recovery before the first download",
+      "passed": true
+    },
+    {
+      "name": "Reopening a ready profile never republishes it",
+      "passed": true
+    },
+    {
+      "name": "Desktop reopens the initialized recovery profile",
+      "passed": true
+    },
+    {
+      "name": "An existing empty directory is not adopted",
+      "passed": true
+    },
+    {
+      "name": "Classic profile bytes and timestamps remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "Explicit format four remains unchanged",
+      "passed": true
+    },
+    {
+      "name": "Migration refuses an active source writer",
+      "passed": true
+    },
+    {
+      "name": "Migration refuses a live recovery session",
+      "passed": true
+    },
+    {
+      "name": "Migration cannot create a nested profile",
+      "passed": true
+    },
+    {
+      "name": "Unaccounted parts prevent profile publication",
+      "passed": true
+    },
+    {
+      "name": "Migration rejects partial, ambiguous, active and recovery-bearing input before publication",
+      "passed": true
+    },
+    {
+      "name": "Migration rejects partial, ambiguous, active and recovery-bearing input before publication",
+      "passed": true
+    },
+    {
+      "name": "Migration rejects partial, ambiguous, active and recovery-bearing input before publication",
+      "passed": true
+    },
+    {
+      "name": "Migration rejects partial, ambiguous, active and recovery-bearing input before publication",
+      "passed": true
+    },
+    {
+      "name": "A migrated catalog over one MiB retains its exact settings",
+      "passed": true
+    },
+    {
+      "name": "Migration publishes both jobs without changing the source",
+      "passed": true
+    },
+    {
+      "name": "New origin retains the complete history, queues and settings",
+      "passed": true
+    },
+    {
+      "name": "Migrated desktop retains file links and paused status",
+      "passed": true
+    },
+    {
+      "name": "Repeat migration cannot overwrite either catalog",
+      "passed": true
+    },
+    {
+      "name": "External migration cannot borrow Recovery Center ownership",
+      "passed": true
+    },
+    {
+      "name": "Pending restore blocks the copy before publication",
+      "passed": true
+    },
+    {
+      "name": "Recovery worker initializes the copied profile while retaining ownership",
+      "passed": true
+    },
+    {
+      "name": "Recovery Center refuses to overwrite its copy",
+      "passed": true
+    },
+    {
+      "name": "Recovery Center publishes the exact original records",
+      "passed": true
+    },
+    {
+      "name": "Desktop normalizes both migration paths identically",
+      "passed": true
+    },
+    {
+      "name": "Recovery Center leaves the source inventory intact",
+      "passed": true
+    },
+    {
+      "name": "Receipt identifies external temporary storage",
+      "passed": true
+    },
+    {
+      "name": "Migrated download issues a range request at the retained prefix boundary",
+      "passed": true
+    },
+    {
+      "name": "Resume produces the complete expected file",
+      "passed": true
+    },
+    {
+      "name": "Finishing the migrated job preserves the original partial profile",
+      "passed": true
+    },
+    {
+      "name": "Receipt identifies external temporary storage",
+      "passed": true
+    },
+    {
+      "name": "Migrated download issues a range request at the retained prefix boundary",
+      "passed": true
+    },
+    {
+      "name": "Resume produces the complete expected file",
+      "passed": true
+    },
+    {
+      "name": "Finishing the migrated job preserves the original partial profile",
+      "passed": true
+    },
+    {
+      "name": "Receipt identifies external temporary storage",
+      "passed": true
+    },
+    {
+      "name": "Migrated retry cannot reuse configured external storage",
+      "passed": true
+    },
+    {
+      "name": "Migrated download issues a range request at the retained prefix boundary",
+      "passed": true
+    },
+    {
+      "name": "Resume produces the complete expected file",
+      "passed": true
+    },
+    {
+      "name": "Finishing the migrated job preserves the original partial profile",
+      "passed": true
+    },
+    {
+      "name": "Receipt identifies external temporary storage",
+      "passed": true
+    },
+    {
+      "name": "Migrated retry cannot reuse configured external storage",
+      "passed": true
+    },
+    {
+      "name": "Migrated download issues a range request at the retained prefix boundary",
+      "passed": true
+    },
+    {
+      "name": "Resume produces the complete expected file",
+      "passed": true
+    },
+    {
+      "name": "Finishing the migrated job preserves the original partial profile",
+      "passed": true
+    },
+    {
+      "name": "Migration accounts for a saved media job",
+      "passed": true
+    },
+    {
+      "name": "Prepared output is copied independently with its receipt",
+      "passed": true
+    },
+    {
+      "name": "Changed prepared digest is rejected before publication",
+      "passed": true
+    },
+    {
+      "name": "Saved track progress and catalog reopen from the copy",
+      "passed": true
+    },
+    {
+      "name": "The original media workspace remains unchanged",
+      "passed": true
+    },
+    {
+      "name": "Copied prepared output publishes to the final destination",
+      "passed": true
+    },
+    {
+      "name": "Publishing the copied output leaves the original prepared file intact",
+      "passed": true
+    },
+    {
+      "name": "Migration accounts for a saved media job",
+      "passed": true
+    },
+    {
+      "name": "Saved track progress and catalog reopen from the copy",
+      "passed": true
+    },
+    {
+      "name": "The original media workspace remains unchanged",
+      "passed": true
+    },
+    {
+      "name": "Migration records the verified digest of a completed track without a saved hash",
+      "passed": true
+    },
+    {
+      "name": "Migrated completed audio track publishes a verified output",
+      "passed": true
+    },
+    {
+      "name": "Completed media transfer preserves the original track",
+      "passed": true
+    },
+    {
+      "name": "Foreign job path rejected",
+      "passed": true
+    },
+    {
+      "name": "External storage requires its matching setting",
+      "passed": true
+    },
+    {
+      "name": "Traversal aliases cannot select external payloads",
+      "passed": true
+    },
+    {
+      "name": "Unaccounted external job files rejected",
+      "passed": true
+    },
+    {
+      "name": "Active external writer prevents migration",
+      "passed": true
+    },
+    {
+      "name": "Mixed migration accounts for both jobs",
+      "passed": true
+    },
+    {
+      "name": "Independent local and external payloads share the new profile only",
+      "passed": true
+    },
+    {
+      "name": "External siblings and original bytes remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "Truncated payload cannot be published",
+      "passed": true
+    },
+    {
+      "name": "Overlapping partial map rejected",
+      "passed": true
+    },
+    {
+      "name": "Incorrect total rejected",
+      "passed": true
+    },
+    {
+      "name": "External storage never shared by accident",
+      "passed": true
+    },
+    {
+      "name": "Stray payload rejected",
+      "passed": true
+    },
+    {
+      "name": "Hard-linked payload rejected",
+      "passed": true
+    },
+    {
+      "name": "Concurrent writer prevents partial migration",
+      "passed": true
+    },
+    {
+      "name": "Recovery Center activates a profile with verified partial storage",
+      "passed": true
+    },
+    {
+      "name": "Payloads retain exact bytes",
+      "passed": true
+    },
+    {
+      "name": "Desktop preserves segment progress, validator and independent storage",
+      "passed": true
+    },
+    {
+      "name": "Writing migrated payload cannot alter original files",
+      "passed": true
+    },
+    {
+      "name": "Truncated payload cannot be published",
+      "passed": true
+    },
+    {
+      "name": "Overlapping partial map rejected",
+      "passed": true
+    },
+    {
+      "name": "Incorrect total rejected",
+      "passed": true
+    },
+    {
+      "name": "External storage never shared by accident",
+      "passed": true
+    },
+    {
+      "name": "Stray payload rejected",
+      "passed": true
+    },
+    {
+      "name": "Hard-linked payload rejected",
+      "passed": true
+    },
+    {
+      "name": "Concurrent writer prevents partial migration",
+      "passed": true
+    },
+    {
+      "name": "Recovery Center activates a profile with verified partial storage",
+      "passed": true
+    },
+    {
+      "name": "Payloads retain exact bytes",
+      "passed": true
+    },
+    {
+      "name": "Desktop preserves segment progress, validator and independent storage",
+      "passed": true
+    },
+    {
+      "name": "Writing migrated payload cannot alter original files",
+      "passed": true
+    },
+    {
+      "name": "Actual producer publishes a complete empty format-four catalog with pending initialization",
+      "passed": true
+    },
+    {
+      "name": "Publication includes origin and compatibility, never premature readiness",
+      "passed": true
+    },
+    {
+      "name": "Read-only inspection preserves a pending producer root and requires desktop initialization",
+      "passed": true
+    },
+    {
+      "name": "Actual Manager initializes the producer's exact physical root",
+      "passed": true
+    },
+    {
+      "name": "Produced root survives actual save, shutdown and reopen",
+      "passed": true
+    },
+    {
+      "name": "Repeating creation refuses the occupied root without adopting or changing it",
+      "passed": true
+    },
+    {
+      "name": "No-replacement publication preserves preexisting and late competing destinations",
+      "passed": true
+    },
+    {
+      "name": "No-replacement publication preserves preexisting and late competing destinations",
+      "passed": true
+    },
+    {
+      "name": "No-replacement publication preserves preexisting and late competing destinations",
+      "passed": true
+    },
+    {
+      "name": "The interference fixture creates and flushes an actual extra child before resuming the producer",
+      "passed": true
+    },
+    {
+      "name": "Extra children before sealing refuse publication and remain preserved in the private stage",
+      "passed": true
+    },
+    {
+      "name": "The interference fixture creates and flushes an actual extra child before resuming the producer",
+      "passed": true
+    },
+    {
+      "name": "Extra children before sealing refuse publication and remain preserved in the private stage",
+      "passed": true
+    },
+    {
+      "name": "The interference fixture creates and flushes an actual extra child before resuming the producer",
+      "passed": true
+    },
+    {
+      "name": "Extra children before sealing refuse publication and remain preserved in the private stage",
+      "passed": true
+    },
+    {
+      "name": "The interference fixture creates and flushes an actual extra child before resuming the producer",
+      "passed": true
+    },
+    {
+      "name": "Extra children before sealing refuse publication and remain preserved in the private stage",
+      "passed": true
+    },
+    {
+      "name": "Sealed writer-close interval excludes ordinary byte edits and child namespace mutation",
+      "passed": true
+    },
+    {
+      "name": "Pinned parent ancestry excludes ordinary rename substitution during creation",
+      "passed": true
+    },
+    {
+      "name": "A callback failure after publication preserves the complete pending root",
+      "passed": true
+    },
+    {
+      "name": "Actual Manager recovers a fully published root after a lost creation reply",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous/device destination names refuse before any stage creation",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous/device destination names refuse before any stage creation",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous/device destination names refuse before any stage creation",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous/device destination names refuse before any stage creation",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous/device destination names refuse before any stage creation",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous/device destination names refuse before any stage creation",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous/device destination names refuse before any stage creation",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous/device destination names refuse before any stage creation",
+      "passed": true
+    },
+    {
+      "name": "Creation never manufactures missing parent folders",
+      "passed": true
+    },
+    {
+      "name": "Producer process actually exits at the requested creation boundary",
+      "passed": true
+    },
+    {
+      "name": "Before publication the destination is absent; after publication its complete catalog is present",
+      "passed": true
+    },
+    {
+      "name": "Unpublished private stages remain preserved after process loss",
+      "passed": true
+    },
+    {
+      "name": "Producer process actually exits at the requested creation boundary",
+      "passed": true
+    },
+    {
+      "name": "Before publication the destination is absent; after publication its complete catalog is present",
+      "passed": true
+    },
+    {
+      "name": "Unpublished private stages remain preserved after process loss",
+      "passed": true
+    },
+    {
+      "name": "Producer process actually exits at the requested creation boundary",
+      "passed": true
+    },
+    {
+      "name": "Before publication the destination is absent; after publication its complete catalog is present",
+      "passed": true
+    },
+    {
+      "name": "Unpublished private stages remain preserved after process loss",
+      "passed": true
+    },
+    {
+      "name": "Producer process actually exits at the requested creation boundary",
+      "passed": true
+    },
+    {
+      "name": "Before publication the destination is absent; after publication its complete catalog is present",
+      "passed": true
+    },
+    {
+      "name": "Unpublished private stages remain preserved after process loss",
+      "passed": true
+    },
+    {
+      "name": "Producer process actually exits at the requested creation boundary",
+      "passed": true
+    },
+    {
+      "name": "Before publication the destination is absent; after publication its complete catalog is present",
+      "passed": true
+    },
+    {
+      "name": "Unpublished private stages remain preserved after process loss",
+      "passed": true
+    },
+    {
+      "name": "Producer process actually exits at the requested creation boundary",
+      "passed": true
+    },
+    {
+      "name": "Before publication the destination is absent; after publication its complete catalog is present",
+      "passed": true
+    },
+    {
+      "name": "Unpublished private stages remain preserved after process loss",
+      "passed": true
+    },
+    {
+      "name": "Producer process actually exits at the requested creation boundary",
+      "passed": true
+    },
+    {
+      "name": "Before publication the destination is absent; after publication its complete catalog is present",
+      "passed": true
+    },
+    {
+      "name": "Actual Manager initializes an interrupted published producer root",
+      "passed": true
+    },
+    {
+      "name": "Crash completion never rewrites the minted origin identity",
+      "passed": true
+    },
+    {
+      "name": "Producer process actually exits at the requested creation boundary",
+      "passed": true
+    },
+    {
+      "name": "Before publication the destination is absent; after publication its complete catalog is present",
+      "passed": true
+    },
+    {
+      "name": "Actual Manager initializes an interrupted published producer root",
+      "passed": true
+    },
+    {
+      "name": "Crash completion never rewrites the minted origin identity",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "extraChildCases": [
+    {
+      "injected": true,
+      "phase": "fresh-stage-created",
+      "producerRefused": true,
+      "reason": "Unexpected root contents. Private stage preserved."
+    },
+    {
+      "injected": true,
+      "phase": "fresh-catalog-flushed",
+      "producerRefused": true,
+      "reason": "Unexpected root contents. Private stage preserved."
+    },
+    {
+      "injected": true,
+      "phase": "fresh-origin-flushed",
+      "producerRefused": true,
+      "reason": "Unexpected root contents. Private stage preserved."
+    },
+    {
+      "injected": true,
+      "phase": "fresh-compatibility-flushed",
+      "producerRefused": true,
+      "reason": "Unexpected root contents. Private stage preserved."
+    }
+  ],
+  "passed": true,
+  "processLossCases": [
+    {
+      "phase": "fresh-stage-created",
+      "published": false
+    },
+    {
+      "phase": "fresh-catalog-flushed",
+      "published": false
+    },
+    {
+      "phase": "fresh-origin-flushed",
+      "published": false
+    },
+    {
+      "phase": "fresh-compatibility-flushed",
+      "published": false
+    },
+    {
+      "phase": "fresh-stage-sealed",
+      "published": false
+    },
+    {
+      "phase": "fresh-writers-retired",
+      "published": false
+    },
+    {
+      "phase": "fresh-root-published",
+      "published": true
+    },
+    {
+      "phase": "fresh-root-verified",
+      "published": true
+    }
+  ],
+  "scope": "Actual new-folder producer, Manager initialization, ordinary interference and process-loss cuts; existing-root migration disabled."
+}

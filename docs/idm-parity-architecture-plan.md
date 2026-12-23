@@ -1,6 +1,6 @@
 # UDM architecture and IDM parity execution plan
 
-Development **UDM 12.43 / browser 0.76.7** supports [verified prepared media output migration](managed-recovery-12.43.md). Saved tracks, ordinary partial downloads and configured external storage remain supported. Live recording and permanent profile switching remain open.
+Development **UDM 12.45 / browser 0.76.9** records the verified SHA-256 of a completed track during [classic profile migration](managed-recovery-12.45.md), including when the old catalog lacks a track hash. The new profile can verify its copied media before completion. Prepared media output migration, ordinary partial downloads and configured external storage remain supported. Live recording and permanent profile switching remain open.
 
 Development **UDM 12.30 / browser source 0.75.94** adds grouped journal retirement and recovery on explicitly created format-nine roots. Default creation stays at format four. The clean Windows build passed **2,551 assertions across 29 suites**, including 130 grouped retirement checks. All five program hashes and 1,382 input hashes were verified. All 91 installed files checked were unchanged. [Qualification and remaining work](grouped-source-retirement-12.30.md). Caller migration, default activation and installed IDM comparisons remain open. Earlier entries are historical.
 
