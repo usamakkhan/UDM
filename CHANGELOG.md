@@ -1,5 +1,10 @@
 # Release history
 
+## 12.45 / browser 0.76.9 (development)
+
+- Record the verified SHA-256 of a completed media track during classic profile migration, even when the source catalog did not save a hash. Preserve rejection of mismatched saved hashes.
+- Advance Chromium and Firefox manifest versions together with no browser behavior change.
+
 ## 12.44 / browser 0.76.8 (development)
 
 - Qualify completed audio-track migration through the real media transfer path. Verify that the copied track produces a complete, hashed output while the original track remains intact.

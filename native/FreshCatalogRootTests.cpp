@@ -256,11 +256,14 @@ int wmain(int argc,wchar_t**argv){
        L"-f",L"lavfi",L"-i",L"sine=frequency=440:duration=1",L"-c:a",L"aac",inputAudio.wstring()},30,cancel);
      fs::copy_file(inputAudio,workspace/L"audio.mp4",fs::copy_options::overwrite_existing);
      audio["Status"]="Complete";audio["Received"]=fs::file_size(inputAudio);audio["Size"]=fs::file_size(inputAudio);
-     audio["Sha256"]=fileHash(inputAudio);audio.erase("PartsFolder");
+     audio["Sha256"]="";audio.erase("PartsFolder");
      candidate["MediaFolder"]=utf8(workspace.wstring());
      atomicText(completed/L"state.json",saved.dump(),false);
      auto sourceHash=fileHash(workspace/L"audio.mp4");
      auto migration=FreshCatalogRoot::migrateClassic(completed,finished);
+     auto copiedCatalog=parseCatalogDocument(readText(finished/L"state.json"));
+     check(str(copiedCatalog["Downloads"][1]["Audio"],"Sha256")==sourceHash,
+       "Migration records the verified digest of a completed track without a saved hash");
      FreshCatalogRoot::initializeDesktop(finished);
      {Manager opened(finished,Manager::StartupRecovery::Desktop);
       auto restored=opened.jobs.back();

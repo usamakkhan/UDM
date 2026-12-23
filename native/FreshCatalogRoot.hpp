@@ -317,7 +317,9 @@ private:
       if(size<=0||!str(track,"PartsFolder").empty())throw std::runtime_error("Invalid completed track storage.");
       auto inputTrack=pinPartial(folder/wide(leaf),false,size,size);
       const auto digest=lower(str(track,"Sha256"));
-      if(!digest.empty()&&fileHash(inputTrack.file.h)!=digest)throw std::runtime_error("Saved track hash mismatch.");
+      const auto observed=fileHash(inputTrack.file.h);
+      if(!digest.empty()&&observed!=digest)throw std::runtime_error("Saved track hash mismatch.");
+      track["Sha256"]=observed;
       workspace.nested.push_back(std::move(inputTrack));
      }else if(trackStatus=="Paused"||trackStatus=="Queued"){
       if(num(track,"Received")>0){
