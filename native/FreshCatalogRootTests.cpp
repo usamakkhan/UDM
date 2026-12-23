@@ -234,6 +234,42 @@ int wmain(int argc,wchar_t**argv){
       opened.stop();}
      check(fs::exists(originalPrepared)&&fileHash(originalPrepared)==originalHash,
        "Publishing the copied output leaves the original prepared file intact");
+    }else if(fs::exists(appDir()/L"tools"/L"ffmpeg.exe")){
+     auto completed=area/L"completed",finished=area/L"finished";
+     userDirectory(completed);
+     auto saved=catalog;
+     auto& candidate=saved["Downloads"][1];
+     auto& audio=candidate["Audio"];
+     auto completedOutput=area/L"completed-output";
+     fs::create_directories(completedOutput);
+     candidate["Folder"]=utf8(completedOutput.wstring());
+     candidate["FileName"]="completed-audio.m4a";
+     auto completedTemporary=area/L"completed-temporary";
+     auto workspace=completedTemporary/L"UDM-media"/wide(str(candidate,"Id"));
+     fs::create_directories(workspace.parent_path());userDirectory(workspace);
+     saved["Settings"]["TemporaryFolder"]=utf8(completedTemporary.wstring());
+     candidate["MediaFolder"]=utf8(workspace.wstring());
+     audio["Folder"]=utf8(workspace.wstring());
+     auto inputAudio=area/L"test-audio.m4a";
+     Cancel cancel;
+     execute(appDir()/L"tools"/L"ffmpeg.exe",{L"-hide_banner",L"-loglevel",L"error",L"-nostdin",L"-y",
+       L"-f",L"lavfi",L"-i",L"sine=frequency=440:duration=1",L"-c:a",L"aac",inputAudio.wstring()},30,cancel);
+     fs::copy_file(inputAudio,workspace/L"audio.mp4",fs::copy_options::overwrite_existing);
+     audio["Status"]="Complete";audio["Received"]=fs::file_size(inputAudio);audio["Size"]=fs::file_size(inputAudio);
+     audio["Sha256"]=fileHash(inputAudio);audio.erase("PartsFolder");
+     candidate["MediaFolder"]=utf8(workspace.wstring());
+     atomicText(completed/L"state.json",saved.dump(),false);
+     auto sourceHash=fileHash(workspace/L"audio.mp4");
+     auto migration=FreshCatalogRoot::migrateClassic(completed,finished);
+     FreshCatalogRoot::initializeDesktop(finished);
+     {Manager opened(finished,Manager::StartupRecovery::Desktop);
+      auto restored=opened.jobs.back();
+      mediaTransfer(opened,restored,std::make_shared<Cancel>());
+      check(num(migration,"mediaDownloads")==1&&str(restored->data,"Status")=="Complete"&&
+        fileHash(restored->target())==str(restored->data,"Sha256"),
+        "Migrated completed audio track publishes a verified output");
+      opened.stop();}
+     check(fileHash(workspace/L"audio.mp4")==sourceHash,"Completed media transfer preserves the original track");
     }
    }
    {

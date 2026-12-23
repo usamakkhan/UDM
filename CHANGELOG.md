@@ -1,5 +1,10 @@
 # Release history
 
+## 12.44 / browser 0.76.8 (development)
+
+- Qualify completed audio-track migration through the real media transfer path. Verify that the copied track produces a complete, hashed output while the original track remains intact.
+- Advance Chromium and Firefox manifest versions together with no browser behavior change.
+
 ## 12.43 / browser 0.76.7 (development)
 
 - Copy a verified prepared MP4 or M4A output into the new profile during eligible classic profile migration.
