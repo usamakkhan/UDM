@@ -17,6 +17,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Provision media tools for migrated transfer checks
+        shell: pwsh
+        run: |
+          choco install ffmpeg -y --no-progress
+          if ($LASTEXITCODE) { throw 'FFmpeg install failed' }
+          $bin = (Get-ChildItem "$env:ChocolateyInstall/lib/ffmpeg" -Recurse -Filter ffmpeg.exe | Select-Object -First 1).Directory
+          if (!$bin) { throw 'FFmpeg binary missing after install' }
+          New-Item release/tools -Force -ItemType Directory | Out-Null
+          foreach ($file in 'ffmpeg.exe','ffprobe.exe') { Copy-Item (Join-Path $bin.FullName $file) release/tools }
+          $license = Get-ChildItem $bin.Parent.FullName -Filter 'LICENSE*' -File | Select-Object -First 1
+          if (!$license) { throw 'FFmpeg license missing after install' }
+          Copy-Item $license.FullName release/tools/FFmpeg-LICENSE.txt
       - name: Build matching programs and run focused native checks
         shell: pwsh
         run: ./tools/ci-windows-native.ps1

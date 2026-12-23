@@ -42,6 +42,15 @@ try {
  $udmCiSuiteNames=@('GroupedRestartSourceRetirementTests','RestartCleanupReplyTests','RestartSourceRetirementTests','GroupedRestartInventoryResolutionTests','RestartInventoryResolutionTests','CatalogFormatTests','CatalogCompatibilityTests','FreshCatalogRootTests','CatalogOriginTests','AcceptedRestartCohortTests','RetiredEnclosingRestartTests','EnclosingAcceptedParentTests','RetiredRestartParentTests','CapturedAcceptedRestartParentTests','EnclosingRestartPublicationTests','EnclosingRestartPreparationTests','EnclosingRestartCatalogObservationTests','RestartBeforeOwnershipTests','RestartScopeOwnershipTests','EnclosingRestartScopeTests','PreparedRestartAcceptanceTests','EnclosingRestartCatalogImageTests','CatalogCheckpointTests','CatalogCommitCoordinatorTests','StagedPostBodyRetentionTests','RestartFinalPublicationTests','RestartWriterLifetimeTests','RecoveredRestartPublicationTests','PendingRestartPublicationTaskTests')
  & (Join-Path $udmCiRepo 'native/build.ps1') -UseInstalledToolchain -BackendTestsOnly -OmitDebugSymbols -BackendTestNames $udmCiSuiteNames -OutputRoot $udmCiBuild *> (Join-Path $udmCiEvidence 'backend-build.log')
  if($LASTEXITCODE){throw 'The backend test build failed.'}
+ $udmCiMediaTools=Join-Path $udmCiBuild 'release-native/tools'
+ New-Item -ItemType Directory -Force -Path $udmCiMediaTools | Out-Null
+ $udmCiSummary.mediaTools=@(foreach($udmCiMediaName in @('ffmpeg.exe','ffprobe.exe','FFmpeg-LICENSE.txt')){
+  $udmCiMediaSource=Join-Path $udmCiRepo ('release/tools/'+$udmCiMediaName)
+  if(!(Test-Path -LiteralPath $udmCiMediaSource)){throw ('Media helper missing: '+$udmCiMediaName)}
+  $udmCiMediaDestination=Join-Path $udmCiMediaTools $udmCiMediaName
+  Copy-Item -LiteralPath $udmCiMediaSource -Destination $udmCiMediaDestination
+  @{name=$udmCiMediaName;sha256=(Get-FileHash -LiteralPath $udmCiMediaDestination -Algorithm SHA256).Hash.ToLowerInvariant()}
+ })
  $udmCiReports=@();$udmCiPassedChecks=0
  $udmCiRegistry=Get-Content -LiteralPath (Join-Path $udmCiRepo 'native/backend-tests.json') -Raw | ConvertFrom-Json
  foreach($udmCiSuite in $udmCiSuiteNames){
@@ -59,6 +68,7 @@ try {
   if($udmCiExit){throw ('Native suite failed: '+$udmCiSuite)}
   $udmCiResult=Get-Content -LiteralPath (Join-Path $udmCiRoot 'results.json') -Raw | ConvertFrom-Json
   if(!$udmCiResult.passed -or @($udmCiResult.checks | Where-Object passed -ne $true).Count){throw ('Native assertions failed: '+$udmCiSuite)}
+  if($udmCiSuite -eq 'FreshCatalogRootTests' -and @($udmCiResult.checks).Count -lt 145){throw 'Migrated media completion checks were skipped.'}
   $udmCiReports+=@{suite=$udmCiSuite;checks=$udmCiResult.checks.Count;passed=$true};$udmCiPassedChecks+=$udmCiResult.checks.Count
  }
  foreach($udmCiInput in $udmCiInputs){if((Get-FileHash -LiteralPath (Join-Path $udmCiRepo $udmCiInput.path) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $udmCiInput.sha256){throw ('Input changed during the build: '+$udmCiInput.path)}}
