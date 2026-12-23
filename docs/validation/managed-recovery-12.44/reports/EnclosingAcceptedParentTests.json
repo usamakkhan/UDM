@@ -1,0 +1,1449 @@
+{
+  "cases": [
+    {
+      "coCreatedNewGenerations": 1,
+      "customTemporaryFolder": false,
+      "heads": 1,
+      "parentFinal": false,
+      "schema": 5
+    },
+    {
+      "coCreatedNewGenerations": 1,
+      "customTemporaryFolder": false,
+      "heads": 1,
+      "parentFinal": true,
+      "schema": 5
+    },
+    {
+      "coCreatedNewGenerations": 3,
+      "customTemporaryFolder": true,
+      "heads": 1,
+      "parentFinal": false,
+      "schema": 5
+    },
+    {
+      "coCreatedNewGenerations": 3,
+      "customTemporaryFolder": true,
+      "heads": 1,
+      "parentFinal": true,
+      "schema": 5
+    },
+    {
+      "coCreatedNewGenerations": 1,
+      "customTemporaryFolder": false,
+      "heads": 2,
+      "parentFinal": false,
+      "schema": 5
+    },
+    {
+      "coCreatedNewGenerations": 1,
+      "customTemporaryFolder": false,
+      "heads": 2,
+      "parentFinal": true,
+      "schema": 5
+    },
+    {
+      "coCreatedNewGenerations": 3,
+      "customTemporaryFolder": true,
+      "heads": 2,
+      "parentFinal": false,
+      "schema": 5
+    },
+    {
+      "coCreatedNewGenerations": 3,
+      "customTemporaryFolder": true,
+      "heads": 2,
+      "parentFinal": true,
+      "schema": 5
+    },
+    {
+      "coCreatedNewGenerations": 1,
+      "customTemporaryFolder": false,
+      "heads": 1,
+      "parentFinal": false,
+      "schema": 6
+    },
+    {
+      "coCreatedNewGenerations": 1,
+      "customTemporaryFolder": false,
+      "heads": 1,
+      "parentFinal": true,
+      "schema": 6
+    },
+    {
+      "coCreatedNewGenerations": 3,
+      "customTemporaryFolder": true,
+      "heads": 1,
+      "parentFinal": false,
+      "schema": 6
+    },
+    {
+      "coCreatedNewGenerations": 3,
+      "customTemporaryFolder": true,
+      "heads": 1,
+      "parentFinal": true,
+      "schema": 6
+    },
+    {
+      "coCreatedNewGenerations": 1,
+      "customTemporaryFolder": false,
+      "heads": 2,
+      "parentFinal": false,
+      "schema": 6
+    },
+    {
+      "coCreatedNewGenerations": 1,
+      "customTemporaryFolder": false,
+      "heads": 2,
+      "parentFinal": true,
+      "schema": 6
+    },
+    {
+      "coCreatedNewGenerations": 3,
+      "customTemporaryFolder": true,
+      "heads": 2,
+      "parentFinal": false,
+      "schema": 6
+    },
+    {
+      "coCreatedNewGenerations": 3,
+      "customTemporaryFolder": true,
+      "heads": 2,
+      "parentFinal": true,
+      "schema": 6
+    },
+    {
+      "coCreatedNewGenerations": 1,
+      "customTemporaryFolder": false,
+      "heads": 1,
+      "parentFinal": false,
+      "schema": 7
+    },
+    {
+      "coCreatedNewGenerations": 1,
+      "customTemporaryFolder": false,
+      "heads": 1,
+      "parentFinal": true,
+      "schema": 7
+    },
+    {
+      "coCreatedNewGenerations": 3,
+      "customTemporaryFolder": true,
+      "heads": 1,
+      "parentFinal": false,
+      "schema": 7
+    },
+    {
+      "coCreatedNewGenerations": 3,
+      "customTemporaryFolder": true,
+      "heads": 1,
+      "parentFinal": true,
+      "schema": 7
+    },
+    {
+      "coCreatedNewGenerations": 1,
+      "customTemporaryFolder": false,
+      "heads": 2,
+      "parentFinal": false,
+      "schema": 7
+    },
+    {
+      "coCreatedNewGenerations": 1,
+      "customTemporaryFolder": false,
+      "heads": 2,
+      "parentFinal": true,
+      "schema": 7
+    },
+    {
+      "coCreatedNewGenerations": 3,
+      "customTemporaryFolder": true,
+      "heads": 2,
+      "parentFinal": false,
+      "schema": 7
+    },
+    {
+      "coCreatedNewGenerations": 3,
+      "customTemporaryFolder": true,
+      "heads": 2,
+      "parentFinal": true,
+      "schema": 7
+    }
+  ],
+  "checks": [
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "An independently published original final parent is usable by ordinary continuation",
+      "passed": true
+    },
+    {
+      "name": "Independent-parent continuation uses one containing write with no preliminary save and agrees with the live model",
+      "passed": true
+    },
+    {
+      "name": "Old independent acknowledgements remain distinct; no co-created intermediate acknowledgement is invented",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "The complete independently acknowledged parent suffix and its original descriptor remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "The oldest new original journal binds actual unsaved native BEFORE metadata without rewriting the earlier catalog",
+      "passed": true
+    },
+    {
+      "name": "Actual admission reopens the complete original new-plus-independent-parent artifact chain",
+      "passed": true
+    },
+    {
+      "name": "Final publication of the genuine new acceptance changes no containing catalog or parent acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "Continuation and final publication preserve every original partial byte without granting retirement",
+      "passed": true
+    },
+    {
+      "name": "Final Stop adds no redundant primary write after independent-parent continuation",
+      "passed": true
+    },
+    {
+      "name": "A fresh Manager performs only its known in-memory confirmation reset and reopens every continued head without rewriting the accepted primary",
+      "passed": true
+    },
+    {
+      "name": "Pre-acknowledgement parent-capture/source/candidate/write interruption preserves the saved decision and exact unsaved native BEFORE",
+      "passed": true
+    },
+    {
+      "name": "The same native producer retries a refused independent continuation with original partial bytes intact",
+      "passed": true
+    },
+    {
+      "name": "Pre-acknowledgement parent-capture/source/candidate/write interruption preserves the saved decision and exact unsaved native BEFORE",
+      "passed": true
+    },
+    {
+      "name": "The same native producer retries a refused independent continuation with original partial bytes intact",
+      "passed": true
+    },
+    {
+      "name": "Pre-acknowledgement parent-capture/source/candidate/write interruption preserves the saved decision and exact unsaved native BEFORE",
+      "passed": true
+    },
+    {
+      "name": "The same native producer retries a refused independent continuation with original partial bytes intact",
+      "passed": true
+    },
+    {
+      "name": "Pre-acknowledgement parent-capture/source/candidate/write interruption preserves the saved decision and exact unsaved native BEFORE",
+      "passed": true
+    },
+    {
+      "name": "The same native producer retries a refused independent continuation with original partial bytes intact",
+      "passed": true
+    },
+    {
+      "name": "Acknowledged lost replies preserve the continued generation and add no shutdown catalog write",
+      "passed": true
+    },
+    {
+      "name": "A body-free held snapshot recognizes its actual current name",
+      "passed": true
+    },
+    {
+      "name": "Equal-byte primary replacement cannot impersonate the original held saved catalog identity",
+      "passed": true
+    },
+    {
+      "name": "An independently accepted maximum-length ancestry refuses an oversized successor without changing the accepted decision or original partials",
+      "passed": true
+    },
+    {
+      "name": "The real independent-parent actor exits at the selected boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh admission after actual process loss follows only the genuinely acknowledged containing generation",
+      "passed": true
+    },
+    {
+      "name": "Ordinary native continuation resumes after process loss while preserving unretired original bytes and independent ancestry",
+      "passed": true
+    },
+    {
+      "name": "The real independent-parent actor exits at the selected boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh admission after actual process loss follows only the genuinely acknowledged containing generation",
+      "passed": true
+    },
+    {
+      "name": "Ordinary native continuation resumes after process loss while preserving unretired original bytes and independent ancestry",
+      "passed": true
+    },
+    {
+      "name": "The real independent-parent actor exits at the selected boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh admission after actual process loss follows only the genuinely acknowledged containing generation",
+      "passed": true
+    },
+    {
+      "name": "Ordinary native continuation resumes after process loss while preserving unretired original bytes and independent ancestry",
+      "passed": true
+    },
+    {
+      "name": "The real independent-parent actor exits at the selected boundary without stack unwinding",
+      "passed": true
+    },
+    {
+      "name": "Fresh admission after actual process loss follows only the genuinely acknowledged containing generation",
+      "passed": true
+    },
+    {
+      "name": "Ordinary native continuation resumes after process loss while preserving unretired original bytes and independent ancestry",
+      "passed": true
+    }
+  ],
+  "error": "",
+  "passed": true,
+  "scope": "Actual ordinary independent live-parent continuation in formats five/six/seven, staged/final parents, complete co-created prefixes, custom temporary paths, unsaved BEFORE, one containing write, rollback/retry, acknowledged reply loss, fresh Manager recovery and real process exits. No retired-source continuation, input adoption/retirement, activation, installation or IDM timing claim."
+}
